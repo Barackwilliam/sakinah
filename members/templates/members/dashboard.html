@@ -25,7 +25,7 @@
   <div class="dpair">
   <section class="box dev"><div class="box-h"><svg><use href="{{ micons }}#m-cal"/></svg><h2>{% translate "Sakinah Events" %}</h2><a class="va" href="{% url 'm_events' %}">{% translate "View All" %}</a></div>
     <ul class="box-b">{% for e in events %}<li><a href="{% url 'm_event' e.pk %}">{% if forloop.first and e.image %}<img loading="lazy" decoding="async" src="{{ e.image.url }}" alt="">{% else %}<span class="dev-ic"><svg><use href="{{ micons }}#m-cal"/></svg></span>{% endif %}
-      <div><b>{{ e.title }}</b><small><svg><use href="{{ micons }}#m-cal-o"/></svg>{{ e.date|date:"d M Y" }}</small><small><svg class="mag"><use href="{{ micons }}#m-pin"/></svg>{{ e.city }}</small></div></a></li>{% empty %}<li class="empty">{% translate "No upcoming events." %}</li>{% endfor %}</ul></section>
+      <div><b>{{ e.title|tr }}</b><small><svg><use href="{{ micons }}#m-cal-o"/></svg>{{ e.date|date:"d M Y" }}</small><small><svg class="mag"><use href="{{ micons }}#m-pin"/></svg>{{ e.city }}</small></div></a></li>{% empty %}<li class="empty">{% translate "No upcoming events." %}</li>{% endfor %}</ul></section>
   <section class="box dsafe"><div class="box-h"><svg><use href="{{ micons }}#m-shield"/></svg><h2>{% translate "Safety &amp; Privacy" %}</h2></div>
     <ul class="box-b">
       <li><a href="{% url 'm_verify' %}"><span class="ok"><svg><use href="{{ micons }}#m-check-c"/></svg></span>{% translate "Profile Verification" %}<svg class="chev"><use href="{{ micons }}#m-chev-r"/></svg></a></li>

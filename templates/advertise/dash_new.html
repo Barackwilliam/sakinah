@@ -17,10 +17,10 @@
       <div class="av-pick">
         {% for p in packages %}
         <label class="av-pick-i{% if p.popular %} top{% endif %}">
-          <input type="radio" name="package" value="{{ p.pk }}" data-price="{{ p.price }}" data-name="{{ p.name }}" data-photos="{{ p.max_photos }}" data-featured="{{ p.featured|yesno:'1,' }}"
+          <input type="radio" name="package" value="{{ p.pk }}" data-price="{{ p.price }}" data-name="{{ p.name|tr }}" data-photos="{{ p.max_photos }}" data-featured="{{ p.featured|yesno:'1,' }}"
                  data-days="{% blocktranslate count days=p.days %}{{ days }} day{% plural %}{{ days }} days{% endblocktranslate %}"
                  {% if form.package.value|stringformat:"s" == p.pk|stringformat:"s" or not form.package.value and p == chosen %}checked{% endif %}>
-          <span class="av-pick-b">{% if p.popular %}<em>{% translate "Most popular" %}</em>{% endif %}<b>{{ p.name }}</b>
+          <span class="av-pick-b">{% if p.popular %}<em>{% translate "Most popular" %}</em>{% endif %}<b>{{ p.name|tr }}</b>
             <span class="av-pick-p">{{ site.currency }} {{ p.price|intcomma }}</span>
             <small>{% blocktranslate count days=p.days %}{{ days }} day{% plural %}{{ days }} days{% endblocktranslate %} &middot; {% blocktranslate count n=p.max_photos %}{{ n }} photo{% plural %}{{ n }} photos{% endblocktranslate %}{% if p.featured %} &middot; {% translate "Featured" %}{% endif %}</small></span>
           <svg class="av-pick-ok"><use href="{{ micons }}#m-check-c"/></svg>
@@ -46,7 +46,7 @@
       <div class="av-photos">
         {% for f in form %}{% if f.name == "image" or f.name == "photo2" or f.name == "photo3" or f.name == "photo4" %}
         <label class="av-ph{% if f.errors %} bad{% endif %}{% if f.name != 'image' %} extra{% endif %}">
-          <input type="file" name="{{ f.name }}" accept="image/*">
+          <input type="file" name="{{ f.name|tr }}" accept="image/*">
           <span class="av-ph-in"><svg><use href="{{ micons }}#m-camera"/></svg><b>{% if f.name == "image" %}{% translate "Cover photo" %}{% else %}{% translate "Add photo" %}{% endif %}</b><small>JPG / PNG &middot; 8 MB</small></span>
           <img alt="">{% if f.errors %}<em class="av-err">{{ f.errors.0 }}</em>{% endif %}
         </label>

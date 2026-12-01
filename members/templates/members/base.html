@@ -1,4 +1,4 @@
-{% load i18n %}{% load static assets %}<!doctype html>
+{% load i18n lang %}{% load static assets %}<!doctype html>
 <html lang="{{ LANGUAGE_CODE }}" dir="{% if LANGUAGE_BIDI %}rtl{% else %}ltr{% endif %}" data-theme="{{ me.ui_theme|default:'light' }}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0d4a31">
 <title>{% block title %}{{ title|default:_("Dashboard") }}{% endblock %} - {{ site.brand }}</title>
@@ -61,7 +61,7 @@
   <div class="mscrim" id="sb-scrim" hidden></div>
   {% endif %}
   <main class="mmain">
-    {% if messages %}<div class="mflash">{% for m in messages %}<p class="{{ m.tags }}">{{ m }}</p>{% endfor %}</div>{% endif %}
+    {% if messages %}<div class="mflash">{% for m in messages %}<p class="{{ m.tags|tr }}">{{ m }}</p>{% endfor %}</div>{% endif %}
     {% block content %}{% endblock %}
   </main>
 </div>

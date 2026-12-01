@@ -493,7 +493,9 @@ class Vendor(models.Model):
     why_choose = models.TextField(blank=True, help_text=_("One reason per line."))
     def __str__(self): return self.name
     @property
-    def reasons(self): return [l.strip() for l in self.why_choose.splitlines() if l.strip()]
+    def reasons(self):
+        from .models_honeymoon import tline
+        return [tline(l.strip()) for l in self.why_choose.splitlines() if l.strip()]
 
 class AdvertQuerySet(models.QuerySet):
     def live(self):
@@ -528,7 +530,9 @@ class Advert(models.Model):
     def __str__(self): return self.title
     @property
     def is_live(self): return self.active and (self.expires is None or self.expires >= timezone.localdate())
-    def _lines(self, text): return [l.strip() for l in text.splitlines() if l.strip()]
+    def _lines(self, text):
+        from .models_honeymoon import tline
+        return [tline(l.strip()) for l in text.splitlines() if l.strip()]
     @property
     def highlight_list(self): return [(l.split("|", 1) + [""])[:2] if "|" in l else ["star", l] for l in self._lines(self.highlights)]
     @property

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Sakinah\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-25 03:01+0300\n"
+"POT-Creation-Date: 2026-12-01 03:54+0300\n"
 "PO-Revision-Date: 2026-11-20 00:00+0300\n"
 "Last-Translator: Sakinah\n"
 "Language-Team: Sakinah\n"
@@ -236,7 +236,7 @@ msgstr "ملف مميّز"
 msgid "Incognito mode"
 msgstr "وضع التخفي"
 
-#: core/content_strings.py:60 core/models_honeymoon.py:44
+#: core/content_strings.py:60 core/models_honeymoon.py:49
 msgid "Gold"
 msgstr "ذهبي"
 
@@ -473,7 +473,7 @@ msgstr "تجربة سفاري لا تُنسى وبرية رومانسية."
 
 #: core/content_strings.py:115
 msgid "Lodge"
-msgstr "نُزُل"
+msgstr "نُزل"
 
 #: core/content_strings.py:116
 msgid "Game Drives"
@@ -493,7 +493,7 @@ msgstr "جميع الوجبات"
 
 #: core/content_strings.py:120
 msgid "Water Activities"
-msgstr "أنشطة مائية"
+msgstr "الأنشطة المائية"
 
 #: core/content_strings.py:121
 msgid "A paradise of pristine beaches and luxury resorts."
@@ -501,7 +501,7 @@ msgstr "جنة من الشواطئ النقية والمنتجعات الفاخ�
 
 #: core/content_strings.py:122
 msgid "Island Tours"
-msgstr "جولات في الجزيرة"
+msgstr "جولات الجزر"
 
 #: core/content_strings.py:123
 msgid "Modern luxury, stunning skyline and unique experiences."
@@ -583,7 +583,7 @@ msgstr "شارة التمييز"
 
 #: core/content_strings.py:141
 msgid "Home page spotlight"
-msgstr "الظهور في الصفحة الرئيسية"
+msgstr "إبراز في الصفحة الرئيسية"
 
 #: core/content_strings.py:142 core/form_labels.py:62
 #: dashboard/resources.py:215 dashboard/resources.py:322
@@ -803,6 +803,2203 @@ msgstr "بانر مربع بجانب الخدمات والمقالات والف�
 msgid "Inside the dashboard of members who sign in every day."
 msgstr "داخل لوحة الأعضاء الذين يسجّلون الدخول كل يوم."
 
+#: core/content_strings.py:188 templates/premium.html:20
+#, python-format
+msgid "%(name)s Plan"
+msgstr "باقة %(name)s"
+
+#: core/content_strings.py:189
+msgid "2 nights at a beach hotel"
+msgstr "2 ليالٍ في فندق على الشاطئ"
+
+#: core/content_strings.py:190
+msgid "3 nights at a beach resort"
+msgstr "3 ليالٍ في منتجع على الشاطئ"
+
+#: core/content_strings.py:191
+msgid "3 nights at a crater lodge"
+msgstr "3 ليالٍ في نُزل الفوهة"
+
+#: core/content_strings.py:192
+msgid "3 nights at a mountain lodge"
+msgstr "3 ليالٍ في نُزل جبلي"
+
+#: core/content_strings.py:193
+msgid "4 nights at a 5 star hotel"
+msgstr "4 ليالٍ في فندق خمس نجوم"
+
+#: core/content_strings.py:194
+msgid "4 nights at a beach resort"
+msgstr "4 ليالٍ في منتجع على الشاطئ"
+
+#: core/content_strings.py:195
+msgid "4 nights at a luxury tented camp"
+msgstr "4 ليالٍ في مخيم خيام فاخر"
+
+#: core/content_strings.py:196
+msgid "4 nights at a overwater villa"
+msgstr "4 ليالٍ في فيلا فوق الماء"
+
+#: core/content_strings.py:197
+msgid "4 nights at a private villa"
+msgstr "4 ليالٍ في فيلا خاصة"
+
+#: core/content_strings.py:198
+msgid "4 nights in an ocean-view suite at a luxury resort"
+msgstr "4 ليالٍ في جناح مطل على المحيط في منتجع فاخر"
+
+#: core/content_strings.py:199
+msgid "5 Star Hotel"
+msgstr "فندق خمس نجوم"
+
+#: core/content_strings.py:200
+msgid "5 Star Resort"
+msgstr "منتجع خمس نجوم"
+
+#: core/content_strings.py:201
+msgid "5 nights at a beach resort"
+msgstr "5 ليالٍ في منتجع على الشاطئ"
+
+#: core/content_strings.py:202
+msgid "5 nights at a boutique hotel"
+msgstr "5 ليالٍ في فندق بوتيك"
+
+#: core/content_strings.py:203
+msgid "5 nights at a luxury hotel"
+msgstr "5 ليالٍ في فندق فاخر"
+
+#: core/content_strings.py:204
+msgid "5 nights at a luxury resort"
+msgstr "5 ليالٍ في منتجع فاخر"
+
+#: core/content_strings.py:205
+msgid "5 nights at a safari lodge"
+msgstr "5 ليالٍ في نُزل سفاري"
+
+#: core/content_strings.py:206
+msgid "6 nights at a 5 star resort"
+msgstr "6 ليالٍ في منتجع خمس نجوم"
+
+#: core/content_strings.py:207
+msgid "6 nights at a boutique hotels"
+msgstr "6 ليالٍ في فنادق بوتيك"
+
+#: core/content_strings.py:208
+msgid "6 nights at a luxury resort"
+msgstr "6 ليالٍ في منتجع فاخر"
+
+#: core/content_strings.py:209
+msgid "7 nights at a safari lodge"
+msgstr "7 ليالٍ في نُزل سفاري"
+
+#: core/content_strings.py:210
+#, no-python-format
+msgid "A 30% deposit confirms the booking"
+msgstr "عربون بنسبة 30٪ يؤكد الحجز"
+
+#: core/content_strings.py:211
+#, no-python-format
+msgid ""
+"A 30% deposit confirms the booking; the balance is due 21 days before travel"
+msgstr "عربون بنسبة 30٪ يؤكد الحجز؛ ويُدفع الباقي قبل السفر بـ 21 يومًا"
+
+#: core/content_strings.py:212
+msgid ""
+"A blessed nikah does not need to be expensive. The most blessed marriages "
+"are those with the least burden."
+msgstr ""
+"النكاح المبارك لا يحتاج إلى تكاليف باهظة. أعظم الزيجات بركة أيسرها مؤونة."
+
+#: core/content_strings.py:213
+msgid ""
+"A carefully planned honeymoon in Cape Town for 6 days and 5 nights. Relax, "
+"explore and celebrate the start of your marriage with experiences made for "
+"couples."
+msgstr ""
+"شهر عسل مخطط بعناية في كيب تاون لمدة 6 أيام و5 ليالٍ. استرخيا واستكشفا "
+"واحتفلا ببداية زواجكما بتجارب مصممة للأزواج."
+
+#: core/content_strings.py:214
+msgid ""
+"A carefully planned honeymoon in Dubai for 5 days and 4 nights. Relax, "
+"explore and celebrate the start of your marriage with experiences made for "
+"couples."
+msgstr ""
+"شهر عسل مخطط بعناية في دبي لمدة 5 أيام و4 ليالٍ. استرخيا واستكشفا واحتفلا "
+"ببداية زواجكما بتجارب مصممة للأزواج."
+
+#: core/content_strings.py:215
+msgid ""
+"A carefully planned honeymoon in Dubai for 6 days and 5 nights. Relax, "
+"explore and celebrate the start of your marriage with experiences made for "
+"couples."
+msgstr ""
+"شهر عسل مخطط بعناية في دبي لمدة 6 أيام و5 ليالٍ. استرخيا واستكشفا واحتفلا "
+"ببداية زواجكما بتجارب مصممة للأزواج."
+
+#: core/content_strings.py:216
+msgid ""
+"A carefully planned honeymoon in Kilimanjaro for 4 days and 3 nights. Relax,"
+" explore and celebrate the start of your marriage with experiences made for "
+"couples."
+msgstr ""
+"شهر عسل مخطط بعناية في كليمنجارو لمدة 4 أيام و3 ليالٍ. استرخيا واستكشفا "
+"واحتفلا ببداية زواجكما بتجارب مصممة للأزواج."
+
+#: core/content_strings.py:217
+msgid ""
+"A carefully planned honeymoon in Mafia Island for 5 days and 4 nights. "
+"Relax, explore and celebrate the start of your marriage with experiences "
+"made for couples."
+msgstr ""
+"شهر عسل مخطط بعناية في جزيرة مافيا لمدة 5 أيام و4 ليالٍ. استرخيا واستكشفا "
+"واحتفلا ببداية زواجكما بتجارب مصممة للأزواج."
+
+#: core/content_strings.py:218
+msgid ""
+"A carefully planned honeymoon in Maldives for 5 days and 4 nights. Relax, "
+"explore and celebrate the start of your marriage with experiences made for "
+"couples."
+msgstr ""
+"شهر عسل مخطط بعناية في جزر المالديف لمدة 5 أيام و4 ليالٍ. استرخيا واستكشفا "
+"واحتفلا ببداية زواجكما بتجارب مصممة للأزواج."
+
+#: core/content_strings.py:219
+msgid ""
+"A carefully planned honeymoon in Maldives for 7 days and 6 nights. Relax, "
+"explore and celebrate the start of your marriage with experiences made for "
+"couples."
+msgstr ""
+"شهر عسل مخطط بعناية في جزر المالديف لمدة 7 أيام و6 ليالٍ. استرخيا واستكشفا "
+"واحتفلا ببداية زواجكما بتجارب مصممة للأزواج."
+
+#: core/content_strings.py:220
+msgid ""
+"A carefully planned honeymoon in Mauritius for 6 days and 5 nights. Relax, "
+"explore and celebrate the start of your marriage with experiences made for "
+"couples."
+msgstr ""
+"شهر عسل مخطط بعناية في موريشيوس لمدة 6 أيام و5 ليالٍ. استرخيا واستكشفا "
+"واحتفلا ببداية زواجكما بتجارب مصممة للأزواج."
+
+#: core/content_strings.py:221
+msgid ""
+"A carefully planned honeymoon in Ngorongoro for 4 days and 3 nights. Relax, "
+"explore and celebrate the start of your marriage with experiences made for "
+"couples."
+msgstr ""
+"شهر عسل مخطط بعناية في نغورونغورو لمدة 4 أيام و3 ليالٍ. استرخيا واستكشفا "
+"واحتفلا ببداية زواجكما بتجارب مصممة للأزواج."
+
+#: core/content_strings.py:222
+msgid ""
+"A carefully planned honeymoon in Serengeti for 5 days and 4 nights. Relax, "
+"explore and celebrate the start of your marriage with experiences made for "
+"couples."
+msgstr ""
+"شهر عسل مخطط بعناية في سيرينغيتي لمدة 5 أيام و4 ليالٍ. استرخيا واستكشفا "
+"واحتفلا ببداية زواجكما بتجارب مصممة للأزواج."
+
+#: core/content_strings.py:223
+msgid ""
+"A carefully planned honeymoon in Serengeti for 6 days and 5 nights. Relax, "
+"explore and celebrate the start of your marriage with experiences made for "
+"couples."
+msgstr ""
+"شهر عسل مخطط بعناية في سيرينغيتي لمدة 6 أيام و5 ليالٍ. استرخيا واستكشفا "
+"واحتفلا ببداية زواجكما بتجارب مصممة للأزواج."
+
+#: core/content_strings.py:224
+msgid ""
+"A carefully planned honeymoon in Seychelles for 6 days and 5 nights. Relax, "
+"explore and celebrate the start of your marriage with experiences made for "
+"couples."
+msgstr ""
+"شهر عسل مخطط بعناية في سيشل لمدة 6 أيام و5 ليالٍ. استرخيا واستكشفا واحتفلا "
+"ببداية زواجكما بتجارب مصممة للأزواج."
+
+#: core/content_strings.py:225
+msgid ""
+"A carefully planned honeymoon in Seychelles for 7 days and 6 nights. Relax, "
+"explore and celebrate the start of your marriage with experiences made for "
+"couples."
+msgstr ""
+"شهر عسل مخطط بعناية في سيشل لمدة 7 أيام و6 ليالٍ. استرخيا واستكشفا واحتفلا "
+"ببداية زواجكما بتجارب مصممة للأزواج."
+
+#: core/content_strings.py:226
+msgid ""
+"A carefully planned honeymoon in Zanzibar for 3 days and 2 nights. Relax, "
+"explore and celebrate the start of your marriage with experiences made for "
+"couples."
+msgstr ""
+"شهر عسل مخطط بعناية في زنجبار لمدة 3 أيام و2 ليالٍ. استرخيا واستكشفا واحتفلا"
+" ببداية زواجكما بتجارب مصممة للأزواج."
+
+#: core/content_strings.py:227
+msgid ""
+"A carefully planned honeymoon in Zanzibar for 4 days and 3 nights. Relax, "
+"explore and celebrate the start of your marriage with experiences made for "
+"couples."
+msgstr ""
+"شهر عسل مخطط بعناية في زنجبار لمدة 4 أيام و3 ليالٍ. استرخيا واستكشفا واحتفلا"
+" ببداية زواجكما بتجارب مصممة للأزواج."
+
+#: core/content_strings.py:228
+msgid ""
+"A carefully planned honeymoon in Zanzibar for 5 days and 4 nights. Relax, "
+"explore and celebrate the start of your marriage with experiences made for "
+"couples."
+msgstr ""
+"شهر عسل مخطط بعناية في زنجبار لمدة 5 أيام و4 ليالٍ. استرخيا واستكشفا واحتفلا"
+" ببداية زواجكما بتجارب مصممة للأزواج."
+
+#: core/content_strings.py:229
+msgid ""
+"A carefully planned honeymoon in Zanzibar for 6 days and 5 nights. Relax, "
+"explore and celebrate the start of your marriage with experiences made for "
+"couples."
+msgstr ""
+"شهر عسل مخطط بعناية في زنجبار لمدة 6 أيام و5 ليالٍ. استرخيا واستكشفا واحتفلا"
+" ببداية زواجكما بتجارب مصممة للأزواج."
+
+#: core/content_strings.py:230
+msgid ""
+"A carefully planned honeymoon in Zanzibar for 7 days and 6 nights. Relax, "
+"explore and celebrate the start of your marriage with experiences made for "
+"couples."
+msgstr ""
+"شهر عسل مخطط بعناية في زنجبار لمدة 7 أيام و6 ليالٍ. استرخيا واستكشفا واحتفلا"
+" ببداية زواجكما بتجارب مصممة للأزواج."
+
+#: core/content_strings.py:231
+msgid ""
+"A carefully planned honeymoon in Zanzibar for 8 days and 7 nights. Relax, "
+"explore and celebrate the start of your marriage with experiences made for "
+"couples."
+msgstr ""
+"شهر عسل مخطط بعناية في زنجبار لمدة 8 أيام و7 ليالٍ. استرخيا واستكشفا واحتفلا"
+" ببداية زواجكما بتجارب مصممة للأزواج."
+
+#: core/content_strings.py:232
+msgid ""
+"A couple's spa massage in the morning, free afternoon at the beach and a "
+"private candle-lit dinner."
+msgstr ""
+"تدليك سبا للزوجين صباحًا، وفترة حرة بعد الظهر على الشاطئ، وعشاء خاص على ضوء "
+"الشموع."
+
+#: core/content_strings.py:233
+msgid "A day planned around bush dinner, with plenty of time to relax."
+msgstr "يوم مخطط حول عشاء في البرية، مع متسع من الوقت للاسترخاء."
+
+#: core/content_strings.py:234
+msgid "A day planned around butler service, with plenty of time to relax."
+msgstr "يوم مخطط حول خدمة الخادم الخاص، مع متسع من الوقت للاسترخاء."
+
+#: core/content_strings.py:235
+msgid "A day planned around candle dinner, with plenty of time to relax."
+msgstr "يوم مخطط حول عشاء على ضوء الشموع، مع متسع من الوقت للاسترخاء."
+
+#: core/content_strings.py:236
+msgid "A day planned around city tours, with plenty of time to relax."
+msgstr "يوم مخطط حول جولات في المدينة، مع متسع من الوقت للاسترخاء."
+
+#: core/content_strings.py:237
+msgid "A day planned around desert safari, with plenty of time to relax."
+msgstr "يوم مخطط حول سفاري الصحراء، مع متسع من الوقت للاسترخاء."
+
+#: core/content_strings.py:238
+msgid "A day planned around diving, with plenty of time to relax."
+msgstr "يوم مخطط حول الغوص، مع متسع من الوقت للاسترخاء."
+
+#: core/content_strings.py:239
+msgid "A day planned around flights included, with plenty of time to relax."
+msgstr "يوم مخطط حول رحلات الطيران المشمولة، مع متسع من الوقت للاسترخاء."
+
+#: core/content_strings.py:240
+msgid "A day planned around game drives, with plenty of time to relax."
+msgstr "يوم مخطط حول جولات مشاهدة الحيوانات، مع متسع من الوقت للاسترخاء."
+
+#: core/content_strings.py:241
+msgid "A day planned around island tours, with plenty of time to relax."
+msgstr "يوم مخطط حول جولات الجزر، مع متسع من الوقت للاسترخاء."
+
+#: core/content_strings.py:242
+msgid "A day planned around private tour, with plenty of time to relax."
+msgstr "يوم مخطط حول جولة خاصة، مع متسع من الوقت للاسترخاء."
+
+#: core/content_strings.py:243
+msgid "A day planned around scenic tours, with plenty of time to relax."
+msgstr "يوم مخطط حول جولات المناظر الخلابة، مع متسع من الوقت للاسترخاء."
+
+#: core/content_strings.py:244
+msgid "A day planned around snorkeling, with plenty of time to relax."
+msgstr "يوم مخطط حول الغطس السطحي، مع متسع من الوقت للاسترخاء."
+
+#: core/content_strings.py:245
+msgid "A day planned around spa for two, with plenty of time to relax."
+msgstr "يوم مخطط حول سبا لشخصين، مع متسع من الوقت للاسترخاء."
+
+#: core/content_strings.py:246
+msgid "A day planned around water activities, with plenty of time to relax."
+msgstr "يوم مخطط حول الأنشطة المائية، مع متسع من الوقت للاسترخاء."
+
+#: core/content_strings.py:247
+msgid "A day planned around waterfall hike, with plenty of time to relax."
+msgstr "يوم مخطط حول رحلة إلى الشلال، مع متسع من الوقت للاسترخاء."
+
+#: core/content_strings.py:248
+msgid "A friendly and guided meeting for single brothers and sisters."
+msgstr "لقاء ودي موجّه للإخوة والأخوات غير المتزوجين."
+
+#: core/content_strings.py:249
+msgid "A guided tour of the best places in Cape Town, with lunch together."
+msgstr "جولة مع مرشد في أجمل أماكن كيب تاون، مع غداء معًا."
+
+#: core/content_strings.py:250
+msgid "A guided tour of the best places in Dubai, with lunch together."
+msgstr "جولة مع مرشد في أجمل أماكن دبي، مع غداء معًا."
+
+#: core/content_strings.py:251
+msgid "A guided tour of the best places in Kilimanjaro, with lunch together."
+msgstr "جولة مع مرشد في أجمل أماكن كليمنجارو، مع غداء معًا."
+
+#: core/content_strings.py:252
+msgid "A guided tour of the best places in Mafia Island, with lunch together."
+msgstr "جولة مع مرشد في أجمل أماكن جزيرة مافيا، مع غداء معًا."
+
+#: core/content_strings.py:253
+msgid "A guided tour of the best places in Maldives, with lunch together."
+msgstr "جولة مع مرشد في أجمل أماكن جزر المالديف، مع غداء معًا."
+
+#: core/content_strings.py:254
+msgid "A guided tour of the best places in Mauritius, with lunch together."
+msgstr "جولة مع مرشد في أجمل أماكن موريشيوس، مع غداء معًا."
+
+#: core/content_strings.py:255
+msgid "A guided tour of the best places in Ngorongoro, with lunch together."
+msgstr "جولة مع مرشد في أجمل أماكن نغورونغورو، مع غداء معًا."
+
+#: core/content_strings.py:256
+msgid "A guided tour of the best places in Serengeti, with lunch together."
+msgstr "جولة مع مرشد في أجمل أماكن سيرينغيتي، مع غداء معًا."
+
+#: core/content_strings.py:257
+msgid "A guided tour of the best places in Seychelles, with lunch together."
+msgstr "جولة مع مرشد في أجمل أماكن سيشل، مع غداء معًا."
+
+#: core/content_strings.py:258
+msgid "A guided tour of the best places in Zanzibar, with lunch together."
+msgstr "جولة مع مرشد في أجمل أماكن زنجبار، مع غداء معًا."
+
+#: core/content_strings.py:259
+msgid ""
+"A peaceful marine park with whale sharks, coral gardens and empty beaches, "
+"far from the crowds."
+msgstr ""
+"محمية بحرية هادئة بأسماك قرش الحوت وحدائق المرجان وشواطئ خالية، بعيدًا عن "
+"الزحام."
+
+#: core/content_strings.py:260
+msgid ""
+"A romantic room at a 5 star hotel chosen for couples, with a private "
+"bathroom and beautiful views."
+msgstr ""
+"غرفة رومانسية في فندق خمس نجوم مختارة للأزواج، مع حمام خاص وإطلالات جميلة."
+
+#: core/content_strings.py:261
+msgid ""
+"A romantic room at a 5 star resort chosen for couples, with a private "
+"bathroom and beautiful views."
+msgstr ""
+"غرفة رومانسية في منتجع خمس نجوم مختارة للأزواج، مع حمام خاص وإطلالات جميلة."
+
+#: core/content_strings.py:262
+msgid ""
+"A romantic room at a beach hotel chosen for couples, with a private bathroom"
+" and beautiful views."
+msgstr ""
+"غرفة رومانسية في فندق على الشاطئ مختارة للأزواج، مع حمام خاص وإطلالات جميلة."
+
+#: core/content_strings.py:263
+msgid ""
+"A romantic room at a beach resort chosen for couples, with a private "
+"bathroom and beautiful views."
+msgstr ""
+"غرفة رومانسية في منتجع على الشاطئ مختارة للأزواج، مع حمام خاص وإطلالات "
+"جميلة."
+
+#: core/content_strings.py:264
+msgid ""
+"A romantic room at a boutique hotel chosen for couples, with a private "
+"bathroom and beautiful views."
+msgstr ""
+"غرفة رومانسية في فندق بوتيك مختارة للأزواج، مع حمام خاص وإطلالات جميلة."
+
+#: core/content_strings.py:265
+msgid ""
+"A romantic room at a boutique hotels chosen for couples, with a private "
+"bathroom and beautiful views."
+msgstr ""
+"غرفة رومانسية في فنادق بوتيك مختارة للأزواج، مع حمام خاص وإطلالات جميلة."
+
+#: core/content_strings.py:266
+msgid ""
+"A romantic room at a crater lodge chosen for couples, with a private "
+"bathroom and beautiful views."
+msgstr ""
+"غرفة رومانسية في نُزل الفوهة مختارة للأزواج، مع حمام خاص وإطلالات جميلة."
+
+#: core/content_strings.py:267
+msgid ""
+"A romantic room at a luxury hotel chosen for couples, with a private "
+"bathroom and beautiful views."
+msgstr ""
+"غرفة رومانسية في فندق فاخر مختارة للأزواج، مع حمام خاص وإطلالات جميلة."
+
+#: core/content_strings.py:268
+msgid ""
+"A romantic room at a luxury resort chosen for couples, with a private "
+"bathroom and beautiful views."
+msgstr ""
+"غرفة رومانسية في منتجع فاخر مختارة للأزواج، مع حمام خاص وإطلالات جميلة."
+
+#: core/content_strings.py:269
+msgid ""
+"A romantic room at a luxury tented camp chosen for couples, with a private "
+"bathroom and beautiful views."
+msgstr ""
+"غرفة رومانسية في مخيم خيام فاخر مختارة للأزواج، مع حمام خاص وإطلالات جميلة."
+
+#: core/content_strings.py:270
+msgid ""
+"A romantic room at a mountain lodge chosen for couples, with a private "
+"bathroom and beautiful views."
+msgstr ""
+"غرفة رومانسية في نُزل جبلي مختارة للأزواج، مع حمام خاص وإطلالات جميلة."
+
+#: core/content_strings.py:271
+msgid ""
+"A romantic room at a overwater villa chosen for couples, with a private "
+"bathroom and beautiful views."
+msgstr ""
+"غرفة رومانسية في فيلا فوق الماء مختارة للأزواج، مع حمام خاص وإطلالات جميلة."
+
+#: core/content_strings.py:272
+msgid ""
+"A romantic room at a private villa chosen for couples, with a private "
+"bathroom and beautiful views."
+msgstr ""
+"غرفة رومانسية في فيلا خاصة مختارة للأزواج، مع حمام خاص وإطلالات جميلة."
+
+#: core/content_strings.py:273
+msgid ""
+"A romantic room at a safari lodge chosen for couples, with a private "
+"bathroom and beautiful views."
+msgstr ""
+"غرفة رومانسية في نُزل سفاري مختارة للأزواج، مع حمام خاص وإطلالات جميلة."
+
+#: core/content_strings.py:274
+msgid ""
+"A special forum for sisters on marriage, family life and personal growth."
+msgstr "منتدى خاص للأخوات حول الزواج والحياة الأسرية والنمو الشخصي."
+
+#: core/content_strings.py:275
+msgid "A supervised outdoor social for verified members."
+msgstr "لقاء اجتماعي في الهواء الطلق تحت إشراف للأعضاء الموثقين."
+
+#: core/content_strings.py:276
+msgid "A supportive spouse believes in your goals and helps you reach them."
+msgstr "الشريك الداعم يؤمن بأهدافك ويساعدك على تحقيقها."
+
+#: core/content_strings.py:277
+msgid "Adventure & exploration"
+msgstr "المغامرة والاستكشاف"
+
+#: core/content_strings.py:278
+msgid ""
+"After the nikah, keep the relationship alive with kindness, consultation "
+"(shura) and regular prayer together. Small daily acts of care matter more "
+"than grand gestures."
+msgstr ""
+"بعد النكاح، حافظا على حيوية العلاقة باللطف والشورى والصلاة معًا بانتظام. "
+"فلفتات الاهتمام اليومية الصغيرة أهم من المظاهر الكبيرة."
+
+#: core/content_strings.py:279
+msgid ""
+"Agree on a calm time to discuss serious matters, never in front of the "
+"children, and close every difficult conversation with a sincere dua for each"
+" other."
+msgstr ""
+"اتفقا على وقت هادئ لمناقشة الأمور الجادة، وليس أمام الأطفال أبدًا، واختما كل"
+" حديث صعب بدعاء صادق لبعضكما."
+
+#: core/content_strings.py:280
+msgid ""
+"Agree on the mahr and a realistic budget early, keep the guest list to "
+"family and close friends, and choose trusted vendors who respect Islamic "
+"values."
+msgstr ""
+"اتفقا على المهر وميزانية واقعية مبكرًا، واقتصرا في قائمة الضيوف على العائلة "
+"والأصدقاء المقربين، واختارا مزوّدين موثوقين يحترمون القيم الإسلامية."
+
+#: core/content_strings.py:281
+msgid "Air Conditioning"
+msgstr "تكييف الهواء"
+
+#: core/content_strings.py:282
+msgid "Air conditioning"
+msgstr "تكييف الهواء"
+
+#: core/content_strings.py:283
+msgid ""
+"Al-Noor Wedding Hall offers a beautiful, spacious and elegant venue for "
+"Islamic weddings (Nikah and Walima)."
+msgstr ""
+"تقدم Al-Noor Wedding Hall مكانًا جميلًا وواسعًا وأنيقًا لحفلات الزفاف "
+"الإسلامية (النكاح والوليمة)."
+
+#: core/content_strings.py:284
+msgid "Al-Noor Wedding Hall, Dar es Salaam"
+msgstr "Al-Noor Wedding Hall، دار السلام"
+
+#: core/content_strings.py:285
+msgid ""
+"Allah created spouses so that we may find tranquillity in them, and placed "
+"love and mercy between them."
+msgstr "خلق الله الأزواج لنسكن إليهم، وجعل بينهم مودة ورحمة."
+
+#: core/content_strings.py:286
+msgid ""
+"Amani Gardens offers a beautiful, spacious and elegant venue for Islamic "
+"weddings (Nikah and Walima)."
+msgstr ""
+"تقدم Amani Gardens مكانًا جميلًا وواسعًا وأنيقًا لحفلات الزفاف الإسلامية "
+"(النكاح والوليمة)."
+
+#: core/content_strings.py:287
+msgid "Amani Gardens, Dar es Salaam"
+msgstr "Amani Gardens، دار السلام"
+
+#: core/content_strings.py:288
+msgid "Ample parking space"
+msgstr "مساحة واسعة لركن السيارات"
+
+#: core/content_strings.py:289
+msgid "An unforgettable sunset activity for two."
+msgstr "نشاط لا يُنسى عند الغروب لشخصين."
+
+#: core/content_strings.py:290
+msgid ""
+"Approach it with knowledge, patience and good character, and it becomes a "
+"path to Jannah for both partners."
+msgstr "أقبلا عليه بالعلم والصبر وحسن الخلق، يصبح طريقًا إلى الجنة لكليكما."
+
+#: core/content_strings.py:291
+msgid "Arusha"
+msgstr "أروشا"
+
+#: core/content_strings.py:292
+msgid "Arusha & Zanzibar, Tanzania"
+msgstr "أروشا وزنجبار، تنزانيا"
+
+#: core/content_strings.py:293
+msgid "Arusha, Tanzania"
+msgstr "أروشا، تنزانيا"
+
+#: core/content_strings.py:294
+msgid "Available on request"
+msgstr "متاح عند الطلب"
+
+#: core/content_strings.py:295
+msgid "Available throughout the year. Advance booking is recommended."
+msgstr "متاح طوال العام. يُنصح بالحجز المسبق."
+
+#: core/content_strings.py:296
+msgid ""
+"Avoid interest-based loans, set a monthly budget together, give sadaqah "
+"regularly and build an emergency fund."
+msgstr ""
+"تجنبا القروض الربوية، وضعا ميزانية شهرية معًا، وتصدقا بانتظام، وكوّنا "
+"صندوقًا للطوارئ."
+
+#: core/content_strings.py:297
+msgid ""
+"Baraka Gardens offers a beautiful, spacious and elegant venue for Islamic "
+"weddings (Nikah and Walima)."
+msgstr ""
+"تقدم Baraka Gardens مكانًا جميلًا وواسعًا وأنيقًا لحفلات الزفاف الإسلامية "
+"(النكاح والوليمة)."
+
+#: core/content_strings.py:298
+msgid "Baraka Gardens, Dar es Salaam"
+msgstr "Baraka Gardens، دار السلام"
+
+#: core/content_strings.py:299
+msgid "Beach Hotel"
+msgstr "فندق على الشاطئ"
+
+#: core/content_strings.py:300
+msgid "Beach Resort"
+msgstr "منتجع شاطئي"
+
+#: core/content_strings.py:301
+msgid "Beach lovers"
+msgstr "محبو الشواطئ"
+
+#: core/content_strings.py:302
+msgid "Becoming a Better Version of Yourself Before Marriage"
+msgstr "كيف تصبح نسخة أفضل من نفسك قبل الزواج"
+
+#: core/content_strings.py:303
+msgid "Benefits of a Supportive Spouse"
+msgstr "فوائد الشريك الداعم"
+
+#: core/content_strings.py:304
+msgid "Best Seller"
+msgstr "الأكثر مبيعًا"
+
+#: core/content_strings.py:305
+msgid ""
+"Boat trip to Mnemba Atoll for snorkeling with turtles and dolphins, followed"
+" by a sunset dhow cruise."
+msgstr ""
+"رحلة بالقارب إلى جزيرة منيمبا للغطس مع السلاحف والدلافين، تليها رحلة بالمركب"
+" الشراعي عند الغروب."
+
+#: core/content_strings.py:306
+msgid "Boutique Hotel"
+msgstr "فندق بوتيك"
+
+#: core/content_strings.py:307
+msgid "Boutique Hotels"
+msgstr "فنادق بوتيك"
+
+#: core/content_strings.py:308
+msgid "Breakfast"
+msgstr "الإفطار"
+
+#: core/content_strings.py:309
+msgid "Breakfast and private transfer to the airport."
+msgstr "الإفطار والتوصيل الخاص إلى المطار."
+
+#: core/content_strings.py:310
+msgid ""
+"Breakfast in bed, last swim and private transfer to the airport with a "
+"honeymoon gift."
+msgstr ""
+"إفطار في السرير، وسباحة أخيرة، وتوصيل خاص إلى المطار مع هدية شهر العسل."
+
+#: core/content_strings.py:311
+msgid "Breakfast only"
+msgstr "الإفطار فقط"
+
+#: core/content_strings.py:312
+msgid "Breakfast, Lunch & Dinner"
+msgstr "إفطار وغداء وعشاء"
+
+#: core/content_strings.py:313
+msgid "Breakfast, lunch and dinner (halal)"
+msgstr "الإفطار والغداء والعشاء (حلال)"
+
+#: core/content_strings.py:314
+msgid "Bridal room (private)"
+msgstr "غرفة العروس (خاصة)"
+
+#: core/content_strings.py:315
+msgid "Bring a valid passport and your marriage certificate"
+msgstr "أحضرا جواز سفر ساري المفعول وعقد الزواج"
+
+#: core/content_strings.py:316
+msgid "Brothers Forum: Becoming a Better Husband"
+msgstr "منتدى الإخوة: كيف تصبح زوجًا أفضل"
+
+#: core/content_strings.py:317
+msgid "Budget Friendly"
+msgstr "اقتصادي"
+
+#: core/content_strings.py:318
+msgid "Building confidence, values and skills for a happy family life."
+msgstr "بناء الثقة والقيم والمهارات لحياة أسرية سعيدة."
+
+#: core/content_strings.py:319
+msgid "Bush Dinner"
+msgstr "عشاء في البرية"
+
+#: core/content_strings.py:320
+msgid "Butler Service"
+msgstr "خدمة الخادم الخاص"
+
+#: core/content_strings.py:321
+msgid "Candle Dinner"
+msgstr "عشاء على ضوء الشموع"
+
+#: core/content_strings.py:322
+msgid "Cape Town"
+msgstr "كيب تاون"
+
+#: core/content_strings.py:323
+msgid "Cape Town Romance & Wine Tour"
+msgstr "رومانسية وجولة الكروم في كيب تاون"
+
+#: core/content_strings.py:324
+msgid "Cape Town, South Africa"
+msgstr "كيب تاون، جنوب أفريقيا"
+
+#: core/content_strings.py:325
+msgid "Catering (Halal food)"
+msgstr "تقديم الطعام (حلال)"
+
+#: core/content_strings.py:326
+msgid "Catering Available"
+msgstr "خدمة الطعام متوفرة"
+
+#: core/content_strings.py:327
+msgid ""
+"Children learn far more from what they see at home than from what they are "
+"told."
+msgstr "يتعلم الأطفال مما يرونه في البيت أكثر بكثير مما يُقال لهم."
+
+#: core/content_strings.py:328
+msgid "Clean prayer area"
+msgstr "مصلى نظيف"
+
+#: core/content_strings.py:329
+msgid ""
+"Clear agreement about money removes one of the most common sources of stress"
+" at home."
+msgstr "الاتفاق الواضح حول المال يزيل أحد أكثر أسباب التوتر شيوعًا في البيت."
+
+#: core/content_strings.py:330 dashboard/templates/dashboard/base.html:55
+#: dashboard/templates/dashboard/overview.html:56
+msgid "Communication"
+msgstr "التواصل"
+
+#: core/content_strings.py:331
+msgid "Communication, Trust"
+msgstr "التواصل، الثقة"
+
+#: core/content_strings.py:332
+msgid "Community"
+msgstr "مجتمع"
+
+#: core/content_strings.py:333
+msgid "Community Outdoor Meetup"
+msgstr "لقاء مجتمعي في الهواء الطلق"
+
+#: core/content_strings.py:334
+msgid "Community, Networking"
+msgstr "مجتمع، تعارف"
+
+#: core/content_strings.py:335
+msgid "Conflict Resolution"
+msgstr "حل الخلافات"
+
+#: core/content_strings.py:336
+msgid "Conflict Resolution, Communication"
+msgstr "حل الخلافات، التواصل"
+
+#: core/content_strings.py:337
+msgid ""
+"Conflict is normal; how you handle it decides the health of your marriage."
+msgstr "الخلاف أمر طبيعي؛ وطريقة التعامل معه هي ما يحدد صحة زواجكما."
+
+#: core/content_strings.py:338
+msgid ""
+"Cosy lodges, waterfalls and coffee farms at the foot of Africa's highest "
+"mountain, for couples who love fresh air and adventure."
+msgstr ""
+"نُزل دافئة وشلالات ومزارع بن عند سفح أعلى جبل في أفريقيا، للأزواج المحبين "
+"للهواء النقي والمغامرة."
+
+#: core/content_strings.py:339
+msgid "Counselling"
+msgstr "استشارات"
+
+#: core/content_strings.py:340
+msgid "Counselling, Community"
+msgstr "استشارات، مجتمع"
+
+#: core/content_strings.py:341
+msgid "Couple's spa massage"
+msgstr "تدليك سبا للزوجين"
+
+#: core/content_strings.py:342
+msgid "Couple's spa treatment and a private candle-lit dinner."
+msgstr "جلسة سبا للزوجين وعشاء خاص على ضوء الشموع."
+
+#: core/content_strings.py:343
+msgid "Couples seeking romance"
+msgstr "الأزواج الباحثون عن الرومانسية"
+
+#: core/content_strings.py:344
+msgid ""
+"Couples who support each other report more peace at home and more patience "
+"with life's tests."
+msgstr ""
+"الأزواج الذين يدعمون بعضهم ينعمون بسلام أكبر في البيت وصبر أكبر على ابتلاءات"
+" الحياة."
+
+#: core/content_strings.py:345
+msgid "Crater Lodge"
+msgstr "نُزل الفوهة"
+
+#: core/content_strings.py:346
+msgid "Customizable packages"
+msgstr "باقات قابلة للتخصيص"
+
+#: core/content_strings.py:347
+msgid "Dar es Salaam"
+msgstr "دار السلام"
+
+#: core/content_strings.py:348
+msgid "Day 1 - Arrival in Cape Town"
+msgstr "اليوم 1 - الوصول إلى كيب تاون"
+
+#: core/content_strings.py:349
+msgid "Day 1 - Arrival in Dubai"
+msgstr "اليوم 1 - الوصول إلى دبي"
+
+#: core/content_strings.py:350
+msgid "Day 1 - Arrival in Kilimanjaro"
+msgstr "اليوم 1 - الوصول إلى كليمنجارو"
+
+#: core/content_strings.py:351
+msgid "Day 1 - Arrival in Mafia Island"
+msgstr "اليوم 1 - الوصول إلى جزيرة مافيا"
+
+#: core/content_strings.py:352
+msgid "Day 1 - Arrival in Maldives"
+msgstr "اليوم 1 - الوصول إلى جزر المالديف"
+
+#: core/content_strings.py:353
+msgid "Day 1 - Arrival in Mauritius"
+msgstr "اليوم 1 - الوصول إلى موريشيوس"
+
+#: core/content_strings.py:354
+msgid "Day 1 - Arrival in Ngorongoro"
+msgstr "اليوم 1 - الوصول إلى نغورونغورو"
+
+#: core/content_strings.py:355
+msgid "Day 1 - Arrival in Serengeti"
+msgstr "اليوم 1 - الوصول إلى سيرينغيتي"
+
+#: core/content_strings.py:356
+msgid "Day 1 - Arrival in Seychelles"
+msgstr "اليوم 1 - الوصول إلى سيشل"
+
+#: core/content_strings.py:357
+msgid "Day 1 - Arrival in Zanzibar"
+msgstr "اليوم 1 - الوصول إلى زنجبار"
+
+#: core/content_strings.py:358
+msgid "Day 1 - Karibu Zanzibar"
+msgstr "اليوم 1 - أهلًا بكم في زنجبار"
+
+#: core/content_strings.py:359
+msgid "Day 2 - Explore Cape Town"
+msgstr "اليوم 2 - استكشاف كيب تاون"
+
+#: core/content_strings.py:360
+msgid "Day 2 - Explore Dubai"
+msgstr "اليوم 2 - استكشاف دبي"
+
+#: core/content_strings.py:361
+msgid "Day 2 - Explore Kilimanjaro"
+msgstr "اليوم 2 - استكشاف كليمنجارو"
+
+#: core/content_strings.py:362
+msgid "Day 2 - Explore Mafia Island"
+msgstr "اليوم 2 - استكشاف جزيرة مافيا"
+
+#: core/content_strings.py:363
+msgid "Day 2 - Explore Maldives"
+msgstr "اليوم 2 - استكشاف جزر المالديف"
+
+#: core/content_strings.py:364
+msgid "Day 2 - Explore Mauritius"
+msgstr "اليوم 2 - استكشاف موريشيوس"
+
+#: core/content_strings.py:365
+msgid "Day 2 - Explore Ngorongoro"
+msgstr "اليوم 2 - استكشاف نغورونغورو"
+
+#: core/content_strings.py:366
+msgid "Day 2 - Explore Serengeti"
+msgstr "اليوم 2 - استكشاف سيرينغيتي"
+
+#: core/content_strings.py:367
+msgid "Day 2 - Explore Seychelles"
+msgstr "اليوم 2 - استكشاف سيشل"
+
+#: core/content_strings.py:368
+msgid "Day 2 - Explore Zanzibar"
+msgstr "اليوم 2 - استكشاف زنجبار"
+
+#: core/content_strings.py:369
+msgid "Day 2 - Stone Town & Spice Tour"
+msgstr "اليوم 2 - ستون تاون وجولة التوابل"
+
+#: core/content_strings.py:370
+msgid "Day 3 - Bush Dinner"
+msgstr "اليوم 3 - عشاء في البرية"
+
+#: core/content_strings.py:371
+msgid "Day 3 - Butler Service"
+msgstr "اليوم 3 - خدمة الخادم الخاص"
+
+#: core/content_strings.py:372
+msgid "Day 3 - Candle Dinner"
+msgstr "اليوم 3 - عشاء على ضوء الشموع"
+
+#: core/content_strings.py:373
+msgid "Day 3 - City Tours"
+msgstr "اليوم 3 - جولات في المدينة"
+
+#: core/content_strings.py:374
+msgid "Day 3 - Departure"
+msgstr "اليوم 3 - المغادرة"
+
+#: core/content_strings.py:375
+msgid "Day 3 - Desert Safari"
+msgstr "اليوم 3 - سفاري الصحراء"
+
+#: core/content_strings.py:376
+msgid "Day 3 - Diving"
+msgstr "اليوم 3 - الغوص"
+
+#: core/content_strings.py:377
+msgid "Day 3 - Flights Included"
+msgstr "اليوم 3 - رحلات الطيران المشمولة"
+
+#: core/content_strings.py:378
+msgid "Day 3 - Game Drives"
+msgstr "اليوم 3 - جولات مشاهدة الحيوانات"
+
+#: core/content_strings.py:379
+msgid "Day 3 - Island Tours"
+msgstr "اليوم 3 - جولات الجزر"
+
+#: core/content_strings.py:380
+msgid "Day 3 - Ocean Adventure"
+msgstr "اليوم 3 - مغامرة في المحيط"
+
+#: core/content_strings.py:381
+msgid "Day 3 - Private Tour"
+msgstr "اليوم 3 - جولة خاصة"
+
+#: core/content_strings.py:382
+msgid "Day 3 - Scenic Tours"
+msgstr "اليوم 3 - جولات المناظر الخلابة"
+
+#: core/content_strings.py:383
+msgid "Day 3 - Snorkeling"
+msgstr "اليوم 3 - الغطس السطحي"
+
+#: core/content_strings.py:384
+msgid "Day 3 - Spa for Two"
+msgstr "اليوم 3 - سبا لشخصين"
+
+#: core/content_strings.py:385
+msgid "Day 3 - Water Activities"
+msgstr "اليوم 3 - الأنشطة المائية"
+
+#: core/content_strings.py:386
+msgid "Day 3 - Waterfall Hike"
+msgstr "اليوم 3 - رحلة إلى الشلال"
+
+#: core/content_strings.py:387
+msgid "Day 4 - Departure"
+msgstr "اليوم 4 - المغادرة"
+
+#: core/content_strings.py:388
+msgid "Day 4 - Romance Day"
+msgstr "اليوم 4 - يوم رومانسي"
+
+#: core/content_strings.py:389
+msgid "Day 4 - Spa & Candle-lit Dinner"
+msgstr "اليوم 4 - سبا وعشاء على ضوء الشموع"
+
+#: core/content_strings.py:390
+msgid "Day 5 - Departure"
+msgstr "اليوم 5 - المغادرة"
+
+#: core/content_strings.py:391
+msgid "Day 5 - Free Day"
+msgstr "اليوم 5 - يوم حر"
+
+#: core/content_strings.py:392
+msgid "Day 5 - Kwaheri"
+msgstr "اليوم 5 - وداعًا"
+
+#: core/content_strings.py:393
+msgid "Day 6 - Departure"
+msgstr "اليوم 6 - المغادرة"
+
+#: core/content_strings.py:394
+msgid "Day 6 - Sunset Experience"
+msgstr "اليوم 6 - تجربة الغروب"
+
+#: core/content_strings.py:395
+msgid "Day 7 - Departure"
+msgstr "اليوم 7 - المغادرة"
+
+#: core/content_strings.py:396
+msgid "Day 7 - Leisure"
+msgstr "اليوم 7 - استرخاء"
+
+#: core/content_strings.py:397
+msgid "Day 8 - Departure"
+msgstr "اليوم 8 - المغادرة"
+
+#: core/content_strings.py:398
+msgid "Dealing with Conflicts in Marriage"
+msgstr "التعامل مع الخلافات الزوجية"
+
+#: core/content_strings.py:399
+msgid "Decoration (custom themes)"
+msgstr "الديكور (تصاميم حسب الطلب)"
+
+#: core/content_strings.py:400
+msgid "Desert Safari"
+msgstr "سفاري الصحراء"
+
+#: core/content_strings.py:401
+msgid "Development"
+msgstr "تطوير"
+
+#: core/content_strings.py:402
+msgid ""
+"Discover the rewards and wisdom behind marriage in the light of Islamic "
+"teachings."
+msgstr "اكتشف أجر الزواج وحكمته في ضوء التعاليم الإسلامية."
+
+#: core/content_strings.py:403
+msgid "Discussion"
+msgstr "نقاش"
+
+#: core/content_strings.py:404
+msgid "Dodoma"
+msgstr "دودوما"
+
+#: core/content_strings.py:405
+msgid "Dubai"
+msgstr "دبي"
+
+#: core/content_strings.py:406
+msgid "Dubai Desert & City Romance"
+msgstr "رومانسية الصحراء والمدينة في دبي"
+
+#: core/content_strings.py:407
+msgid "Dubai Honeymoon Escape"
+msgstr "عطلة شهر العسل في دبي"
+
+#: core/content_strings.py:408
+msgid "Dubai, UAE"
+msgstr "دبي، الإمارات"
+
+#: core/content_strings.py:409 core/form_labels.py:50
+#: members/templates/members/profile.html:47
+#: members/templates/members/profile.html:79 templates/member.html:26
+#: templates/member.html:79 templates/member.html:122
+msgid "Education"
+msgstr "تعليم"
+
+#: core/content_strings.py:410
+msgid "Enjoy the resort at your own pace."
+msgstr "استمتعا بالمنتجع على راحتكما."
+
+#: core/content_strings.py:411
+msgid ""
+"Every kind word, every meal shared and every sacrifice made for your spouse "
+"can be an act of worship when done for the sake of Allah."
+msgstr ""
+"كل كلمة طيبة وكل وجبة مشتركة وكل تضحية لأجل شريكك قد تكون عبادة إذا كانت "
+"لوجه الله."
+
+#: core/content_strings.py:412 templates/member.html:68
+msgid "Family"
+msgstr "الأسرة"
+
+#: core/content_strings.py:413
+msgid "Family, Happiness"
+msgstr "الأسرة، السعادة"
+
+#: core/content_strings.py:414
+msgid "Family, Parenting"
+msgstr "الأسرة، التربية"
+
+#: core/content_strings.py:415
+msgid "Financial Planning"
+msgstr "التخطيط المالي"
+
+#: core/content_strings.py:416
+msgid "Financial Planning, Family"
+msgstr "التخطيط المالي، الأسرة"
+
+#: core/content_strings.py:417
+msgid ""
+"Five-star hotels, desert safaris, fine dining and the world's tallest tower:"
+" Dubai blends luxury and adventure, with halal food everywhere."
+msgstr ""
+"فنادق خمس نجوم وسفاري الصحراء ومطاعم راقية وأطول برج في العالم: دبي تجمع "
+"الفخامة والمغامرة مع طعام حلال في كل مكان."
+
+#: core/content_strings.py:418
+msgid "Flights Included"
+msgstr "الطيران مشمول"
+
+#: core/content_strings.py:419
+msgid "Free cancellation up to 30 days before arrival"
+msgstr "إلغاء مجاني حتى 30 يومًا قبل الوصول"
+
+#: core/content_strings.py:420
+msgid "Good customer reviews"
+msgstr "تقييمات جيدة من العملاء"
+
+#: core/content_strings.py:421
+msgid ""
+"Granite boulders, quiet coves and lush forests make the Seychelles one of "
+"the most romantic island groups in the world."
+msgstr ""
+"الصخور الغرانيتية والخلجان الهادئة والغابات الكثيفة تجعل سيشل من أكثر الجزر "
+"رومانسية في العالم."
+
+#: core/content_strings.py:422
+msgid "Guidance for parents on nurturing Islamic values in the modern era."
+msgstr "إرشاد للآباء حول غرس القيم الإسلامية في العصر الحديث."
+
+#: core/content_strings.py:423
+msgid "Guidance from the Qur'an and Sunnah for building a strong family."
+msgstr "إرشاد من القرآن والسنة لبناء أسرة قوية."
+
+#: core/content_strings.py:424
+msgid "Guidance on the nikah process, rights and responsibilities."
+msgstr "إرشاد حول خطوات النكاح والحقوق والواجبات."
+
+#: core/content_strings.py:425
+msgid ""
+"Guidance, experience sharing and practical tips for responsible husbandhood."
+msgstr "إرشاد وتبادل خبرات ونصائح عملية لزوج مسؤول."
+
+#: core/content_strings.py:426
+msgid "Guided sightseeing"
+msgstr "جولات سياحية مع مرشد"
+
+#: core/content_strings.py:427
+msgid "Halal and Islamic-compliant services"
+msgstr "خدمات حلال ومتوافقة مع الشريعة"
+
+#: core/content_strings.py:428
+msgid "Halal meals as listed"
+msgstr "وجبات حلال كما هو مذكور"
+
+#: core/content_strings.py:429
+msgid "Happiness"
+msgstr "السعادة"
+
+#: core/content_strings.py:430
+msgid "Happiness, Trust"
+msgstr "السعادة، الثقة"
+
+#: core/content_strings.py:431
+msgid "Home Page Full Width"
+msgstr "الصفحة الرئيسية بعرض كامل"
+
+#: core/content_strings.py:432
+msgid "Honeymoon Gifts"
+msgstr "هدايا شهر العسل"
+
+#: core/content_strings.py:433
+msgid "Honeymoon Special"
+msgstr "عرض خاص لشهر العسل"
+
+#: core/content_strings.py:434
+msgid "Honeymoon room decoration"
+msgstr "تزيين غرفة شهر العسل"
+
+#: core/content_strings.py:435
+msgid "Honeymoon room decoration and gift"
+msgstr "تزيين غرفة شهر العسل وهدية"
+
+#: core/content_strings.py:436
+msgid "Honeymooners"
+msgstr "العرسان في شهر العسل"
+
+#: core/content_strings.py:437
+msgid "How to Build Effective Communication in Marriage"
+msgstr "كيف تبني تواصلًا فعّالًا في الزواج"
+
+#: core/content_strings.py:438
+msgid "How to Plan a Simple and Meaningful Nikah"
+msgstr "كيف تخطط لنكاح بسيط وذي معنى"
+
+#: core/content_strings.py:439
+msgid "How to handle disagreements calmly, fairly and with mercy."
+msgstr "كيف تتعامل مع الخلافات بهدوء وعدل ورحمة."
+
+#: core/content_strings.py:440
+msgid ""
+"If you are stuck, seek advice from a trusted elder or counsellor from both "
+"families."
+msgstr "إن تعثّرتما، فاطلبا النصح من كبير موثوق أو مستشار من العائلتين."
+
+#: core/content_strings.py:441
+msgid "Included"
+msgstr "مشمول"
+
+#: core/content_strings.py:442
+msgid ""
+"Indulge in a romantic escape to Zanzibar, where turquoise waters, white "
+"sandy beaches and luxury resorts create the perfect setting for your "
+"honeymoon. This package combines relaxation, adventure and unforgettable "
+"experiences designed for couples."
+msgstr ""
+"استمتعا بعطلة رومانسية في زنجبار، حيث المياه الفيروزية والشواطئ الرملية "
+"البيضاء والمنتجعات الفاخرة تصنع الأجواء المثالية لشهر العسل. تجمع هذه الباقة"
+" بين الاسترخاء والمغامرة وتجارب لا تُنسى مصممة للأزواج."
+
+#: core/content_strings.py:443
+msgid "Interactive session with qualified Islamic counsellors."
+msgstr "جلسة تفاعلية مع مستشارين إسلاميين مؤهلين."
+
+#: core/content_strings.py:444
+msgid "International and domestic flights (available on request)"
+msgstr "الرحلات الدولية والداخلية (متاحة عند الطلب)"
+
+#: core/content_strings.py:445
+msgid "International flights (available on request)"
+msgstr "الرحلات الدولية (متاحة عند الطلب)"
+
+#: core/content_strings.py:446
+msgid "Islamic Financial Planning for Newlyweds"
+msgstr "التخطيط المالي الإسلامي للمتزوجين حديثًا"
+
+#: core/content_strings.py:447 templates/articles.html:8
+msgid "Islamic Guidance"
+msgstr "إرشاد إسلامي"
+
+#: core/content_strings.py:448
+msgid "Islamic Guidance, Marriage Tips"
+msgstr "إرشاد إسلامي، نصائح زوجية"
+
+#: core/content_strings.py:449
+msgid "Islamic Guidance, Nikah"
+msgstr "إرشاد إسلامي، النكاح"
+
+#: core/content_strings.py:450
+msgid "Islamic Guidelines for a Successful Marriage"
+msgstr "إرشادات إسلامية لزواج ناجح"
+
+#: core/content_strings.py:451
+msgid "Islamic Lecture"
+msgstr "محاضرة إسلامية"
+
+#: core/content_strings.py:452
+msgid "Islamic Lecture, Spiritual"
+msgstr "محاضرة إسلامية، روحانية"
+
+#: core/content_strings.py:453
+msgid "Islamic Marriage Seminar"
+msgstr "ندوة الزواج الإسلامي"
+
+#: core/content_strings.py:454
+msgid "Island Tour"
+msgstr "جولة في الجزيرة"
+
+#: core/content_strings.py:455
+msgid "Keep the warmth of the early days alive for a lifetime."
+msgstr "حافظا على دفء الأيام الأولى مدى الحياة."
+
+#: core/content_strings.py:456
+msgid ""
+"Key principles from the Qur'an and Sunnah to build a strong and lasting "
+"marriage."
+msgstr "مبادئ أساسية من القرآن والسنة لبناء زواج قوي ودائم."
+
+#: core/content_strings.py:457
+msgid "Kilimanjaro"
+msgstr "كليمنجارو"
+
+#: core/content_strings.py:458
+msgid "Kilimanjaro Romance & Adventure"
+msgstr "رومانسية ومغامرة في كليمنجارو"
+
+#: core/content_strings.py:459
+msgid "Kilimanjaro, Tanzania"
+msgstr "كليمنجارو، تنزانيا"
+
+#: core/content_strings.py:460
+msgid ""
+"Lagoons, mountains and world-class resorts with spa treatments and private "
+"beach dinners for two."
+msgstr ""
+"بحيرات وجبال ومنتجعات عالمية المستوى مع جلسات سبا وعشاء خاص على الشاطئ "
+"لشخصين."
+
+#: core/content_strings.py:461
+msgid "Leadership, responsibilities and building a strong family."
+msgstr "القيادة والمسؤوليات وبناء أسرة قوية."
+
+#: core/content_strings.py:462
+msgid "Learn Islamic guidance and practical steps for a successful marriage."
+msgstr "تعلّم الإرشاد الإسلامي والخطوات العملية لزواج ناجح."
+
+#: core/content_strings.py:463
+msgid "Learn the fundamentals of a blessed Islamic marriage and family life."
+msgstr "تعلّم أسس الزواج الإسلامي المبارك والحياة الأسرية."
+
+#: core/content_strings.py:464
+msgid ""
+"Listen to understand, not to reply. Repeat back what you heard before you "
+"share your view, and speak about how something made you feel instead of "
+"blaming."
+msgstr ""
+"استمع لتفهم لا لترد. أعد ما سمعته قبل أن تبدي رأيك، وتحدث عن شعورك بدل أن "
+"تلوم."
+
+#: core/content_strings.py:465
+msgid "Live streaming (for remote family)"
+msgstr "بث مباشر (للعائلة البعيدة)"
+
+#: core/content_strings.py:466
+msgid ""
+"Love grows with attention. Thank each other, keep your promises and make "
+"time for each other every week."
+msgstr ""
+"الحب ينمو بالاهتمام. اشكرا بعضكما، وأوفيا بوعودكما، وخصصا وقتًا لبعضكما كل "
+"أسبوع."
+
+#: core/content_strings.py:467
+msgid "Luxury"
+msgstr "فاخر"
+
+#: core/content_strings.py:468
+msgid "Luxury Hotel"
+msgstr "فندق فاخر"
+
+#: core/content_strings.py:469
+msgid "Luxury Tented Camp"
+msgstr "مخيم خيام فاخر"
+
+#: core/content_strings.py:470
+msgid "MC / Event coordination"
+msgstr "عريف الحفل / تنسيق المناسبة"
+
+#: core/content_strings.py:471
+msgid "Mafia Island"
+msgstr "جزيرة مافيا"
+
+#: core/content_strings.py:472
+msgid "Mafia Island Marine Romance"
+msgstr "رومانسية بحرية في جزيرة مافيا"
+
+#: core/content_strings.py:473
+msgid "Mafia Island, Tanzania"
+msgstr "جزيرة مافيا، تنزانيا"
+
+#: core/content_strings.py:474
+msgid "Maintaining Love and Respect"
+msgstr "الحفاظ على الحب والاحترام"
+
+#: core/content_strings.py:475
+msgid ""
+"Make the home a place of prayer, reading and gentle conversation. Limit "
+"screens together as a family and replace them with shared activities."
+msgstr ""
+"اجعلوا البيت مكانًا للصلاة والقراءة والحديث اللطيف. قلّلوا الشاشات معًا "
+"كأسرة واستبدلوها بأنشطة مشتركة."
+
+#: core/content_strings.py:476
+msgid "Maldives"
+msgstr "جزر المالديف"
+
+#: core/content_strings.py:477
+msgid "Maldives All Inclusive Honeymoon"
+msgstr "شهر عسل شامل كليًا في المالديف"
+
+#: core/content_strings.py:478
+msgid "Maldives Overwater Experience"
+msgstr "تجربة الفيلات فوق الماء في المالديف"
+
+#: core/content_strings.py:479
+msgid "Maldives, Maldives"
+msgstr "جزر المالديف"
+
+#: core/content_strings.py:480
+msgid "Mapambo ya harusi ya kifahari na maua halisi"
+msgstr "زينة زفاف فاخرة بزهور طبيعية"
+
+#: core/content_strings.py:481
+msgid "Marriage Counselling Session"
+msgstr "جلسة استشارات زوجية"
+
+#: core/content_strings.py:482
+msgid "Marriage Tips"
+msgstr "نصائح زوجية"
+
+#: core/content_strings.py:483
+msgid ""
+"Marriage in Islam is built on mercy, tranquillity and mutual respect. The "
+"Qur'an describes spouses as garments for one another: they protect, comfort "
+"and beautify each other."
+msgstr ""
+"يقوم الزواج في الإسلام على الرحمة والسكينة والاحترام المتبادل. ويصف القرآن "
+"الزوجين بأنهما لباس لبعضهما: يحمي كل منهما الآخر ويواسيه ويزيّنه."
+
+#: core/content_strings.py:484
+msgid ""
+"Marriage is a Sunnah of the prophets, a shield for the heart and the "
+"foundation of a righteous society."
+msgstr "الزواج سنة الأنبياء، وحصن للقلب، وأساس المجتمع الصالح."
+
+#: core/content_strings.py:485
+msgid ""
+"Marriage is a Sunnah, a source of peace and a means to build a righteous "
+"society."
+msgstr "الزواج سنة ومصدر للسكينة ووسيلة لبناء مجتمع صالح."
+
+#: core/content_strings.py:486
+msgid ""
+"Marriage protects chastity, brings companionship and builds the family that "
+"carries faith to the next generation."
+msgstr ""
+"الزواج يحفظ العفة ويجلب الأنس ويبني الأسرة التي تنقل الإيمان إلى الجيل "
+"التالي."
+
+#: core/content_strings.py:487
+msgid "Mauritius"
+msgstr "موريشيوس"
+
+#: core/content_strings.py:488
+msgid "Mauritius Luxury Honeymoon"
+msgstr "شهر عسل فاخر في موريشيوس"
+
+#: core/content_strings.py:489
+msgid "Mauritius, Mauritius"
+msgstr "موريشيوس"
+
+#: core/content_strings.py:490
+msgid "Meet and connect with like-minded Muslims in a peaceful environment."
+msgstr "تعرّف وتواصل مع مسلمين يشاركونك القيم في بيئة هادئة."
+
+#: core/content_strings.py:491
+msgid "Member Dashboard"
+msgstr "لوحة تحكم العضو"
+
+#: core/content_strings.py:492 dashboard/forms.py:8 dashboard/views.py:564
+msgid "Men"
+msgstr "الرجال"
+
+#: core/content_strings.py:493
+msgid "Men's Role in a Successful Marriage"
+msgstr "دور الرجل في الزواج الناجح"
+
+#: core/content_strings.py:494
+msgid "Men, Development"
+msgstr "الرجال، تطوير"
+
+#: core/content_strings.py:495
+msgid "Mnemba Atoll snorkeling trip"
+msgstr "رحلة غطس إلى جزيرة منيمبا"
+
+#: core/content_strings.py:496
+msgid ""
+"Most disagreements in marriage come from misunderstanding rather than bad "
+"intentions."
+msgstr "معظم الخلافات الزوجية تنشأ من سوء الفهم لا من سوء النية."
+
+#: core/content_strings.py:497
+msgid "Mountain Lodge"
+msgstr "نُزل جبلي"
+
+#: core/content_strings.py:498
+msgid "Mwanza"
+msgstr "موانزا"
+
+#: core/content_strings.py:499
+msgid "Networking"
+msgstr "تعارف"
+
+#: core/content_strings.py:500
+msgid "Ngorongoro"
+msgstr "نغورونغورو"
+
+#: core/content_strings.py:501
+msgid "Ngorongoro Crater Honeymoon"
+msgstr "شهر العسل في فوهة نغورونغورو"
+
+#: core/content_strings.py:502
+msgid "Ngorongoro, Tanzania"
+msgstr "نغورونغورو، تنزانيا"
+
+#: core/content_strings.py:503
+msgid "Nikah"
+msgstr "النكاح"
+
+#: core/content_strings.py:504
+msgid "Nikah Preparation Workshop"
+msgstr "ورشة التحضير للنكاح"
+
+#: core/content_strings.py:505
+msgid "Nikah, Financial Planning"
+msgstr "النكاح، التخطيط المالي"
+
+#: core/content_strings.py:506
+msgid "Nikah, Marriage Tips"
+msgstr "النكاح، نصائح زوجية"
+
+#: core/content_strings.py:507
+msgid "One couple's spa massage"
+msgstr "جلسة تدليك سبا واحدة للزوجين"
+
+#: core/content_strings.py:508 templates/partials/member_card.html:6
+#: templates/partials/profile_card.html:11
+msgid "Online sasa"
+msgstr "متصل الآن"
+
+#: core/content_strings.py:509
+msgid ""
+"Our hall is designed to provide a comfortable, modest and memorable "
+"environment for your special day, with modern facilities and professional "
+"services."
+msgstr ""
+"صُممت قاعتنا لتوفير أجواء مريحة ومحتشمة لا تُنسى ليومكم المميز، مع مرافق "
+"حديثة وخدمات احترافية."
+
+#: core/content_strings.py:510
+msgid "Overwater Villa"
+msgstr "فيلا فوق الماء"
+
+#: core/content_strings.py:511
+msgid ""
+"Overwater villas, crystal lagoons and complete privacy: the Maldives is the "
+"classic once-in-a-lifetime honeymoon."
+msgstr ""
+"فيلات فوق الماء وبحيرات صافية وخصوصية تامة: جزر المالديف هي شهر العسل "
+"الكلاسيكي الذي يُعاش مرة في العمر."
+
+#: core/content_strings.py:512
+msgid "Parenting"
+msgstr "التربية"
+
+#: core/content_strings.py:513
+msgid ""
+"Pause before reacting, address the issue rather than the person, and look "
+"for a solution you can both accept."
+msgstr "توقف قبل أن ترد، وعالج المشكلة لا الشخص، وابحثا عن حل يرضيكما معًا."
+
+#: core/content_strings.py:514
+msgid "Personal Growth"
+msgstr "النمو الشخصي"
+
+#: core/content_strings.py:515
+msgid "Personal Growth, Happiness"
+msgstr "النمو الشخصي، السعادة"
+
+#: core/content_strings.py:516
+msgid "Personal expenses"
+msgstr "المصاريف الشخصية"
+
+#: core/content_strings.py:517
+msgid "Personal expenses and tips"
+msgstr "المصاريف الشخصية والإكراميات"
+
+#: core/content_strings.py:518
+msgid "Photo Moments"
+msgstr "لحظات تصوير"
+
+#: core/content_strings.py:519
+msgid "Photography and video coverage"
+msgstr "التصوير الفوتوغرافي والفيديو"
+
+#: core/content_strings.py:520
+msgid "Platinum Featured"
+msgstr "إعلان مميز بلاتيني"
+
+#: core/content_strings.py:521
+msgid "Please bring a valid passport and your marriage certificate"
+msgstr "يرجى إحضار جواز سفر ساري المفعول وعقد الزواج"
+
+#: core/content_strings.py:522 templates/advertise/dash_base.html:8
+#: templates/advertise/dash_base.html:20 templates/partials/navbar.html:17
+#: templates/services.html:21
+msgid "Post Ad"
+msgstr "أضف إعلانًا"
+
+#: core/content_strings.py:523
+msgid ""
+"Practical tips to improve understanding, trust and love between spouses."
+msgstr "نصائح عملية لتحسين التفاهم والثقة والحب بين الزوجين."
+
+#: core/content_strings.py:524
+msgid ""
+"Praise good character often, correct with mercy, and pray for your children "
+"by name every day."
+msgstr ""
+"امدحوا الخلق الحسن كثيرًا، وصحّحوا برحمة، وادعوا لأبنائكم بأسمائهم كل يوم."
+
+#: core/content_strings.py:525
+msgid "Premium Featured"
+msgstr "إعلان مميز بريميوم"
+
+#: core/content_strings.py:526
+msgid "Preparing for a Successful Marriage"
+msgstr "الاستعداد لزواج ناجح"
+
+#: core/content_strings.py:527
+msgid "Prices are per couple and depend on the travel dates"
+msgstr "الأسعار لكل زوجين وتعتمد على تواريخ السفر"
+
+#: core/content_strings.py:528
+msgid "Pristine Beaches"
+msgstr "شواطئ نقية"
+
+#: core/content_strings.py:529
+msgid "Private Tour"
+msgstr "جولة خاصة"
+
+#: core/content_strings.py:530
+msgid "Private Villa"
+msgstr "فيلا خاصة"
+
+#: core/content_strings.py:531
+msgid ""
+"Private airport pickup, welcome drinks and check-in to your 5 star hotel."
+msgstr ""
+"استقبال خاص في المطار ومشروبات ترحيبية وتسجيل الدخول إلى فندق خمس نجوم."
+
+#: core/content_strings.py:532
+msgid ""
+"Private airport pickup, welcome drinks and check-in to your 5 star resort."
+msgstr ""
+"استقبال خاص في المطار ومشروبات ترحيبية وتسجيل الدخول إلى منتجع خمس نجوم."
+
+#: core/content_strings.py:533
+msgid ""
+"Private airport pickup, welcome drinks and check-in to your beach hotel."
+msgstr ""
+"استقبال خاص في المطار ومشروبات ترحيبية وتسجيل الدخول إلى فندق على الشاطئ."
+
+#: core/content_strings.py:534
+msgid ""
+"Private airport pickup, welcome drinks and check-in to your beach resort."
+msgstr ""
+"استقبال خاص في المطار ومشروبات ترحيبية وتسجيل الدخول إلى منتجع على الشاطئ."
+
+#: core/content_strings.py:535
+msgid ""
+"Private airport pickup, welcome drinks and check-in to your boutique hotel."
+msgstr "استقبال خاص في المطار ومشروبات ترحيبية وتسجيل الدخول إلى فندق بوتيك."
+
+#: core/content_strings.py:536
+msgid ""
+"Private airport pickup, welcome drinks and check-in to your boutique hotels."
+msgstr "استقبال خاص في المطار ومشروبات ترحيبية وتسجيل الدخول إلى فنادق بوتيك."
+
+#: core/content_strings.py:537
+msgid ""
+"Private airport pickup, welcome drinks and check-in to your crater lodge."
+msgstr "استقبال خاص في المطار ومشروبات ترحيبية وتسجيل الدخول إلى نُزل الفوهة."
+
+#: core/content_strings.py:538
+msgid ""
+"Private airport pickup, welcome drinks and check-in to your luxury hotel."
+msgstr "استقبال خاص في المطار ومشروبات ترحيبية وتسجيل الدخول إلى فندق فاخر."
+
+#: core/content_strings.py:539
+msgid ""
+"Private airport pickup, welcome drinks and check-in to your luxury resort."
+msgstr "استقبال خاص في المطار ومشروبات ترحيبية وتسجيل الدخول إلى منتجع فاخر."
+
+#: core/content_strings.py:540
+msgid ""
+"Private airport pickup, welcome drinks and check-in to your luxury tented "
+"camp."
+msgstr ""
+"استقبال خاص في المطار ومشروبات ترحيبية وتسجيل الدخول إلى مخيم خيام فاخر."
+
+#: core/content_strings.py:541
+msgid ""
+"Private airport pickup, welcome drinks and check-in to your mountain lodge."
+msgstr "استقبال خاص في المطار ومشروبات ترحيبية وتسجيل الدخول إلى نُزل جبلي."
+
+#: core/content_strings.py:542
+msgid ""
+"Private airport pickup, welcome drinks and check-in to your overwater villa."
+msgstr ""
+"استقبال خاص في المطار ومشروبات ترحيبية وتسجيل الدخول إلى فيلا فوق الماء."
+
+#: core/content_strings.py:543
+msgid ""
+"Private airport pickup, welcome drinks and check-in to your private villa."
+msgstr "استقبال خاص في المطار ومشروبات ترحيبية وتسجيل الدخول إلى فيلا خاصة."
+
+#: core/content_strings.py:544
+msgid ""
+"Private airport pickup, welcome drinks and check-in to your safari lodge."
+msgstr "استقبال خاص في المطار ومشروبات ترحيبية وتسجيل الدخول إلى نُزل سفاري."
+
+#: core/content_strings.py:545
+msgid ""
+"Private airport pickup, welcome drinks and flowers in your suite, then a "
+"relaxed sunset dinner on the beach."
+msgstr ""
+"استقبال خاص في المطار ومشروبات ترحيبية وزهور في جناحكما، ثم عشاء هادئ على "
+"الشاطئ عند الغروب."
+
+#: core/content_strings.py:546
+msgid "Private beach dinner"
+msgstr "عشاء خاص على الشاطئ"
+
+#: core/content_strings.py:547
+msgid "Private candle-lit beach dinner"
+msgstr "عشاء خاص على الشاطئ على ضوء الشموع"
+
+#: core/content_strings.py:548
+msgid "Professional and experienced team"
+msgstr "فريق محترف وذو خبرة"
+
+#: core/content_strings.py:549
+msgid "Qur'an and Family Life"
+msgstr "القرآن والحياة الأسرية"
+
+#: core/content_strings.py:550
+msgid ""
+"Raha Wedding Hall offers a beautiful, spacious and elegant venue for Islamic"
+" weddings (Nikah and Walima)."
+msgstr ""
+"تقدم Raha Wedding Hall مكانًا جميلًا وواسعًا وأنيقًا لحفلات الزفاف الإسلامية"
+" (النكاح والوليمة)."
+
+#: core/content_strings.py:551
+msgid "Raha Wedding Hall, Dar es Salaam"
+msgstr "Raha Wedding Hall، دار السلام"
+
+#: core/content_strings.py:552
+msgid "Raising Righteous Children in Today's World"
+msgstr "تربية أبناء صالحين في عالم اليوم"
+
+#: core/content_strings.py:553
+msgid ""
+"Reflect on your past relationships and family patterns honestly so you can "
+"bring maturity and patience into your new home."
+msgstr ""
+"تأمل بصدق في علاقاتك السابقة وأنماط أسرتك لتحمل النضج والصبر إلى بيتك "
+"الجديد."
+
+#: core/content_strings.py:554
+msgid "Relax, take photos and enjoy local food."
+msgstr "استرخيا والتقطا الصور واستمتعا بالطعام المحلي."
+
+#: core/content_strings.py:555
+msgid ""
+"Remember that you are a team working towards the same goal: pleasing Allah "
+"together."
+msgstr "تذكّرا أنكما فريق واحد يسعى إلى هدف واحد: إرضاء الله معًا."
+
+#: core/content_strings.py:556
+msgid ""
+"Respect shows in how you speak about your spouse when they are not in the "
+"room."
+msgstr "يظهر الاحترام في طريقة حديثك عن شريكك في غيابه."
+
+#: core/content_strings.py:557
+msgid "Return airport transfers"
+msgstr "التوصيل من المطار وإليه"
+
+#: core/content_strings.py:558
+msgid "Romantic Adventure"
+msgstr "مغامرة رومانسية"
+
+#: core/content_strings.py:559
+msgid "Romantic Dinners"
+msgstr "عشاءات رومانسية"
+
+#: core/content_strings.py:560
+msgid "Romantic dinner for two"
+msgstr "عشاء رومانسي لشخصين"
+
+#: core/content_strings.py:561
+msgid "Safari Lodge"
+msgstr "نُزل سفاري"
+
+#: core/content_strings.py:562
+msgid "Sakinah Community Iftar & Networking"
+msgstr "إفطار مجتمع سكينة والتعارف"
+
+#: core/content_strings.py:563
+msgid "Sakinah Team"
+msgstr "فريق سكينة"
+
+#: core/content_strings.py:564
+msgid "Scenic Tours"
+msgstr "جولات المناظر الخلابة"
+
+#: core/content_strings.py:565
+msgid "Security and event support staff"
+msgstr "أمن وطاقم دعم للمناسبة"
+
+#: core/content_strings.py:566
+msgid ""
+"Self-improvement steps to prepare mentally, spiritually and emotionally for "
+"marriage."
+msgstr "خطوات لتطوير الذات والاستعداد ذهنيًا وروحيًا وعاطفيًا للزواج."
+
+#: core/content_strings.py:567
+msgid "Seminar"
+msgstr "ندوة"
+
+#: core/content_strings.py:568
+msgid "Seminar, Education"
+msgstr "ندوة، تعليم"
+
+#: core/content_strings.py:569
+msgid "Serengeti"
+msgstr "سيرينغيتي"
+
+#: core/content_strings.py:570
+msgid "Serengeti Romantic Safari"
+msgstr "سفاري رومانسية في سيرينغيتي"
+
+#: core/content_strings.py:571
+msgid "Serengeti Tented Camp Honeymoon"
+msgstr "شهر العسل في مخيم خيام بسيرينغيتي"
+
+#: core/content_strings.py:572
+msgid "Serengeti, Tanzania"
+msgstr "سيرينغيتي، تنزانيا"
+
+#: core/content_strings.py:573 templates/partials/navbar.html:8
+#: templates/services.html:6
+msgid "Services"
+msgstr "الخدمات"
+
+#: core/content_strings.py:574 templates/services.html:1
+#, python-format
+msgid "Services - %(brand)s"
+msgstr "الخدمات - %(brand)s"
+
+#: core/content_strings.py:575
+msgid "Seychelles"
+msgstr "سيشل"
+
+#: core/content_strings.py:576
+msgid "Seychelles Honeymoon"
+msgstr "شهر العسل في سيشل"
+
+#: core/content_strings.py:577
+msgid "Seychelles Island Hopping"
+msgstr "التنقل بين جزر سيشل"
+
+#: core/content_strings.py:578
+msgid "Seychelles, Seychelles"
+msgstr "سيشل"
+
+#: core/content_strings.py:579
+msgid "Sidebar Square"
+msgstr "مربع الشريط الجانبي"
+
+#: core/content_strings.py:580
+msgid "Simple, halal money habits for your first years together."
+msgstr "عادات مالية حلال وبسيطة لسنواتكما الأولى معًا."
+
+#: core/content_strings.py:581
+msgid "Singles & Marriage Meeting"
+msgstr "لقاء العزاب والزواج"
+
+#: core/content_strings.py:582
+msgid "Sisters Forum: Building a Sakinah Home"
+msgstr "منتدى الأخوات: بناء بيت السكينة"
+
+#: core/content_strings.py:583
+msgid "Snorkeling"
+msgstr "الغطس السطحي"
+
+#: core/content_strings.py:584
+msgid "Snorkeling & Marine Life"
+msgstr "الغطس والحياة البحرية"
+
+#: core/content_strings.py:585
+msgid "Snorkeling at Mnemba Atoll"
+msgstr "الغطس في جزيرة منيمبا"
+
+#: core/content_strings.py:586
+msgid "Sound system and microphone"
+msgstr "نظام صوت وميكروفون"
+
+#: core/content_strings.py:587
+msgid "South Africa"
+msgstr "جنوب أفريقيا"
+
+#: core/content_strings.py:588
+msgid "Spa for Two"
+msgstr "سبا لشخصين"
+
+#: core/content_strings.py:589
+msgid "Spacious Parking"
+msgstr "موقف سيارات واسع"
+
+#: core/content_strings.py:590
+msgid "Spacious hall with elegant decoration"
+msgstr "قاعة واسعة بديكور أنيق"
+
+#: core/content_strings.py:591
+msgid "Special Honeymoon Gifts"
+msgstr "هدايا خاصة لشهر العسل"
+
+#: core/content_strings.py:592
+msgid "Special occasions (Anniversary)"
+msgstr "المناسبات الخاصة (ذكرى الزواج)"
+
+#: core/content_strings.py:593
+msgid ""
+"Spend on what will last: counselling, a home and savings for the first years"
+" of marriage."
+msgstr ""
+"أنفقا على ما يدوم: الاستشارة والمسكن والادخار للسنوات الأولى من الزواج."
+
+#: core/content_strings.py:594
+msgid "Spice farm visit"
+msgstr "زيارة مزرعة التوابل"
+
+#: core/content_strings.py:595
+msgid "Spiritual"
+msgstr "روحانية"
+
+#: core/content_strings.py:596
+msgid "Standard Featured"
+msgstr "إعلان مميز قياسي"
+
+#: core/content_strings.py:597
+msgid ""
+"Start with sincere intentions, choose a partner for their faith and "
+"character, and keep both families involved with honesty."
+msgstr "ابدأ بنية صادقة، واختر شريكك لدينه وخلقه، وأشرك العائلتين بصدق."
+
+#: core/content_strings.py:598
+msgid ""
+"Stay on the rim of the world's largest intact volcanic caldera and explore a"
+" crater full of lions, rhinos and flamingos."
+msgstr ""
+"أقيما على حافة أكبر فوهة بركانية سليمة في العالم واستكشفا فوهة تعج بالأسود "
+"ووحيد القرن وطيور النحام."
+
+#: core/content_strings.py:599
+msgid ""
+"Step by step guide to organizing a beautiful and halal wedding within your "
+"means."
+msgstr "دليل خطوة بخطوة لتنظيم حفل زفاف جميل وحلال ضمن إمكانياتك."
+
+#: core/content_strings.py:600
+msgid "Stone Town Tour"
+msgstr "جولة في ستون تاون"
+
+#: core/content_strings.py:601
+msgid "Stone Town and spice tour with a guide"
+msgstr "جولة في ستون تاون والتوابل مع مرشد"
+
+#: core/content_strings.py:602
+msgid "Stone Town walking tour"
+msgstr "جولة سيرًا في ستون تاون"
+
+#: core/content_strings.py:603
+msgid ""
+"Strengthen your relationship with Allah, learn the basic rights and duties "
+"of spouses, and build healthy habits with money, time and health."
+msgstr ""
+"قوِّ علاقتك بالله، وتعلّم الحقوق والواجبات الأساسية للزوجين، وابنِ عادات "
+"صحية في المال والوقت والصحة."
+
+#: core/content_strings.py:604
+msgid "Sunset Cruise"
+msgstr "رحلة بحرية عند الغروب"
+
+#: core/content_strings.py:605
+msgid "Sunset dhow cruise"
+msgstr "رحلة بالمركب الشراعي عند الغروب"
+
+#: core/content_strings.py:606
+msgid ""
+"Support looks like sharing responsibilities, celebrating small wins and "
+"standing together in hard times."
+msgstr ""
+"الدعم يعني تقاسم المسؤوليات والاحتفال بالنجاحات الصغيرة والوقوف معًا في "
+"الأوقات الصعبة."
+
+#: core/content_strings.py:607
+msgid ""
+"Table Mountain, scenic coastal drives and the Cape Winelands: a romantic "
+"city break with endless views."
+msgstr ""
+"جبل الطاولة والطرق الساحلية الخلابة وكروم الكيب: عطلة رومانسية في المدينة "
+"بإطلالات لا تنتهي."
+
+#: core/content_strings.py:608
+msgid "Tables, chairs and VIP seating"
+msgstr "طاولات وكراسٍ ومقاعد لكبار الضيوف"
+
+#: core/content_strings.py:609
+msgid ""
+"Talk openly about income, debts and goals before and after the wedding."
+msgstr "تحدثا بصراحة عن الدخل والديون والأهداف قبل الزفاف وبعده."
+
+#: core/content_strings.py:610
+msgid "Tanzania Safari & Zanzibar Honeymoon"
+msgstr "سفاري تنزانيا وشهر العسل في زنجبار"
+
+#: core/content_strings.py:611
+msgid "The Importance of Marriage in Islam"
+msgstr "أهمية الزواج في الإسلام"
+
+#: core/content_strings.py:612
+msgid ""
+"The Prophet (peace be upon him) called marriage half of the deen, and the "
+"Qur'an calls it a sign of Allah's mercy."
+msgstr "سمّى النبي ﷺ الزواج نصف الدين، ويصفه القرآن بأنه آية من رحمة الله."
+
+#: core/content_strings.py:613
+msgid ""
+"The Spice Island is made for newly-weds: powder-white beaches, warm "
+"turquoise water, historic Stone Town and sunsets you will remember for the "
+"rest of your lives."
+msgstr ""
+"جزيرة التوابل صُنعت للعرسان: شواطئ بيضاء ناعمة، ومياه فيروزية دافئة، وستون "
+"تاون التاريخية، وغروب ستتذكرانه طوال حياتكما."
+
+#: core/content_strings.py:614
+msgid "The Virtues and Blessings of Marriage in Islam"
+msgstr "فضائل الزواج وبركاته في الإسلام"
+
+#: core/content_strings.py:615
+msgid "The best preparation for marriage is working on yourself."
+msgstr "أفضل استعداد للزواج هو أن تعمل على نفسك."
+
+#: core/content_strings.py:616
+msgid "Transport arrangement"
+msgstr "ترتيب المواصلات"
+
+#: core/content_strings.py:617
+msgid "Travel insurance"
+msgstr "تأمين السفر"
+
+#: core/content_strings.py:618
+msgid "Trust"
+msgstr "الثقة"
+
+#: core/content_strings.py:619
+msgid ""
+"Tunapamba ukumbi, jukwaa na meza kwa maua halisi. Tunafanya kazi Arusha na "
+"Moshi."
+msgstr "نزيّن القاعة والمنصة والطاولات بزهور طبيعية. نعمل في أروشا وموشي."
+
+#: core/content_strings.py:620
+msgid "UAE"
+msgstr "الإمارات"
+
+#: core/content_strings.py:621
+msgid "Up to 300 Guests"
+msgstr "حتى 300 ضيف"
+
+#: core/content_strings.py:622
+msgid "Verified and trusted vendor"
+msgstr "مزوّد موثّق وموثوق"
+
+#: core/content_strings.py:623
+msgid "Visa fees"
+msgstr "رسوم التأشيرة"
+
+#: core/content_strings.py:624
+msgid ""
+"Wake up to the sounds of the savannah, watch the Great Migration together "
+"and end each day with a private dinner under the African stars."
+msgstr ""
+"استيقظا على أصوات السافانا، وشاهدا الهجرة الكبرى معًا، واختما كل يوم بعشاء "
+"خاص تحت نجوم أفريقيا."
+
+#: core/content_strings.py:625
+msgid ""
+"Walk the narrow streets of historic Stone Town, visit a spice farm and enjoy"
+" a Swahili lunch together."
+msgstr ""
+"تجولا في أزقة ستون تاون التاريخية، وزورا مزرعة توابل، واستمتعا بغداء سواحيلي"
+" معًا."
+
+#: core/content_strings.py:626
+msgid "Waterfall Hike"
+msgstr "رحلة إلى الشلال"
+
+#: core/content_strings.py:627
+msgid ""
+"We cater for small and large gatherings, ensuring your event runs smoothly "
+"with full support from our experienced team."
+msgstr ""
+"نستقبل التجمعات الصغيرة والكبيرة، ونضمن سير مناسبتكم بسلاسة بدعم كامل من "
+"فريقنا ذي الخبرة."
+
+#: core/content_strings.py:628
+msgid "Why encouragement at home helps both partners grow."
+msgstr "لماذا يساعد التشجيع في البيت الشريكين على النمو."
+
+#: core/content_strings.py:629 dashboard/forms.py:8 dashboard/views.py:564
+msgid "Women"
+msgstr "النساء"
+
+#: core/content_strings.py:630
+msgid "Women's Empowerment & Marriage"
+msgstr "تمكين المرأة والزواج"
+
+#: core/content_strings.py:631
+msgid "Women, Discussion"
+msgstr "النساء، نقاش"
+
+#: core/content_strings.py:632
+msgid ""
+"You stay in an ocean-view honeymoon suite with a king-size canopy bed, "
+"private terrace and outdoor shower. The resort has an infinity pool, a quiet"
+" prayer room, halal restaurants and direct access to a white-sand beach."
+msgstr ""
+"تقيمان في جناح شهر عسل مطل على المحيط بسرير كبير بمظلة وشرفة خاصة ودش خارجي."
+" يضم المنتجع مسبحًا لا متناهيًا ومصلى هادئًا ومطاعم حلال ووصولًا مباشرًا إلى"
+" شاطئ رملي أبيض."
+
+#: core/content_strings.py:633
+msgid "Zanzibar"
+msgstr "زنجبار"
+
+#: core/content_strings.py:634
+msgid "Zanzibar Adventure & Romance"
+msgstr "مغامرة ورومانسية في زنجبار"
+
+#: core/content_strings.py:635
+msgid "Zanzibar Beach Romance"
+msgstr "رومانسية شاطئ زنجبار"
+
+#: core/content_strings.py:636
+msgid "Zanzibar Luxury Escape"
+msgstr "عطلة فاخرة في زنجبار"
+
+#: core/content_strings.py:637
+msgid "Zanzibar Private Villa Experience"
+msgstr "تجربة الفيلا الخاصة في زنجبار"
+
+#: core/content_strings.py:638
+msgid "Zanzibar Romantic Getaway"
+msgstr "عطلة رومانسية في زنجبار"
+
+#: core/content_strings.py:639
+msgid "Zanzibar Short Honeymoon"
+msgstr "شهر عسل قصير في زنجبار"
+
+#: core/content_strings.py:640
+msgid "Zanzibar Ultimate Honeymoon"
+msgstr "شهر العسل المثالي في زنجبار"
+
+#: core/content_strings.py:641
+msgid "Zanzibar, Tanzania"
+msgstr "زنجبار، تنزانيا"
+
 #: core/django_strings.py:7
 #, python-format
 msgid "%(num)d year"
@@ -892,7 +3089,7 @@ msgstr "غطِّ وجهك بتمويه ناعم بحيث لا يتعرّف عل�
 msgid "About family"
 msgstr "عن العائلة"
 
-#: core/form_labels.py:8 core/models_honeymoon.py:57
+#: core/form_labels.py:8 core/models_honeymoon.py:62
 #: templates/honeymoon/package.html:25 templates/honeymoon/package.html:37
 #: templates/honeymoon/package.html:55
 msgid "Accommodation"
@@ -1090,13 +3287,7 @@ msgstr "يشرب"
 msgid "Duration"
 msgstr "المدة"
 
-#: core/form_labels.py:50 members/templates/members/profile.html:47
-#: members/templates/members/profile.html:79 templates/member.html:26
-#: templates/member.html:79 templates/member.html:122
-msgid "Education"
-msgstr "التعليم"
-
-#: core/form_labels.py:51 core/models.py:693
+#: core/form_labels.py:51 core/models.py:697
 #: dashboard/templates/dashboard/staff_list.html:4 dashboard/views.py:371
 msgid "Email"
 msgstr "البريد الإلكتروني"
@@ -2107,7 +4298,7 @@ msgstr "إظهار كلمة المرور"
 msgid "Link copied"
 msgstr "تم نسخ الرابط"
 
-#: core/js_strings.py:33 core/models.py:564
+#: core/js_strings.py:33 core/models.py:568
 msgid "Check availability"
 msgstr "تحقق من التوفّر"
 
@@ -2586,7 +4777,7 @@ msgstr "وقح أو مسيء"
 msgid "Scam or asking for money"
 msgstr "احتيال أو طلب مال"
 
-#: core/models.py:475 core/models.py:615
+#: core/models.py:475 core/models.py:619
 msgid "Other"
 msgstr "أخرى"
 
@@ -2594,7 +4785,7 @@ msgstr "أخرى"
 msgid "One reason per line."
 msgstr "سبب واحد في كل سطر."
 
-#: core/models.py:516
+#: core/models.py:518
 msgid ""
 "One per line as icon|text, e.g. people|Up to 300 Guests. Icons: people, "
 "parking, snow, food, camera, star."
@@ -2602,178 +4793,178 @@ msgstr ""
 "عنصر في كل سطر بالشكل أيقونة|نص، مثل people|حتى 300 ضيف. الأيقونات: people, "
 "parking, snow, food, camera, star."
 
-#: core/models.py:517
+#: core/models.py:519
 msgid "Package includes, one per line."
 msgstr "محتويات الباقة، عنصر في كل سطر."
 
-#: core/models.py:518
+#: core/models.py:520
 msgid "Optional additional services, one per line."
 msgstr "خدمات إضافية اختيارية، خدمة في كل سطر."
 
-#: core/models.py:520
+#: core/models.py:522
 msgid "Extra details, one per line as Label|Value."
 msgstr "تفاصيل إضافية، عنصر في كل سطر بالشكل عنوان|قيمة."
 
-#: core/models.py:521
+#: core/models.py:523
 msgid "Address used for the map, e.g. Kariakoo, Dar es Salaam"
 msgstr "العنوان المستخدم للخريطة، مثل كارياكو، دار السلام"
 
-#: core/models.py:524
+#: core/models.py:526
 msgid "Last day on the site. Leave empty for no end date."
 msgstr "آخر يوم على الموقع. اتركه فارغًا لعدم التحديد."
 
-#: core/models.py:564
+#: core/models.py:568
 msgid "Inquiry"
 msgstr "استفسار"
 
-#: core/models.py:595
+#: core/models.py:599
 msgid "Comma separated, e.g. Nikah, Communication"
 msgstr "مفصولة بفواصل، مثل النكاح، التواصل"
 
-#: core/models.py:615
+#: core/models.py:619
 msgid "Premium plan"
 msgstr "باقة بريميوم"
 
-#: core/models.py:615
+#: core/models.py:619
 msgid "Advert listing"
 msgstr "إعلان مُدرج"
 
-#: core/models.py:615
+#: core/models.py:619
 msgid "Banner advert"
 msgstr "إعلان بانر"
 
-#: core/models.py:615
+#: core/models.py:619
 msgid "Event registration"
 msgstr "التسجيل في فعالية"
 
-#: core/models.py:615
+#: core/models.py:619
 msgid "Membership fee"
 msgstr "رسوم العضوية"
 
-#: core/models.py:616
+#: core/models.py:620
 msgid "Pesapal"
 msgstr "Pesapal"
 
-#: core/models.py:616
+#: core/models.py:620
 msgid "M-Pesa"
 msgstr "M-Pesa"
 
-#: core/models.py:616
+#: core/models.py:620
 msgid "Mixx by Yas"
 msgstr "Mixx by Yas"
 
-#: core/models.py:616
+#: core/models.py:620
 msgid "Airtel Money"
 msgstr "Airtel Money"
 
-#: core/models.py:616
+#: core/models.py:620
 msgid "Selcom"
 msgstr "Selcom"
 
-#: core/models.py:617
+#: core/models.py:621
 msgid "DPO"
 msgstr "DPO"
 
-#: core/models.py:617
+#: core/models.py:621
 msgid "Visa / Mastercard"
 msgstr "فيزا / ماستركارد"
 
-#: core/models.py:617
+#: core/models.py:621
 msgid "PayPal"
 msgstr "باي بال"
 
-#: core/models.py:617 templates/advertise/landing.html:96
+#: core/models.py:621 templates/advertise/landing.html:96
 msgid "Bank transfer"
 msgstr "تحويل بنكي"
 
-#: core/models.py:617
+#: core/models.py:621
 msgid "Cash"
 msgstr "نقدًا"
 
-#: core/models.py:618 dashboard/templates/dashboard/members.html:19
+#: core/models.py:622 dashboard/templates/dashboard/members.html:19
 #: dashboard/views.py:170 dashboard/views.py:289
 msgid "Pending"
 msgstr "قيد الانتظار"
 
-#: core/models.py:618
+#: core/models.py:622
 msgid "Completed"
 msgstr "مكتمل"
 
-#: core/models.py:618
+#: core/models.py:622
 msgid "Failed"
 msgstr "فشل"
 
-#: core/models.py:618
+#: core/models.py:622
 msgid "Refunded"
 msgstr "مُسترد"
 
-#: core/models.py:629
+#: core/models.py:633
 msgid "Transaction / receipt number from the gateway"
 msgstr "رقم المعاملة / الإيصال من بوابة الدفع"
 
-#: core/models.py:635
+#: core/models.py:639
 msgid "Pesapal's order tracking id."
 msgstr "رقم تتبع الطلب في Pesapal."
 
-#: core/models.py:636
+#: core/models.py:640
 msgid "Pesapal's payment page, shown inside our own checkout page."
 msgstr "صفحة الدفع الخاصة بـ Pesapal، معروضة داخل صفحة الدفع لدينا."
 
-#: core/models.py:637
+#: core/models.py:641
 msgid "How the payer paid inside Pesapal, e.g. M-Pesa or Visa."
 msgstr "طريقة الدفع داخل Pesapal، مثل M-Pesa أو Visa."
 
-#: core/models.py:685
+#: core/models.py:689
 #, python-brace-format
 msgid "You can use {name} for the member's name."
 msgstr "يمكنك استخدام {name} لاسم العضو."
 
-#: core/models.py:693
+#: core/models.py:697
 msgid "In-App Message"
 msgstr "رسالة داخل التطبيق"
 
-#: core/models.py:693
+#: core/models.py:697
 msgid "Notification"
 msgstr "إشعار"
 
-#: core/models.py:694 dashboard/resources.py:249
+#: core/models.py:698 dashboard/resources.py:249
 msgid "Draft"
 msgstr "مسودة"
 
-#: core/models.py:694 dashboard/resources.py:249
+#: core/models.py:698 dashboard/resources.py:249
 #: dashboard/templates/dashboard/matches_messages.html:7
 msgid "Sent"
 msgstr "مُرسَل"
 
-#: core/models.py:741
+#: core/models.py:745
 msgid "Message to support"
 msgstr "رسالة إلى الدعم"
 
-#: core/models.py:741
+#: core/models.py:745
 msgid "Technical ticket"
 msgstr "تذكرة تقنية"
 
-#: core/models.py:741
+#: core/models.py:745
 msgid "Report an issue"
 msgstr "الإبلاغ عن مشكلة"
 
-#: core/models.py:741
+#: core/models.py:745
 msgid "Verification request"
 msgstr "طلب توثيق"
 
-#: core/models.py:742
+#: core/models.py:746
 msgid "Feedback"
 msgstr "ملاحظات"
 
-#: core/models.py:742
+#: core/models.py:746
 msgid "Discount code"
 msgstr "رمز الخصم"
 
-#: core/models.py:742
+#: core/models.py:746
 msgid "Live chat request"
 msgstr "طلب دردشة مباشرة"
 
-#: core/models.py:743 dashboard/resources.py:159 dashboard/resources.py:285
+#: core/models.py:747 dashboard/resources.py:159 dashboard/resources.py:285
 #: dashboard/resources.py:290 dashboard/templates/dashboard/matches.html:37
 #: dashboard/templates/dashboard/overview.html:52
 #: dashboard/templates/dashboard/overview.html:53
@@ -2794,11 +4985,11 @@ msgstr "طلب دردشة مباشرة"
 msgid "Open"
 msgstr "مفتوح"
 
-#: core/models.py:743
+#: core/models.py:747
 msgid "Closed"
 msgstr "مغلق"
 
-#: core/models.py:751
+#: core/models.py:755
 msgid "Answer from the support team; the member sees it as a notification."
 msgstr "رد من فريق الدعم؛ يراه العضو كإشعار."
 
@@ -3024,7 +5215,7 @@ msgstr "انتهت"
 msgid "Missed"
 msgstr "فائتة"
 
-#: core/models_calls.py:14 core/models_honeymoon.py:111
+#: core/models_calls.py:14 core/models_honeymoon.py:116
 msgid "Cancelled"
 msgstr "ملغاة"
 
@@ -3044,67 +5235,67 @@ msgstr "رد"
 msgid "Network candidate"
 msgstr "مرشّح الشبكة"
 
-#: core/models_honeymoon.py:15 core/views_honeymoon.py:18
+#: core/models_honeymoon.py:20 core/views_honeymoon.py:18
 msgid "Beach & Islands"
 msgstr "الشواطئ والجزر"
 
-#: core/models_honeymoon.py:15 core/views_honeymoon.py:18
+#: core/models_honeymoon.py:20 core/views_honeymoon.py:18
 msgid "Safari & Nature"
 msgstr "السفاري والطبيعة"
 
-#: core/models_honeymoon.py:15 core/views_honeymoon.py:18
+#: core/models_honeymoon.py:20 core/views_honeymoon.py:18
 msgid "Mountains"
 msgstr "الجبال"
 
-#: core/models_honeymoon.py:15 core/views_honeymoon.py:18
+#: core/models_honeymoon.py:20 core/views_honeymoon.py:18
 msgid "Luxury Cities"
 msgstr "مدن فاخرة"
 
-#: core/models_honeymoon.py:16 core/views_honeymoon.py:18
+#: core/models_honeymoon.py:21 core/views_honeymoon.py:18
 #: core/views_honeymoon.py:32
 msgid "Luxury Resorts"
 msgstr "منتجعات فاخرة"
 
-#: core/models_honeymoon.py:16 core/views_honeymoon.py:19
+#: core/models_honeymoon.py:21 core/views_honeymoon.py:19
 msgid "Romantic Getaways"
 msgstr "رحلات رومانسية"
 
-#: core/models_honeymoon.py:17 core/views_honeymoon.py:19
+#: core/models_honeymoon.py:22 core/views_honeymoon.py:19
 msgid "Tanzania"
 msgstr "تنزانيا"
 
-#: core/models_honeymoon.py:17 core/views_honeymoon.py:19
+#: core/models_honeymoon.py:22 core/views_honeymoon.py:19
 msgid "East Africa"
 msgstr "شرق أفريقيا"
 
-#: core/models_honeymoon.py:17 core/views_honeymoon.py:19
+#: core/models_honeymoon.py:22 core/views_honeymoon.py:19
 msgid "International"
 msgstr "دولي"
 
-#: core/models_honeymoon.py:21
+#: core/models_honeymoon.py:26
 msgid "Destination type"
 msgstr "نوع الوجهة"
 
-#: core/models_honeymoon.py:23
+#: core/models_honeymoon.py:28
 msgid ""
 "One line on the card, e.g. White sandy beaches, turquoise waters and luxury "
 "resorts."
 msgstr ""
 "سطر واحد على البطاقة، مثل شواطئ رملية بيضاء ومياه فيروزية ومنتجعات فاخرة."
 
-#: core/models_honeymoon.py:26
+#: core/models_honeymoon.py:31
 msgid "From price (per couple)"
 msgstr "السعر ابتداءً من (للزوجين)"
 
-#: core/models_honeymoon.py:27
+#: core/models_honeymoon.py:32
 msgid "Typical days"
 msgstr "الأيام المعتادة"
 
-#: core/models_honeymoon.py:28
+#: core/models_honeymoon.py:33
 msgid "Typical nights"
 msgstr "الليالي المعتادة"
 
-#: core/models_honeymoon.py:30
+#: core/models_honeymoon.py:35
 msgid ""
 "Up to three short features on the card, one per line as icon|text. Icons: "
 "bed, food, map, safari, wave, city, dive, hike, villa."
@@ -3112,99 +5303,99 @@ msgstr ""
 "حتى ثلاث ميزات قصيرة على البطاقة، ميزة في كل سطر بالشكل أيقونة|نص. "
 "الأيقونات: bed, food, map, safari, wave, city, dive, hike, villa."
 
-#: core/models_honeymoon.py:32 core/models_honeymoon.py:76
+#: core/models_honeymoon.py:37 core/models_honeymoon.py:81
 msgid "Number of reviews"
 msgstr "عدد التقييمات"
 
-#: core/models_honeymoon.py:33
+#: core/models_honeymoon.py:38
 msgid "Show on the home page."
 msgstr "عرض في الصفحة الرئيسية."
 
-#: core/models_honeymoon.py:43
+#: core/models_honeymoon.py:48
 msgid "Beach & Island"
 msgstr "شاطئ وجزيرة"
 
-#: core/models_honeymoon.py:43
+#: core/models_honeymoon.py:48
 msgid "Luxury Resort"
 msgstr "منتجع فاخر"
 
-#: core/models_honeymoon.py:43
+#: core/models_honeymoon.py:48
 msgid "Safari & Beach"
 msgstr "سفاري وشاطئ"
 
-#: core/models_honeymoon.py:43
+#: core/models_honeymoon.py:48
 msgid "City & Culture"
 msgstr "مدينة وثقافة"
 
-#: core/models_honeymoon.py:43 core/views_honeymoon.py:20
+#: core/models_honeymoon.py:48 core/views_honeymoon.py:20
 msgid "All Inclusive"
 msgstr "شامل كليًا"
 
-#: core/models_honeymoon.py:44
+#: core/models_honeymoon.py:49
 msgid "Green"
 msgstr "أخضر"
 
-#: core/models_honeymoon.py:44
+#: core/models_honeymoon.py:49
 msgid "Blue"
 msgstr "أزرق"
 
-#: core/models_honeymoon.py:44
+#: core/models_honeymoon.py:49
 msgid "Pink"
 msgstr "وردي"
 
-#: core/models_honeymoon.py:44
+#: core/models_honeymoon.py:49
 msgid "Orange"
 msgstr "برتقالي"
 
-#: core/models_honeymoon.py:44
+#: core/models_honeymoon.py:49
 msgid "Purple"
 msgstr "بنفسجي"
 
-#: core/models_honeymoon.py:44
+#: core/models_honeymoon.py:49
 msgid "Navy"
 msgstr "كحلي"
 
-#: core/models_honeymoon.py:48
+#: core/models_honeymoon.py:53
 msgid "e.g. Zanzibar, Tanzania"
 msgstr "مثل زنجبار، تنزانيا"
 
-#: core/models_honeymoon.py:50
+#: core/models_honeymoon.py:55
 msgid "Ribbon on the photo, e.g. Best Seller, Luxury, All Inclusive."
 msgstr "شريط على الصورة، مثل الأكثر مبيعًا، فاخر، شامل كليًا."
 
-#: core/models_honeymoon.py:53
+#: core/models_honeymoon.py:58
 msgid "Price (per couple)"
 msgstr "السعر (للزوجين)"
 
-#: core/models_honeymoon.py:56
+#: core/models_honeymoon.py:61
 msgid "Hotel category (stars)"
 msgstr "تصنيف الفندق (نجوم)"
 
-#: core/models_honeymoon.py:56
+#: core/models_honeymoon.py:61
 msgid "3 Star"
 msgstr "3 نجوم"
 
-#: core/models_honeymoon.py:56
+#: core/models_honeymoon.py:61
 msgid "4 Star"
 msgstr "4 نجوم"
 
-#: core/models_honeymoon.py:56
+#: core/models_honeymoon.py:61
 msgid "5 Star"
 msgstr "5 نجوم"
 
-#: core/models_honeymoon.py:58
+#: core/models_honeymoon.py:63
 msgid "e.g. All Meals, Breakfast"
 msgstr "مثل جميع الوجبات، الإفطار"
 
-#: core/models_honeymoon.py:60
+#: core/models_honeymoon.py:65
 msgid "Card extra"
 msgstr "إضافة البطاقة"
 
-#: core/models_honeymoon.py:60
+#: core/models_honeymoon.py:65
 msgid "Third feature on the card, e.g. Airport Transfer, Candle Dinner."
 msgstr "الميزة الثالثة على البطاقة، مثل النقل من المطار، عشاء على ضوء الشموع."
 
-#: core/models_honeymoon.py:61
+#: core/models_honeymoon.py:66
 msgid ""
 "Icon for the extra: car, plane, map, dive, heart, villa, safari, wave, hike,"
 " gift."
@@ -3212,19 +5403,19 @@ msgstr ""
 "أيقونة الإضافة: car, plane, map, dive, heart, villa, safari, wave, hike, "
 "gift."
 
-#: core/models_honeymoon.py:62
+#: core/models_honeymoon.py:67
 msgid "Flight option"
 msgstr "خيار الطيران"
 
-#: core/models_honeymoon.py:63
+#: core/models_honeymoon.py:68
 msgid "Airport transfer"
 msgstr "النقل من المطار وإليه"
 
-#: core/models_honeymoon.py:64
+#: core/models_honeymoon.py:69
 msgid "Romantic activities"
 msgstr "أنشطة رومانسية"
 
-#: core/models_honeymoon.py:66
+#: core/models_honeymoon.py:71
 msgid ""
 "Package highlights, one per line as icon|text. Icons: palm, heart, dive, "
 "boat, camera, gift, safari, wine, spa, hike, city, star."
@@ -3232,7 +5423,7 @@ msgstr ""
 "أبرز ما في الباقة، عنصر في كل سطر بالشكل أيقونة|نص. الأيقونات: palm, heart, "
 "dive, boat, camera, gift, safari, wine, spa, hike, city, star."
 
-#: core/models_honeymoon.py:67
+#: core/models_honeymoon.py:72
 msgid ""
 "One day per line as Title|Details, e.g. Day 1 - Arrival|Airport pickup and "
 "welcome dinner."
@@ -3240,53 +5431,53 @@ msgstr ""
 "يوم واحد في كل سطر بالشكل عنوان|تفاصيل، مثل اليوم 1 - الوصول|الاستقبال في "
 "المطار وعشاء ترحيبي."
 
-#: core/models_honeymoon.py:68
+#: core/models_honeymoon.py:73
 msgid "What is included, one per line."
 msgstr "ما هو مشمول، عنصر في كل سطر."
 
-#: core/models_honeymoon.py:69
+#: core/models_honeymoon.py:74
 msgid "What is not included, one per line."
 msgstr "ما هو غير مشمول، عنصر في كل سطر."
 
-#: core/models_honeymoon.py:70
+#: core/models_honeymoon.py:75
 msgid "Where the couple stays."
 msgstr "مكان إقامة الزوجين."
 
-#: core/models_honeymoon.py:71
+#: core/models_honeymoon.py:76
 msgid "Activities, one per line."
 msgstr "الأنشطة، نشاط في كل سطر."
 
-#: core/models_honeymoon.py:72
+#: core/models_honeymoon.py:77
 msgid "Important information"
 msgstr "معلومات مهمة"
 
-#: core/models_honeymoon.py:72
+#: core/models_honeymoon.py:77
 msgid "One per line."
 msgstr "عنصر في كل سطر."
 
-#: core/models_honeymoon.py:74
+#: core/models_honeymoon.py:79
 msgid "One per line as icon|text."
 msgstr "عنصر في كل سطر بالشكل أيقونة|نص."
 
-#: core/models_honeymoon.py:77
+#: core/models_honeymoon.py:82
 msgid "Honeymoon discount"
 msgstr "خصم شهر العسل"
 
-#: core/models_honeymoon.py:78
+#: core/models_honeymoon.py:83
 msgid "Free add-ons"
 msgstr "إضافات مجانية"
 
-#: core/models_honeymoon.py:111 dashboard/resources.py:299
+#: core/models_honeymoon.py:116 dashboard/resources.py:299
 #: dashboard/resources.py:304 dashboard/templates/dashboard/overview.html:40
 #: templates/partials/ad_card.html:8
 msgid "New"
 msgstr "جديد"
 
-#: core/models_honeymoon.py:111 dashboard/templates/dashboard/overview.html:40
+#: core/models_honeymoon.py:116 dashboard/templates/dashboard/overview.html:40
 msgid "Contacted"
 msgstr "تم التواصل"
 
-#: core/models_honeymoon.py:111
+#: core/models_honeymoon.py:116
 msgid "Confirmed"
 msgstr "مؤكَّد"
 
@@ -3682,14 +5873,6 @@ msgstr ""
 #: dashboard/templates/dashboard/members.html:16 templates/services.html:14
 msgid "All"
 msgstr "الكل"
-
-#: dashboard/forms.py:8 dashboard/views.py:564
-msgid "Women"
-msgstr "النساء"
-
-#: dashboard/forms.py:8 dashboard/views.py:564
-msgid "Men"
-msgstr "الرجال"
 
 #: dashboard/forms.py:9
 msgid "Not verified"
@@ -4587,11 +6770,6 @@ msgstr "الباقات"
 #: dashboard/templates/dashboard/overview.html:66
 msgid "Content Management"
 msgstr "إدارة المحتوى"
-
-#: dashboard/templates/dashboard/base.html:55
-#: dashboard/templates/dashboard/overview.html:56
-msgid "Communication"
-msgstr "التواصل"
 
 #: dashboard/templates/dashboard/base.html:56
 msgid "Send Email"
@@ -10604,11 +12782,6 @@ msgstr "لوحة المعلن"
 msgid "My Adverts"
 msgstr "إعلاناتي"
 
-#: templates/advertise/dash_base.html:8 templates/advertise/dash_base.html:20
-#: templates/partials/navbar.html:17 templates/services.html:21
-msgid "Post Ad"
-msgstr "أضف إعلانًا"
-
 #: templates/advertise/dash_base.html:24
 msgid "See services on the site"
 msgstr "شاهد الخدمات على الموقع"
@@ -11315,10 +13488,6 @@ msgid ""
 msgstr ""
 "اكتشف مقالات مفيدة ونصائح الخبراء والإرشاد الإسلامي حول الزواج والعلاقات "
 "والحياة الأسرية والنمو الشخصي."
-
-#: templates/articles.html:8
-msgid "Islamic Guidance"
-msgstr "إرشاد إسلامي"
 
 #: templates/articles.html:8
 msgid "Expert Advice"
@@ -12112,10 +14281,6 @@ msgstr "نبذة"
 msgid "Education &amp; Career"
 msgstr "التعليم والعمل"
 
-#: templates/member.html:68
-msgid "Family"
-msgstr "العائلة"
-
 #: templates/member.html:74
 msgid "This member hasn't written an introduction yet."
 msgstr "لم يكتب هذا العضو نبذة تعريفية بعد."
@@ -12651,15 +14816,6 @@ msgstr "رفض"
 msgid "Liked"
 msgstr "أُعجبت"
 
-#: templates/partials/member_card.html:6
-#: templates/partials/profile_card.html:11
-msgid "Online sasa"
-msgstr "متصل الآن"
-
-#: templates/partials/navbar.html:8 templates/services.html:6
-msgid "Services"
-msgstr "الخدمات"
-
 #: templates/partials/navbar.html:9
 msgid "Show all services"
 msgstr "عرض كل الخدمات"
@@ -12900,11 +15056,6 @@ msgstr "دعم ذو أولوية"
 msgid ""
 "&ldquo;Invest in your future. Find a partner with shared values.&rdquo;"
 msgstr "&ldquo;استثمر في مستقبلك. اعثر على شريك يشاركك القيم.&rdquo;"
-
-#: templates/premium.html:20
-#, python-format
-msgid "%(name)s Plan"
-msgstr "باقة %(name)s"
 
 #: templates/premium.html:23
 msgid "Your current plan"
@@ -13269,11 +15420,6 @@ msgstr ""
 #, python-format
 msgid "Assalamu Alaikum %(name)s,"
 msgstr "السلام عليكم %(name)s،"
-
-#: templates/services.html:1
-#, python-format
-msgid "Services - %(brand)s"
-msgstr "الخدمات - %(brand)s"
 
 #: templates/services.html:6
 msgid "Trusted businesses and services"

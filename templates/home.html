@@ -22,7 +22,7 @@
       <div class="arch big">{% if a %}<img loading="lazy" decoding="async" src="{{ a.card_photo.url }}" alt="">{% endif %}</div>
       <div class="arch small">{% if b %}<img loading="lazy" decoding="async" src="{{ b.card_photo.url }}" alt="">{% endif %}</div>
       <div class="chip c1"><span class="ci ok"><svg><use href="{{ icons }}#i-check-c"/></svg></span><div><b>{% translate "Imethibitishwa" %}</b><small>{% translate "Verified members" %}</small></div></div>
-      {% if a %}<div class="chip c2"><span class="ci mag"><svg><use href="{{ icons }}#i-heart-f"/></svg></span><div><b>{% blocktranslate with compatibility=a.compatibility %}{{ compatibility }}% Match{% endblocktranslate %}</b><small>{{ a.name }}, {{ a.age }} &middot; {{ a.city }}</small></div></div>{% endif %}
+      {% if a %}<div class="chip c2"><span class="ci mag"><svg><use href="{{ icons }}#i-heart-f"/></svg></span><div><b>{% blocktranslate with compatibility=a.compatibility %}{{ compatibility }}% Match{% endblocktranslate %}</b><small>{{ a.name }}, {{ a.age }} &middot; {{ a.city|tr }}</small></div></div>{% endif %}
       {% endwith %}
       <blockquote class="hero-q">&ldquo;{{ site.hero_quote|tr }}&rdquo;</blockquote>
     </div>
@@ -88,7 +88,7 @@
       <div class="sec-h sm"><h2>{% translate "Upcoming Events" %}</h2><a class="more" href="{% url 'events' %}">{% translate "View All" %} <svg><use href="{{ icons }}#i-arrow"/></svg></a></div>
       {% for e in events %}
       <div class="ev-row"><div class="ev-d"><b>{{ e.date|date:"d" }}</b>{{ e.date|date:"M"|upper }}</div>
-        <div class="ev-t"><h4>{{ e.title }}</h4><p>{{ e.description }}</p><span><svg><use href="{{ icons }}#i-pin"/></svg>{{ e.city }}</span></div>
+        <div class="ev-t"><h4>{{ e.title|tr }}</h4><p>{{ e.description|tr }}</p><span><svg><use href="{{ icons }}#i-pin"/></svg>{{ e.city }}</span></div>
         <a class="btn btn-o xs" href="{% url 'events' %}#e{{ e.pk }}">{% translate "Register" %}</a></div>
       {% empty %}<p class="empty">{% translate "New events coming soon." %}</p>{% endfor %}
     </div>

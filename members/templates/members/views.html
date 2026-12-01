@@ -1,4 +1,4 @@
-{% extends "members/base.html" %}{% load i18n %}{% block title %}{% translate "Profile Views" %}{% endblock %}
+{% extends "members/base.html" %}{% load i18n lang %}{% block title %}{% translate "Profile Views" %}{% endblock %}
 {% block content %}
 {% include "members/_banner.html" with icon="eye" title=_("Profile Views") sub=_("People who have viewed your profile.") quote=_("Na Mwenyezi Mungu aliwaumba kwa jozi.") ref=_("Qur'an 78:8") art="mosque" %}
 <div class="page-g">
@@ -15,7 +15,7 @@
     <div class="sumbox pink"><h3><svg class="mag"><use href="{{ micons }}#m-eye"/></svg>{% translate "Profile Views Summary" %}</h3>
       {% for ic, label, n in summary %}<div class="srow"><svg class="mag"><use href="{{ micons }}#m-{{ ic }}"/></svg>{{ label }}<b>{{ n }}</b></div>{% endfor %}</div>
     <div class="sumbox yel"><h3><svg class="gold"><use href="{{ micons }}#m-star"/></svg>{% translate "Top Viewers" %}</h3>
-      <ul class="tops">{% for m in top %}<li><a href="{% url 'member' m.pk %}"><span class="cav xs">{% if m.photo and m.can_see_photo|default_if_none:True %}<img loading="lazy" decoding="async" src="{{ m.photo.url }}" alt="">{% else %}<b>{{ m.name|first }}</b>{% endif %}</span>
+      <ul class="tops">{% for m in top %}<li><a href="{% url 'member' m.pk %}"><span class="cav xs">{% if m.photo and m.can_see_photo|default_if_none:True %}<img loading="lazy" decoding="async" src="{{ m.photo.url }}" alt="">{% else %}<b>{{ m.name|tr|first }}</b>{% endif %}</span>
         <span><b>{{ m.first_name }}, {{ m.age }}</b><small>{% blocktranslate count view_count=m.view_count %}Viewed {{ view_count }} time{% plural %}Viewed {{ view_count }} times{% endblocktranslate %}</small></span><svg><use href="{{ micons }}#m-chev-r"/></svg></a></li>{% empty %}<li class="muted">{% translate "No viewers yet." %}</li>{% endfor %}</ul></div>
     <div class="sumbox grn"><h3><svg class="ok"><use href="{{ micons }}#m-bulb"/></svg>{% translate "Tips to Get More Views" %}</h3>
       <ul class="tlist"><li><svg><use href="{{ micons }}#m-check-c"/></svg>{% translate "Complete your profile fully" %}</li><li><svg><use href="{{ micons }}#m-check-c"/></svg>{% translate "Add clear and recent photos" %}</li><li><svg><use href="{{ micons }}#m-check-c"/></svg>{% translate "Write an interesting bio" %}</li>

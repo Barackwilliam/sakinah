@@ -1,4 +1,4 @@
-{% extends "members/base.html" %}{% load i18n %}{% block title %}{% translate "Help &amp; Support" %}{% endblock %}
+{% extends "members/base.html" %}{% load i18n lang %}{% block title %}{% translate "Help &amp; Support" %}{% endblock %}
 {% block content %}
 {% include "members/_banner.html" with icon="help" title=_("Help & Support") sub=_("We are here to help you. Find answers, contact our support team, or get guidance on using Sakinah.") quote=_("Na Mwenyezi Mungu aliwaumba kwa jozi.") ref=_("Qur'an 78:8") art="lantern" %}
 <div class="hp4">
@@ -16,7 +16,7 @@
     <div class="fgrid two">{% for f in form %}{% include "members/_field.html" %}{% endfor %}</div>
     <div class="fbtns"><button class="btn">{% translate "Send" %}<svg><use href="{{ micons }}#m-send"/></svg></button></div>
   </form>
-  {% if tickets %}<h4 class="tk-h">{% translate "Your recent requests" %}</h4><ul class="tks">{% for t in tickets %}<li><span><b>{{ t.subject }}</b><small>{{ t.get_kind_display }} &middot; {{ t.created|date:"j M Y" }}</small></span><span class="stt {% if t.status == 'open' %}pending{% else %}completed{% endif %}">{% if t.status == 'open' %}{% translate "Open" %}{% else %}{% translate "Answered" %}{% endif %}</span></li>{% endfor %}</ul>{% endif %}
+  {% if tickets %}<h4 class="tk-h">{% translate "Your recent requests" %}</h4><ul class="tks">{% for t in tickets %}<li><span><b>{{ t.subject }}</b><small>{{ t.get_kind_display|tr }} &middot; {{ t.created|date:"j M Y" }}</small></span><span class="stt {% if t.status == 'open' %}pending{% else %}completed{% endif %}">{% if t.status == 'open' %}{% translate "Open" %}{% else %}{% translate "Answered" %}{% endif %}</span></li>{% endfor %}</ul>{% endif %}
 </section>
 {% endif %}
 

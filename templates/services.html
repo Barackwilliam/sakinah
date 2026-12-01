@@ -13,7 +13,7 @@
 <div class="wrap page">
   <nav class="chips" aria-label="{% translate 'Categories' %}"><a href="{% url 'services' %}" class="{% if not cat %}on{% endif %}">{% translate "All" %}</a>
     {% for c in categories %}<a href="?cat={{ c.slug }}" class="{% if cat == c.slug %}on{% endif %}" id="{{ c.slug }}">{{ c.name|tr }} <i>{{ c.n }}</i></a>{% endfor %}</nav>
-  <div class="sec-h"><div><h2>{% if vendor %}{% blocktranslate with name=vendor.name %}Adverts by {{ name }}{% endblocktranslate %}{% elif cat %}{% for c in categories %}{% if c.slug == cat %}{{ c.name|tr }}{% endif %}{% endfor %}{% else %}{% translate "All adverts" %}{% endif %}</h2>
+  <div class="sec-h"><div><h2>{% if vendor %}{% blocktranslate with name=vendor.name|tr %}Adverts by {{ name }}{% endblocktranslate %}{% elif cat %}{% for c in categories %}{% if c.slug == cat %}{{ c.name|tr }}{% endif %}{% endfor %}{% else %}{% translate "All adverts" %}{% endif %}</h2>
     <p>{% blocktranslate count ads=ads|length %}{{ ads }} advert{% plural %}{{ ads }} adverts{% endblocktranslate %}{% if q %} {% blocktranslate %}matching &ldquo;{{ q }}&rdquo;{% endblocktranslate %}{% endif %}</p></div></div>
   {% if ads %}<div class="ad-grid">{% banner "sidebar" %}{% for a in ads %}{% include "partials/ad_card.html" %}{% endfor %}</div>
   {% else %}<div class="empty box"><p>{% translate "No adverts here yet." %}</p></div>{% endif %}

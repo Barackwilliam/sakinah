@@ -26,11 +26,11 @@
         {% for e in events %}
         <article class="evc" id="e{{ e.pk }}">
           <div class="evc-img">{% if e.image %}<img src="{{ e.image.url }}" alt="" loading="lazy">{% endif %}<span class="evc-d"><b>{{ e.date|date:"d" }}</b>{{ e.date|date:"M"|upper }}<small>{{ e.date|date:"Y" }}</small></span></div>
-          <div class="evc-b"><h3>{{ e.title }}<svg><use href="{{ icons }}#i-chev-r"/></svg></h3>
+          <div class="evc-b"><h3>{{ e.title|tr }}<svg><use href="{{ icons }}#i-chev-r"/></svg></h3>
             <ul><li><svg><use href="{{ icons }}#i-pin"/></svg>{{ e.city }}</li>
               {% if e.start_time %}<li><svg><use href="{{ icons }}#i-clock"/></svg>{{ e.start_time|time:"g:i A" }}{% if e.end_time %} - {{ e.end_time|time:"g:i A" }}{% endif %}</li>{% endif %}
               {% if e.category %}<li><svg><use href="{{ icons }}#i-user"/></svg>{{ e.category.name|tr }}</li>{% endif %}</ul>
-            <p>{{ e.description }}</p>
+            <p>{{ e.description|tr }}</p>
             <div class="evc-f"><span><svg><use href="{{ icons }}#i-user"/></svg>{% if e.going %}{{ e.going }} {% if e.going == 1 %}{% translate "person" %}{% else %}{% translate "people" %}{% endif %} {% translate "going" %}{% else %}{% translate "Be the first to register" %}{% endif %}</span>
               {% if user.is_authenticated %}<form method="post" action="{% url 'event_register' e.pk %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}#e{{ e.pk }}">
                 <button class="btn {% if e.pk in mine %}btn-o{% else %}btn-s{% endif %} xs">{% if e.pk in mine %}{% translate "Registered &#10003;" %}{% else %}{% translate "Register" %}{% endif %}</button></form>

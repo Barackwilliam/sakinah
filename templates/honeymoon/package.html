@@ -1,13 +1,13 @@
-{% extends "base.html" %}{% load i18n lang %}{% load humanize %}{% block title %}{% blocktranslate with title=p.title brand=site.brand %}{{ title }} - Honeymoon - {{ brand }}{% endblocktranslate %}{% endblock %}
+{% extends "base.html" %}{% load i18n lang %}{% load humanize %}{% block title %}{% blocktranslate with title=p.title|tr brand=site.brand %}{{ title }} - Honeymoon - {{ brand }}{% endblocktranslate %}{% endblock %}
 {% block content %}
-{% include "honeymoon/_hero.html" with small=1 t1=p.title t2="" rating=p.rating reviews=p.reviews place=p.location lead=p.overview|truncatewords:34 crumbs=crumbs %}
+{% include "honeymoon/_hero.html" with small=1 t1=p.title|tr t2="" rating=p.rating reviews=p.reviews place=p.location|tr lead=p.overview|tr|truncatewords:34 crumbs=crumbs %}
 
 <div class="hm-detail">
   <div class="hm-dmain">
     <div class="hm-gal" data-gallery>
       <div class="hm-gmain">
-        {% if gallery %}<img src="{{ gallery.0 }}" alt="{{ p.title }}" data-gal-img>{% endif %}
-        {% if p.badge %}<span class="hm-ribbon t-{{ p.badge_tone }}"><svg><use href="{{ icons }}#i-crown"/></svg>{{ p.badge }}</span>{% endif %}
+        {% if gallery %}<img src="{{ gallery.0 }}" alt="{{ p.title|tr }}" data-gal-img>{% endif %}
+        {% if p.badge %}<span class="hm-ribbon t-{{ p.badge_tone }}"><svg><use href="{{ icons }}#i-crown"/></svg>{{ p.badge|tr }}</span>{% endif %}
         {% include "honeymoon/_heart.html" with kind="package" obj=p on=p.is_saved %}
         {% if gallery|length > 1 %}<button type="button" class="hm-garr l" data-gal-step="-1" aria-label="{% translate 'Previous photo' %}"><svg><use href="{{ icons }}#i-chev-l"/></svg></button>
         <button type="button" class="hm-garr r" data-gal-step="1" aria-label="{% translate 'Next photo' %}"><svg><use href="{{ icons }}#i-chev-r"/></svg></button>{% endif %}
@@ -22,11 +22,11 @@
 
     <ul class="hm-facts">
       <li><svg><use href="{{ icons }}#i-bed"/></svg><b>{% blocktranslate with days=p.days nights=p.nights %}{{ days }} Days {{ nights }} Nights{% endblocktranslate %}</b><small>{% translate "Duration" %}</small></li>
-      <li><svg><use href="{{ icons }}#i-villa"/></svg><b>{{ p.stay }}</b><small>{% translate "Accommodation" %}</small></li>
-      <li><svg><use href="{{ icons }}#i-utensils"/></svg><b>{{ p.meals }}</b><small>{{ p.meals_detail|default:_("Meals") }}</small></li>
-      <li><svg><use href="{{ icons }}#i-plane"/></svg><b>{% translate "Flight Option" %}</b><small>{{ p.flights }}</small></li>
-      <li><svg><use href="{{ icons }}#i-car"/></svg><b>{% translate "Airport Transfer" %}</b><small>{{ p.transfer }}</small></li>
-      <li><svg><use href="{{ icons }}#i-heart-f"/></svg><b>{% translate "Romantic Activities" %}</b><small>{{ p.romance }}</small></li>
+      <li><svg><use href="{{ icons }}#i-villa"/></svg><b>{{ p.stay|tr }}</b><small>{% translate "Accommodation" %}</small></li>
+      <li><svg><use href="{{ icons }}#i-utensils"/></svg><b>{{ p.meals|tr }}</b><small>{{ p.meals_detail|tr|default:_("Meals") }}</small></li>
+      <li><svg><use href="{{ icons }}#i-plane"/></svg><b>{% translate "Flight Option" %}</b><small>{{ p.flights|tr }}</small></li>
+      <li><svg><use href="{{ icons }}#i-car"/></svg><b>{% translate "Airport Transfer" %}</b><small>{{ p.transfer|tr }}</small></li>
+      <li><svg><use href="{{ icons }}#i-heart-f"/></svg><b>{% translate "Romantic Activities" %}</b><small>{{ p.romance|tr }}</small></li>
     </ul>
 
     <div class="hm-tabs" data-tabs>
@@ -42,7 +42,7 @@
 
       <section id="overview" class="hm-panel on">
         <div class="hm-ov">
-          <div><h2>{% translate "Overview" %}</h2><div class="prose">{{ p.overview|linebreaks }}</div>
+          <div><h2>{% translate "Overview" %}</h2><div class="prose">{{ p.overview|trlines|linebreaks }}</div>
             {% if p.highlight_list %}<div class="hm-hl"><h3>{% translate "Package Highlights" %}</h3><ul>{% for icon, text in p.highlight_list %}<li><svg><use href="{{ icons }}#i-{{ icon }}"/></svg>{{ text }}</li>{% endfor %}</ul></div>{% endif %}</div>
           {% if p.ideal_list %}<aside class="hm-ideal"><h3>{% translate "Ideal For" %}</h3><ul>{% for icon, text in p.ideal_list %}<li><span><svg><use href="{{ icons }}#i-{{ icon }}"/></svg></span>{{ text }}</li>{% endfor %}</ul></aside>{% endif %}
         </div>
@@ -52,13 +52,13 @@
       {% if p.inclusion_list %}<section id="inclusions" class="hm-panel"><div class="hm-two">
         <div><h2>{% translate "What's Included" %}</h2><ul class="hm-check">{% for i in p.inclusion_list %}<li><svg><use href="{{ icons }}#i-check-c"/></svg>{{ i }}</li>{% endfor %}</ul></div>
         {% if p.exclusion_list %}<div><h2>{% translate "Not Included" %}</h2><ul class="hm-check no">{% for i in p.exclusion_list %}<li><svg><use href="{{ icons }}#i-x-c"/></svg>{{ i }}</li>{% endfor %}</ul></div>{% endif %}</div></section>{% endif %}
-      {% if p.accommodation %}<section id="accommodation" class="hm-panel"><h2>{% translate "Accommodation" %}</h2><p class="hm-stars-line"><span class="hm-stars" style="--r:{{ p.stars }}"></span>{% blocktranslate with stars=p.stars stay=p.stay %}{{ stars }} Star &middot; {{ stay }}{% endblocktranslate %}</p><div class="prose">{{ p.accommodation|linebreaks }}</div>
+      {% if p.accommodation %}<section id="accommodation" class="hm-panel"><h2>{% translate "Accommodation" %}</h2><p class="hm-stars-line"><span class="hm-stars" style="--r:{{ p.stars }}"></span>{% blocktranslate with stars=p.stars stay=p.stay|tr %}{{ stars }} Star &middot; {{ stay }}{% endblocktranslate %}</p><div class="prose">{{ p.accommodation|trlines|linebreaks }}</div>
         {% if photos %}<div class="hm-mini">{% for ph in photos|slice:":3" %}<img src="{{ ph.image.url }}" alt="{{ ph.caption }}" loading="lazy">{% endfor %}</div>{% endif %}</section>{% endif %}
       {% if p.activity_list %}<section id="activities" class="hm-panel"><h2>{% translate "Activities" %}</h2><ul class="hm-acts">{% for a in p.activity_list %}<li><svg><use href="{{ icons }}#i-heart-f"/></svg>{{ a }}</li>{% endfor %}</ul></section>{% endif %}
       {% if p.info_list %}<section id="info" class="hm-panel"><h2>{% translate "Important Information" %}</h2><ul class="hm-check info">{% for i in p.info_list %}<li><svg><use href="{{ icons }}#i-info"/></svg>{{ i }}</li>{% endfor %}</ul></section>{% endif %}
       <section id="reviews" class="hm-panel"><h2>{% translate "Reviews" %}</h2>
         <div class="hm-score"><b>{{ p.rating }}</b><div><span class="hm-stars" style="--r:{{ p.rating }}"></span><small>{% blocktranslate with reviews=p.reviews|intcomma %}Based on {{ reviews }} reviews{% endblocktranslate %}</small></div></div>
-        {% for r in reviews %}<div class="rev"><b>{{ r.user.member.name|default:r.user.username }}</b> {% include "partials/stars.html" with r=r.rating %}<small>{{ r.created|date:"d M Y" }}</small>{% if r.comment %}<p>{{ r.comment }}</p>{% endif %}</div>{% endfor %}
+        {% for r in reviews %}<div class="rev"><b>{{ r.user.member.name|tr|default:r.user.username }}</b> {% include "partials/stars.html" with r=r.rating %}<small>{{ r.created|date:"d M Y" }}</small>{% if r.comment %}<p>{{ r.comment }}</p>{% endif %}</div>{% endfor %}
         {% if user.is_authenticated and review_form %}<form method="post" action="{% url 'hm_review' p.slug %}" class="form rev-form">{% csrf_token %}
           <div class="rate">{% for v in "54321" %}<input type="radio" name="rating" value="{{ v }}" id="rt{{ v }}" required><label for="rt{{ v }}" title="{% blocktranslate %}{{ v }} stars{% endblocktranslate %}">&#9733;</label>{% endfor %}</div>
           {{ review_form.comment }}<button class="btn btn-s">{% translate "Post Review" %}</button></form>
@@ -70,7 +70,7 @@
   <aside class="hm-dside">
     <div class="hm-book" id="book">
       <div class="hm-bprice"><div><span class="hm-from">{% translate "From" %}</span><b>{{ site.currency }} {{ p.price|intcomma }}</b><small>{% translate "per couple" %}</small></div>
-        <div class="hm-bmeta"><span class="hm-rate"><svg><use href="{{ icons }}#i-star"/></svg>{{ p.rating }} <small>{% blocktranslate with reviews=p.reviews|intcomma %}({{ reviews }} reviews){% endblocktranslate %}</small></span>{% if p.badge %}<span class="hm-bbadge"><svg><use href="{{ icons }}#i-heart-f"/></svg>{{ p.badge }}</span>{% endif %}</div></div>
+        <div class="hm-bmeta"><span class="hm-rate"><svg><use href="{{ icons }}#i-star"/></svg>{{ p.rating }} <small>{% blocktranslate with reviews=p.reviews|intcomma %}({{ reviews }} reviews){% endblocktranslate %}</small></span>{% if p.badge %}<span class="hm-bbadge"><svg><use href="{{ icons }}#i-heart-f"/></svg>{{ p.badge|tr }}</span>{% endif %}</div></div>
       <form method="post" action="{% url 'hm_book' p.slug %}" class="hm-bform">{% csrf_token %}
         <h3>{% translate "Check Availability" %}</h3>
         <label>{{ form.travel_date.label|tr }}<span class="hm-in"><svg><use href="{{ icons }}#i-cal-f"/></svg>{{ form.travel_date }}</span></label>
@@ -95,10 +95,10 @@
 {% if similar %}<section class="hm-similar">
   <div class="hm-shead"><h2>{% translate "Similar Packages" %}</h2><a class="more" href="{{ p.destination.get_absolute_url }}">{% translate "View All Packages" %} <svg><use href="{{ icons }}#i-arrow"/></svg></a></div>
   <div class="hm-srow">{% for s in similar %}<a class="hm-scard" href="{{ s.get_absolute_url }}"><span>{% if s.image %}<img src="{{ s.image.url }}" alt="" loading="lazy">{% endif %}</span>
-    <b>{{ s.title }}</b><small><svg><use href="{{ icons }}#i-pin"/></svg>{{ s.location }}</small><em>{{ site.currency }} {{ s.price|intcomma }} <i>{% translate "per couple" %}</i></em></a>{% endfor %}</div>
+    <b>{{ s.title|tr }}</b><small><svg><use href="{{ icons }}#i-pin"/></svg>{{ s.location|tr }}</small><em>{{ site.currency }} {{ s.price|intcomma }} <i>{% translate "per couple" %}</i></em></a>{% endfor %}</div>
 </section>{% endif %}
 
 <dialog class="hm-lightbox" id="hm-photos"><button type="button" class="am-x" data-close-dlg aria-label="{% translate 'Close' %}">&times;</button>
-  <h2>{% blocktranslate with title=p.title gallery=gallery|length %}{{ title }} &middot; {{ gallery }} photos{% endblocktranslate %}</h2>
+  <h2>{% blocktranslate with title=p.title|tr gallery=gallery|length %}{{ title }} &middot; {{ gallery }} photos{% endblocktranslate %}</h2>
   <div class="hm-lbgrid">{% for url in gallery %}<img src="{{ url }}" alt="" loading="lazy">{% endfor %}</div></dialog>
 {% endblock %}

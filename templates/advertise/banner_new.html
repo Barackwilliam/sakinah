@@ -13,10 +13,10 @@
     <section class="av-card"><header><span>1</span><div><h2>{% translate "Choose a place" %}</h2><p>{% translate "Each place has its own size. Your picture is cropped to fit." %}</p></div></header>
       <div class="av-pick">{% for s in slots %}
         <label class="av-pick-i{% if not s.free %} off{% endif %}">
-          <input type="radio" name="slot" value="{{ s.pk }}" data-w="{{ s.size.0 }}" data-h="{{ s.size.1 }}" data-price="{{ s.price }}" data-name="{{ s.name }}"
+          <input type="radio" name="slot" value="{{ s.pk }}" data-w="{{ s.size.0 }}" data-h="{{ s.size.1 }}" data-price="{{ s.price }}" data-name="{{ s.name|tr }}"
                  data-days="{% blocktranslate count days=s.days %}{{ days }} day{% plural %}{{ days }} days{% endblocktranslate %}"
                  {% if not s.free %}disabled{% endif %} {% if form.slot.value|stringformat:"s" == s.pk|stringformat:"s" or not form.slot.value and s == chosen %}checked{% endif %}>
-          <span class="av-pick-b"><b>{{ s.name }}</b><span class="av-pick-p">{{ site.currency }} {{ s.price|intcomma }}</span>
+          <span class="av-pick-b"><b>{{ s.name|tr }}</b><span class="av-pick-p">{{ site.currency }} {{ s.price|intcomma }}</span>
             <small>{% blocktranslate count days=s.days %}{{ days }} day{% plural %}{{ days }} days{% endblocktranslate %} &middot; {{ s.size_text }}{% if not s.free %} &middot; {% translate "Fully booked" %}{% endif %}</small></span>
           <svg class="av-pick-ok"><use href="{{ micons }}#m-check-c"/></svg>
         </label>{% endfor %}</div>

@@ -5,7 +5,7 @@
 <section class="av-acc-top">
   <a class="av-back" href="{% url 'ad_banners' %}"><svg><use href="{{ micons }}#m-chev-l"/></svg>{% translate "Banners" %}</a>
   <h1>{{ b.business_name }}</h1>
-  <p class="av-top-sub">{{ b.slot.name }} &middot; {{ b.slot.size_text }} &middot; {% blocktranslate with d=b.created|date:"j M Y" %}created {{ d }}{% endblocktranslate %}</p>
+  <p class="av-top-sub">{{ b.slot.name|tr }} &middot; {{ b.slot.size_text }} &middot; {% blocktranslate with d=b.created|date:"j M Y" %}created {{ d }}{% endblocktranslate %}</p>
   <ol class="av-track">
     <li class="done"><i><svg><use href="{{ micons }}#m-tick2"/></svg></i>{% translate "Banner created" %}</li>
     <li class="{% if b.step >= 2 %}done{% elif b.status != 'rejected' %}now{% endif %}"><i>{% if b.step >= 2 %}<svg><use href="{{ micons }}#m-tick2"/></svg>{% else %}2{% endif %}</i>{% translate "Payment" %}</li>
@@ -48,7 +48,7 @@
     <section class="av-card av-pay" id="pay">
       <header><span><svg><use href="{{ micons }}#m-card"/></svg></span><div><h2>{% if b.is_live %}{% translate "Renew your banner" %}{% else %}{% translate "Pay for your banner" %}{% endif %}</h2>
         <p>{% if b.is_live %}{% blocktranslate count days=b.slot.days %}{{ days }} more day is added to the end of your current period.{% plural %}{{ days }} more days are added to the end of your current period.{% endblocktranslate %}{% elif online %}{% translate "Secure online payment with Pesapal." %}{% else %}{% translate "Mobile money or bank transfer." %}{% endif %}</p></div></header>
-      <div class="av-amount"><small>{% translate "Amount to pay" %}</small><b>{{ site.currency }} {{ b.slot.price|intcomma }}</b><span>{{ b.slot.name }} &middot; {% blocktranslate count days=b.slot.days %}{{ days }} day{% plural %}{{ days }} days{% endblocktranslate %}</span></div>
+      <div class="av-amount"><small>{% translate "Amount to pay" %}</small><b>{{ site.currency }} {{ b.slot.price|intcomma }}</b><span>{{ b.slot.name|tr }} &middot; {% blocktranslate count days=b.slot.days %}{{ days }} day{% plural %}{{ days }} days{% endblocktranslate %}</span></div>
       <form method="post" class="av-payform" novalidate>{% csrf_token %}
         {% if online %}
           <ul class="av-pp"><li class="gw-mpesa">M-Pesa</li><li class="gw-airtel">Airtel Money</li><li class="gw-mixx">Mixx by Yas</li><li>HaloPesa</li><li class="gw-bank">Visa / Mastercard</li></ul>
@@ -74,10 +74,10 @@
 
   <aside class="av-side"><div class="av-side-in">
     <h3>{% translate "Your banner" %}</h3>
-    <div class="bn-prev" style="aspect-ratio:{{ b.slot.size.0 }} / {{ b.slot.size.1 }}">{% if b.image %}<img src="{{ b.image.url }}" alt="{{ b.title }}">{% endif %}</div>
+    <div class="bn-prev" style="aspect-ratio:{{ b.slot.size.0 }} / {{ b.slot.size.1 }}">{% if b.image %}<img src="{{ b.image.url }}" alt="{{ b.title|tr }}">{% endif %}</div>
     <dl class="av-sum">
       <div><dt>{% translate "Status" %}</dt><dd><span class="av-st st-{{ b.status }}{% if b.is_expired %} st-expired{% endif %}">{% if b.is_expired %}{% translate "Expired" %}{% else %}{{ b.get_status_display }}{% endif %}</span></dd></div>
-      <div><dt>{% translate "Place" %}</dt><dd>{{ b.slot.name }}</dd></div>
+      <div><dt>{% translate "Place" %}</dt><dd>{{ b.slot.name|tr }}</dd></div>
       <div><dt>{% translate "Link" %}</dt><dd class="bn-link"><a href="{{ b.target }}" target="_blank" rel="noopener nofollow">{{ b.link }}</a></dd></div>
       {% if b.expires %}<div><dt>{% translate "Runs until" %}</dt><dd>{{ b.expires|date:"j M Y" }}</dd></div>{% endif %}
     </dl>

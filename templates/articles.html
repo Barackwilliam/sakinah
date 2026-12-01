@@ -26,7 +26,7 @@
         <ul class="box-b catlist"><li><a href="{% url 'articles' %}" class="{% if not f.cat %}on{% endif %}"><svg><use href="{{ icons }}#i-book"/></svg>{% translate "All Articles" %}<i>{{ total }}</i></a></li>
           {% for c in categories %}<li><a href="?cat={{ c.slug }}" class="{% if f.cat == c.slug %}on{% endif %}"><svg><use href="{{ icons }}#i-{{ c.icon }}"/></svg>{{ c.name|tr }}<i>{{ c.n }}</i></a></li>{% endfor %}</ul></div>
       {% if tags %}<div class="box"><div class="box-h"><svg><use href="{{ icons }}#i-tag"/></svg><h3>{% translate "Popular Tags" %}</h3></div>
-        <div class="box-b tags">{% for t in tags %}<a href="?tag={{ t|urlencode }}" class="{% if f.tag == t %}on{% endif %}">{{ t }}</a>{% endfor %}</div></div>{% endif %}
+        <div class="box-b tags">{% for t in tags %}<a href="?tag={{ t|urlencode }}" class="{% if f.tag == t %}on{% endif %}">{{ t|tr }}</a>{% endfor %}</div></div>{% endif %}
     </aside>
 
     <section class="mcol">
@@ -40,12 +40,12 @@
     <aside class="rcol">{% banner "sidebar" invite=True %}
       {% if featured %}<div class="box"><div class="box-h"><svg class="gold"><use href="{{ icons }}#i-star8"/></svg><h3>{% translate "Featured Article" %}</h3></div>
         <div class="box-b feat-art"><a href="{{ featured.get_absolute_url }}" class="fa-img">{% if featured.image %}<img src="{{ featured.image.url }}" alt="" loading="lazy">{% endif %}</a>
-          <h4><a href="{{ featured.get_absolute_url }}">{{ featured.title }}</a></h4><p>{{ featured.excerpt }}</p>
+          <h4><a href="{{ featured.get_absolute_url }}">{{ featured.title|tr }}</a></h4><p>{{ featured.excerpt|tr }}</p>
           <div class="art-meta"><span><svg><use href="{{ icons }}#i-cal-f"/></svg>{{ featured.published|date:"d M Y" }}</span><span><svg><use href="{{ icons }}#i-eye"/></svg>{{ featured.views|intcomma }}</span><span><svg><use href="{{ icons }}#i-comment"/></svg>{{ featured.n_comments }}</span></div>
           <a class="btn btn-p block" href="{{ featured.get_absolute_url }}">{% translate "Read Article" %} <svg><use href="{{ icons }}#i-arrow"/></svg></a></div></div>{% endif %}
       <div class="box"><div class="box-h"><svg><use href="{{ icons }}#i-doc"/></svg><h3>{% translate "Recent Articles" %}</h3></div>
         <ul class="box-b recent">{% for r in recent %}<li><a href="{{ r.get_absolute_url }}"><span class="rc-img">{% if r.image %}<img src="{{ r.image.url }}" alt="" loading="lazy">{% endif %}</span>
-          <span><b>{{ r.title }}</b><small>{{ r.published|date:"d M Y" }}</small></span></a></li>{% endfor %}</ul></div>
+          <span><b>{{ r.title|tr }}</b><small>{{ r.published|date:"d M Y" }}</small></span></a></li>{% endfor %}</ul></div>
     </aside>
   </div>
 </div>{% endblock %}

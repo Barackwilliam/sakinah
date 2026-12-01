@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Sakinah\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-25 03:01+0300\n"
+"POT-Creation-Date: 2026-12-01 03:54+0300\n"
 "PO-Revision-Date: 2026-11-20 00:00+0300\n"
 "Last-Translator: Sakinah\n"
 "Language-Team: Sakinah\n"
@@ -238,7 +238,7 @@ msgstr "Wasifu ulioangaziwa"
 msgid "Incognito mode"
 msgstr "Hali ya kujificha"
 
-#: core/content_strings.py:60 core/models_honeymoon.py:44
+#: core/content_strings.py:60 core/models_honeymoon.py:49
 msgid "Gold"
 msgstr "Dhahabu"
 
@@ -479,7 +479,7 @@ msgstr "Loji"
 
 #: core/content_strings.py:116
 msgid "Game Drives"
-msgstr "Kutazama Wanyama"
+msgstr "Safari za Kuona Wanyama"
 
 #: core/content_strings.py:117
 msgid "World-class luxury and ultimate romantic escape."
@@ -487,7 +487,7 @@ msgstr "Anasa ya kiwango cha dunia na mapumziko ya kimapenzi ya hali ya juu."
 
 #: core/content_strings.py:118
 msgid "Resort"
-msgstr "Hoteli ya mapumziko"
+msgstr "Hoteli ya Kitalii"
 
 #: core/content_strings.py:119
 msgid "All Meals"
@@ -495,7 +495,7 @@ msgstr "Milo Yote"
 
 #: core/content_strings.py:120
 msgid "Water Activities"
-msgstr "Shughuli za Majini"
+msgstr "Michezo ya Majini"
 
 #: core/content_strings.py:121
 msgid "A paradise of pristine beaches and luxury resorts."
@@ -503,7 +503,7 @@ msgstr "Paradiso ya fukwe safi na hoteli za kifahari."
 
 #: core/content_strings.py:122
 msgid "Island Tours"
-msgstr "Ziara za Kisiwani"
+msgstr "Ziara za Visiwani"
 
 #: core/content_strings.py:123
 msgid "Modern luxury, stunning skyline and unique experiences."
@@ -523,7 +523,7 @@ msgstr "Matukio ya kusisimua, mapenzi na mandhari nzuri."
 
 #: core/content_strings.py:127
 msgid "Hiking"
-msgstr "Kupanda milima"
+msgstr "Kupanda Milima"
 
 #: core/content_strings.py:128
 msgid "Secluded beaches and marine adventures."
@@ -531,7 +531,7 @@ msgstr "Fukwe za faragha na matukio ya baharini."
 
 #: core/content_strings.py:129
 msgid "Diving"
-msgstr "Kupiga mbizi"
+msgstr "Kupiga Mbizi"
 
 #: core/content_strings.py:130
 msgid "Luxury resorts and breathtaking coastlines."
@@ -586,7 +586,7 @@ msgstr "Beji ya Kuangaziwa"
 
 #: core/content_strings.py:141
 msgid "Home page spotlight"
-msgstr "Kuonyeshwa ukurasa wa mwanzo"
+msgstr "Kuangaziwa kwenye ukurasa wa nyumbani"
 
 #: core/content_strings.py:142 core/form_labels.py:62
 #: dashboard/resources.py:215 dashboard/resources.py:322
@@ -807,6 +807,2364 @@ msgstr "Bango la mraba pembeni ya Huduma, Makala na Matukio."
 msgid "Inside the dashboard of members who sign in every day."
 msgstr "Ndani ya dashboard ya wanachama wanaoingia kila siku."
 
+#: core/content_strings.py:188 templates/premium.html:20
+#, python-format
+msgid "%(name)s Plan"
+msgstr "Kifurushi cha %(name)s"
+
+#: core/content_strings.py:189
+msgid "2 nights at a beach hotel"
+msgstr "Usiku 2 kwenye hoteli ya ufukweni"
+
+#: core/content_strings.py:190
+msgid "3 nights at a beach resort"
+msgstr "Usiku 3 kwenye hoteli ya kitalii ya ufukweni"
+
+#: core/content_strings.py:191
+msgid "3 nights at a crater lodge"
+msgstr "Usiku 3 kwenye loji ya kreta"
+
+#: core/content_strings.py:192
+msgid "3 nights at a mountain lodge"
+msgstr "Usiku 3 kwenye loji ya mlimani"
+
+#: core/content_strings.py:193
+msgid "4 nights at a 5 star hotel"
+msgstr "Usiku 4 kwenye hoteli ya nyota 5"
+
+#: core/content_strings.py:194
+msgid "4 nights at a beach resort"
+msgstr "Usiku 4 kwenye hoteli ya kitalii ya ufukweni"
+
+#: core/content_strings.py:195
+msgid "4 nights at a luxury tented camp"
+msgstr "Usiku 4 kwenye kambi ya mahema ya kifahari"
+
+#: core/content_strings.py:196
+msgid "4 nights at a overwater villa"
+msgstr "Usiku 4 kwenye villa juu ya maji"
+
+#: core/content_strings.py:197
+msgid "4 nights at a private villa"
+msgstr "Usiku 4 kwenye villa binafsi"
+
+#: core/content_strings.py:198
+msgid "4 nights in an ocean-view suite at a luxury resort"
+msgstr ""
+"Usiku 4 kwenye chumba chenye mandhari ya bahari katika hoteli ya kitalii ya "
+"kifahari"
+
+#: core/content_strings.py:199
+msgid "5 Star Hotel"
+msgstr "Hoteli ya Nyota 5"
+
+#: core/content_strings.py:200
+msgid "5 Star Resort"
+msgstr "Hoteli ya Kitalii ya Nyota 5"
+
+#: core/content_strings.py:201
+msgid "5 nights at a beach resort"
+msgstr "Usiku 5 kwenye hoteli ya kitalii ya ufukweni"
+
+#: core/content_strings.py:202
+msgid "5 nights at a boutique hotel"
+msgstr "Usiku 5 kwenye hoteli ndogo ya kifahari"
+
+#: core/content_strings.py:203
+msgid "5 nights at a luxury hotel"
+msgstr "Usiku 5 kwenye hoteli ya kifahari"
+
+#: core/content_strings.py:204
+msgid "5 nights at a luxury resort"
+msgstr "Usiku 5 kwenye hoteli ya kitalii ya kifahari"
+
+#: core/content_strings.py:205
+msgid "5 nights at a safari lodge"
+msgstr "Usiku 5 kwenye loji ya safari"
+
+#: core/content_strings.py:206
+msgid "6 nights at a 5 star resort"
+msgstr "Usiku 6 kwenye hoteli ya kitalii ya nyota 5"
+
+#: core/content_strings.py:207
+msgid "6 nights at a boutique hotels"
+msgstr "Usiku 6 kwenye hoteli ndogo za kifahari"
+
+#: core/content_strings.py:208
+msgid "6 nights at a luxury resort"
+msgstr "Usiku 6 kwenye hoteli ya kitalii ya kifahari"
+
+#: core/content_strings.py:209
+msgid "7 nights at a safari lodge"
+msgstr "Usiku 7 kwenye loji ya safari"
+
+#: core/content_strings.py:210
+#, no-python-format
+msgid "A 30% deposit confirms the booking"
+msgstr "Malipo ya awali ya 30% yanathibitisha nafasi"
+
+#: core/content_strings.py:211
+#, no-python-format
+msgid ""
+"A 30% deposit confirms the booking; the balance is due 21 days before travel"
+msgstr ""
+"Malipo ya awali ya 30% yanathibitisha nafasi; kiasi kilichobaki kinalipwa "
+"siku 21 kabla ya safari"
+
+#: core/content_strings.py:212
+msgid ""
+"A blessed nikah does not need to be expensive. The most blessed marriages "
+"are those with the least burden."
+msgstr ""
+"Nikah yenye baraka haihitaji gharama kubwa. Ndoa zenye baraka zaidi ni zile "
+"zenye mzigo mdogo zaidi."
+
+#: core/content_strings.py:213
+msgid ""
+"A carefully planned honeymoon in Cape Town for 6 days and 5 nights. Relax, "
+"explore and celebrate the start of your marriage with experiences made for "
+"couples."
+msgstr ""
+"Fungate iliyopangwa kwa umakini huko Cape Town kwa siku 6 na usiku 5. "
+"Pumzikeni, gundueni na sherehekeeni mwanzo wa ndoa yenu kwa uzoefu "
+"ulioandaliwa kwa ajili ya wanandoa."
+
+#: core/content_strings.py:214
+msgid ""
+"A carefully planned honeymoon in Dubai for 5 days and 4 nights. Relax, "
+"explore and celebrate the start of your marriage with experiences made for "
+"couples."
+msgstr ""
+"Fungate iliyopangwa kwa umakini huko Dubai kwa siku 5 na usiku 4. Pumzikeni,"
+" gundueni na sherehekeeni mwanzo wa ndoa yenu kwa uzoefu ulioandaliwa kwa "
+"ajili ya wanandoa."
+
+#: core/content_strings.py:215
+msgid ""
+"A carefully planned honeymoon in Dubai for 6 days and 5 nights. Relax, "
+"explore and celebrate the start of your marriage with experiences made for "
+"couples."
+msgstr ""
+"Fungate iliyopangwa kwa umakini huko Dubai kwa siku 6 na usiku 5. Pumzikeni,"
+" gundueni na sherehekeeni mwanzo wa ndoa yenu kwa uzoefu ulioandaliwa kwa "
+"ajili ya wanandoa."
+
+#: core/content_strings.py:216
+msgid ""
+"A carefully planned honeymoon in Kilimanjaro for 4 days and 3 nights. Relax,"
+" explore and celebrate the start of your marriage with experiences made for "
+"couples."
+msgstr ""
+"Fungate iliyopangwa kwa umakini huko Kilimanjaro kwa siku 4 na usiku 3. "
+"Pumzikeni, gundueni na sherehekeeni mwanzo wa ndoa yenu kwa uzoefu "
+"ulioandaliwa kwa ajili ya wanandoa."
+
+#: core/content_strings.py:217
+msgid ""
+"A carefully planned honeymoon in Mafia Island for 5 days and 4 nights. "
+"Relax, explore and celebrate the start of your marriage with experiences "
+"made for couples."
+msgstr ""
+"Fungate iliyopangwa kwa umakini huko Kisiwa cha Mafia kwa siku 5 na usiku 4."
+" Pumzikeni, gundueni na sherehekeeni mwanzo wa ndoa yenu kwa uzoefu "
+"ulioandaliwa kwa ajili ya wanandoa."
+
+#: core/content_strings.py:218
+msgid ""
+"A carefully planned honeymoon in Maldives for 5 days and 4 nights. Relax, "
+"explore and celebrate the start of your marriage with experiences made for "
+"couples."
+msgstr ""
+"Fungate iliyopangwa kwa umakini huko Maldivi kwa siku 5 na usiku 4. "
+"Pumzikeni, gundueni na sherehekeeni mwanzo wa ndoa yenu kwa uzoefu "
+"ulioandaliwa kwa ajili ya wanandoa."
+
+#: core/content_strings.py:219
+msgid ""
+"A carefully planned honeymoon in Maldives for 7 days and 6 nights. Relax, "
+"explore and celebrate the start of your marriage with experiences made for "
+"couples."
+msgstr ""
+"Fungate iliyopangwa kwa umakini huko Maldivi kwa siku 7 na usiku 6. "
+"Pumzikeni, gundueni na sherehekeeni mwanzo wa ndoa yenu kwa uzoefu "
+"ulioandaliwa kwa ajili ya wanandoa."
+
+#: core/content_strings.py:220
+msgid ""
+"A carefully planned honeymoon in Mauritius for 6 days and 5 nights. Relax, "
+"explore and celebrate the start of your marriage with experiences made for "
+"couples."
+msgstr ""
+"Fungate iliyopangwa kwa umakini huko Morisi kwa siku 6 na usiku 5. "
+"Pumzikeni, gundueni na sherehekeeni mwanzo wa ndoa yenu kwa uzoefu "
+"ulioandaliwa kwa ajili ya wanandoa."
+
+#: core/content_strings.py:221
+msgid ""
+"A carefully planned honeymoon in Ngorongoro for 4 days and 3 nights. Relax, "
+"explore and celebrate the start of your marriage with experiences made for "
+"couples."
+msgstr ""
+"Fungate iliyopangwa kwa umakini huko Ngorongoro kwa siku 4 na usiku 3. "
+"Pumzikeni, gundueni na sherehekeeni mwanzo wa ndoa yenu kwa uzoefu "
+"ulioandaliwa kwa ajili ya wanandoa."
+
+#: core/content_strings.py:222
+msgid ""
+"A carefully planned honeymoon in Serengeti for 5 days and 4 nights. Relax, "
+"explore and celebrate the start of your marriage with experiences made for "
+"couples."
+msgstr ""
+"Fungate iliyopangwa kwa umakini huko Serengeti kwa siku 5 na usiku 4. "
+"Pumzikeni, gundueni na sherehekeeni mwanzo wa ndoa yenu kwa uzoefu "
+"ulioandaliwa kwa ajili ya wanandoa."
+
+#: core/content_strings.py:223
+msgid ""
+"A carefully planned honeymoon in Serengeti for 6 days and 5 nights. Relax, "
+"explore and celebrate the start of your marriage with experiences made for "
+"couples."
+msgstr ""
+"Fungate iliyopangwa kwa umakini huko Serengeti kwa siku 6 na usiku 5. "
+"Pumzikeni, gundueni na sherehekeeni mwanzo wa ndoa yenu kwa uzoefu "
+"ulioandaliwa kwa ajili ya wanandoa."
+
+#: core/content_strings.py:224
+msgid ""
+"A carefully planned honeymoon in Seychelles for 6 days and 5 nights. Relax, "
+"explore and celebrate the start of your marriage with experiences made for "
+"couples."
+msgstr ""
+"Fungate iliyopangwa kwa umakini huko Shelisheli kwa siku 6 na usiku 5. "
+"Pumzikeni, gundueni na sherehekeeni mwanzo wa ndoa yenu kwa uzoefu "
+"ulioandaliwa kwa ajili ya wanandoa."
+
+#: core/content_strings.py:225
+msgid ""
+"A carefully planned honeymoon in Seychelles for 7 days and 6 nights. Relax, "
+"explore and celebrate the start of your marriage with experiences made for "
+"couples."
+msgstr ""
+"Fungate iliyopangwa kwa umakini huko Shelisheli kwa siku 7 na usiku 6. "
+"Pumzikeni, gundueni na sherehekeeni mwanzo wa ndoa yenu kwa uzoefu "
+"ulioandaliwa kwa ajili ya wanandoa."
+
+#: core/content_strings.py:226
+msgid ""
+"A carefully planned honeymoon in Zanzibar for 3 days and 2 nights. Relax, "
+"explore and celebrate the start of your marriage with experiences made for "
+"couples."
+msgstr ""
+"Fungate iliyopangwa kwa umakini huko Zanzibar kwa siku 3 na usiku 2. "
+"Pumzikeni, gundueni na sherehekeeni mwanzo wa ndoa yenu kwa uzoefu "
+"ulioandaliwa kwa ajili ya wanandoa."
+
+#: core/content_strings.py:227
+msgid ""
+"A carefully planned honeymoon in Zanzibar for 4 days and 3 nights. Relax, "
+"explore and celebrate the start of your marriage with experiences made for "
+"couples."
+msgstr ""
+"Fungate iliyopangwa kwa umakini huko Zanzibar kwa siku 4 na usiku 3. "
+"Pumzikeni, gundueni na sherehekeeni mwanzo wa ndoa yenu kwa uzoefu "
+"ulioandaliwa kwa ajili ya wanandoa."
+
+#: core/content_strings.py:228
+msgid ""
+"A carefully planned honeymoon in Zanzibar for 5 days and 4 nights. Relax, "
+"explore and celebrate the start of your marriage with experiences made for "
+"couples."
+msgstr ""
+"Fungate iliyopangwa kwa umakini huko Zanzibar kwa siku 5 na usiku 4. "
+"Pumzikeni, gundueni na sherehekeeni mwanzo wa ndoa yenu kwa uzoefu "
+"ulioandaliwa kwa ajili ya wanandoa."
+
+#: core/content_strings.py:229
+msgid ""
+"A carefully planned honeymoon in Zanzibar for 6 days and 5 nights. Relax, "
+"explore and celebrate the start of your marriage with experiences made for "
+"couples."
+msgstr ""
+"Fungate iliyopangwa kwa umakini huko Zanzibar kwa siku 6 na usiku 5. "
+"Pumzikeni, gundueni na sherehekeeni mwanzo wa ndoa yenu kwa uzoefu "
+"ulioandaliwa kwa ajili ya wanandoa."
+
+#: core/content_strings.py:230
+msgid ""
+"A carefully planned honeymoon in Zanzibar for 7 days and 6 nights. Relax, "
+"explore and celebrate the start of your marriage with experiences made for "
+"couples."
+msgstr ""
+"Fungate iliyopangwa kwa umakini huko Zanzibar kwa siku 7 na usiku 6. "
+"Pumzikeni, gundueni na sherehekeeni mwanzo wa ndoa yenu kwa uzoefu "
+"ulioandaliwa kwa ajili ya wanandoa."
+
+#: core/content_strings.py:231
+msgid ""
+"A carefully planned honeymoon in Zanzibar for 8 days and 7 nights. Relax, "
+"explore and celebrate the start of your marriage with experiences made for "
+"couples."
+msgstr ""
+"Fungate iliyopangwa kwa umakini huko Zanzibar kwa siku 8 na usiku 7. "
+"Pumzikeni, gundueni na sherehekeeni mwanzo wa ndoa yenu kwa uzoefu "
+"ulioandaliwa kwa ajili ya wanandoa."
+
+#: core/content_strings.py:232
+msgid ""
+"A couple's spa massage in the morning, free afternoon at the beach and a "
+"private candle-lit dinner."
+msgstr ""
+"Masaji ya spa kwa wanandoa asubuhi, mchana huru ufukweni na chakula cha "
+"jioni binafsi cha mishumaa."
+
+#: core/content_strings.py:233
+msgid "A day planned around bush dinner, with plenty of time to relax."
+msgstr ""
+"Siku iliyopangwa kuzunguka chakula cha jioni porini, pamoja na muda mwingi "
+"wa kupumzika."
+
+#: core/content_strings.py:234
+msgid "A day planned around butler service, with plenty of time to relax."
+msgstr ""
+"Siku iliyopangwa kuzunguka huduma ya mhudumu binafsi, pamoja na muda mwingi "
+"wa kupumzika."
+
+#: core/content_strings.py:235
+msgid "A day planned around candle dinner, with plenty of time to relax."
+msgstr ""
+"Siku iliyopangwa kuzunguka chakula cha jioni cha mishumaa, pamoja na muda "
+"mwingi wa kupumzika."
+
+#: core/content_strings.py:236
+msgid "A day planned around city tours, with plenty of time to relax."
+msgstr ""
+"Siku iliyopangwa kuzunguka ziara za mjini, pamoja na muda mwingi wa "
+"kupumzika."
+
+#: core/content_strings.py:237
+msgid "A day planned around desert safari, with plenty of time to relax."
+msgstr ""
+"Siku iliyopangwa kuzunguka safari ya jangwani, pamoja na muda mwingi wa "
+"kupumzika."
+
+#: core/content_strings.py:238
+msgid "A day planned around diving, with plenty of time to relax."
+msgstr ""
+"Siku iliyopangwa kuzunguka kupiga mbizi, pamoja na muda mwingi wa kupumzika."
+
+#: core/content_strings.py:239
+msgid "A day planned around flights included, with plenty of time to relax."
+msgstr ""
+"Siku iliyopangwa kuzunguka safari za ndege zilizojumuishwa, pamoja na muda "
+"mwingi wa kupumzika."
+
+#: core/content_strings.py:240
+msgid "A day planned around game drives, with plenty of time to relax."
+msgstr ""
+"Siku iliyopangwa kuzunguka safari za kuona wanyama, pamoja na muda mwingi wa"
+" kupumzika."
+
+#: core/content_strings.py:241
+msgid "A day planned around island tours, with plenty of time to relax."
+msgstr ""
+"Siku iliyopangwa kuzunguka ziara za visiwani, pamoja na muda mwingi wa "
+"kupumzika."
+
+#: core/content_strings.py:242
+msgid "A day planned around private tour, with plenty of time to relax."
+msgstr ""
+"Siku iliyopangwa kuzunguka ziara binafsi, pamoja na muda mwingi wa "
+"kupumzika."
+
+#: core/content_strings.py:243
+msgid "A day planned around scenic tours, with plenty of time to relax."
+msgstr ""
+"Siku iliyopangwa kuzunguka ziara za mandhari nzuri, pamoja na muda mwingi wa"
+" kupumzika."
+
+#: core/content_strings.py:244
+msgid "A day planned around snorkeling, with plenty of time to relax."
+msgstr ""
+"Siku iliyopangwa kuzunguka kuogelea na kuona viumbe vya baharini, pamoja na "
+"muda mwingi wa kupumzika."
+
+#: core/content_strings.py:245
+msgid "A day planned around spa for two, with plenty of time to relax."
+msgstr ""
+"Siku iliyopangwa kuzunguka spa kwa wawili, pamoja na muda mwingi wa "
+"kupumzika."
+
+#: core/content_strings.py:246
+msgid "A day planned around water activities, with plenty of time to relax."
+msgstr ""
+"Siku iliyopangwa kuzunguka michezo ya majini, pamoja na muda mwingi wa "
+"kupumzika."
+
+#: core/content_strings.py:247
+msgid "A day planned around waterfall hike, with plenty of time to relax."
+msgstr ""
+"Siku iliyopangwa kuzunguka matembezi ya maporomoko ya maji, pamoja na muda "
+"mwingi wa kupumzika."
+
+#: core/content_strings.py:248
+msgid "A friendly and guided meeting for single brothers and sisters."
+msgstr "Mkutano wa kirafiki unaoongozwa kwa akina kaka na dada wasioolewa."
+
+#: core/content_strings.py:249
+msgid "A guided tour of the best places in Cape Town, with lunch together."
+msgstr ""
+"Ziara ya kuongozwa kwenye maeneo bora zaidi ya Cape Town, pamoja na chakula "
+"cha mchana pamoja."
+
+#: core/content_strings.py:250
+msgid "A guided tour of the best places in Dubai, with lunch together."
+msgstr ""
+"Ziara ya kuongozwa kwenye maeneo bora zaidi ya Dubai, pamoja na chakula cha "
+"mchana pamoja."
+
+#: core/content_strings.py:251
+msgid "A guided tour of the best places in Kilimanjaro, with lunch together."
+msgstr ""
+"Ziara ya kuongozwa kwenye maeneo bora zaidi ya Kilimanjaro, pamoja na "
+"chakula cha mchana pamoja."
+
+#: core/content_strings.py:252
+msgid "A guided tour of the best places in Mafia Island, with lunch together."
+msgstr ""
+"Ziara ya kuongozwa kwenye maeneo bora zaidi ya Kisiwa cha Mafia, pamoja na "
+"chakula cha mchana pamoja."
+
+#: core/content_strings.py:253
+msgid "A guided tour of the best places in Maldives, with lunch together."
+msgstr ""
+"Ziara ya kuongozwa kwenye maeneo bora zaidi ya Maldivi, pamoja na chakula "
+"cha mchana pamoja."
+
+#: core/content_strings.py:254
+msgid "A guided tour of the best places in Mauritius, with lunch together."
+msgstr ""
+"Ziara ya kuongozwa kwenye maeneo bora zaidi ya Morisi, pamoja na chakula cha"
+" mchana pamoja."
+
+#: core/content_strings.py:255
+msgid "A guided tour of the best places in Ngorongoro, with lunch together."
+msgstr ""
+"Ziara ya kuongozwa kwenye maeneo bora zaidi ya Ngorongoro, pamoja na chakula"
+" cha mchana pamoja."
+
+#: core/content_strings.py:256
+msgid "A guided tour of the best places in Serengeti, with lunch together."
+msgstr ""
+"Ziara ya kuongozwa kwenye maeneo bora zaidi ya Serengeti, pamoja na chakula "
+"cha mchana pamoja."
+
+#: core/content_strings.py:257
+msgid "A guided tour of the best places in Seychelles, with lunch together."
+msgstr ""
+"Ziara ya kuongozwa kwenye maeneo bora zaidi ya Shelisheli, pamoja na chakula"
+" cha mchana pamoja."
+
+#: core/content_strings.py:258
+msgid "A guided tour of the best places in Zanzibar, with lunch together."
+msgstr ""
+"Ziara ya kuongozwa kwenye maeneo bora zaidi ya Zanzibar, pamoja na chakula "
+"cha mchana pamoja."
+
+#: core/content_strings.py:259
+msgid ""
+"A peaceful marine park with whale sharks, coral gardens and empty beaches, "
+"far from the crowds."
+msgstr ""
+"Hifadhi tulivu ya bahari yenye papa nyangumi, bustani za matumbawe na fukwe "
+"tupu, mbali na msongamano."
+
+#: core/content_strings.py:260
+msgid ""
+"A romantic room at a 5 star hotel chosen for couples, with a private "
+"bathroom and beautiful views."
+msgstr ""
+"Chumba cha kimapenzi kwenye hoteli ya nyota 5 kilichochaguliwa kwa ajili ya "
+"wanandoa, chenye bafu binafsi na mandhari nzuri."
+
+#: core/content_strings.py:261
+msgid ""
+"A romantic room at a 5 star resort chosen for couples, with a private "
+"bathroom and beautiful views."
+msgstr ""
+"Chumba cha kimapenzi kwenye hoteli ya kitalii ya nyota 5 kilichochaguliwa "
+"kwa ajili ya wanandoa, chenye bafu binafsi na mandhari nzuri."
+
+#: core/content_strings.py:262
+msgid ""
+"A romantic room at a beach hotel chosen for couples, with a private bathroom"
+" and beautiful views."
+msgstr ""
+"Chumba cha kimapenzi kwenye hoteli ya ufukweni kilichochaguliwa kwa ajili ya"
+" wanandoa, chenye bafu binafsi na mandhari nzuri."
+
+#: core/content_strings.py:263
+msgid ""
+"A romantic room at a beach resort chosen for couples, with a private "
+"bathroom and beautiful views."
+msgstr ""
+"Chumba cha kimapenzi kwenye hoteli ya kitalii ya ufukweni kilichochaguliwa "
+"kwa ajili ya wanandoa, chenye bafu binafsi na mandhari nzuri."
+
+#: core/content_strings.py:264
+msgid ""
+"A romantic room at a boutique hotel chosen for couples, with a private "
+"bathroom and beautiful views."
+msgstr ""
+"Chumba cha kimapenzi kwenye hoteli ndogo ya kifahari kilichochaguliwa kwa "
+"ajili ya wanandoa, chenye bafu binafsi na mandhari nzuri."
+
+#: core/content_strings.py:265
+msgid ""
+"A romantic room at a boutique hotels chosen for couples, with a private "
+"bathroom and beautiful views."
+msgstr ""
+"Chumba cha kimapenzi kwenye hoteli ndogo za kifahari kilichochaguliwa kwa "
+"ajili ya wanandoa, chenye bafu binafsi na mandhari nzuri."
+
+#: core/content_strings.py:266
+msgid ""
+"A romantic room at a crater lodge chosen for couples, with a private "
+"bathroom and beautiful views."
+msgstr ""
+"Chumba cha kimapenzi kwenye loji ya kreta kilichochaguliwa kwa ajili ya "
+"wanandoa, chenye bafu binafsi na mandhari nzuri."
+
+#: core/content_strings.py:267
+msgid ""
+"A romantic room at a luxury hotel chosen for couples, with a private "
+"bathroom and beautiful views."
+msgstr ""
+"Chumba cha kimapenzi kwenye hoteli ya kifahari kilichochaguliwa kwa ajili ya"
+" wanandoa, chenye bafu binafsi na mandhari nzuri."
+
+#: core/content_strings.py:268
+msgid ""
+"A romantic room at a luxury resort chosen for couples, with a private "
+"bathroom and beautiful views."
+msgstr ""
+"Chumba cha kimapenzi kwenye hoteli ya kitalii ya kifahari kilichochaguliwa "
+"kwa ajili ya wanandoa, chenye bafu binafsi na mandhari nzuri."
+
+#: core/content_strings.py:269
+msgid ""
+"A romantic room at a luxury tented camp chosen for couples, with a private "
+"bathroom and beautiful views."
+msgstr ""
+"Chumba cha kimapenzi kwenye kambi ya mahema ya kifahari kilichochaguliwa kwa"
+" ajili ya wanandoa, chenye bafu binafsi na mandhari nzuri."
+
+#: core/content_strings.py:270
+msgid ""
+"A romantic room at a mountain lodge chosen for couples, with a private "
+"bathroom and beautiful views."
+msgstr ""
+"Chumba cha kimapenzi kwenye loji ya mlimani kilichochaguliwa kwa ajili ya "
+"wanandoa, chenye bafu binafsi na mandhari nzuri."
+
+#: core/content_strings.py:271
+msgid ""
+"A romantic room at a overwater villa chosen for couples, with a private "
+"bathroom and beautiful views."
+msgstr ""
+"Chumba cha kimapenzi kwenye villa juu ya maji kilichochaguliwa kwa ajili ya "
+"wanandoa, chenye bafu binafsi na mandhari nzuri."
+
+#: core/content_strings.py:272
+msgid ""
+"A romantic room at a private villa chosen for couples, with a private "
+"bathroom and beautiful views."
+msgstr ""
+"Chumba cha kimapenzi kwenye villa binafsi kilichochaguliwa kwa ajili ya "
+"wanandoa, chenye bafu binafsi na mandhari nzuri."
+
+#: core/content_strings.py:273
+msgid ""
+"A romantic room at a safari lodge chosen for couples, with a private "
+"bathroom and beautiful views."
+msgstr ""
+"Chumba cha kimapenzi kwenye loji ya safari kilichochaguliwa kwa ajili ya "
+"wanandoa, chenye bafu binafsi na mandhari nzuri."
+
+#: core/content_strings.py:274
+msgid ""
+"A special forum for sisters on marriage, family life and personal growth."
+msgstr ""
+"Jukwaa maalum kwa akina dada kuhusu ndoa, maisha ya familia na kujiendeleza."
+
+#: core/content_strings.py:275
+msgid "A supervised outdoor social for verified members."
+msgstr "Mkutano wa nje unaosimamiwa kwa wanachama waliothibitishwa."
+
+#: core/content_strings.py:276
+msgid "A supportive spouse believes in your goals and helps you reach them."
+msgstr ""
+"Mwenzi anayekuunga mkono huamini malengo yako na hukusaidia kuyafikia."
+
+#: core/content_strings.py:277
+msgid "Adventure & exploration"
+msgstr "Matukio na kugundua"
+
+#: core/content_strings.py:278
+msgid ""
+"After the nikah, keep the relationship alive with kindness, consultation "
+"(shura) and regular prayer together. Small daily acts of care matter more "
+"than grand gestures."
+msgstr ""
+"Baada ya nikah, dumisheni uhusiano kwa wema, kushauriana (shura) na kuswali "
+"pamoja mara kwa mara. Matendo madogo ya kujali kila siku yana thamani kuliko"
+" mambo makubwa."
+
+#: core/content_strings.py:279
+msgid ""
+"Agree on a calm time to discuss serious matters, never in front of the "
+"children, and close every difficult conversation with a sincere dua for each"
+" other."
+msgstr ""
+"Kubalianeni muda wa utulivu wa kujadili mambo mazito, kamwe si mbele ya "
+"watoto, na malizeni kila mazungumzo magumu kwa dua ya dhati kwa kila mmoja."
+
+#: core/content_strings.py:280
+msgid ""
+"Agree on the mahr and a realistic budget early, keep the guest list to "
+"family and close friends, and choose trusted vendors who respect Islamic "
+"values."
+msgstr ""
+"Kubalianeni mahari na bajeti halisi mapema, punguzeni orodha ya wageni iwe "
+"ya familia na marafiki wa karibu, na chagueni watoa huduma wanaoaminika "
+"wanaoheshimu maadili ya Kiislamu."
+
+#: core/content_strings.py:281
+msgid "Air Conditioning"
+msgstr "Kiyoyozi"
+
+#: core/content_strings.py:282
+msgid "Air conditioning"
+msgstr "Kiyoyozi"
+
+#: core/content_strings.py:283
+msgid ""
+"Al-Noor Wedding Hall offers a beautiful, spacious and elegant venue for "
+"Islamic weddings (Nikah and Walima)."
+msgstr ""
+"Al-Noor Wedding Hall inatoa ukumbi mzuri, mpana na wa kifahari kwa harusi za"
+" Kiislamu (Nikah na Walima)."
+
+#: core/content_strings.py:284
+msgid "Al-Noor Wedding Hall, Dar es Salaam"
+msgstr "Al-Noor Wedding Hall, Dar es Salaam"
+
+#: core/content_strings.py:285
+msgid ""
+"Allah created spouses so that we may find tranquillity in them, and placed "
+"love and mercy between them."
+msgstr ""
+"Allah aliumba wenzi ili tupate utulivu kwao, na akaweka mapenzi na rehema "
+"kati yao."
+
+#: core/content_strings.py:286
+msgid ""
+"Amani Gardens offers a beautiful, spacious and elegant venue for Islamic "
+"weddings (Nikah and Walima)."
+msgstr ""
+"Amani Gardens inatoa ukumbi mzuri, mpana na wa kifahari kwa harusi za "
+"Kiislamu (Nikah na Walima)."
+
+#: core/content_strings.py:287
+msgid "Amani Gardens, Dar es Salaam"
+msgstr "Amani Gardens, Dar es Salaam"
+
+#: core/content_strings.py:288
+msgid "Ample parking space"
+msgstr "Nafasi kubwa ya maegesho"
+
+#: core/content_strings.py:289
+msgid "An unforgettable sunset activity for two."
+msgstr "Shughuli isiyosahaulika ya machweo kwa wawili."
+
+#: core/content_strings.py:290
+msgid ""
+"Approach it with knowledge, patience and good character, and it becomes a "
+"path to Jannah for both partners."
+msgstr ""
+"Iendeeni kwa elimu, subira na tabia njema, nayo itakuwa njia ya Jannah kwa "
+"wenzi wote wawili."
+
+#: core/content_strings.py:291
+msgid "Arusha"
+msgstr "Arusha"
+
+#: core/content_strings.py:292
+msgid "Arusha & Zanzibar, Tanzania"
+msgstr "Arusha na Zanzibar, Tanzania"
+
+#: core/content_strings.py:293
+msgid "Arusha, Tanzania"
+msgstr "Arusha, Tanzania"
+
+#: core/content_strings.py:294
+msgid "Available on request"
+msgstr "Inapatikana ukiomba"
+
+#: core/content_strings.py:295
+msgid "Available throughout the year. Advance booking is recommended."
+msgstr "Inapatikana mwaka mzima. Inashauriwa kuweka nafasi mapema."
+
+#: core/content_strings.py:296
+msgid ""
+"Avoid interest-based loans, set a monthly budget together, give sadaqah "
+"regularly and build an emergency fund."
+msgstr ""
+"Epukeni mikopo yenye riba, wekeni bajeti ya mwezi pamoja, toeni sadaka mara "
+"kwa mara na jengeni akiba ya dharura."
+
+#: core/content_strings.py:297
+msgid ""
+"Baraka Gardens offers a beautiful, spacious and elegant venue for Islamic "
+"weddings (Nikah and Walima)."
+msgstr ""
+"Baraka Gardens inatoa ukumbi mzuri, mpana na wa kifahari kwa harusi za "
+"Kiislamu (Nikah na Walima)."
+
+#: core/content_strings.py:298
+msgid "Baraka Gardens, Dar es Salaam"
+msgstr "Baraka Gardens, Dar es Salaam"
+
+#: core/content_strings.py:299
+msgid "Beach Hotel"
+msgstr "Hoteli ya Ufukweni"
+
+#: core/content_strings.py:300
+msgid "Beach Resort"
+msgstr "Hoteli ya Kitalii ya Ufukweni"
+
+#: core/content_strings.py:301
+msgid "Beach lovers"
+msgstr "Wapenzi wa fukwe"
+
+#: core/content_strings.py:302
+msgid "Becoming a Better Version of Yourself Before Marriage"
+msgstr "Kuwa Bora Zaidi Kabla ya Ndoa"
+
+#: core/content_strings.py:303
+msgid "Benefits of a Supportive Spouse"
+msgstr "Faida za Mwenzi Anayekuunga Mkono"
+
+#: core/content_strings.py:304
+msgid "Best Seller"
+msgstr "Inayouzwa Zaidi"
+
+#: core/content_strings.py:305
+msgid ""
+"Boat trip to Mnemba Atoll for snorkeling with turtles and dolphins, followed"
+" by a sunset dhow cruise."
+msgstr ""
+"Safari ya boti kwenda Mnemba kuogelea na kasa na pomboo, ikifuatiwa na "
+"safari ya jahazi wakati wa machweo."
+
+#: core/content_strings.py:306
+msgid "Boutique Hotel"
+msgstr "Hoteli Ndogo ya Kifahari"
+
+#: core/content_strings.py:307
+msgid "Boutique Hotels"
+msgstr "Hoteli Ndogo za Kifahari"
+
+#: core/content_strings.py:308
+msgid "Breakfast"
+msgstr "Kifungua Kinywa"
+
+#: core/content_strings.py:309
+msgid "Breakfast and private transfer to the airport."
+msgstr "Kifungua kinywa na usafiri binafsi hadi uwanja wa ndege."
+
+#: core/content_strings.py:310
+msgid ""
+"Breakfast in bed, last swim and private transfer to the airport with a "
+"honeymoon gift."
+msgstr ""
+"Kifungua kinywa kitandani, kuogelea kwa mara ya mwisho na usafiri binafsi "
+"hadi uwanja wa ndege pamoja na zawadi ya fungate."
+
+#: core/content_strings.py:311
+msgid "Breakfast only"
+msgstr "Kifungua kinywa pekee"
+
+#: core/content_strings.py:312
+msgid "Breakfast, Lunch & Dinner"
+msgstr "Kifungua Kinywa, Chakula cha Mchana na Jioni"
+
+#: core/content_strings.py:313
+msgid "Breakfast, lunch and dinner (halal)"
+msgstr "Kifungua kinywa, chakula cha mchana na jioni (halali)"
+
+#: core/content_strings.py:314
+msgid "Bridal room (private)"
+msgstr "Chumba cha bibi harusi (binafsi)"
+
+#: core/content_strings.py:315
+msgid "Bring a valid passport and your marriage certificate"
+msgstr "Leteni pasipoti halali na cheti chenu cha ndoa"
+
+#: core/content_strings.py:316
+msgid "Brothers Forum: Becoming a Better Husband"
+msgstr "Jukwaa la Akina Kaka: Kuwa Mume Bora"
+
+#: core/content_strings.py:317
+msgid "Budget Friendly"
+msgstr "Bei Nafuu"
+
+#: core/content_strings.py:318
+msgid "Building confidence, values and skills for a happy family life."
+msgstr ""
+"Kujenga kujiamini, maadili na ujuzi kwa maisha ya familia yenye furaha."
+
+#: core/content_strings.py:319
+msgid "Bush Dinner"
+msgstr "Chakula cha Jioni Porini"
+
+#: core/content_strings.py:320
+msgid "Butler Service"
+msgstr "Huduma ya Mhudumu Binafsi"
+
+#: core/content_strings.py:321
+msgid "Candle Dinner"
+msgstr "Chakula cha Jioni cha Mishumaa"
+
+#: core/content_strings.py:322
+msgid "Cape Town"
+msgstr "Cape Town"
+
+#: core/content_strings.py:323
+msgid "Cape Town Romance & Wine Tour"
+msgstr "Mahaba na Ziara ya Mashamba ya Mizabibu Cape Town"
+
+#: core/content_strings.py:324
+msgid "Cape Town, South Africa"
+msgstr "Cape Town, Afrika Kusini"
+
+#: core/content_strings.py:325
+msgid "Catering (Halal food)"
+msgstr "Chakula (Halali)"
+
+#: core/content_strings.py:326
+msgid "Catering Available"
+msgstr "Huduma ya Chakula Inapatikana"
+
+#: core/content_strings.py:327
+msgid ""
+"Children learn far more from what they see at home than from what they are "
+"told."
+msgstr ""
+"Watoto hujifunza zaidi kutokana na wanachokiona nyumbani kuliko "
+"wanachoambiwa."
+
+#: core/content_strings.py:328
+msgid "Clean prayer area"
+msgstr "Sehemu safi ya kuswali"
+
+#: core/content_strings.py:329
+msgid ""
+"Clear agreement about money removes one of the most common sources of stress"
+" at home."
+msgstr ""
+"Makubaliano ya wazi kuhusu pesa huondoa moja ya vyanzo vikuu vya msongo "
+"nyumbani."
+
+#: core/content_strings.py:330 dashboard/templates/dashboard/base.html:55
+#: dashboard/templates/dashboard/overview.html:56
+msgid "Communication"
+msgstr "Mawasiliano"
+
+#: core/content_strings.py:331
+msgid "Communication, Trust"
+msgstr "Mawasiliano, Kuaminiana"
+
+#: core/content_strings.py:332
+msgid "Community"
+msgstr "Jamii"
+
+#: core/content_strings.py:333
+msgid "Community Outdoor Meetup"
+msgstr "Mkutano wa Jamii wa Nje"
+
+#: core/content_strings.py:334
+msgid "Community, Networking"
+msgstr "Jamii, Kufahamiana"
+
+#: core/content_strings.py:335
+msgid "Conflict Resolution"
+msgstr "Utatuzi wa Migogoro"
+
+#: core/content_strings.py:336
+msgid "Conflict Resolution, Communication"
+msgstr "Utatuzi wa Migogoro, Mawasiliano"
+
+#: core/content_strings.py:337
+msgid ""
+"Conflict is normal; how you handle it decides the health of your marriage."
+msgstr ""
+"Migogoro ni jambo la kawaida; namna mnavyoishughulikia ndiyo huamua afya ya "
+"ndoa yenu."
+
+#: core/content_strings.py:338
+msgid ""
+"Cosy lodges, waterfalls and coffee farms at the foot of Africa's highest "
+"mountain, for couples who love fresh air and adventure."
+msgstr ""
+"Loji za starehe, maporomoko ya maji na mashamba ya kahawa chini ya mlima "
+"mrefu zaidi Afrika, kwa wanandoa wanaopenda hewa safi na matukio."
+
+#: core/content_strings.py:339
+msgid "Counselling"
+msgstr "Ushauri"
+
+#: core/content_strings.py:340
+msgid "Counselling, Community"
+msgstr "Ushauri, Jamii"
+
+#: core/content_strings.py:341
+msgid "Couple's spa massage"
+msgstr "Masaji ya spa kwa wanandoa"
+
+#: core/content_strings.py:342
+msgid "Couple's spa treatment and a private candle-lit dinner."
+msgstr "Huduma ya spa kwa wanandoa na chakula cha jioni binafsi cha mishumaa."
+
+#: core/content_strings.py:343
+msgid "Couples seeking romance"
+msgstr "Wanandoa wanaotafuta mahaba"
+
+#: core/content_strings.py:344
+msgid ""
+"Couples who support each other report more peace at home and more patience "
+"with life's tests."
+msgstr ""
+"Wanandoa wanaounga mkono kila mmoja hupata amani zaidi nyumbani na subira "
+"zaidi katika mitihani ya maisha."
+
+#: core/content_strings.py:345
+msgid "Crater Lodge"
+msgstr "Loji ya Kreta"
+
+#: core/content_strings.py:346
+msgid "Customizable packages"
+msgstr "Vifurushi vinavyoweza kubadilishwa"
+
+#: core/content_strings.py:347
+msgid "Dar es Salaam"
+msgstr "Dar es Salaam"
+
+#: core/content_strings.py:348
+msgid "Day 1 - Arrival in Cape Town"
+msgstr "Siku 1 - Kuwasili Cape Town"
+
+#: core/content_strings.py:349
+msgid "Day 1 - Arrival in Dubai"
+msgstr "Siku 1 - Kuwasili Dubai"
+
+#: core/content_strings.py:350
+msgid "Day 1 - Arrival in Kilimanjaro"
+msgstr "Siku 1 - Kuwasili Kilimanjaro"
+
+#: core/content_strings.py:351
+msgid "Day 1 - Arrival in Mafia Island"
+msgstr "Siku 1 - Kuwasili Kisiwa cha Mafia"
+
+#: core/content_strings.py:352
+msgid "Day 1 - Arrival in Maldives"
+msgstr "Siku 1 - Kuwasili Maldivi"
+
+#: core/content_strings.py:353
+msgid "Day 1 - Arrival in Mauritius"
+msgstr "Siku 1 - Kuwasili Morisi"
+
+#: core/content_strings.py:354
+msgid "Day 1 - Arrival in Ngorongoro"
+msgstr "Siku 1 - Kuwasili Ngorongoro"
+
+#: core/content_strings.py:355
+msgid "Day 1 - Arrival in Serengeti"
+msgstr "Siku 1 - Kuwasili Serengeti"
+
+#: core/content_strings.py:356
+msgid "Day 1 - Arrival in Seychelles"
+msgstr "Siku 1 - Kuwasili Shelisheli"
+
+#: core/content_strings.py:357
+msgid "Day 1 - Arrival in Zanzibar"
+msgstr "Siku 1 - Kuwasili Zanzibar"
+
+#: core/content_strings.py:358
+msgid "Day 1 - Karibu Zanzibar"
+msgstr "Siku 1 - Karibu Zanzibar"
+
+#: core/content_strings.py:359
+msgid "Day 2 - Explore Cape Town"
+msgstr "Siku 2 - Gundua Cape Town"
+
+#: core/content_strings.py:360
+msgid "Day 2 - Explore Dubai"
+msgstr "Siku 2 - Gundua Dubai"
+
+#: core/content_strings.py:361
+msgid "Day 2 - Explore Kilimanjaro"
+msgstr "Siku 2 - Gundua Kilimanjaro"
+
+#: core/content_strings.py:362
+msgid "Day 2 - Explore Mafia Island"
+msgstr "Siku 2 - Gundua Kisiwa cha Mafia"
+
+#: core/content_strings.py:363
+msgid "Day 2 - Explore Maldives"
+msgstr "Siku 2 - Gundua Maldivi"
+
+#: core/content_strings.py:364
+msgid "Day 2 - Explore Mauritius"
+msgstr "Siku 2 - Gundua Morisi"
+
+#: core/content_strings.py:365
+msgid "Day 2 - Explore Ngorongoro"
+msgstr "Siku 2 - Gundua Ngorongoro"
+
+#: core/content_strings.py:366
+msgid "Day 2 - Explore Serengeti"
+msgstr "Siku 2 - Gundua Serengeti"
+
+#: core/content_strings.py:367
+msgid "Day 2 - Explore Seychelles"
+msgstr "Siku 2 - Gundua Shelisheli"
+
+#: core/content_strings.py:368
+msgid "Day 2 - Explore Zanzibar"
+msgstr "Siku 2 - Gundua Zanzibar"
+
+#: core/content_strings.py:369
+msgid "Day 2 - Stone Town & Spice Tour"
+msgstr "Siku 2 - Stone Town na Ziara ya Viungo"
+
+#: core/content_strings.py:370
+msgid "Day 3 - Bush Dinner"
+msgstr "Siku 3 - Chakula cha jioni porini"
+
+#: core/content_strings.py:371
+msgid "Day 3 - Butler Service"
+msgstr "Siku 3 - Huduma ya mhudumu binafsi"
+
+#: core/content_strings.py:372
+msgid "Day 3 - Candle Dinner"
+msgstr "Siku 3 - Chakula cha jioni cha mishumaa"
+
+#: core/content_strings.py:373
+msgid "Day 3 - City Tours"
+msgstr "Siku 3 - Ziara za mjini"
+
+#: core/content_strings.py:374
+msgid "Day 3 - Departure"
+msgstr "Siku 3 - Kuondoka"
+
+#: core/content_strings.py:375
+msgid "Day 3 - Desert Safari"
+msgstr "Siku 3 - Safari ya jangwani"
+
+#: core/content_strings.py:376
+msgid "Day 3 - Diving"
+msgstr "Siku 3 - Kupiga mbizi"
+
+#: core/content_strings.py:377
+msgid "Day 3 - Flights Included"
+msgstr "Siku 3 - Safari za ndege zilizojumuishwa"
+
+#: core/content_strings.py:378
+msgid "Day 3 - Game Drives"
+msgstr "Siku 3 - Safari za kuona wanyama"
+
+#: core/content_strings.py:379
+msgid "Day 3 - Island Tours"
+msgstr "Siku 3 - Ziara za visiwani"
+
+#: core/content_strings.py:380
+msgid "Day 3 - Ocean Adventure"
+msgstr "Siku 3 - Matukio ya Baharini"
+
+#: core/content_strings.py:381
+msgid "Day 3 - Private Tour"
+msgstr "Siku 3 - Ziara binafsi"
+
+#: core/content_strings.py:382
+msgid "Day 3 - Scenic Tours"
+msgstr "Siku 3 - Ziara za mandhari nzuri"
+
+#: core/content_strings.py:383
+msgid "Day 3 - Snorkeling"
+msgstr "Siku 3 - Kuogelea na kuona viumbe vya baharini"
+
+#: core/content_strings.py:384
+msgid "Day 3 - Spa for Two"
+msgstr "Siku 3 - Spa kwa wawili"
+
+#: core/content_strings.py:385
+msgid "Day 3 - Water Activities"
+msgstr "Siku 3 - Michezo ya majini"
+
+#: core/content_strings.py:386
+msgid "Day 3 - Waterfall Hike"
+msgstr "Siku 3 - Matembezi ya maporomoko ya maji"
+
+#: core/content_strings.py:387
+msgid "Day 4 - Departure"
+msgstr "Siku 4 - Kuondoka"
+
+#: core/content_strings.py:388
+msgid "Day 4 - Romance Day"
+msgstr "Siku 4 - Siku ya Mahaba"
+
+#: core/content_strings.py:389
+msgid "Day 4 - Spa & Candle-lit Dinner"
+msgstr "Siku 4 - Spa na Chakula cha Mishumaa"
+
+#: core/content_strings.py:390
+msgid "Day 5 - Departure"
+msgstr "Siku 5 - Kuondoka"
+
+#: core/content_strings.py:391
+msgid "Day 5 - Free Day"
+msgstr "Siku 5 - Siku Huru"
+
+#: core/content_strings.py:392
+msgid "Day 5 - Kwaheri"
+msgstr "Siku 5 - Kwaheri"
+
+#: core/content_strings.py:393
+msgid "Day 6 - Departure"
+msgstr "Siku 6 - Kuondoka"
+
+#: core/content_strings.py:394
+msgid "Day 6 - Sunset Experience"
+msgstr "Siku 6 - Tukio la Machweo"
+
+#: core/content_strings.py:395
+msgid "Day 7 - Departure"
+msgstr "Siku 7 - Kuondoka"
+
+#: core/content_strings.py:396
+msgid "Day 7 - Leisure"
+msgstr "Siku 7 - Mapumziko"
+
+#: core/content_strings.py:397
+msgid "Day 8 - Departure"
+msgstr "Siku 8 - Kuondoka"
+
+#: core/content_strings.py:398
+msgid "Dealing with Conflicts in Marriage"
+msgstr "Kukabiliana na Migogoro katika Ndoa"
+
+#: core/content_strings.py:399
+msgid "Decoration (custom themes)"
+msgstr "Mapambo (mandhari unayochagua)"
+
+#: core/content_strings.py:400
+msgid "Desert Safari"
+msgstr "Safari ya Jangwani"
+
+#: core/content_strings.py:401
+msgid "Development"
+msgstr "Maendeleo"
+
+#: core/content_strings.py:402
+msgid ""
+"Discover the rewards and wisdom behind marriage in the light of Islamic "
+"teachings."
+msgstr ""
+"Gundua thawabu na hekima za ndoa kwa mwanga wa mafundisho ya Kiislamu."
+
+#: core/content_strings.py:403
+msgid "Discussion"
+msgstr "Majadiliano"
+
+#: core/content_strings.py:404
+msgid "Dodoma"
+msgstr "Dodoma"
+
+#: core/content_strings.py:405
+msgid "Dubai"
+msgstr "Dubai"
+
+#: core/content_strings.py:406
+msgid "Dubai Desert & City Romance"
+msgstr "Mahaba ya Jangwani na Mjini Dubai"
+
+#: core/content_strings.py:407
+msgid "Dubai Honeymoon Escape"
+msgstr "Mapumziko ya Fungate Dubai"
+
+#: core/content_strings.py:408
+msgid "Dubai, UAE"
+msgstr "Dubai, Falme za Kiarabu"
+
+#: core/content_strings.py:409 core/form_labels.py:50
+#: members/templates/members/profile.html:47
+#: members/templates/members/profile.html:79 templates/member.html:26
+#: templates/member.html:79 templates/member.html:122
+msgid "Education"
+msgstr "Elimu"
+
+#: core/content_strings.py:410
+msgid "Enjoy the resort at your own pace."
+msgstr "Furahieni hoteli kwa mwendo wenu wenyewe."
+
+#: core/content_strings.py:411
+msgid ""
+"Every kind word, every meal shared and every sacrifice made for your spouse "
+"can be an act of worship when done for the sake of Allah."
+msgstr ""
+"Kila neno jema, kila mlo mnaoshiriki na kila dhabihu kwa ajili ya mwenzi "
+"wako inaweza kuwa ibada ikifanywa kwa ajili ya Allah."
+
+#: core/content_strings.py:412 templates/member.html:68
+msgid "Family"
+msgstr "Familia"
+
+#: core/content_strings.py:413
+msgid "Family, Happiness"
+msgstr "Familia, Furaha"
+
+#: core/content_strings.py:414
+msgid "Family, Parenting"
+msgstr "Familia, Malezi"
+
+#: core/content_strings.py:415
+msgid "Financial Planning"
+msgstr "Mipango ya Kifedha"
+
+#: core/content_strings.py:416
+msgid "Financial Planning, Family"
+msgstr "Mipango ya Kifedha, Familia"
+
+#: core/content_strings.py:417
+msgid ""
+"Five-star hotels, desert safaris, fine dining and the world's tallest tower:"
+" Dubai blends luxury and adventure, with halal food everywhere."
+msgstr ""
+"Hoteli za nyota tano, safari za jangwani, migahawa ya hadhi na mnara mrefu "
+"zaidi duniani: Dubai inachanganya anasa na matukio, na chakula halali kila "
+"mahali."
+
+#: core/content_strings.py:418
+msgid "Flights Included"
+msgstr "Safari za Ndege Zimejumuishwa"
+
+#: core/content_strings.py:419
+msgid "Free cancellation up to 30 days before arrival"
+msgstr "Kughairi bure hadi siku 30 kabla ya kuwasili"
+
+#: core/content_strings.py:420
+msgid "Good customer reviews"
+msgstr "Maoni mazuri ya wateja"
+
+#: core/content_strings.py:421
+msgid ""
+"Granite boulders, quiet coves and lush forests make the Seychelles one of "
+"the most romantic island groups in the world."
+msgstr ""
+"Miamba ya graniti, ghuba tulivu na misitu minene vinaifanya Shelisheli kuwa "
+"kati ya visiwa vya kimapenzi zaidi duniani."
+
+#: core/content_strings.py:422
+msgid "Guidance for parents on nurturing Islamic values in the modern era."
+msgstr "Mwongozo kwa wazazi wa kujenga maadili ya Kiislamu katika zama hizi."
+
+#: core/content_strings.py:423
+msgid "Guidance from the Qur'an and Sunnah for building a strong family."
+msgstr "Mwongozo kutoka Qur'an na Sunnah wa kujenga familia imara."
+
+#: core/content_strings.py:424
+msgid "Guidance on the nikah process, rights and responsibilities."
+msgstr "Mwongozo kuhusu hatua za nikah, haki na majukumu."
+
+#: core/content_strings.py:425
+msgid ""
+"Guidance, experience sharing and practical tips for responsible husbandhood."
+msgstr ""
+"Mwongozo, kubadilishana uzoefu na vidokezo vya vitendo vya kuwa mume "
+"anayewajibika."
+
+#: core/content_strings.py:426
+msgid "Guided sightseeing"
+msgstr "Utalii wa kuongozwa"
+
+#: core/content_strings.py:427
+msgid "Halal and Islamic-compliant services"
+msgstr "Huduma halali zinazofuata misingi ya Kiislamu"
+
+#: core/content_strings.py:428
+msgid "Halal meals as listed"
+msgstr "Milo halali kama ilivyoorodheshwa"
+
+#: core/content_strings.py:429
+msgid "Happiness"
+msgstr "Furaha"
+
+#: core/content_strings.py:430
+msgid "Happiness, Trust"
+msgstr "Furaha, Kuaminiana"
+
+#: core/content_strings.py:431
+msgid "Home Page Full Width"
+msgstr "Ukurasa wa Nyumbani, Upana Wote"
+
+#: core/content_strings.py:432
+msgid "Honeymoon Gifts"
+msgstr "Zawadi za Fungate"
+
+#: core/content_strings.py:433
+msgid "Honeymoon Special"
+msgstr "Maalum kwa Fungate"
+
+#: core/content_strings.py:434
+msgid "Honeymoon room decoration"
+msgstr "Mapambo ya chumba cha fungate"
+
+#: core/content_strings.py:435
+msgid "Honeymoon room decoration and gift"
+msgstr "Mapambo ya chumba cha fungate na zawadi"
+
+#: core/content_strings.py:436
+msgid "Honeymooners"
+msgstr "Maharusi wa fungate"
+
+#: core/content_strings.py:437
+msgid "How to Build Effective Communication in Marriage"
+msgstr "Jinsi ya Kujenga Mawasiliano Mazuri katika Ndoa"
+
+#: core/content_strings.py:438
+msgid "How to Plan a Simple and Meaningful Nikah"
+msgstr "Jinsi ya Kupanga Nikah Rahisi yenye Maana"
+
+#: core/content_strings.py:439
+msgid "How to handle disagreements calmly, fairly and with mercy."
+msgstr "Jinsi ya kushughulikia kutokuelewana kwa utulivu, haki na huruma."
+
+#: core/content_strings.py:440
+msgid ""
+"If you are stuck, seek advice from a trusted elder or counsellor from both "
+"families."
+msgstr ""
+"Mkikwama, tafuteni ushauri kwa mzee mnayemwamini au mshauri kutoka familia "
+"zote mbili."
+
+#: core/content_strings.py:441
+msgid "Included"
+msgstr "Imejumuishwa"
+
+#: core/content_strings.py:442
+msgid ""
+"Indulge in a romantic escape to Zanzibar, where turquoise waters, white "
+"sandy beaches and luxury resorts create the perfect setting for your "
+"honeymoon. This package combines relaxation, adventure and unforgettable "
+"experiences designed for couples."
+msgstr ""
+"Jifurahisheni kwa mapumziko ya kimapenzi Zanzibar, ambapo maji ya feruzi, "
+"fukwe za mchanga mweupe na hoteli za kifahari huunda mazingira kamili kwa "
+"fungate yenu. Kifurushi hiki kinaunganisha mapumziko, matukio na uzoefu "
+"usiosahaulika ulioandaliwa kwa ajili ya wanandoa."
+
+#: core/content_strings.py:443
+msgid "Interactive session with qualified Islamic counsellors."
+msgstr "Kikao shirikishi na washauri wa Kiislamu waliobobea."
+
+#: core/content_strings.py:444
+msgid "International and domestic flights (available on request)"
+msgstr "Safari za ndege za kimataifa na za ndani (zinapatikana ukiomba)"
+
+#: core/content_strings.py:445
+msgid "International flights (available on request)"
+msgstr "Safari za ndege za kimataifa (zinapatikana ukiomba)"
+
+#: core/content_strings.py:446
+msgid "Islamic Financial Planning for Newlyweds"
+msgstr "Mipango ya Kifedha ya Kiislamu kwa Waliooana Hivi Karibuni"
+
+#: core/content_strings.py:447 templates/articles.html:8
+msgid "Islamic Guidance"
+msgstr "Mwongozo wa Kiislamu"
+
+#: core/content_strings.py:448
+msgid "Islamic Guidance, Marriage Tips"
+msgstr "Mwongozo wa Kiislamu, Vidokezo vya Ndoa"
+
+#: core/content_strings.py:449
+msgid "Islamic Guidance, Nikah"
+msgstr "Mwongozo wa Kiislamu, Nikah"
+
+#: core/content_strings.py:450
+msgid "Islamic Guidelines for a Successful Marriage"
+msgstr "Miongozo ya Kiislamu kwa Ndoa yenye Mafanikio"
+
+#: core/content_strings.py:451
+msgid "Islamic Lecture"
+msgstr "Mhadhara wa Kiislamu"
+
+#: core/content_strings.py:452
+msgid "Islamic Lecture, Spiritual"
+msgstr "Mhadhara wa Kiislamu, Kiroho"
+
+#: core/content_strings.py:453
+msgid "Islamic Marriage Seminar"
+msgstr "Semina ya Ndoa ya Kiislamu"
+
+#: core/content_strings.py:454
+msgid "Island Tour"
+msgstr "Ziara ya Kisiwa"
+
+#: core/content_strings.py:455
+msgid "Keep the warmth of the early days alive for a lifetime."
+msgstr "Dumisheni joto la siku za mwanzo maisha yenu yote."
+
+#: core/content_strings.py:456
+msgid ""
+"Key principles from the Qur'an and Sunnah to build a strong and lasting "
+"marriage."
+msgstr ""
+"Kanuni muhimu kutoka Qur'an na Sunnah za kujenga ndoa imara na ya kudumu."
+
+#: core/content_strings.py:457
+msgid "Kilimanjaro"
+msgstr "Kilimanjaro"
+
+#: core/content_strings.py:458
+msgid "Kilimanjaro Romance & Adventure"
+msgstr "Mahaba na Matukio Kilimanjaro"
+
+#: core/content_strings.py:459
+msgid "Kilimanjaro, Tanzania"
+msgstr "Kilimanjaro, Tanzania"
+
+#: core/content_strings.py:460
+msgid ""
+"Lagoons, mountains and world-class resorts with spa treatments and private "
+"beach dinners for two."
+msgstr ""
+"Ghuba, milima na hoteli za kitalii za hadhi ya dunia zenye huduma za spa na "
+"chakula cha jioni ufukweni kwa wawili."
+
+#: core/content_strings.py:461
+msgid "Leadership, responsibilities and building a strong family."
+msgstr "Uongozi, majukumu na kujenga familia imara."
+
+#: core/content_strings.py:462
+msgid "Learn Islamic guidance and practical steps for a successful marriage."
+msgstr ""
+"Jifunze mwongozo wa Kiislamu na hatua za vitendo kwa ndoa yenye mafanikio."
+
+#: core/content_strings.py:463
+msgid "Learn the fundamentals of a blessed Islamic marriage and family life."
+msgstr ""
+"Jifunze misingi ya ndoa ya Kiislamu yenye baraka na maisha ya familia."
+
+#: core/content_strings.py:464
+msgid ""
+"Listen to understand, not to reply. Repeat back what you heard before you "
+"share your view, and speak about how something made you feel instead of "
+"blaming."
+msgstr ""
+"Sikiliza ili uelewe, si ili ujibu. Rudia ulichosikia kabla ya kutoa maoni "
+"yako, na eleza jinsi jambo lilivyokufanya ujisikie badala ya kulaumu."
+
+#: core/content_strings.py:465
+msgid "Live streaming (for remote family)"
+msgstr "Matangazo mubashara (kwa ndugu walio mbali)"
+
+#: core/content_strings.py:466
+msgid ""
+"Love grows with attention. Thank each other, keep your promises and make "
+"time for each other every week."
+msgstr ""
+"Upendo hukua kwa kujaliana. Shukuruni kila mmoja, timizeni ahadi zenu na "
+"tengeni muda kwa ajili ya kila mmoja kila wiki."
+
+#: core/content_strings.py:467
+msgid "Luxury"
+msgstr "Kifahari"
+
+#: core/content_strings.py:468
+msgid "Luxury Hotel"
+msgstr "Hoteli ya Kifahari"
+
+#: core/content_strings.py:469
+msgid "Luxury Tented Camp"
+msgstr "Kambi ya Mahema ya Kifahari"
+
+#: core/content_strings.py:470
+msgid "MC / Event coordination"
+msgstr "MC / Uratibu wa shughuli"
+
+#: core/content_strings.py:471
+msgid "Mafia Island"
+msgstr "Kisiwa cha Mafia"
+
+#: core/content_strings.py:472
+msgid "Mafia Island Marine Romance"
+msgstr "Mahaba ya Baharini Kisiwa cha Mafia"
+
+#: core/content_strings.py:473
+msgid "Mafia Island, Tanzania"
+msgstr "Kisiwa cha Mafia, Tanzania"
+
+#: core/content_strings.py:474
+msgid "Maintaining Love and Respect"
+msgstr "Kudumisha Upendo na Heshima"
+
+#: core/content_strings.py:475
+msgid ""
+"Make the home a place of prayer, reading and gentle conversation. Limit "
+"screens together as a family and replace them with shared activities."
+msgstr ""
+"Ifanyeni nyumba kuwa mahali pa swala, kusoma na mazungumzo ya upole. "
+"Punguzeni skrini kama familia na badala yake fanyeni shughuli pamoja."
+
+#: core/content_strings.py:476
+msgid "Maldives"
+msgstr "Maldivi"
+
+#: core/content_strings.py:477
+msgid "Maldives All Inclusive Honeymoon"
+msgstr "Fungate ya Kila Kitu Kimejumuishwa Maldivi"
+
+#: core/content_strings.py:478
+msgid "Maldives Overwater Experience"
+msgstr "Uzoefu wa Juu ya Maji Maldivi"
+
+#: core/content_strings.py:479
+msgid "Maldives, Maldives"
+msgstr "Maldivi"
+
+#: core/content_strings.py:480
+msgid "Mapambo ya harusi ya kifahari na maua halisi"
+msgstr "Mapambo ya harusi ya kifahari na maua halisi"
+
+#: core/content_strings.py:481
+msgid "Marriage Counselling Session"
+msgstr "Kikao cha Ushauri wa Ndoa"
+
+#: core/content_strings.py:482
+msgid "Marriage Tips"
+msgstr "Vidokezo vya Ndoa"
+
+#: core/content_strings.py:483
+msgid ""
+"Marriage in Islam is built on mercy, tranquillity and mutual respect. The "
+"Qur'an describes spouses as garments for one another: they protect, comfort "
+"and beautify each other."
+msgstr ""
+"Ndoa katika Uislamu imejengwa juu ya rehema, utulivu na kuheshimiana. Qur'an"
+" inawaeleza wanandoa kuwa ni nguo kwa kila mmoja: wanalindana, wanafarijiana"
+" na wanapambana."
+
+#: core/content_strings.py:484
+msgid ""
+"Marriage is a Sunnah of the prophets, a shield for the heart and the "
+"foundation of a righteous society."
+msgstr "Ndoa ni Sunnah ya mitume, ngao ya moyo na msingi wa jamii njema."
+
+#: core/content_strings.py:485
+msgid ""
+"Marriage is a Sunnah, a source of peace and a means to build a righteous "
+"society."
+msgstr "Ndoa ni Sunnah, chanzo cha amani na njia ya kujenga jamii njema."
+
+#: core/content_strings.py:486
+msgid ""
+"Marriage protects chastity, brings companionship and builds the family that "
+"carries faith to the next generation."
+msgstr ""
+"Ndoa hulinda staha, huleta urafiki na hujenga familia inayorithisha imani "
+"kwa kizazi kijacho."
+
+#: core/content_strings.py:487
+msgid "Mauritius"
+msgstr "Morisi"
+
+#: core/content_strings.py:488
+msgid "Mauritius Luxury Honeymoon"
+msgstr "Fungate ya Kifahari Morisi"
+
+#: core/content_strings.py:489
+msgid "Mauritius, Mauritius"
+msgstr "Morisi"
+
+#: core/content_strings.py:490
+msgid "Meet and connect with like-minded Muslims in a peaceful environment."
+msgstr ""
+"Kutana na ujenge uhusiano na Waislamu wenye mtazamo kama wako katika "
+"mazingira ya amani."
+
+#: core/content_strings.py:491
+msgid "Member Dashboard"
+msgstr "Dashibodi ya Mwanachama"
+
+#: core/content_strings.py:492 dashboard/forms.py:8 dashboard/views.py:564
+msgid "Men"
+msgstr "Wanaume"
+
+#: core/content_strings.py:493
+msgid "Men's Role in a Successful Marriage"
+msgstr "Nafasi ya Mwanaume katika Ndoa yenye Mafanikio"
+
+#: core/content_strings.py:494
+msgid "Men, Development"
+msgstr "Wanaume, Maendeleo"
+
+#: core/content_strings.py:495
+msgid "Mnemba Atoll snorkeling trip"
+msgstr "Safari ya kuogelea Mnemba"
+
+#: core/content_strings.py:496
+msgid ""
+"Most disagreements in marriage come from misunderstanding rather than bad "
+"intentions."
+msgstr ""
+"Mengi ya kutokuelewana katika ndoa hutokana na kutoeleweka vizuri kuliko nia"
+" mbaya."
+
+#: core/content_strings.py:497
+msgid "Mountain Lodge"
+msgstr "Loji ya Mlimani"
+
+#: core/content_strings.py:498
+msgid "Mwanza"
+msgstr "Mwanza"
+
+#: core/content_strings.py:499
+msgid "Networking"
+msgstr "Kufahamiana"
+
+#: core/content_strings.py:500
+msgid "Ngorongoro"
+msgstr "Ngorongoro"
+
+#: core/content_strings.py:501
+msgid "Ngorongoro Crater Honeymoon"
+msgstr "Fungate Kreta ya Ngorongoro"
+
+#: core/content_strings.py:502
+msgid "Ngorongoro, Tanzania"
+msgstr "Ngorongoro, Tanzania"
+
+#: core/content_strings.py:503
+msgid "Nikah"
+msgstr "Nikah"
+
+#: core/content_strings.py:504
+msgid "Nikah Preparation Workshop"
+msgstr "Warsha ya Maandalizi ya Nikah"
+
+#: core/content_strings.py:505
+msgid "Nikah, Financial Planning"
+msgstr "Nikah, Mipango ya Kifedha"
+
+#: core/content_strings.py:506
+msgid "Nikah, Marriage Tips"
+msgstr "Nikah, Vidokezo vya Ndoa"
+
+#: core/content_strings.py:507
+msgid "One couple's spa massage"
+msgstr "Masaji moja ya spa kwa wanandoa"
+
+#: core/content_strings.py:508 templates/partials/member_card.html:6
+#: templates/partials/profile_card.html:11
+msgid "Online sasa"
+msgstr "Yupo mtandaoni sasa"
+
+#: core/content_strings.py:509
+msgid ""
+"Our hall is designed to provide a comfortable, modest and memorable "
+"environment for your special day, with modern facilities and professional "
+"services."
+msgstr ""
+"Ukumbi wetu umeandaliwa kutoa mazingira ya starehe, ya staha na "
+"yasiyosahaulika kwa siku yako maalum, pamoja na vifaa vya kisasa na huduma "
+"za kitaalamu."
+
+#: core/content_strings.py:510
+msgid "Overwater Villa"
+msgstr "Villa Juu ya Maji"
+
+#: core/content_strings.py:511
+msgid ""
+"Overwater villas, crystal lagoons and complete privacy: the Maldives is the "
+"classic once-in-a-lifetime honeymoon."
+msgstr ""
+"Villa juu ya maji, ghuba safi kama kioo na faragha kamili: Maldivi ndiyo "
+"fungate ya kipekee ya mara moja maishani."
+
+#: core/content_strings.py:512
+msgid "Parenting"
+msgstr "Malezi"
+
+#: core/content_strings.py:513
+msgid ""
+"Pause before reacting, address the issue rather than the person, and look "
+"for a solution you can both accept."
+msgstr ""
+"Tulia kabla ya kujibu, shughulikia tatizo badala ya mtu, na tafuteni "
+"suluhisho mnaloweza kulikubali nyote wawili."
+
+#: core/content_strings.py:514
+msgid "Personal Growth"
+msgstr "Kujiendeleza"
+
+#: core/content_strings.py:515
+msgid "Personal Growth, Happiness"
+msgstr "Kujiendeleza, Furaha"
+
+#: core/content_strings.py:516
+msgid "Personal expenses"
+msgstr "Matumizi binafsi"
+
+#: core/content_strings.py:517
+msgid "Personal expenses and tips"
+msgstr "Matumizi binafsi na bakshishi"
+
+#: core/content_strings.py:518
+msgid "Photo Moments"
+msgstr "Matukio ya Picha"
+
+#: core/content_strings.py:519
+msgid "Photography and video coverage"
+msgstr "Upigaji picha na video"
+
+#: core/content_strings.py:520
+msgid "Platinum Featured"
+msgstr "Tangazo la Platinum Lililoangaziwa"
+
+#: core/content_strings.py:521
+msgid "Please bring a valid passport and your marriage certificate"
+msgstr "Tafadhali leteni pasipoti halali na cheti chenu cha ndoa"
+
+#: core/content_strings.py:522 templates/advertise/dash_base.html:8
+#: templates/advertise/dash_base.html:20 templates/partials/navbar.html:17
+#: templates/services.html:21
+msgid "Post Ad"
+msgstr "Weka Tangazo"
+
+#: core/content_strings.py:523
+msgid ""
+"Practical tips to improve understanding, trust and love between spouses."
+msgstr ""
+"Vidokezo vya vitendo vya kuboresha maelewano, kuaminiana na upendo kati ya "
+"wanandoa."
+
+#: core/content_strings.py:524
+msgid ""
+"Praise good character often, correct with mercy, and pray for your children "
+"by name every day."
+msgstr ""
+"Sifuni tabia njema mara kwa mara, rekebisheni kwa huruma, na waombeeni "
+"watoto wenu kwa majina yao kila siku."
+
+#: core/content_strings.py:525
+msgid "Premium Featured"
+msgstr "Tangazo la Premium Lililoangaziwa"
+
+#: core/content_strings.py:526
+msgid "Preparing for a Successful Marriage"
+msgstr "Kujiandaa kwa Ndoa yenye Mafanikio"
+
+#: core/content_strings.py:527
+msgid "Prices are per couple and depend on the travel dates"
+msgstr "Bei ni kwa wanandoa na hutegemea tarehe za safari"
+
+#: core/content_strings.py:528
+msgid "Pristine Beaches"
+msgstr "Fukwe Safi"
+
+#: core/content_strings.py:529
+msgid "Private Tour"
+msgstr "Ziara Binafsi"
+
+#: core/content_strings.py:530
+msgid "Private Villa"
+msgstr "Villa Binafsi"
+
+#: core/content_strings.py:531
+msgid ""
+"Private airport pickup, welcome drinks and check-in to your 5 star hotel."
+msgstr ""
+"Kupokelewa binafsi uwanja wa ndege, vinywaji vya karibu na kuingia kwenye "
+"hoteli ya nyota 5 yenu."
+
+#: core/content_strings.py:532
+msgid ""
+"Private airport pickup, welcome drinks and check-in to your 5 star resort."
+msgstr ""
+"Kupokelewa binafsi uwanja wa ndege, vinywaji vya karibu na kuingia kwenye "
+"hoteli ya kitalii ya nyota 5 yenu."
+
+#: core/content_strings.py:533
+msgid ""
+"Private airport pickup, welcome drinks and check-in to your beach hotel."
+msgstr ""
+"Kupokelewa binafsi uwanja wa ndege, vinywaji vya karibu na kuingia kwenye "
+"hoteli ya ufukweni yenu."
+
+#: core/content_strings.py:534
+msgid ""
+"Private airport pickup, welcome drinks and check-in to your beach resort."
+msgstr ""
+"Kupokelewa binafsi uwanja wa ndege, vinywaji vya karibu na kuingia kwenye "
+"hoteli ya kitalii ya ufukweni yenu."
+
+#: core/content_strings.py:535
+msgid ""
+"Private airport pickup, welcome drinks and check-in to your boutique hotel."
+msgstr ""
+"Kupokelewa binafsi uwanja wa ndege, vinywaji vya karibu na kuingia kwenye "
+"hoteli ndogo ya kifahari yenu."
+
+#: core/content_strings.py:536
+msgid ""
+"Private airport pickup, welcome drinks and check-in to your boutique hotels."
+msgstr ""
+"Kupokelewa binafsi uwanja wa ndege, vinywaji vya karibu na kuingia kwenye "
+"hoteli ndogo za kifahari yenu."
+
+#: core/content_strings.py:537
+msgid ""
+"Private airport pickup, welcome drinks and check-in to your crater lodge."
+msgstr ""
+"Kupokelewa binafsi uwanja wa ndege, vinywaji vya karibu na kuingia kwenye "
+"loji ya kreta yenu."
+
+#: core/content_strings.py:538
+msgid ""
+"Private airport pickup, welcome drinks and check-in to your luxury hotel."
+msgstr ""
+"Kupokelewa binafsi uwanja wa ndege, vinywaji vya karibu na kuingia kwenye "
+"hoteli ya kifahari yenu."
+
+#: core/content_strings.py:539
+msgid ""
+"Private airport pickup, welcome drinks and check-in to your luxury resort."
+msgstr ""
+"Kupokelewa binafsi uwanja wa ndege, vinywaji vya karibu na kuingia kwenye "
+"hoteli ya kitalii ya kifahari yenu."
+
+#: core/content_strings.py:540
+msgid ""
+"Private airport pickup, welcome drinks and check-in to your luxury tented "
+"camp."
+msgstr ""
+"Kupokelewa binafsi uwanja wa ndege, vinywaji vya karibu na kuingia kwenye "
+"kambi ya mahema ya kifahari yenu."
+
+#: core/content_strings.py:541
+msgid ""
+"Private airport pickup, welcome drinks and check-in to your mountain lodge."
+msgstr ""
+"Kupokelewa binafsi uwanja wa ndege, vinywaji vya karibu na kuingia kwenye "
+"loji ya mlimani yenu."
+
+#: core/content_strings.py:542
+msgid ""
+"Private airport pickup, welcome drinks and check-in to your overwater villa."
+msgstr ""
+"Kupokelewa binafsi uwanja wa ndege, vinywaji vya karibu na kuingia kwenye "
+"villa juu ya maji yenu."
+
+#: core/content_strings.py:543
+msgid ""
+"Private airport pickup, welcome drinks and check-in to your private villa."
+msgstr ""
+"Kupokelewa binafsi uwanja wa ndege, vinywaji vya karibu na kuingia kwenye "
+"villa binafsi yenu."
+
+#: core/content_strings.py:544
+msgid ""
+"Private airport pickup, welcome drinks and check-in to your safari lodge."
+msgstr ""
+"Kupokelewa binafsi uwanja wa ndege, vinywaji vya karibu na kuingia kwenye "
+"loji ya safari yenu."
+
+#: core/content_strings.py:545
+msgid ""
+"Private airport pickup, welcome drinks and flowers in your suite, then a "
+"relaxed sunset dinner on the beach."
+msgstr ""
+"Kupokelewa binafsi uwanja wa ndege, vinywaji vya karibu na maua chumbani "
+"kwenu, kisha chakula cha jioni cha utulivu ufukweni wakati wa machweo."
+
+#: core/content_strings.py:546
+msgid "Private beach dinner"
+msgstr "Chakula cha jioni binafsi ufukweni"
+
+#: core/content_strings.py:547
+msgid "Private candle-lit beach dinner"
+msgstr "Chakula cha jioni binafsi cha mishumaa ufukweni"
+
+#: core/content_strings.py:548
+msgid "Professional and experienced team"
+msgstr "Timu ya kitaalamu yenye uzoefu"
+
+#: core/content_strings.py:549
+msgid "Qur'an and Family Life"
+msgstr "Qur'an na Maisha ya Familia"
+
+#: core/content_strings.py:550
+msgid ""
+"Raha Wedding Hall offers a beautiful, spacious and elegant venue for Islamic"
+" weddings (Nikah and Walima)."
+msgstr ""
+"Raha Wedding Hall inatoa ukumbi mzuri, mpana na wa kifahari kwa harusi za "
+"Kiislamu (Nikah na Walima)."
+
+#: core/content_strings.py:551
+msgid "Raha Wedding Hall, Dar es Salaam"
+msgstr "Raha Wedding Hall, Dar es Salaam"
+
+#: core/content_strings.py:552
+msgid "Raising Righteous Children in Today's World"
+msgstr "Kulea Watoto Wema katika Ulimwengu wa Leo"
+
+#: core/content_strings.py:553
+msgid ""
+"Reflect on your past relationships and family patterns honestly so you can "
+"bring maturity and patience into your new home."
+msgstr ""
+"Tafakari kwa uaminifu mahusiano yako ya zamani na mienendo ya familia yako "
+"ili ulete ukomavu na subira katika nyumba yako mpya."
+
+#: core/content_strings.py:554
+msgid "Relax, take photos and enjoy local food."
+msgstr "Pumzikeni, pigeni picha na furahieni vyakula vya kienyeji."
+
+#: core/content_strings.py:555
+msgid ""
+"Remember that you are a team working towards the same goal: pleasing Allah "
+"together."
+msgstr ""
+"Kumbukeni kuwa ninyi ni timu moja yenye lengo moja: kumridhisha Allah "
+"pamoja."
+
+#: core/content_strings.py:556
+msgid ""
+"Respect shows in how you speak about your spouse when they are not in the "
+"room."
+msgstr ""
+"Heshima huonekana katika namna unavyomzungumzia mwenzi wako asipokuwepo."
+
+#: core/content_strings.py:557
+msgid "Return airport transfers"
+msgstr "Usafiri wa kwenda na kurudi uwanja wa ndege"
+
+#: core/content_strings.py:558
+msgid "Romantic Adventure"
+msgstr "Matukio ya Kimapenzi"
+
+#: core/content_strings.py:559
+msgid "Romantic Dinners"
+msgstr "Vyakula vya Jioni vya Kimapenzi"
+
+#: core/content_strings.py:560
+msgid "Romantic dinner for two"
+msgstr "Chakula cha jioni cha kimapenzi kwa wawili"
+
+#: core/content_strings.py:561
+msgid "Safari Lodge"
+msgstr "Loji ya Safari"
+
+#: core/content_strings.py:562
+msgid "Sakinah Community Iftar & Networking"
+msgstr "Futari ya Jamii ya Sakinah na Kufahamiana"
+
+#: core/content_strings.py:563
+msgid "Sakinah Team"
+msgstr "Timu ya Sakinah"
+
+#: core/content_strings.py:564
+msgid "Scenic Tours"
+msgstr "Ziara za Mandhari Nzuri"
+
+#: core/content_strings.py:565
+msgid "Security and event support staff"
+msgstr "Walinzi na wafanyakazi wa kusaidia shughuli"
+
+#: core/content_strings.py:566
+msgid ""
+"Self-improvement steps to prepare mentally, spiritually and emotionally for "
+"marriage."
+msgstr ""
+"Hatua za kujiboresha ili kujiandaa kiakili, kiroho na kihisia kwa ndoa."
+
+#: core/content_strings.py:567
+msgid "Seminar"
+msgstr "Semina"
+
+#: core/content_strings.py:568
+msgid "Seminar, Education"
+msgstr "Semina, Elimu"
+
+#: core/content_strings.py:569
+msgid "Serengeti"
+msgstr "Serengeti"
+
+#: core/content_strings.py:570
+msgid "Serengeti Romantic Safari"
+msgstr "Safari ya Kimapenzi Serengeti"
+
+#: core/content_strings.py:571
+msgid "Serengeti Tented Camp Honeymoon"
+msgstr "Fungate ya Kambi ya Mahema Serengeti"
+
+#: core/content_strings.py:572
+msgid "Serengeti, Tanzania"
+msgstr "Serengeti, Tanzania"
+
+#: core/content_strings.py:573 templates/partials/navbar.html:8
+#: templates/services.html:6
+msgid "Services"
+msgstr "Huduma"
+
+#: core/content_strings.py:574 templates/services.html:1
+#, python-format
+msgid "Services - %(brand)s"
+msgstr "Huduma - %(brand)s"
+
+#: core/content_strings.py:575
+msgid "Seychelles"
+msgstr "Shelisheli"
+
+#: core/content_strings.py:576
+msgid "Seychelles Honeymoon"
+msgstr "Fungate Shelisheli"
+
+#: core/content_strings.py:577
+msgid "Seychelles Island Hopping"
+msgstr "Kuzunguka Visiwa vya Shelisheli"
+
+#: core/content_strings.py:578
+msgid "Seychelles, Seychelles"
+msgstr "Shelisheli"
+
+#: core/content_strings.py:579
+msgid "Sidebar Square"
+msgstr "Mraba wa Pembeni"
+
+#: core/content_strings.py:580
+msgid "Simple, halal money habits for your first years together."
+msgstr "Tabia rahisi na halali za kifedha kwa miaka yenu ya kwanza pamoja."
+
+#: core/content_strings.py:581
+msgid "Singles & Marriage Meeting"
+msgstr "Mkutano wa Wasioolewa na Ndoa"
+
+#: core/content_strings.py:582
+msgid "Sisters Forum: Building a Sakinah Home"
+msgstr "Jukwaa la Akina Dada: Kujenga Nyumba yenye Sakinah"
+
+#: core/content_strings.py:583
+msgid "Snorkeling"
+msgstr "Kuogelea na Kuona Viumbe vya Baharini"
+
+#: core/content_strings.py:584
+msgid "Snorkeling & Marine Life"
+msgstr "Kuogelea na Viumbe vya Baharini"
+
+#: core/content_strings.py:585
+msgid "Snorkeling at Mnemba Atoll"
+msgstr "Kuogelea Mnemba"
+
+#: core/content_strings.py:586
+msgid "Sound system and microphone"
+msgstr "Mfumo wa sauti na kipaza sauti"
+
+#: core/content_strings.py:587
+msgid "South Africa"
+msgstr "Afrika Kusini"
+
+#: core/content_strings.py:588
+msgid "Spa for Two"
+msgstr "Spa kwa Wawili"
+
+#: core/content_strings.py:589
+msgid "Spacious Parking"
+msgstr "Maegesho Mapana"
+
+#: core/content_strings.py:590
+msgid "Spacious hall with elegant decoration"
+msgstr "Ukumbi mpana wenye mapambo ya kifahari"
+
+#: core/content_strings.py:591
+msgid "Special Honeymoon Gifts"
+msgstr "Zawadi Maalum za Fungate"
+
+#: core/content_strings.py:592
+msgid "Special occasions (Anniversary)"
+msgstr "Matukio maalum (Kumbukumbu ya ndoa)"
+
+#: core/content_strings.py:593
+msgid ""
+"Spend on what will last: counselling, a home and savings for the first years"
+" of marriage."
+msgstr ""
+"Tumieni pesa kwa vitu vya kudumu: ushauri, makazi na akiba kwa miaka ya "
+"kwanza ya ndoa."
+
+#: core/content_strings.py:594
+msgid "Spice farm visit"
+msgstr "Kutembelea shamba la viungo"
+
+#: core/content_strings.py:595
+msgid "Spiritual"
+msgstr "Kiroho"
+
+#: core/content_strings.py:596
+msgid "Standard Featured"
+msgstr "Tangazo la Kawaida Lililoangaziwa"
+
+#: core/content_strings.py:597
+msgid ""
+"Start with sincere intentions, choose a partner for their faith and "
+"character, and keep both families involved with honesty."
+msgstr ""
+"Anza kwa nia safi, chagua mwenza kwa imani na tabia yake, na zihusishe "
+"familia zote mbili kwa uaminifu."
+
+#: core/content_strings.py:598
+msgid ""
+"Stay on the rim of the world's largest intact volcanic caldera and explore a"
+" crater full of lions, rhinos and flamingos."
+msgstr ""
+"Kaeni ukingoni mwa kasoko kubwa zaidi duniani ya volkano iliyo kamili na "
+"gundueni kreta iliyojaa simba, vifaru na heroe."
+
+#: core/content_strings.py:599
+msgid ""
+"Step by step guide to organizing a beautiful and halal wedding within your "
+"means."
+msgstr ""
+"Mwongozo wa hatua kwa hatua wa kuandaa harusi nzuri na halali kulingana na "
+"uwezo wako."
+
+#: core/content_strings.py:600
+msgid "Stone Town Tour"
+msgstr "Ziara ya Mji Mkongwe"
+
+#: core/content_strings.py:601
+msgid "Stone Town and spice tour with a guide"
+msgstr "Ziara ya Mji Mkongwe na viungo pamoja na mwongozaji"
+
+#: core/content_strings.py:602
+msgid "Stone Town walking tour"
+msgstr "Matembezi ya Mji Mkongwe"
+
+#: core/content_strings.py:603
+msgid ""
+"Strengthen your relationship with Allah, learn the basic rights and duties "
+"of spouses, and build healthy habits with money, time and health."
+msgstr ""
+"Imarisha uhusiano wako na Allah, jifunze haki na wajibu wa msingi wa "
+"wanandoa, na jenga tabia njema kuhusu pesa, muda na afya."
+
+#: core/content_strings.py:604
+msgid "Sunset Cruise"
+msgstr "Safari ya Machweo Baharini"
+
+#: core/content_strings.py:605
+msgid "Sunset dhow cruise"
+msgstr "Safari ya jahazi wakati wa machweo"
+
+#: core/content_strings.py:606
+msgid ""
+"Support looks like sharing responsibilities, celebrating small wins and "
+"standing together in hard times."
+msgstr ""
+"Kuungana mkono ni kugawana majukumu, kusherehekea mafanikio madogo na "
+"kusimama pamoja nyakati ngumu."
+
+#: core/content_strings.py:607
+msgid ""
+"Table Mountain, scenic coastal drives and the Cape Winelands: a romantic "
+"city break with endless views."
+msgstr ""
+"Mlima Table, safari za pwani zenye mandhari nzuri na mashamba ya mizabibu ya"
+" Cape: mapumziko ya kimapenzi mjini yenye mandhari isiyoisha."
+
+#: core/content_strings.py:608
+msgid "Tables, chairs and VIP seating"
+msgstr "Meza, viti na viti vya VIP"
+
+#: core/content_strings.py:609
+msgid ""
+"Talk openly about income, debts and goals before and after the wedding."
+msgstr ""
+"Zungumzeni wazi kuhusu kipato, madeni na malengo kabla na baada ya harusi."
+
+#: core/content_strings.py:610
+msgid "Tanzania Safari & Zanzibar Honeymoon"
+msgstr "Safari ya Tanzania na Fungate Zanzibar"
+
+#: core/content_strings.py:611
+msgid "The Importance of Marriage in Islam"
+msgstr "Umuhimu wa Ndoa katika Uislamu"
+
+#: core/content_strings.py:612
+msgid ""
+"The Prophet (peace be upon him) called marriage half of the deen, and the "
+"Qur'an calls it a sign of Allah's mercy."
+msgstr ""
+"Mtume (rehema na amani ziwe juu yake) aliita ndoa nusu ya dini, na Qur'an "
+"inaiita ishara ya rehema ya Allah."
+
+#: core/content_strings.py:613
+msgid ""
+"The Spice Island is made for newly-weds: powder-white beaches, warm "
+"turquoise water, historic Stone Town and sunsets you will remember for the "
+"rest of your lives."
+msgstr ""
+"Kisiwa cha Marashi kimeumbwa kwa ajili ya maharusi: fukwe nyeupe kama unga, "
+"maji ya joto ya rangi ya feruzi, Mji Mkongwe wa kihistoria na machweo "
+"mtakayoyakumbuka maisha yenu yote."
+
+#: core/content_strings.py:614
+msgid "The Virtues and Blessings of Marriage in Islam"
+msgstr "Fadhila na Baraka za Ndoa katika Uislamu"
+
+#: core/content_strings.py:615
+msgid "The best preparation for marriage is working on yourself."
+msgstr "Maandalizi bora ya ndoa ni kujifanyia kazi wewe mwenyewe."
+
+#: core/content_strings.py:616
+msgid "Transport arrangement"
+msgstr "Mpangilio wa usafiri"
+
+#: core/content_strings.py:617
+msgid "Travel insurance"
+msgstr "Bima ya safari"
+
+#: core/content_strings.py:618
+msgid "Trust"
+msgstr "Kuaminiana"
+
+#: core/content_strings.py:619
+msgid ""
+"Tunapamba ukumbi, jukwaa na meza kwa maua halisi. Tunafanya kazi Arusha na "
+"Moshi."
+msgstr ""
+"Tunapamba ukumbi, jukwaa na meza kwa maua halisi. Tunafanya kazi Arusha na "
+"Moshi."
+
+#: core/content_strings.py:620
+msgid "UAE"
+msgstr "Falme za Kiarabu"
+
+#: core/content_strings.py:621
+msgid "Up to 300 Guests"
+msgstr "Hadi Wageni 300"
+
+#: core/content_strings.py:622
+msgid "Verified and trusted vendor"
+msgstr "Mtoa huduma aliyethibitishwa na kuaminika"
+
+#: core/content_strings.py:623
+msgid "Visa fees"
+msgstr "Ada za viza"
+
+#: core/content_strings.py:624
+msgid ""
+"Wake up to the sounds of the savannah, watch the Great Migration together "
+"and end each day with a private dinner under the African stars."
+msgstr ""
+"Amkeni kwa sauti za mbuga, tazameni Uhamaji Mkuu wa wanyama pamoja na "
+"malizeni kila siku kwa chakula cha jioni binafsi chini ya nyota za Afrika."
+
+#: core/content_strings.py:625
+msgid ""
+"Walk the narrow streets of historic Stone Town, visit a spice farm and enjoy"
+" a Swahili lunch together."
+msgstr ""
+"Tembeeni mitaa myembamba ya Mji Mkongwe wa kihistoria, tembeleeni shamba la "
+"viungo na furahieni chakula cha mchana cha Kiswahili pamoja."
+
+#: core/content_strings.py:626
+msgid "Waterfall Hike"
+msgstr "Matembezi ya Maporomoko ya Maji"
+
+#: core/content_strings.py:627
+msgid ""
+"We cater for small and large gatherings, ensuring your event runs smoothly "
+"with full support from our experienced team."
+msgstr ""
+"Tunahudumia mikusanyiko midogo na mikubwa, tukihakikisha shughuli yako "
+"inaenda vizuri kwa msaada kamili wa timu yetu yenye uzoefu."
+
+#: core/content_strings.py:628
+msgid "Why encouragement at home helps both partners grow."
+msgstr "Kwa nini kutiana moyo nyumbani huwasaidia wenzi wote wawili kukua."
+
+#: core/content_strings.py:629 dashboard/forms.py:8 dashboard/views.py:564
+msgid "Women"
+msgstr "Wanawake"
+
+#: core/content_strings.py:630
+msgid "Women's Empowerment & Marriage"
+msgstr "Kuwawezesha Wanawake na Ndoa"
+
+#: core/content_strings.py:631
+msgid "Women, Discussion"
+msgstr "Wanawake, Majadiliano"
+
+#: core/content_strings.py:632
+msgid ""
+"You stay in an ocean-view honeymoon suite with a king-size canopy bed, "
+"private terrace and outdoor shower. The resort has an infinity pool, a quiet"
+" prayer room, halal restaurants and direct access to a white-sand beach."
+msgstr ""
+"Mnakaa kwenye chumba cha fungate chenye mandhari ya bahari, kitanda kikubwa "
+"chenye chandarua cha mapambo, roshani binafsi na bafu la nje. Hoteli ina "
+"bwawa la kuogelea lisilo na ukingo, chumba tulivu cha kuswali, migahawa "
+"halali na njia ya moja kwa moja hadi ufukwe wa mchanga mweupe."
+
+#: core/content_strings.py:633
+msgid "Zanzibar"
+msgstr "Zanzibar"
+
+#: core/content_strings.py:634
+msgid "Zanzibar Adventure & Romance"
+msgstr "Matukio na Mahaba Zanzibar"
+
+#: core/content_strings.py:635
+msgid "Zanzibar Beach Romance"
+msgstr "Mahaba ya Ufukweni Zanzibar"
+
+#: core/content_strings.py:636
+msgid "Zanzibar Luxury Escape"
+msgstr "Mapumziko ya Kifahari Zanzibar"
+
+#: core/content_strings.py:637
+msgid "Zanzibar Private Villa Experience"
+msgstr "Uzoefu wa Villa Binafsi Zanzibar"
+
+#: core/content_strings.py:638
+msgid "Zanzibar Romantic Getaway"
+msgstr "Mapumziko ya Kimapenzi Zanzibar"
+
+#: core/content_strings.py:639
+msgid "Zanzibar Short Honeymoon"
+msgstr "Fungate Fupi Zanzibar"
+
+#: core/content_strings.py:640
+msgid "Zanzibar Ultimate Honeymoon"
+msgstr "Fungate Bora Kabisa Zanzibar"
+
+#: core/content_strings.py:641
+msgid "Zanzibar, Tanzania"
+msgstr "Zanzibar, Tanzania"
+
 #: core/django_strings.py:7
 #, python-format
 msgid "%(num)d year"
@@ -874,7 +3232,7 @@ msgstr ""
 msgid "About family"
 msgstr "Kuhusu familia"
 
-#: core/form_labels.py:8 core/models_honeymoon.py:57
+#: core/form_labels.py:8 core/models_honeymoon.py:62
 #: templates/honeymoon/package.html:25 templates/honeymoon/package.html:37
 #: templates/honeymoon/package.html:55
 msgid "Accommodation"
@@ -1072,13 +3430,7 @@ msgstr "Anakunywa pombe"
 msgid "Duration"
 msgstr "Muda"
 
-#: core/form_labels.py:50 members/templates/members/profile.html:47
-#: members/templates/members/profile.html:79 templates/member.html:26
-#: templates/member.html:79 templates/member.html:122
-msgid "Education"
-msgstr "Elimu"
-
-#: core/form_labels.py:51 core/models.py:693
+#: core/form_labels.py:51 core/models.py:697
 #: dashboard/templates/dashboard/staff_list.html:4 dashboard/views.py:371
 msgid "Email"
 msgstr "Barua pepe"
@@ -2097,7 +4449,7 @@ msgstr "Onyesha nenosiri"
 msgid "Link copied"
 msgstr "Kiungo kimenakiliwa"
 
-#: core/js_strings.py:33 core/models.py:564
+#: core/js_strings.py:33 core/models.py:568
 msgid "Check availability"
 msgstr "Uliza upatikanaji"
 
@@ -2577,7 +4929,7 @@ msgstr "Mkorofi au mwenye matusi"
 msgid "Scam or asking for money"
 msgstr "Utapeli au kuomba pesa"
 
-#: core/models.py:475 core/models.py:615
+#: core/models.py:475 core/models.py:619
 msgid "Other"
 msgstr "Nyingine"
 
@@ -2585,7 +4937,7 @@ msgstr "Nyingine"
 msgid "One reason per line."
 msgstr "Sababu moja kwa kila mstari."
 
-#: core/models.py:516
+#: core/models.py:518
 msgid ""
 "One per line as icon|text, e.g. people|Up to 300 Guests. Icons: people, "
 "parking, snow, food, camera, star."
@@ -2593,179 +4945,179 @@ msgstr ""
 "Moja kwa kila mstari kama ikoni|maandishi, mfano people|Hadi Wageni 300. "
 "Ikoni: people, parking, snow, food, camera, star."
 
-#: core/models.py:517
+#: core/models.py:519
 msgid "Package includes, one per line."
 msgstr "Kilichomo kwenye kifurushi, kimoja kwa kila mstari."
 
-#: core/models.py:518
+#: core/models.py:520
 msgid "Optional additional services, one per line."
 msgstr "Huduma za ziada za hiari, moja kwa kila mstari."
 
-#: core/models.py:520
+#: core/models.py:522
 msgid "Extra details, one per line as Label|Value."
 msgstr "Maelezo ya ziada, moja kwa kila mstari kama Kichwa|Thamani."
 
-#: core/models.py:521
+#: core/models.py:523
 msgid "Address used for the map, e.g. Kariakoo, Dar es Salaam"
 msgstr "Anwani inayotumika kwa ramani, mfano Kariakoo, Dar es Salaam"
 
-#: core/models.py:524
+#: core/models.py:526
 msgid "Last day on the site. Leave empty for no end date."
 msgstr "Siku ya mwisho kwenye tovuti. Acha wazi kama halina mwisho."
 
-#: core/models.py:564
+#: core/models.py:568
 msgid "Inquiry"
 msgstr "Maulizo"
 
-#: core/models.py:595
+#: core/models.py:599
 msgid "Comma separated, e.g. Nikah, Communication"
 msgstr "Tenganisha kwa koma, mfano Nikah, Mawasiliano"
 
-#: core/models.py:615
+#: core/models.py:619
 msgid "Premium plan"
 msgstr "Kifurushi cha Premium"
 
-#: core/models.py:615
+#: core/models.py:619
 msgid "Advert listing"
 msgstr "Tangazo"
 
-#: core/models.py:615
+#: core/models.py:619
 msgid "Banner advert"
 msgstr "Tangazo la bango"
 
-#: core/models.py:615
+#: core/models.py:619
 msgid "Event registration"
 msgstr "Usajili wa tukio"
 
-#: core/models.py:615
+#: core/models.py:619
 msgid "Membership fee"
 msgstr "Ada ya uanachama"
 
-#: core/models.py:616
+#: core/models.py:620
 msgid "Pesapal"
 msgstr "Pesapal"
 
-#: core/models.py:616
+#: core/models.py:620
 msgid "M-Pesa"
 msgstr "M-Pesa"
 
-#: core/models.py:616
+#: core/models.py:620
 msgid "Mixx by Yas"
 msgstr "Mixx by Yas"
 
-#: core/models.py:616
+#: core/models.py:620
 msgid "Airtel Money"
 msgstr "Airtel Money"
 
-#: core/models.py:616
+#: core/models.py:620
 msgid "Selcom"
 msgstr "Selcom"
 
-#: core/models.py:617
+#: core/models.py:621
 msgid "DPO"
 msgstr "DPO"
 
-#: core/models.py:617
+#: core/models.py:621
 msgid "Visa / Mastercard"
 msgstr "Visa / Mastercard"
 
-#: core/models.py:617
+#: core/models.py:621
 msgid "PayPal"
 msgstr "PayPal"
 
-#: core/models.py:617 templates/advertise/landing.html:96
+#: core/models.py:621 templates/advertise/landing.html:96
 msgid "Bank transfer"
 msgstr "Uhamisho wa benki"
 
-#: core/models.py:617
+#: core/models.py:621
 msgid "Cash"
 msgstr "Taslimu"
 
-#: core/models.py:618 dashboard/templates/dashboard/members.html:19
+#: core/models.py:622 dashboard/templates/dashboard/members.html:19
 #: dashboard/views.py:170 dashboard/views.py:289
 msgid "Pending"
 msgstr "Inasubiri"
 
-#: core/models.py:618
+#: core/models.py:622
 msgid "Completed"
 msgstr "Imekamilika"
 
-#: core/models.py:618
+#: core/models.py:622
 msgid "Failed"
 msgstr "Imeshindikana"
 
-#: core/models.py:618
+#: core/models.py:622
 msgid "Refunded"
 msgstr "Imerejeshwa"
 
-#: core/models.py:629
+#: core/models.py:633
 msgid "Transaction / receipt number from the gateway"
 msgstr "Namba ya muamala / risiti kutoka kwa mtoa huduma wa malipo"
 
-#: core/models.py:635
+#: core/models.py:639
 msgid "Pesapal's order tracking id."
 msgstr "Namba ya ufuatiliaji wa oda ya Pesapal."
 
-#: core/models.py:636
+#: core/models.py:640
 msgid "Pesapal's payment page, shown inside our own checkout page."
 msgstr ""
 "Ukurasa wa malipo wa Pesapal, unaoonyeshwa ndani ya ukurasa wetu wa malipo."
 
-#: core/models.py:637
+#: core/models.py:641
 msgid "How the payer paid inside Pesapal, e.g. M-Pesa or Visa."
 msgstr "Jinsi mlipaji alivyolipa ndani ya Pesapal, mfano M-Pesa au Visa."
 
-#: core/models.py:685
+#: core/models.py:689
 #, python-brace-format
 msgid "You can use {name} for the member's name."
 msgstr "Unaweza kutumia {name} kwa jina la mwanachama."
 
-#: core/models.py:693
+#: core/models.py:697
 msgid "In-App Message"
 msgstr "Ujumbe wa ndani ya programu"
 
-#: core/models.py:693
+#: core/models.py:697
 msgid "Notification"
 msgstr "Taarifa"
 
-#: core/models.py:694 dashboard/resources.py:249
+#: core/models.py:698 dashboard/resources.py:249
 msgid "Draft"
 msgstr "Rasimu"
 
-#: core/models.py:694 dashboard/resources.py:249
+#: core/models.py:698 dashboard/resources.py:249
 #: dashboard/templates/dashboard/matches_messages.html:7
 msgid "Sent"
 msgstr "Imetumwa"
 
-#: core/models.py:741
+#: core/models.py:745
 msgid "Message to support"
 msgstr "Ujumbe kwa huduma kwa wateja"
 
-#: core/models.py:741
+#: core/models.py:745
 msgid "Technical ticket"
 msgstr "Tiketi ya kiufundi"
 
-#: core/models.py:741
+#: core/models.py:745
 msgid "Report an issue"
 msgstr "Ripoti tatizo"
 
-#: core/models.py:741
+#: core/models.py:745
 msgid "Verification request"
 msgstr "Ombi la uthibitisho"
 
-#: core/models.py:742
+#: core/models.py:746
 msgid "Feedback"
 msgstr "Maoni"
 
-#: core/models.py:742
+#: core/models.py:746
 msgid "Discount code"
 msgstr "Msimbo wa punguzo"
 
-#: core/models.py:742
+#: core/models.py:746
 msgid "Live chat request"
 msgstr "Ombi la mazungumzo ya moja kwa moja"
 
-#: core/models.py:743 dashboard/resources.py:159 dashboard/resources.py:285
+#: core/models.py:747 dashboard/resources.py:159 dashboard/resources.py:285
 #: dashboard/resources.py:290 dashboard/templates/dashboard/matches.html:37
 #: dashboard/templates/dashboard/overview.html:52
 #: dashboard/templates/dashboard/overview.html:53
@@ -2786,11 +5138,11 @@ msgstr "Ombi la mazungumzo ya moja kwa moja"
 msgid "Open"
 msgstr "Wazi"
 
-#: core/models.py:743
+#: core/models.py:747
 msgid "Closed"
 msgstr "Imefungwa"
 
-#: core/models.py:751
+#: core/models.py:755
 msgid "Answer from the support team; the member sees it as a notification."
 msgstr ""
 "Jibu kutoka timu ya huduma kwa wateja; mwanachama huliona kama taarifa."
@@ -3025,7 +5377,7 @@ msgstr "Imeisha"
 msgid "Missed"
 msgstr "Haikupokelewa"
 
-#: core/models_calls.py:14 core/models_honeymoon.py:111
+#: core/models_calls.py:14 core/models_honeymoon.py:116
 msgid "Cancelled"
 msgstr "Imeghairiwa"
 
@@ -3046,48 +5398,48 @@ msgstr "Jibu"
 msgid "Network candidate"
 msgstr "Mgombea wa mtandao"
 
-#: core/models_honeymoon.py:15 core/views_honeymoon.py:18
+#: core/models_honeymoon.py:20 core/views_honeymoon.py:18
 msgid "Beach & Islands"
 msgstr "Fukwe na Visiwa"
 
-#: core/models_honeymoon.py:15 core/views_honeymoon.py:18
+#: core/models_honeymoon.py:20 core/views_honeymoon.py:18
 msgid "Safari & Nature"
 msgstr "Safari na Mazingira"
 
-#: core/models_honeymoon.py:15 core/views_honeymoon.py:18
+#: core/models_honeymoon.py:20 core/views_honeymoon.py:18
 msgid "Mountains"
 msgstr "Milima"
 
-#: core/models_honeymoon.py:15 core/views_honeymoon.py:18
+#: core/models_honeymoon.py:20 core/views_honeymoon.py:18
 msgid "Luxury Cities"
 msgstr "Miji ya Kifahari"
 
-#: core/models_honeymoon.py:16 core/views_honeymoon.py:18
+#: core/models_honeymoon.py:21 core/views_honeymoon.py:18
 #: core/views_honeymoon.py:32
 msgid "Luxury Resorts"
 msgstr "Hoteli za Kifahari"
 
-#: core/models_honeymoon.py:16 core/views_honeymoon.py:19
+#: core/models_honeymoon.py:21 core/views_honeymoon.py:19
 msgid "Romantic Getaways"
 msgstr "Mapumziko ya Kimapenzi"
 
-#: core/models_honeymoon.py:17 core/views_honeymoon.py:19
+#: core/models_honeymoon.py:22 core/views_honeymoon.py:19
 msgid "Tanzania"
 msgstr "Tanzania"
 
-#: core/models_honeymoon.py:17 core/views_honeymoon.py:19
+#: core/models_honeymoon.py:22 core/views_honeymoon.py:19
 msgid "East Africa"
 msgstr "Afrika Mashariki"
 
-#: core/models_honeymoon.py:17 core/views_honeymoon.py:19
+#: core/models_honeymoon.py:22 core/views_honeymoon.py:19
 msgid "International"
 msgstr "Kimataifa"
 
-#: core/models_honeymoon.py:21
+#: core/models_honeymoon.py:26
 msgid "Destination type"
 msgstr "Aina ya kivutio"
 
-#: core/models_honeymoon.py:23
+#: core/models_honeymoon.py:28
 msgid ""
 "One line on the card, e.g. White sandy beaches, turquoise waters and luxury "
 "resorts."
@@ -3095,19 +5447,19 @@ msgstr ""
 "Mstari mmoja kwenye kadi, mfano Fukwe za mchanga mweupe, maji ya samawati na"
 " hoteli za kifahari."
 
-#: core/models_honeymoon.py:26
+#: core/models_honeymoon.py:31
 msgid "From price (per couple)"
 msgstr "Bei kuanzia (kwa wanandoa)"
 
-#: core/models_honeymoon.py:27
+#: core/models_honeymoon.py:32
 msgid "Typical days"
 msgstr "Siku za kawaida"
 
-#: core/models_honeymoon.py:28
+#: core/models_honeymoon.py:33
 msgid "Typical nights"
 msgstr "Usiku wa kawaida"
 
-#: core/models_honeymoon.py:30
+#: core/models_honeymoon.py:35
 msgid ""
 "Up to three short features on the card, one per line as icon|text. Icons: "
 "bed, food, map, safari, wave, city, dive, hike, villa."
@@ -3116,103 +5468,103 @@ msgstr ""
 "ikoni|maandishi. Ikoni: bed, food, map, safari, wave, city, dive, hike, "
 "villa."
 
-#: core/models_honeymoon.py:32 core/models_honeymoon.py:76
+#: core/models_honeymoon.py:37 core/models_honeymoon.py:81
 msgid "Number of reviews"
 msgstr "Idadi ya maoni"
 
-#: core/models_honeymoon.py:33
+#: core/models_honeymoon.py:38
 msgid "Show on the home page."
 msgstr "Onyesha kwenye ukurasa wa mwanzo."
 
-#: core/models_honeymoon.py:43
+#: core/models_honeymoon.py:48
 msgid "Beach & Island"
 msgstr "Fukwe na Kisiwa"
 
-#: core/models_honeymoon.py:43
+#: core/models_honeymoon.py:48
 msgid "Luxury Resort"
 msgstr "Hoteli ya Kifahari"
 
-#: core/models_honeymoon.py:43
+#: core/models_honeymoon.py:48
 msgid "Safari & Beach"
 msgstr "Safari na Fukwe"
 
-#: core/models_honeymoon.py:43
+#: core/models_honeymoon.py:48
 msgid "City & Culture"
 msgstr "Mji na Utamaduni"
 
-#: core/models_honeymoon.py:43 core/views_honeymoon.py:20
+#: core/models_honeymoon.py:48 core/views_honeymoon.py:20
 msgid "All Inclusive"
 msgstr "Kila Kitu Kimejumuishwa"
 
-#: core/models_honeymoon.py:44
+#: core/models_honeymoon.py:49
 msgid "Green"
 msgstr "Kijani"
 
-#: core/models_honeymoon.py:44
+#: core/models_honeymoon.py:49
 msgid "Blue"
 msgstr "Bluu"
 
-#: core/models_honeymoon.py:44
+#: core/models_honeymoon.py:49
 msgid "Pink"
 msgstr "Waridi"
 
-#: core/models_honeymoon.py:44
+#: core/models_honeymoon.py:49
 msgid "Orange"
 msgstr "Machungwa"
 
-#: core/models_honeymoon.py:44
+#: core/models_honeymoon.py:49
 msgid "Purple"
 msgstr "Zambarau"
 
-#: core/models_honeymoon.py:44
+#: core/models_honeymoon.py:49
 msgid "Navy"
 msgstr "Bluu iliyokolea"
 
-#: core/models_honeymoon.py:48
+#: core/models_honeymoon.py:53
 msgid "e.g. Zanzibar, Tanzania"
 msgstr "mfano Zanzibar, Tanzania"
 
-#: core/models_honeymoon.py:50
+#: core/models_honeymoon.py:55
 msgid "Ribbon on the photo, e.g. Best Seller, Luxury, All Inclusive."
 msgstr ""
 "Utepe kwenye picha, mfano Inayouzwa Zaidi, Ya Kifahari, Kila Kitu "
 "Kimejumuishwa."
 
-#: core/models_honeymoon.py:53
+#: core/models_honeymoon.py:58
 msgid "Price (per couple)"
 msgstr "Bei (kwa wanandoa)"
 
-#: core/models_honeymoon.py:56
+#: core/models_honeymoon.py:61
 msgid "Hotel category (stars)"
 msgstr "Daraja la hoteli (nyota)"
 
-#: core/models_honeymoon.py:56
+#: core/models_honeymoon.py:61
 msgid "3 Star"
 msgstr "Nyota 3"
 
-#: core/models_honeymoon.py:56
+#: core/models_honeymoon.py:61
 msgid "4 Star"
 msgstr "Nyota 4"
 
-#: core/models_honeymoon.py:56
+#: core/models_honeymoon.py:61
 msgid "5 Star"
 msgstr "Nyota 5"
 
-#: core/models_honeymoon.py:58
+#: core/models_honeymoon.py:63
 msgid "e.g. All Meals, Breakfast"
 msgstr "mfano Milo Yote, Kifungua kinywa"
 
-#: core/models_honeymoon.py:60
+#: core/models_honeymoon.py:65
 msgid "Card extra"
 msgstr "Ziada ya kadi"
 
-#: core/models_honeymoon.py:60
+#: core/models_honeymoon.py:65
 msgid "Third feature on the card, e.g. Airport Transfer, Candle Dinner."
 msgstr ""
 "Kipengele cha tatu kwenye kadi, mfano Usafiri wa Uwanja wa Ndege, Chakula "
 "cha Jioni cha Mishumaa."
 
-#: core/models_honeymoon.py:61
+#: core/models_honeymoon.py:66
 msgid ""
 "Icon for the extra: car, plane, map, dive, heart, villa, safari, wave, hike,"
 " gift."
@@ -3220,19 +5572,19 @@ msgstr ""
 "Ikoni ya ziada: car, plane, map, dive, heart, villa, safari, wave, hike, "
 "gift."
 
-#: core/models_honeymoon.py:62
+#: core/models_honeymoon.py:67
 msgid "Flight option"
 msgstr "Chaguo la ndege"
 
-#: core/models_honeymoon.py:63
+#: core/models_honeymoon.py:68
 msgid "Airport transfer"
 msgstr "Usafiri wa uwanja wa ndege"
 
-#: core/models_honeymoon.py:64
+#: core/models_honeymoon.py:69
 msgid "Romantic activities"
 msgstr "Shughuli za kimapenzi"
 
-#: core/models_honeymoon.py:66
+#: core/models_honeymoon.py:71
 msgid ""
 "Package highlights, one per line as icon|text. Icons: palm, heart, dive, "
 "boat, camera, gift, safari, wine, spa, hike, city, star."
@@ -3240,7 +5592,7 @@ msgstr ""
 "Mambo muhimu ya kifurushi, moja kwa kila mstari kama ikoni|maandishi. Ikoni:"
 " palm, heart, dive, boat, camera, gift, safari, wine, spa, hike, city, star."
 
-#: core/models_honeymoon.py:67
+#: core/models_honeymoon.py:72
 msgid ""
 "One day per line as Title|Details, e.g. Day 1 - Arrival|Airport pickup and "
 "welcome dinner."
@@ -3248,53 +5600,53 @@ msgstr ""
 "Siku moja kwa kila mstari kama Kichwa|Maelezo, mfano Siku 1 - "
 "Kuwasili|Kupokelewa uwanja wa ndege na chakula cha jioni cha makaribisho."
 
-#: core/models_honeymoon.py:68
+#: core/models_honeymoon.py:73
 msgid "What is included, one per line."
 msgstr "Kilichojumuishwa, kimoja kwa kila mstari."
 
-#: core/models_honeymoon.py:69
+#: core/models_honeymoon.py:74
 msgid "What is not included, one per line."
 msgstr "Kisichojumuishwa, kimoja kwa kila mstari."
 
-#: core/models_honeymoon.py:70
+#: core/models_honeymoon.py:75
 msgid "Where the couple stays."
 msgstr "Mahali wanandoa wanapokaa."
 
-#: core/models_honeymoon.py:71
+#: core/models_honeymoon.py:76
 msgid "Activities, one per line."
 msgstr "Shughuli, moja kwa kila mstari."
 
-#: core/models_honeymoon.py:72
+#: core/models_honeymoon.py:77
 msgid "Important information"
 msgstr "Taarifa muhimu"
 
-#: core/models_honeymoon.py:72
+#: core/models_honeymoon.py:77
 msgid "One per line."
 msgstr "Moja kwa kila mstari."
 
-#: core/models_honeymoon.py:74
+#: core/models_honeymoon.py:79
 msgid "One per line as icon|text."
 msgstr "Moja kwa kila mstari kama ikoni|maandishi."
 
-#: core/models_honeymoon.py:77
+#: core/models_honeymoon.py:82
 msgid "Honeymoon discount"
 msgstr "Punguzo la fungate"
 
-#: core/models_honeymoon.py:78
+#: core/models_honeymoon.py:83
 msgid "Free add-ons"
 msgstr "Nyongeza za bure"
 
-#: core/models_honeymoon.py:111 dashboard/resources.py:299
+#: core/models_honeymoon.py:116 dashboard/resources.py:299
 #: dashboard/resources.py:304 dashboard/templates/dashboard/overview.html:40
 #: templates/partials/ad_card.html:8
 msgid "New"
 msgstr "Mpya"
 
-#: core/models_honeymoon.py:111 dashboard/templates/dashboard/overview.html:40
+#: core/models_honeymoon.py:116 dashboard/templates/dashboard/overview.html:40
 msgid "Contacted"
 msgstr "Amewasiliana"
 
-#: core/models_honeymoon.py:111
+#: core/models_honeymoon.py:116
 msgid "Confirmed"
 msgstr "Imethibitishwa"
 
@@ -3697,14 +6049,6 @@ msgstr "Kiungo hiki kimeisha muda au kimeshatumika. Ingia upate code mpya."
 #: dashboard/templates/dashboard/members.html:16 templates/services.html:14
 msgid "All"
 msgstr "Wote"
-
-#: dashboard/forms.py:8 dashboard/views.py:564
-msgid "Women"
-msgstr "Wanawake"
-
-#: dashboard/forms.py:8 dashboard/views.py:564
-msgid "Men"
-msgstr "Wanaume"
 
 #: dashboard/forms.py:9
 msgid "Not verified"
@@ -4613,11 +6957,6 @@ msgstr "Vifurushi"
 #: dashboard/templates/dashboard/overview.html:66
 msgid "Content Management"
 msgstr "Usimamizi wa Maudhui"
-
-#: dashboard/templates/dashboard/base.html:55
-#: dashboard/templates/dashboard/overview.html:56
-msgid "Communication"
-msgstr "Mawasiliano"
 
 #: dashboard/templates/dashboard/base.html:56
 msgid "Send Email"
@@ -10611,11 +12950,6 @@ msgstr "Dashboard ya mtangazaji"
 msgid "My Adverts"
 msgstr "Matangazo Yangu"
 
-#: templates/advertise/dash_base.html:8 templates/advertise/dash_base.html:20
-#: templates/partials/navbar.html:17 templates/services.html:21
-msgid "Post Ad"
-msgstr "Post Ad"
-
 #: templates/advertise/dash_base.html:24
 msgid "See services on the site"
 msgstr "Tazama huduma kwenye tovuti"
@@ -11342,10 +13676,6 @@ msgid ""
 msgstr ""
 "Gundua makala muhimu, ushauri wa wataalamu na mwongozo wa Kiislamu kuhusu "
 "ndoa, mahusiano, maisha ya familia na kujiendeleza."
-
-#: templates/articles.html:8
-msgid "Islamic Guidance"
-msgstr "Mwongozo wa Kiislamu"
 
 #: templates/articles.html:8
 msgid "Expert Advice"
@@ -12151,10 +14481,6 @@ msgstr "Kuhusu"
 msgid "Education &amp; Career"
 msgstr "Elimu na Kazi"
 
-#: templates/member.html:68
-msgid "Family"
-msgstr "Familia"
-
 #: templates/member.html:74
 msgid "This member hasn't written an introduction yet."
 msgstr "Mwanachama huyu bado hajaandika utangulizi."
@@ -12694,15 +15020,6 @@ msgstr "Kataa"
 msgid "Liked"
 msgstr "Umependa"
 
-#: templates/partials/member_card.html:6
-#: templates/partials/profile_card.html:11
-msgid "Online sasa"
-msgstr "Online sasa"
-
-#: templates/partials/navbar.html:8 templates/services.html:6
-msgid "Services"
-msgstr "Services"
-
 #: templates/partials/navbar.html:9
 msgid "Show all services"
 msgstr "Onyesha huduma zote"
@@ -12947,11 +15264,6 @@ msgid ""
 msgstr ""
 "&ldquo;Wekeza katika mustakabali wako. Mpate mwenza mwenye maadili kama "
 "yako.&rdquo;"
-
-#: templates/premium.html:20
-#, python-format
-msgid "%(name)s Plan"
-msgstr "%(name)s Plan"
 
 #: templates/premium.html:23
 msgid "Your current plan"
@@ -13327,11 +15639,6 @@ msgstr ""
 #, python-format
 msgid "Assalamu Alaikum %(name)s,"
 msgstr "Assalamu Alaikum %(name)s,"
-
-#: templates/services.html:1
-#, python-format
-msgid "Services - %(brand)s"
-msgstr "Services - %(brand)s"
 
 #: templates/services.html:6
 msgid "Trusted businesses and services"

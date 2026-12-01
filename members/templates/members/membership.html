@@ -40,7 +40,7 @@
       <article class="plan {{ p.style }}{% if p.popular %} pop{% endif %}{% if p.pk == current.pk %} cur{% endif %}">
         {% if p.popular %}<span class="pop-tag">{% translate "Most Popular" %}</span>{% endif %}
         {% if p.icon %}<img loading="lazy" decoding="async" src="{{ p.icon.url }}" alt="">{% else %}<img loading="lazy" decoding="async" src="{% static 'img/member/plan' %}{{ p.icon_n }}.jpg" alt="">{% endif %}
-        <h3>{{ p.name }}</h3><small>{{ p.tagline|tr|default:"&nbsp;" }}</small>
+        <h3>{{ p.name|tr }}</h3><small>{{ p.tagline|tr|default:"&nbsp;" }}</small>
         <div class="pp"><b>{% blocktranslate with price=p.price|intcomma %}TSh {{ price }}{% endblocktranslate %}</b><span>{{ p.period|tr }}</span></div>
         <ul class="tlist">{% for ok, t in p.feature_list %}{% if ok %}<li><svg><use href="{{ micons }}#m-check-c"/></svg>{{ t }}</li>{% endif %}{% endfor %}</ul>
         {% if not p.price %}<span class="btn pbtn curb">{% if p.pk == current.pk %}{% translate "Current Plan" %}{% else %}{% translate "Free Plan" %}{% endif %}</span>
@@ -64,7 +64,7 @@
     {% endif %}
 
     {% if tab == 'compare' %}
-    <section class="box tbl-wrap"><table class="ctable"><thead><tr><th>{% translate "Feature" %}</th>{% for p in plans %}<th class="{{ p.style }}">{{ p.name }}<small>{% blocktranslate with price=p.price|intcomma %}TSh {{ price }}{% endblocktranslate %}</small></th>{% endfor %}</tr></thead>
+    <section class="box tbl-wrap"><table class="ctable"><thead><tr><th>{% translate "Feature" %}</th>{% for p in plans %}<th class="{{ p.style }}">{{ p.name|tr }}<small>{% blocktranslate with price=p.price|intcomma %}TSh {{ price }}{% endblocktranslate %}</small></th>{% endfor %}</tr></thead>
       <tbody>{% for t, row in compare %}<tr><td>{{ t }}</td>{% for ok in row %}<td>{% if ok %}<svg class="ok"><use href="{{ micons }}#m-check-c"/></svg>{% else %}<svg class="muted"><use href="{{ micons }}#m-x-c"/></svg>{% endif %}</td>{% endfor %}</tr>{% endfor %}
       <tr><td></td>{% for p in plans %}<td>{% if p.pk == current.pk %}<span class="muted">{% translate "Current" %}</span>{% elif p.price and online %}<form method="post" class="buy">{% csrf_token %}<input type="hidden" name="plan" value="{{ p.pk }}"><input type="hidden" name="months" value="1"><button class="btn sm">{% translate "Choose" %}</button></form>{% elif p.price %}<a class="btn sm" href="?tab=compare&amp;pay={{ p.pk }}#pay">{% translate "Choose" %}</a>{% endif %}</td>{% endfor %}</tr></tbody></table></section>
     {% endif %}
@@ -73,11 +73,11 @@
     <section class="box fsec">
       <h3 class="bh"><svg class="gold"><use href="{{ micons }}#m-crown"/></svg>{% translate "My Membership" %}</h3>
       <div class="mine-g">
-        <div class="plan {{ current.style }} mini">{% if current.icon %}<img src="{{ current.icon.url }}" alt="">{% else %}<img src="{% static 'img/member/plan' %}{{ current.icon_n }}.jpg" alt="">{% endif %}<h3>{{ current.name }}</h3><div class="pp"><b>{% blocktranslate with price=current.price|intcomma %}TSh {{ price }}{% endblocktranslate %}</b><span>{{ current.period|tr }}</span></div></div>
-        <div><dl class="facts"><div><dt>{% translate "Plan" %}</dt><dd>{{ current.name }}</dd></div><div><dt>{% translate "Status" %}</dt><dd>{% if me.is_premium %}<span class="okt">{% translate "Active" %}</span>{% else %}{% translate "Free member" %}{% endif %}</dd></div>
+        <div class="plan {{ current.style }} mini">{% if current.icon %}<img src="{{ current.icon.url }}" alt="">{% else %}<img src="{% static 'img/member/plan' %}{{ current.icon_n }}.jpg" alt="">{% endif %}<h3>{{ current.name|tr }}</h3><div class="pp"><b>{% blocktranslate with price=current.price|intcomma %}TSh {{ price }}{% endblocktranslate %}</b><span>{{ current.period|tr }}</span></div></div>
+        <div><dl class="facts"><div><dt>{% translate "Plan" %}</dt><dd>{{ current.name|tr }}</dd></div><div><dt>{% translate "Status" %}</dt><dd>{% if me.is_premium %}<span class="okt">{% translate "Active" %}</span>{% else %}{% translate "Free member" %}{% endif %}</dd></div>
           {% if me.premium_until %}<div><dt>{% translate "Valid until" %}</dt><dd>{{ me.premium_until|date:"j M Y" }}{% if me.is_premium %} {% blocktranslate with premium_until=me.premium_until|timeuntil %}({{ premium_until }} left){% endblocktranslate %}{% else %} {% translate "(expired)" %}{% endif %}</dd></div>{% endif %}
           {% if me.is_premium and me.call_allowance %}<div><dt>{% translate "Call minutes left" %}</dt><dd>{% with left=me.call_minutes_left %}{% if left < 0 %}{% translate "Unlimited" %}{% elif left == 0 %}<span style="color:#c0392b;font-weight:600">{% translate "All used - renew or upgrade to call again" %}</span>{% else %}{% blocktranslate count n=left %}{{ n }} minute{% plural %}{{ n }} minutes{% endblocktranslate %}{% endif %}{% endwith %}</dd></div>{% endif %}
-          <div><dt>{% translate "Auto-renewal" %}</dt><dd>{% translate "Off &ndash; you renew manually" %}</dd></div>{% if pending %}<div><dt>{% translate "Pending payment" %}</dt><dd>{% blocktranslate with name=pending.plan.name amount=pending.amount|intcomma %}{{ name }} &middot; TSh {{ amount }} (waiting for confirmation){% endblocktranslate %}</dd></div>{% endif %}</dl>
+          <div><dt>{% translate "Auto-renewal" %}</dt><dd>{% translate "Off &ndash; you renew manually" %}</dd></div>{% if pending %}<div><dt>{% translate "Pending payment" %}</dt><dd>{% blocktranslate with name=pending.plan.name|tr amount=pending.amount|intcomma %}{{ name }} &middot; TSh {{ amount }} (waiting for confirmation){% endblocktranslate %}</dd></div>{% endif %}</dl>
           <p class="fnote" style="margin-top:12px">{% translate "Your plan includes:" %}</p>
           <ul class="tlist cols">{% for ok, t in current.feature_list %}{% if ok %}<li><svg><use href="{{ micons }}#m-check-c"/></svg>{{ t }}</li>{% endif %}{% endfor %}</ul>
           <div class="fbtns" style="justify-content:flex-start"><a class="btn" href="?tab=plans">{% if me.is_premium %}{% translate "Renew or change plan" %}{% else %}{% translate "Upgrade now" %}{% endif %}</a></div></div>
@@ -87,7 +87,7 @@
 
     {% if tab == 'history' %}
     <section class="box tbl-wrap"><table class="ctable hist"><thead><tr><th>{% translate "Invoice" %}</th><th>{% translate "Date" %}</th><th>{% translate "Plan" %}</th><th>{% translate "Amount" %}</th><th>{% translate "Paid with" %}</th><th>{% translate "Status" %}</th><th></th></tr></thead>
-      <tbody>{% for p in history %}<tr><td>{{ p.invoice_no }}</td><td>{{ p.created|date:"j M Y" }}</td><td>{{ p.plan.name|default:p.get_kind_display }}{% if p.months %} {% blocktranslate with months=p.months %}&middot; {{ months }} mo{% endblocktranslate %}{% endif %}</td><td>{% blocktranslate with amount=p.amount|intcomma %}TSh {{ amount }}{% endblocktranslate %}</td>
+      <tbody>{% for p in history %}<tr><td>{{ p.invoice_no }}</td><td>{{ p.created|date:"j M Y" }}</td><td>{{ p.plan.name|tr|default:p.get_kind_display }}{% if p.months %} {% blocktranslate with months=p.months %}&middot; {{ months }} mo{% endblocktranslate %}{% endif %}</td><td>{% blocktranslate with amount=p.amount|intcomma %}TSh {{ amount }}{% endblocktranslate %}</td>
         <td>{{ p.get_gateway_display }}</td><td><span class="stt {{ p.status }}">{{ p.get_status_display }}</span></td><td>{% if p.status == 'completed' %}<a class="mag" href="{% url 'm_receipt' p.pk %}" target="_blank">{% translate "Receipt" %}</a>{% endif %}</td></tr>
       {% empty %}<tr><td colspan="7" class="empty">{% translate "No payments yet." %}</td></tr>{% endfor %}</tbody></table></section>
     {% endif %}
@@ -99,7 +99,7 @@
   <aside>
     <div class="box aside-b"><h3 class="bh yelh sm14"><svg class="gold"><use href="{{ micons }}#m-crown"/></svg>{% translate "My Membership Status" %}</h3>
       <div class="mst"><span class="av">{% if me.photo %}<img src="{{ me.card_photo.url }}" alt="">{% else %}{{ me.name|first }}{% endif %}</span><div><b>{{ me.name }}</b>{% if me.is_premium %}<span class="prem"><svg><use href="{{ micons }}#m-crown"/></svg>{% translate "Premium Member" %}</span>{% else %}<span class="prem free">{% translate "Free Member" %}</span>{% endif %}</div></div>
-      <dl class="mstl"><div><dt><svg><use href="{{ micons }}#m-people"/></svg>{% translate "Plan:" %}</dt><dd>{{ current.name }}</dd></div>
+      <dl class="mstl"><div><dt><svg><use href="{{ micons }}#m-people"/></svg>{% translate "Plan:" %}</dt><dd>{{ current.name|tr }}</dd></div>
         <div><dt><svg><use href="{{ micons }}#m-cal"/></svg>{% translate "Valid Until:" %}</dt><dd>{% if me.is_premium %}{{ me.premium_until|date:"j M Y" }}{% else %}&mdash;{% endif %}</dd></div>
         {% if me.is_premium and me.call_allowance %}<div><dt><svg><use href="{{ micons }}#m-phone"/></svg>{% translate "Call minutes:" %}</dt><dd>{% with left=me.call_minutes_left %}{% if left < 0 %}{% translate "Unlimited" %}{% else %}{% blocktranslate count n=left %}{{ n }} left{% plural %}{{ n }} left{% endblocktranslate %}{% endif %}{% endwith %}</dd></div>{% endif %}
         <div><dt><svg><use href="{{ micons }}#m-user"/></svg>{% translate "Status:" %}</dt><dd>{% if me.is_premium %}<i class="dot"></i>{% translate "Active" %}{% else %}<i class="dot off"></i>{% translate "Free" %}{% endif %}</dd></div></dl>

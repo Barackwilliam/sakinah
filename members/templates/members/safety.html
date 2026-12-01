@@ -1,4 +1,4 @@
-{% extends "members/base.html" %}{% load i18n %}{% block title %}{% translate "Safety &amp; Privacy" %}{% endblock %}
+{% extends "members/base.html" %}{% load i18n lang %}{% block title %}{% translate "Safety &amp; Privacy" %}{% endblock %}
 {% block content %}
 {% include "members/_banner.html" with icon="shield" title=_("Safety & Privacy") sub=_("Your safety, privacy and trust are our priority.") quote=_("Na Mwenyezi Mungu aliwaumba kwa jozi.") ref=_("Qur'an 78:8") art="mosque" %}
 <div class="page-g sf-g">
@@ -71,7 +71,7 @@
 
     {% if tab == 'blocked' %}
     <section class="box fsec"><h3 class="bh"><svg class="mag"><use href="{{ micons }}#m-ban"/></svg>{% translate "Blocked Users" %}</h3><p class="bsub">{% translate "Blocked members cannot see your profile or message you, and you will not see them." %}</p>
-      <ul class="blist">{% for b in blocked %}<li><span class="cav xs">{% if b.member.photo %}<img loading="lazy" decoding="async" src="{{ b.member.card_photo.url }}" alt="">{% else %}<b>{{ b.member.name|first }}</b>{% endif %}</span><span><b>{{ b.member.name }}</b><small>{% blocktranslate with city=b.member.city created=b.created|date:"j M Y" %}{{ city }} &middot; blocked {{ created }}{% endblocktranslate %}</small></span>
+      <ul class="blist">{% for b in blocked %}<li><span class="cav xs">{% if b.member.photo %}<img loading="lazy" decoding="async" src="{{ b.member.card_photo.url }}" alt="">{% else %}<b>{{ b.member.name|tr|first }}</b>{% endif %}</span><span><b>{{ b.member.name|tr }}</b><small>{% blocktranslate with city=b.member.city created=b.created|date:"j M Y" %}{{ city }} &middot; blocked {{ created }}{% endblocktranslate %}</small></span>
         <form method="post" action="{% url 'm_block' b.member.pk %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.path }}?tab=blocked"><button class="btn o sm">{% translate "Unblock" %}</button></form></li>
       {% empty %}<li class="empty">{% translate "You have not blocked anyone." %}</li>{% endfor %}</ul></section>
     {% endif %}

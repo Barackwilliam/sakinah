@@ -18,7 +18,7 @@
       <label class="acc-ph">{% if me.photo %}<img src="{{ me.card_photo.url }}" alt="" id="acc-img">{% else %}<b id="acc-img">{{ me.name|first }}</b>{% endif %}<span><svg><use href="{{ micons }}#m-camera"/></svg></span>
         <input type="file" name="account-photo" accept="image/*" hidden onchange="var r=new FileReader(),i=document.getElementById('acc-img');r.onload=function(){if(i.tagName=='IMG')i.src=r.result};r.readAsDataURL(this.files[0])"></label>
       <div class="acc-f">
-        <label class="ff"><span>{{ f.name.label|tr }}</span>{{ f.name }}{% for e in f.name.errors %}<em>{{ e }}</em>{% endfor %}</label>
+        <label class="ff"><span>{{ f.name.label|tr }}</span>{{ f.name|tr }}{% for e in f.name.errors %}<em>{{ e }}</em>{% endfor %}</label>
         <label class="ff"><span>{% translate "Email Address" %}</span>{{ f.email }}{% for e in f.email.errors %}<em>{{ e }}</em>{% endfor %}</label>
       </div>
     </div>
