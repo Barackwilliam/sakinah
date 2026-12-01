@@ -1,6 +1,6 @@
 {% load i18n lang %}{% load static assets %}<!doctype html>
 <html lang="{{ LANGUAGE_CODE }}" dir="{% if LANGUAGE_BIDI %}rtl{% else %}ltr{% endif %}" data-theme="{{ me.ui_theme|default:'light' }}"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0d4a31">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#00831e">
 <title>{% block title %}{{ title|default:_("Dashboard") }}{% endblock %} - {{ site.brand }}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 {% if media_host %}<link rel="preconnect" href="{{ media_host }}" crossorigin>{% endif %}
@@ -12,11 +12,7 @@
 <header class="mh">
   <button class="mh-burger" id="sb-open" aria-label="{% translate 'Menu' %}"><span></span><span></span><span></span></button>
   <a class="mh-logo" href="{% block home_url %}{% url 'm_dashboard' %}{% endblock %}">
-    <svg viewBox="0 0 48 44" aria-hidden="true"><circle cx="13" cy="6.500" r="5" fill="#d0186b"/><circle cx="35" cy="6.500" r="5" fill="#0b7a4b"/>
-      <path fill="#d0186b" d="M24 42C13 34 3.500 26.500 3.500 19.500 3.500 14.500 7 12 11 12c2.200 0 4.300.800 6 2.300-2.800.200-5 2.300-5 5.400 0 6.300 6.800 12.600 12 16.300z"/>
-      <path fill="#0b7a4b" d="M24 42c11-8 20.500-15.500 20.500-22.500 0-5-3.500-7.500-7.500-7.500-5.300 0-9.300 4.400-13 10.700-2.200-3.700-4.500-6.400-7.200-7.800 3.400.600 6.700 3.900 8.200 8.300 3.300-5.200 6.400-7.200 9-7.200 2.500 0 4 1.700 4 4.500 0 6.200-8 13.300-18 21.500z"/>
-      <path fill="#e2a83a" d="M24 20c1.500-2.300 3.300-3.800 5-4.300-1.400 1.300-2.700 3.300-3.600 6z"/></svg>
-    <span><b>{{ site.brand }}</b><small>{% block logo_sub %}{% translate "Pata Mwenza, Pata Utulivu" %}{% endblock %}</small></span></a>
+    <img class="mh-logo-img" src="{% if site.logo %}{{ site.logo.url }}{% else %}{% static 'img/logo.png' %}{% endif %}" alt="{{ site.brand }}" width="387" height="180"><small class="mh-sub">{% block logo_sub %}{% endblock %}</small></a>
 {% block search %}  {% if not no_search %}<form class="mh-search" action="{% url 'm_find' %}" method="get"><input name="q" placeholder="{{ search_hint|default:_('Search members by name, location, age...') }}" value="{{ request.GET.q|default:'' }}"><button aria-label="{% translate 'Search' %}"><svg><use href="{{ micons }}#m-search"/></svg></button></form>{% endif %}
 {% endblock %}{% block mh_nav %}  <nav class="mh-nav">
     {% if header_nav == 'notify' %}
