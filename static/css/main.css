@@ -866,7 +866,7 @@ html[lang=ar] *{letter-spacing:0!important}
 
 /* ===== gold framing (nakshi): a double gold line around the hero photos, chips, quotes, icons and cards on the public pages ===== */
 :root{--gold-s:#d4a62a;--gold-f:linear-gradient(135deg,#f6dc8c,#d4a62a 35%,#b8861b 60%,#f3d27a)}
-.arch{border:5px solid #fff;box-shadow:0 0 0 2px var(--gold-s),0 0 0 7px #7b1fa2,0 0 0 8.5px rgba(212,166,42,.9),var(--sh-3)}
+.arch{border:5px solid #fff;box-shadow:0 0 0 2px var(--gold-s),0 0 0 7px var(--mag),0 0 0 8.5px rgba(212,166,42,.9),var(--sh-3)}
 .arch.small{border-width:4px}
 .ring.r2{border:1.5px solid rgba(212,166,42,.7);background:radial-gradient(circle,rgba(208,24,107,.08),transparent 70%)}
 .chip{border:1.5px solid var(--gold-s)!important;box-shadow:0 0 0 3px rgba(255,255,255,.9),0 0 0 4px rgba(212,166,42,.45),var(--sh-2)}
