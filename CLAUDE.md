@@ -101,9 +101,11 @@ python manage.py makemessages -l sw -l ar -l fr -l en && msgfmt --check (compile
 - **Email verification is skipped if email cannot be sent.** That way nobody gets locked out; the error is shown in Communication.
 - **"1 month" = 30 days (`days_per_month`).** Test prices are low: plans 1,000–1,300, banners 1,000–1,500, adverts 50–150.
 - **Call minutes per month: Basic 5, Silver 10, Gold 15, Tanzanite 20.** When they run out, only calls stop.
-- **Colours: Magenta Pink (#d0186b) leads, Emerald (#0b7a4b) supports, white background, and gold framing: a double gold line around the hero photos, chips, quotes, icons and cards, plus a gold ornament under section headings (end of `main.css`).** This applies to the public pages and the member area; the admin dashboard is unchanged.
+- **Colours: Green (#00831e) leads, Magenta (#d0186b) supports, gold (#d4a62a) on every border, card and icon, white background.** Green menu bar, green "Anza safari" band, magenta footer; the hero photo frames, hero quote, Premium card and the Advertise hero stay magenta. The theme layer is the last section of `main.css`. Applies to public pages and the member area; the admin dashboard is unchanged.
 - **Legal text is kept as translatable sections in `core/legal.py`, not in the database.** It changes rarely and must read the same in all four languages.
 - **Tickets are followed through a private link (token), not a login.** Visitors without an account can still read and reply; anyone with the link can read the ticket.
+- **The logo is the image `static/img/logo.png` (name and tagline inside it, transparent background), shown by `partials/logo.html`.** A logo uploaded in Site Settings still overrides it.
+- **Service categories no longer include Property & Land, Food & Restaurants, Vehicles, Electronics, Jobs or Health** (migration 0034 moves any adverts in them to Other Services).
 - **The admin dashboard is on its own subdomain (`ADMIN_HOST`, `AdminHostMiddleware`).** This keeps it away from the public site.
 
 ## 📐 Conventions
@@ -130,7 +132,7 @@ python manage.py makemessages -l sw -l ar -l fr -l en && msgfmt --check (compile
 - Honeymoon destinations/packages, Services with a dropdown, Post Ad in the menu.
 - Email verification (code and link), Communication Center with a "Send test email" button.
 - Four languages, including all starter content.
-- New colours (magenta leads, gold framing).
+- Colours: green leads, magenta supports, gold framing; new image logo on the public site and in the member area.
 - Help Centre `/support/` (`core/views_support.py`, `core/support.py`, `templates/support/`):
   - Anyone can open a ticket, with or without an account. A visitor gives an email or a phone number; members and advertisers are recognised automatically.
   - Each ticket gets a number (TKT-00001) and a private link (`/support/t/<token>/`).

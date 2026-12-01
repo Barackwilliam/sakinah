@@ -25,11 +25,8 @@ AD_PACKAGES = [  # slug, name, tagline, price, days, photos, featured, home page
 
 # every kind of advert, not only weddings (name, blurb); the wedding categories are kept as they are
 GENERAL_CATEGORIES = [
-    ("Business & Shops", "Shops, wholesalers and local businesses"), ("Property & Land", "Houses, plots and rentals"),
-    ("Vehicles", "Cars, motorbikes and spare parts"), ("Electronics", "Phones, computers and appliances"),
-    ("Fashion & Beauty", "Clothes, cosmetics and salons"), ("Food & Restaurants", "Restaurants, cafés and catering"),
-    ("Education & Training", "Schools, courses and tutors"), ("Jobs", "Vacancies and recruitment"),
-    ("Health", "Clinics, pharmacies and wellness"), ("Travel & Tourism", "Tours, hotels and travel agents"),
+    ("Business & Shops", "Shops, wholesalers and local businesses"), ("Fashion & Beauty", "Clothes, cosmetics and salons"),
+    ("Education & Training", "Schools, courses and tutors"), ("Travel & Tourism", "Tours, hotels and travel agents"),
     ("Other Services", "Every other product or service"),
 ]
 
