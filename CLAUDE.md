@@ -139,7 +139,7 @@ python manage.py makemessages -l sw -l ar -l fr -l en && msgfmt --check (compile
   - Spam: a hidden honeypot field and a limit of 5 tickets per IP per hour.
 
 **In progress:**
-- PR for the ticket system is waiting for "merge".
+- Nothing right now.
 
 ## 🐛 Known bugs
 - No known bugs right now. Live Pesapal and Brevo have not been tested here, because the network blocks those sites.
