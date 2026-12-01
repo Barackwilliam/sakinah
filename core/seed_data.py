@@ -4,13 +4,13 @@ from datetime import date, time
 PLANS = [  # name, price, period, tagline, popular, features ("-" = not included)
     ("Free", 0, "Forever", "Get started and explore Sakinah.", False,
      "Create profile\nBrowse profiles (limited)\nSend likes (limited)\nView basic profiles\n-Messaging (limited)\n-Advanced search\n-See who likes you\n-Priority support"),
-    ("Basic", 50, "per month", "More visibility and better connections.", False,
+    ("Basic", 1000, "per month", "More visibility and better connections.", False,
      "All Free features\nFull profile access\nSend and receive messages\nAdvanced search filters\n-See who likes you\n-Profile boost (limited)\n-Featured in search\n-Priority support"),
-    ("Silver", 100, "per month", "Connect more and get better matches.", False,
+    ("Silver", 1100, "per month", "Connect more and get better matches.", False,
      "All Basic features\nSee who likes you\nPriority in search results\n5 Profile boosts per month\nRead receipts (message seen)\n-Featured profile\n-Incognito mode\n-Priority support"),
-    ("Gold", 150, "per month", "Maximum visibility and serious connections.", True,
+    ("Gold", 1200, "per month", "Maximum visibility and serious connections.", True,
      "All Silver features\nUnlimited messages\nFeatured profile (top results)\n10 Profile boosts per month\nAdvanced matching filters\nIncognito mode (browse privately)\nSee who viewed your profile\nPriority support"),
-    ("Tanzanite", 200, "per month", "Ultimate experience for serious marriage seekers.", False,
+    ("Tanzanite", 1300, "per month", "Ultimate experience for serious marriage seekers.", False,
      "All Gold features\nUnlimited profile boosts\nPersonal match recommendations\nDedicated account support\nEarly access to new features\nInvitation to premium events\nProfile verification badge\nVIP priority support"),
 ]
 
