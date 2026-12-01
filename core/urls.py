@@ -1,6 +1,6 @@
 from django.contrib.auth import views as auth
 from django.urls import path
-from . import views, views_ads, views_banners, views_content, views_honeymoon as hm, views_market, views_pay, views_verify
+from . import views, views_ads, views_support, views_banners, views_content, views_honeymoon as hm, views_market, views_pay, views_verify
 urlpatterns = [
     path("", views.home, name="home"),
     path("matches/", views.matches, name="matches"),
@@ -15,6 +15,8 @@ urlpatterns = [
     path("messages/<int:pk>/feed/", views.thread_feed, name="thread_feed"),
     path("profile/edit/", views.profile_edit, name="profile_edit"),
     path("signup/", views.signup, name="signup"),
+    path("support/", views_support.support_page, name="support"),
+    path("support/t/<str:token>/", views_support.ticket, name="ticket"),
     path("account/verify-email/", views_verify.verify_email, name="verify_email"),
     path("account/verify-email/<str:token>/", views_verify.verify_email_link, name="verify_email_link"),
     path("login/", views.LoginView.as_view(), name="login"),

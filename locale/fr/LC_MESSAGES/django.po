@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Sakinah\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-01 03:54+0300\n"
+"POT-Creation-Date: 2026-12-01 04:22+0300\n"
 "PO-Revision-Date: 2026-11-20 00:00+0300\n"
 "Last-Translator: Sakinah\n"
 "Language-Team: Sakinah\n"
@@ -591,8 +591,8 @@ msgid "Home page spotlight"
 msgstr "Mise en avant sur la page d'accueil"
 
 #: core/content_strings.py:142 core/form_labels.py:62
-#: dashboard/resources.py:215 dashboard/resources.py:322
-#: dashboard/resources.py:379 dashboard/resources.py:509
+#: dashboard/resources.py:215 dashboard/resources.py:334
+#: dashboard/resources.py:391 dashboard/resources.py:521
 #: dashboard/templates/dashboard/members.html:39 templates/advert.html:11
 #: templates/advertise/dash_detail.html:79
 #: templates/advertise/dash_new.html:25 templates/advertise/dash_new.html:63
@@ -899,12 +899,12 @@ msgstr "6 nuits dans un complexe de luxe"
 msgid "7 nights at a safari lodge"
 msgstr "7 nuits dans un lodge de safari"
 
-#: core/content_strings.py:210
+#: core/content_strings.py:211
 #, no-python-format
 msgid "A 30% deposit confirms the booking"
 msgstr "Un acompte de 30 % confirme la réservation"
 
-#: core/content_strings.py:211
+#: core/content_strings.py:213
 #, no-python-format
 msgid ""
 "A 30% deposit confirms the booking; the balance is due 21 days before travel"
@@ -912,7 +912,7 @@ msgstr ""
 "Un acompte de 30 % confirme la réservation ; le solde est dû 21 jours avant "
 "le départ"
 
-#: core/content_strings.py:212
+#: core/content_strings.py:214
 msgid ""
 "A blessed nikah does not need to be expensive. The most blessed marriages "
 "are those with the least burden."
@@ -920,7 +920,7 @@ msgstr ""
 "Un nikah béni n'a pas besoin d'être coûteux. Les mariages les plus bénis "
 "sont les moins lourds."
 
-#: core/content_strings.py:213
+#: core/content_strings.py:215
 msgid ""
 "A carefully planned honeymoon in Cape Town for 6 days and 5 nights. Relax, "
 "explore and celebrate the start of your marriage with experiences made for "
@@ -930,7 +930,7 @@ msgstr ""
 "Détendez-vous, explorez et célébrez le début de votre mariage avec des "
 "expériences pensées pour les couples."
 
-#: core/content_strings.py:214
+#: core/content_strings.py:216
 msgid ""
 "A carefully planned honeymoon in Dubai for 5 days and 4 nights. Relax, "
 "explore and celebrate the start of your marriage with experiences made for "
@@ -940,7 +940,7 @@ msgstr ""
 "Détendez-vous, explorez et célébrez le début de votre mariage avec des "
 "expériences pensées pour les couples."
 
-#: core/content_strings.py:215
+#: core/content_strings.py:217
 msgid ""
 "A carefully planned honeymoon in Dubai for 6 days and 5 nights. Relax, "
 "explore and celebrate the start of your marriage with experiences made for "
@@ -950,7 +950,7 @@ msgstr ""
 "Détendez-vous, explorez et célébrez le début de votre mariage avec des "
 "expériences pensées pour les couples."
 
-#: core/content_strings.py:216
+#: core/content_strings.py:218
 msgid ""
 "A carefully planned honeymoon in Kilimanjaro for 4 days and 3 nights. Relax,"
 " explore and celebrate the start of your marriage with experiences made for "
@@ -960,7 +960,7 @@ msgstr ""
 "nuits. Détendez-vous, explorez et célébrez le début de votre mariage avec "
 "des expériences pensées pour les couples."
 
-#: core/content_strings.py:217
+#: core/content_strings.py:219
 msgid ""
 "A carefully planned honeymoon in Mafia Island for 5 days and 4 nights. "
 "Relax, explore and celebrate the start of your marriage with experiences "
@@ -970,7 +970,7 @@ msgstr ""
 "nuits. Détendez-vous, explorez et célébrez le début de votre mariage avec "
 "des expériences pensées pour les couples."
 
-#: core/content_strings.py:218
+#: core/content_strings.py:220
 msgid ""
 "A carefully planned honeymoon in Maldives for 5 days and 4 nights. Relax, "
 "explore and celebrate the start of your marriage with experiences made for "
@@ -980,7 +980,7 @@ msgstr ""
 "Détendez-vous, explorez et célébrez le début de votre mariage avec des "
 "expériences pensées pour les couples."
 
-#: core/content_strings.py:219
+#: core/content_strings.py:221
 msgid ""
 "A carefully planned honeymoon in Maldives for 7 days and 6 nights. Relax, "
 "explore and celebrate the start of your marriage with experiences made for "
@@ -990,7 +990,7 @@ msgstr ""
 "Détendez-vous, explorez et célébrez le début de votre mariage avec des "
 "expériences pensées pour les couples."
 
-#: core/content_strings.py:220
+#: core/content_strings.py:222
 msgid ""
 "A carefully planned honeymoon in Mauritius for 6 days and 5 nights. Relax, "
 "explore and celebrate the start of your marriage with experiences made for "
@@ -1000,7 +1000,7 @@ msgstr ""
 "Détendez-vous, explorez et célébrez le début de votre mariage avec des "
 "expériences pensées pour les couples."
 
-#: core/content_strings.py:221
+#: core/content_strings.py:223
 msgid ""
 "A carefully planned honeymoon in Ngorongoro for 4 days and 3 nights. Relax, "
 "explore and celebrate the start of your marriage with experiences made for "
@@ -1010,7 +1010,7 @@ msgstr ""
 "nuits. Détendez-vous, explorez et célébrez le début de votre mariage avec "
 "des expériences pensées pour les couples."
 
-#: core/content_strings.py:222
+#: core/content_strings.py:224
 msgid ""
 "A carefully planned honeymoon in Serengeti for 5 days and 4 nights. Relax, "
 "explore and celebrate the start of your marriage with experiences made for "
@@ -1020,7 +1020,7 @@ msgstr ""
 " Détendez-vous, explorez et célébrez le début de votre mariage avec des "
 "expériences pensées pour les couples."
 
-#: core/content_strings.py:223
+#: core/content_strings.py:225
 msgid ""
 "A carefully planned honeymoon in Serengeti for 6 days and 5 nights. Relax, "
 "explore and celebrate the start of your marriage with experiences made for "
@@ -1030,7 +1030,7 @@ msgstr ""
 " Détendez-vous, explorez et célébrez le début de votre mariage avec des "
 "expériences pensées pour les couples."
 
-#: core/content_strings.py:224
+#: core/content_strings.py:226
 msgid ""
 "A carefully planned honeymoon in Seychelles for 6 days and 5 nights. Relax, "
 "explore and celebrate the start of your marriage with experiences made for "
@@ -1040,7 +1040,7 @@ msgstr ""
 "nuits. Détendez-vous, explorez et célébrez le début de votre mariage avec "
 "des expériences pensées pour les couples."
 
-#: core/content_strings.py:225
+#: core/content_strings.py:227
 msgid ""
 "A carefully planned honeymoon in Seychelles for 7 days and 6 nights. Relax, "
 "explore and celebrate the start of your marriage with experiences made for "
@@ -1050,7 +1050,7 @@ msgstr ""
 "nuits. Détendez-vous, explorez et célébrez le début de votre mariage avec "
 "des expériences pensées pour les couples."
 
-#: core/content_strings.py:226
+#: core/content_strings.py:228
 msgid ""
 "A carefully planned honeymoon in Zanzibar for 3 days and 2 nights. Relax, "
 "explore and celebrate the start of your marriage with experiences made for "
@@ -1060,7 +1060,7 @@ msgstr ""
 "Détendez-vous, explorez et célébrez le début de votre mariage avec des "
 "expériences pensées pour les couples."
 
-#: core/content_strings.py:227
+#: core/content_strings.py:229
 msgid ""
 "A carefully planned honeymoon in Zanzibar for 4 days and 3 nights. Relax, "
 "explore and celebrate the start of your marriage with experiences made for "
@@ -1070,7 +1070,7 @@ msgstr ""
 "Détendez-vous, explorez et célébrez le début de votre mariage avec des "
 "expériences pensées pour les couples."
 
-#: core/content_strings.py:228
+#: core/content_strings.py:230
 msgid ""
 "A carefully planned honeymoon in Zanzibar for 5 days and 4 nights. Relax, "
 "explore and celebrate the start of your marriage with experiences made for "
@@ -1080,7 +1080,7 @@ msgstr ""
 "Détendez-vous, explorez et célébrez le début de votre mariage avec des "
 "expériences pensées pour les couples."
 
-#: core/content_strings.py:229
+#: core/content_strings.py:231
 msgid ""
 "A carefully planned honeymoon in Zanzibar for 6 days and 5 nights. Relax, "
 "explore and celebrate the start of your marriage with experiences made for "
@@ -1090,7 +1090,7 @@ msgstr ""
 "Détendez-vous, explorez et célébrez le début de votre mariage avec des "
 "expériences pensées pour les couples."
 
-#: core/content_strings.py:230
+#: core/content_strings.py:232
 msgid ""
 "A carefully planned honeymoon in Zanzibar for 7 days and 6 nights. Relax, "
 "explore and celebrate the start of your marriage with experiences made for "
@@ -1100,7 +1100,7 @@ msgstr ""
 "Détendez-vous, explorez et célébrez le début de votre mariage avec des "
 "expériences pensées pour les couples."
 
-#: core/content_strings.py:231
+#: core/content_strings.py:233
 msgid ""
 "A carefully planned honeymoon in Zanzibar for 8 days and 7 nights. Relax, "
 "explore and celebrate the start of your marriage with experiences made for "
@@ -1110,7 +1110,7 @@ msgstr ""
 "Détendez-vous, explorez et célébrez le début de votre mariage avec des "
 "expériences pensées pour les couples."
 
-#: core/content_strings.py:232
+#: core/content_strings.py:234
 msgid ""
 "A couple's spa massage in the morning, free afternoon at the beach and a "
 "private candle-lit dinner."
@@ -1118,162 +1118,162 @@ msgstr ""
 "Un massage en duo le matin, un après-midi libre à la plage et un dîner privé"
 " aux chandelles."
 
-#: core/content_strings.py:233
+#: core/content_strings.py:235
 msgid "A day planned around bush dinner, with plenty of time to relax."
 msgstr ""
 "Une journée organisée autour de : dîner dans la brousse, avec beaucoup de "
 "temps pour se détendre."
 
-#: core/content_strings.py:234
+#: core/content_strings.py:236
 msgid "A day planned around butler service, with plenty of time to relax."
 msgstr ""
 "Une journée organisée autour de : service de majordome, avec beaucoup de "
 "temps pour se détendre."
 
-#: core/content_strings.py:235
+#: core/content_strings.py:237
 msgid "A day planned around candle dinner, with plenty of time to relax."
 msgstr ""
 "Une journée organisée autour de : dîner aux chandelles, avec beaucoup de "
 "temps pour se détendre."
 
-#: core/content_strings.py:236
+#: core/content_strings.py:238
 msgid "A day planned around city tours, with plenty of time to relax."
 msgstr ""
 "Une journée organisée autour de : visites de la ville, avec beaucoup de "
 "temps pour se détendre."
 
-#: core/content_strings.py:237
+#: core/content_strings.py:239
 msgid "A day planned around desert safari, with plenty of time to relax."
 msgstr ""
 "Une journée organisée autour de : safari dans le désert, avec beaucoup de "
 "temps pour se détendre."
 
-#: core/content_strings.py:238
+#: core/content_strings.py:240
 msgid "A day planned around diving, with plenty of time to relax."
 msgstr ""
 "Une journée organisée autour de : plongée, avec beaucoup de temps pour se "
 "détendre."
 
-#: core/content_strings.py:239
+#: core/content_strings.py:241
 msgid "A day planned around flights included, with plenty of time to relax."
 msgstr ""
 "Une journée organisée autour de : vols inclus, avec beaucoup de temps pour "
 "se détendre."
 
-#: core/content_strings.py:240
+#: core/content_strings.py:242
 msgid "A day planned around game drives, with plenty of time to relax."
 msgstr ""
 "Une journée organisée autour de : safaris en véhicule, avec beaucoup de "
 "temps pour se détendre."
 
-#: core/content_strings.py:241
+#: core/content_strings.py:243
 msgid "A day planned around island tours, with plenty of time to relax."
 msgstr ""
 "Une journée organisée autour de : visites des îles, avec beaucoup de temps "
 "pour se détendre."
 
-#: core/content_strings.py:242
+#: core/content_strings.py:244
 msgid "A day planned around private tour, with plenty of time to relax."
 msgstr ""
 "Une journée organisée autour de : visite privée, avec beaucoup de temps pour"
 " se détendre."
 
-#: core/content_strings.py:243
+#: core/content_strings.py:245
 msgid "A day planned around scenic tours, with plenty of time to relax."
 msgstr ""
 "Une journée organisée autour de : circuits panoramiques, avec beaucoup de "
 "temps pour se détendre."
 
-#: core/content_strings.py:244
+#: core/content_strings.py:246
 msgid "A day planned around snorkeling, with plenty of time to relax."
 msgstr ""
 "Une journée organisée autour de : snorkeling, avec beaucoup de temps pour se"
 " détendre."
 
-#: core/content_strings.py:245
+#: core/content_strings.py:247
 msgid "A day planned around spa for two, with plenty of time to relax."
 msgstr ""
 "Une journée organisée autour de : spa à deux, avec beaucoup de temps pour se"
 " détendre."
 
-#: core/content_strings.py:246
+#: core/content_strings.py:248
 msgid "A day planned around water activities, with plenty of time to relax."
 msgstr ""
 "Une journée organisée autour de : activités nautiques, avec beaucoup de "
 "temps pour se détendre."
 
-#: core/content_strings.py:247
+#: core/content_strings.py:249
 msgid "A day planned around waterfall hike, with plenty of time to relax."
 msgstr ""
 "Une journée organisée autour de : randonnée vers la cascade, avec beaucoup "
 "de temps pour se détendre."
 
-#: core/content_strings.py:248
+#: core/content_strings.py:250
 msgid "A friendly and guided meeting for single brothers and sisters."
 msgstr ""
 "Une rencontre conviviale et encadrée pour les frères et sœurs célibataires."
 
-#: core/content_strings.py:249
+#: core/content_strings.py:251
 msgid "A guided tour of the best places in Cape Town, with lunch together."
 msgstr ""
 "Une visite guidée des plus beaux endroits de Le Cap, avec un déjeuner "
 "ensemble."
 
-#: core/content_strings.py:250
+#: core/content_strings.py:252
 msgid "A guided tour of the best places in Dubai, with lunch together."
 msgstr ""
 "Une visite guidée des plus beaux endroits de Dubaï, avec un déjeuner "
 "ensemble."
 
-#: core/content_strings.py:251
+#: core/content_strings.py:253
 msgid "A guided tour of the best places in Kilimanjaro, with lunch together."
 msgstr ""
 "Une visite guidée des plus beaux endroits de Kilimandjaro, avec un déjeuner "
 "ensemble."
 
-#: core/content_strings.py:252
+#: core/content_strings.py:254
 msgid "A guided tour of the best places in Mafia Island, with lunch together."
 msgstr ""
 "Une visite guidée des plus beaux endroits de Île de Mafia, avec un déjeuner "
 "ensemble."
 
-#: core/content_strings.py:253
+#: core/content_strings.py:255
 msgid "A guided tour of the best places in Maldives, with lunch together."
 msgstr ""
 "Une visite guidée des plus beaux endroits de Maldives, avec un déjeuner "
 "ensemble."
 
-#: core/content_strings.py:254
+#: core/content_strings.py:256
 msgid "A guided tour of the best places in Mauritius, with lunch together."
 msgstr ""
 "Une visite guidée des plus beaux endroits de Maurice, avec un déjeuner "
 "ensemble."
 
-#: core/content_strings.py:255
+#: core/content_strings.py:257
 msgid "A guided tour of the best places in Ngorongoro, with lunch together."
 msgstr ""
 "Une visite guidée des plus beaux endroits de Ngorongoro, avec un déjeuner "
 "ensemble."
 
-#: core/content_strings.py:256
+#: core/content_strings.py:258
 msgid "A guided tour of the best places in Serengeti, with lunch together."
 msgstr ""
 "Une visite guidée des plus beaux endroits de Serengeti, avec un déjeuner "
 "ensemble."
 
-#: core/content_strings.py:257
+#: core/content_strings.py:259
 msgid "A guided tour of the best places in Seychelles, with lunch together."
 msgstr ""
 "Une visite guidée des plus beaux endroits de Seychelles, avec un déjeuner "
 "ensemble."
 
-#: core/content_strings.py:258
+#: core/content_strings.py:260
 msgid "A guided tour of the best places in Zanzibar, with lunch together."
 msgstr ""
 "Une visite guidée des plus beaux endroits de Zanzibar, avec un déjeuner "
 "ensemble."
 
-#: core/content_strings.py:259
+#: core/content_strings.py:261
 msgid ""
 "A peaceful marine park with whale sharks, coral gardens and empty beaches, "
 "far from the crowds."
@@ -1281,7 +1281,7 @@ msgstr ""
 "Un parc marin paisible avec requins-baleines, jardins de corail et plages "
 "désertes, loin de la foule."
 
-#: core/content_strings.py:260
+#: core/content_strings.py:262
 msgid ""
 "A romantic room at a 5 star hotel chosen for couples, with a private "
 "bathroom and beautiful views."
@@ -1289,7 +1289,7 @@ msgstr ""
 "Une chambre romantique dans un hôtel 5 étoiles choisi pour les couples, avec"
 " salle de bain privée et belles vues."
 
-#: core/content_strings.py:261
+#: core/content_strings.py:263
 msgid ""
 "A romantic room at a 5 star resort chosen for couples, with a private "
 "bathroom and beautiful views."
@@ -1297,7 +1297,7 @@ msgstr ""
 "Une chambre romantique dans un complexe 5 étoiles choisi pour les couples, "
 "avec salle de bain privée et belles vues."
 
-#: core/content_strings.py:262
+#: core/content_strings.py:264
 msgid ""
 "A romantic room at a beach hotel chosen for couples, with a private bathroom"
 " and beautiful views."
@@ -1305,7 +1305,7 @@ msgstr ""
 "Une chambre romantique dans un hôtel en bord de mer choisi pour les couples,"
 " avec salle de bain privée et belles vues."
 
-#: core/content_strings.py:263
+#: core/content_strings.py:265
 msgid ""
 "A romantic room at a beach resort chosen for couples, with a private "
 "bathroom and beautiful views."
@@ -1313,7 +1313,7 @@ msgstr ""
 "Une chambre romantique dans un complexe en bord de mer choisi pour les "
 "couples, avec salle de bain privée et belles vues."
 
-#: core/content_strings.py:264
+#: core/content_strings.py:266
 msgid ""
 "A romantic room at a boutique hotel chosen for couples, with a private "
 "bathroom and beautiful views."
@@ -1321,7 +1321,7 @@ msgstr ""
 "Une chambre romantique dans un hôtel de charme choisi pour les couples, avec"
 " salle de bain privée et belles vues."
 
-#: core/content_strings.py:265
+#: core/content_strings.py:267
 msgid ""
 "A romantic room at a boutique hotels chosen for couples, with a private "
 "bathroom and beautiful views."
@@ -1329,7 +1329,7 @@ msgstr ""
 "Une chambre romantique dans des hôtels de charme choisis pour les couples, "
 "avec salle de bain privée et belles vues."
 
-#: core/content_strings.py:266
+#: core/content_strings.py:268
 msgid ""
 "A romantic room at a crater lodge chosen for couples, with a private "
 "bathroom and beautiful views."
@@ -1337,7 +1337,7 @@ msgstr ""
 "Une chambre romantique dans un lodge du cratère choisi pour les couples, "
 "avec salle de bain privée et belles vues."
 
-#: core/content_strings.py:267
+#: core/content_strings.py:269
 msgid ""
 "A romantic room at a luxury hotel chosen for couples, with a private "
 "bathroom and beautiful views."
@@ -1345,7 +1345,7 @@ msgstr ""
 "Une chambre romantique dans un hôtel de luxe choisi pour les couples, avec "
 "salle de bain privée et belles vues."
 
-#: core/content_strings.py:268
+#: core/content_strings.py:270
 msgid ""
 "A romantic room at a luxury resort chosen for couples, with a private "
 "bathroom and beautiful views."
@@ -1353,7 +1353,7 @@ msgstr ""
 "Une chambre romantique dans un complexe de luxe choisi pour les couples, "
 "avec salle de bain privée et belles vues."
 
-#: core/content_strings.py:269
+#: core/content_strings.py:271
 msgid ""
 "A romantic room at a luxury tented camp chosen for couples, with a private "
 "bathroom and beautiful views."
@@ -1361,7 +1361,7 @@ msgstr ""
 "Une chambre romantique dans un camp de tentes de luxe choisi pour les "
 "couples, avec salle de bain privée et belles vues."
 
-#: core/content_strings.py:270
+#: core/content_strings.py:272
 msgid ""
 "A romantic room at a mountain lodge chosen for couples, with a private "
 "bathroom and beautiful views."
@@ -1369,7 +1369,7 @@ msgstr ""
 "Une chambre romantique dans un lodge de montagne choisi pour les couples, "
 "avec salle de bain privée et belles vues."
 
-#: core/content_strings.py:271
+#: core/content_strings.py:273
 msgid ""
 "A romantic room at a overwater villa chosen for couples, with a private "
 "bathroom and beautiful views."
@@ -1377,7 +1377,7 @@ msgstr ""
 "Une chambre romantique dans une villa sur pilotis choisie pour les couples, "
 "avec salle de bain privée et belles vues."
 
-#: core/content_strings.py:272
+#: core/content_strings.py:274
 msgid ""
 "A romantic room at a private villa chosen for couples, with a private "
 "bathroom and beautiful views."
@@ -1385,7 +1385,7 @@ msgstr ""
 "Une chambre romantique dans une villa privée choisie pour les couples, avec "
 "salle de bain privée et belles vues."
 
-#: core/content_strings.py:273
+#: core/content_strings.py:275
 msgid ""
 "A romantic room at a safari lodge chosen for couples, with a private "
 "bathroom and beautiful views."
@@ -1393,28 +1393,28 @@ msgstr ""
 "Une chambre romantique dans un lodge de safari choisi pour les couples, avec"
 " salle de bain privée et belles vues."
 
-#: core/content_strings.py:274
+#: core/content_strings.py:276
 msgid ""
 "A special forum for sisters on marriage, family life and personal growth."
 msgstr ""
 "Un forum spécial pour les sœurs sur le mariage, la vie de famille et "
 "l'épanouissement personnel."
 
-#: core/content_strings.py:275
+#: core/content_strings.py:277
 msgid "A supervised outdoor social for verified members."
 msgstr "Une sortie encadrée en plein air pour les membres vérifiés."
 
-#: core/content_strings.py:276
+#: core/content_strings.py:278
 msgid "A supportive spouse believes in your goals and helps you reach them."
 msgstr ""
 "Un conjoint qui vous soutient croit en vos objectifs et vous aide à les "
 "atteindre."
 
-#: core/content_strings.py:277
+#: core/content_strings.py:279
 msgid "Adventure & exploration"
 msgstr "Aventure et exploration"
 
-#: core/content_strings.py:278
+#: core/content_strings.py:280
 msgid ""
 "After the nikah, keep the relationship alive with kindness, consultation "
 "(shura) and regular prayer together. Small daily acts of care matter more "
@@ -1424,7 +1424,7 @@ msgstr ""
 "(choura) et la prière en commun. Les petites attentions quotidiennes "
 "comptent plus que les grands gestes."
 
-#: core/content_strings.py:279
+#: core/content_strings.py:281
 msgid ""
 "Agree on a calm time to discuss serious matters, never in front of the "
 "children, and close every difficult conversation with a sincere dua for each"
@@ -1434,7 +1434,7 @@ msgstr ""
 "les enfants, et terminez chaque conversation difficile par une invocation "
 "sincère l'un pour l'autre."
 
-#: core/content_strings.py:280
+#: core/content_strings.py:282
 msgid ""
 "Agree on the mahr and a realistic budget early, keep the guest list to "
 "family and close friends, and choose trusted vendors who respect Islamic "
@@ -1444,15 +1444,15 @@ msgstr ""
 "famille et aux amis proches, et choisissez des prestataires de confiance qui"
 " respectent les valeurs islamiques."
 
-#: core/content_strings.py:281
+#: core/content_strings.py:283
 msgid "Air Conditioning"
 msgstr "Climatisation"
 
-#: core/content_strings.py:282
+#: core/content_strings.py:284
 msgid "Air conditioning"
 msgstr "Climatisation"
 
-#: core/content_strings.py:283
+#: core/content_strings.py:285
 msgid ""
 "Al-Noor Wedding Hall offers a beautiful, spacious and elegant venue for "
 "Islamic weddings (Nikah and Walima)."
@@ -1460,11 +1460,11 @@ msgstr ""
 "Al-Noor Wedding Hall propose un lieu beau, spacieux et élégant pour les "
 "mariages islamiques (Nikah et Walima)."
 
-#: core/content_strings.py:284
+#: core/content_strings.py:286
 msgid "Al-Noor Wedding Hall, Dar es Salaam"
 msgstr "Al-Noor Wedding Hall, Dar es Salaam"
 
-#: core/content_strings.py:285
+#: core/content_strings.py:287
 msgid ""
 "Allah created spouses so that we may find tranquillity in them, and placed "
 "love and mercy between them."
@@ -1472,7 +1472,7 @@ msgstr ""
 "Allah a créé des épouses pour que nous trouvions en elles la sérénité, et Il"
 " a mis entre eux affection et miséricorde."
 
-#: core/content_strings.py:286
+#: core/content_strings.py:288
 msgid ""
 "Amani Gardens offers a beautiful, spacious and elegant venue for Islamic "
 "weddings (Nikah and Walima)."
@@ -1480,19 +1480,19 @@ msgstr ""
 "Amani Gardens propose un lieu beau, spacieux et élégant pour les mariages "
 "islamiques (Nikah et Walima)."
 
-#: core/content_strings.py:287
+#: core/content_strings.py:289
 msgid "Amani Gardens, Dar es Salaam"
 msgstr "Amani Gardens, Dar es Salaam"
 
-#: core/content_strings.py:288
+#: core/content_strings.py:290
 msgid "Ample parking space"
 msgstr "Vaste espace de stationnement"
 
-#: core/content_strings.py:289
+#: core/content_strings.py:291
 msgid "An unforgettable sunset activity for two."
 msgstr "Une activité inoubliable au coucher du soleil pour deux."
 
-#: core/content_strings.py:290
+#: core/content_strings.py:292
 msgid ""
 "Approach it with knowledge, patience and good character, and it becomes a "
 "path to Jannah for both partners."
@@ -1500,27 +1500,27 @@ msgstr ""
 "Abordez-le avec science, patience et bon caractère, et il devient un chemin "
 "vers le Paradis pour les deux époux."
 
-#: core/content_strings.py:291
+#: core/content_strings.py:293
 msgid "Arusha"
 msgstr "Arusha"
 
-#: core/content_strings.py:292
+#: core/content_strings.py:294
 msgid "Arusha & Zanzibar, Tanzania"
 msgstr "Arusha et Zanzibar, Tanzanie"
 
-#: core/content_strings.py:293
+#: core/content_strings.py:295
 msgid "Arusha, Tanzania"
 msgstr "Arusha, Tanzanie"
 
-#: core/content_strings.py:294
+#: core/content_strings.py:296
 msgid "Available on request"
 msgstr "Disponible sur demande"
 
-#: core/content_strings.py:295
+#: core/content_strings.py:297
 msgid "Available throughout the year. Advance booking is recommended."
 msgstr "Disponible toute l'année. Il est conseillé de réserver à l'avance."
 
-#: core/content_strings.py:296
+#: core/content_strings.py:298
 msgid ""
 "Avoid interest-based loans, set a monthly budget together, give sadaqah "
 "regularly and build an emergency fund."
@@ -1528,7 +1528,7 @@ msgstr ""
 "Évitez les prêts à intérêt, établissez ensemble un budget mensuel, donnez "
 "régulièrement la sadaqa et constituez une épargne de précaution."
 
-#: core/content_strings.py:297
+#: core/content_strings.py:299
 msgid ""
 "Baraka Gardens offers a beautiful, spacious and elegant venue for Islamic "
 "weddings (Nikah and Walima)."
@@ -1536,35 +1536,35 @@ msgstr ""
 "Baraka Gardens propose un lieu beau, spacieux et élégant pour les mariages "
 "islamiques (Nikah et Walima)."
 
-#: core/content_strings.py:298
+#: core/content_strings.py:300
 msgid "Baraka Gardens, Dar es Salaam"
 msgstr "Baraka Gardens, Dar es Salaam"
 
-#: core/content_strings.py:299
+#: core/content_strings.py:301
 msgid "Beach Hotel"
 msgstr "Hôtel en bord de mer"
 
-#: core/content_strings.py:300
+#: core/content_strings.py:302
 msgid "Beach Resort"
 msgstr "Complexe en bord de mer"
 
-#: core/content_strings.py:301
+#: core/content_strings.py:303
 msgid "Beach lovers"
 msgstr "Amoureux de la plage"
 
-#: core/content_strings.py:302
+#: core/content_strings.py:304
 msgid "Becoming a Better Version of Yourself Before Marriage"
 msgstr "Devenir une meilleure version de soi avant le mariage"
 
-#: core/content_strings.py:303
+#: core/content_strings.py:305
 msgid "Benefits of a Supportive Spouse"
 msgstr "Les bienfaits d'un conjoint qui soutient"
 
-#: core/content_strings.py:304
+#: core/content_strings.py:306
 msgid "Best Seller"
 msgstr "Meilleure vente"
 
-#: core/content_strings.py:305
+#: core/content_strings.py:307
 msgid ""
 "Boat trip to Mnemba Atoll for snorkeling with turtles and dolphins, followed"
 " by a sunset dhow cruise."
@@ -1572,23 +1572,23 @@ msgstr ""
 "Excursion en bateau vers l'atoll de Mnemba pour nager avec les tortues et "
 "les dauphins, suivie d'une croisière en boutre au coucher du soleil."
 
-#: core/content_strings.py:306
+#: core/content_strings.py:308
 msgid "Boutique Hotel"
 msgstr "Hôtel de charme"
 
-#: core/content_strings.py:307
+#: core/content_strings.py:309
 msgid "Boutique Hotels"
 msgstr "Hôtels de charme"
 
-#: core/content_strings.py:308
+#: core/content_strings.py:310
 msgid "Breakfast"
 msgstr "Petit-déjeuner"
 
-#: core/content_strings.py:309
+#: core/content_strings.py:311
 msgid "Breakfast and private transfer to the airport."
 msgstr "Petit-déjeuner et transfert privé à l'aéroport."
 
-#: core/content_strings.py:310
+#: core/content_strings.py:312
 msgid ""
 "Breakfast in bed, last swim and private transfer to the airport with a "
 "honeymoon gift."
@@ -1596,73 +1596,73 @@ msgstr ""
 "Petit-déjeuner au lit, dernière baignade et transfert privé à l'aéroport "
 "avec un cadeau de lune de miel."
 
-#: core/content_strings.py:311
+#: core/content_strings.py:313
 msgid "Breakfast only"
 msgstr "Petit-déjeuner uniquement"
 
-#: core/content_strings.py:312
+#: core/content_strings.py:314
 msgid "Breakfast, Lunch & Dinner"
 msgstr "Petit-déjeuner, déjeuner et dîner"
 
-#: core/content_strings.py:313
+#: core/content_strings.py:315
 msgid "Breakfast, lunch and dinner (halal)"
 msgstr "Petit-déjeuner, déjeuner et dîner (halal)"
 
-#: core/content_strings.py:314
+#: core/content_strings.py:316
 msgid "Bridal room (private)"
 msgstr "Loge de la mariée (privée)"
 
-#: core/content_strings.py:315
+#: core/content_strings.py:317
 msgid "Bring a valid passport and your marriage certificate"
 msgstr "Apportez un passeport valide et votre acte de mariage"
 
-#: core/content_strings.py:316
+#: core/content_strings.py:318
 msgid "Brothers Forum: Becoming a Better Husband"
 msgstr "Forum des frères : devenir un meilleur mari"
 
-#: core/content_strings.py:317
+#: core/content_strings.py:319
 msgid "Budget Friendly"
 msgstr "Petit budget"
 
-#: core/content_strings.py:318
+#: core/content_strings.py:320
 msgid "Building confidence, values and skills for a happy family life."
 msgstr ""
 "Développer la confiance, les valeurs et les compétences pour une vie de "
 "famille heureuse."
 
-#: core/content_strings.py:319
+#: core/content_strings.py:321
 msgid "Bush Dinner"
 msgstr "Dîner dans la brousse"
 
-#: core/content_strings.py:320
+#: core/content_strings.py:322
 msgid "Butler Service"
 msgstr "Service de majordome"
 
-#: core/content_strings.py:321
+#: core/content_strings.py:323
 msgid "Candle Dinner"
 msgstr "Dîner aux chandelles"
 
-#: core/content_strings.py:322
+#: core/content_strings.py:324
 msgid "Cape Town"
 msgstr "Le Cap"
 
-#: core/content_strings.py:323
+#: core/content_strings.py:325
 msgid "Cape Town Romance & Wine Tour"
 msgstr "Romance et route des vins au Cap"
 
-#: core/content_strings.py:324
+#: core/content_strings.py:326
 msgid "Cape Town, South Africa"
 msgstr "Le Cap, Afrique du Sud"
 
-#: core/content_strings.py:325
+#: core/content_strings.py:327
 msgid "Catering (Halal food)"
 msgstr "Traiteur (nourriture halal)"
 
-#: core/content_strings.py:326
+#: core/content_strings.py:328
 msgid "Catering Available"
 msgstr "Traiteur disponible"
 
-#: core/content_strings.py:327
+#: core/content_strings.py:329
 msgid ""
 "Children learn far more from what they see at home than from what they are "
 "told."
@@ -1670,11 +1670,11 @@ msgstr ""
 "Les enfants apprennent bien plus de ce qu'ils voient à la maison que de ce "
 "qu'on leur dit."
 
-#: core/content_strings.py:328
+#: core/content_strings.py:330
 msgid "Clean prayer area"
 msgstr "Espace de prière propre"
 
-#: core/content_strings.py:329
+#: core/content_strings.py:331
 msgid ""
 "Clear agreement about money removes one of the most common sources of stress"
 " at home."
@@ -1682,43 +1682,43 @@ msgstr ""
 "Un accord clair sur l'argent supprime l'une des sources de tension les plus "
 "courantes au foyer."
 
-#: core/content_strings.py:330 dashboard/templates/dashboard/base.html:55
+#: core/content_strings.py:332 dashboard/templates/dashboard/base.html:55
 #: dashboard/templates/dashboard/overview.html:56
 msgid "Communication"
 msgstr "Communication"
 
-#: core/content_strings.py:331
+#: core/content_strings.py:333
 msgid "Communication, Trust"
 msgstr "Communication, Confiance"
 
-#: core/content_strings.py:332
+#: core/content_strings.py:334
 msgid "Community"
 msgstr "Communauté"
 
-#: core/content_strings.py:333
+#: core/content_strings.py:335
 msgid "Community Outdoor Meetup"
 msgstr "Rencontre communautaire en plein air"
 
-#: core/content_strings.py:334
+#: core/content_strings.py:336
 msgid "Community, Networking"
 msgstr "Communauté, Réseautage"
 
-#: core/content_strings.py:335
+#: core/content_strings.py:337
 msgid "Conflict Resolution"
 msgstr "Résolution des conflits"
 
-#: core/content_strings.py:336
+#: core/content_strings.py:338
 msgid "Conflict Resolution, Communication"
 msgstr "Résolution des conflits, Communication"
 
-#: core/content_strings.py:337
+#: core/content_strings.py:339
 msgid ""
 "Conflict is normal; how you handle it decides the health of your marriage."
 msgstr ""
 "Le conflit est normal ; c'est la façon de le gérer qui détermine la santé de"
 " votre mariage."
 
-#: core/content_strings.py:338
+#: core/content_strings.py:340
 msgid ""
 "Cosy lodges, waterfalls and coffee farms at the foot of Africa's highest "
 "mountain, for couples who love fresh air and adventure."
@@ -1726,27 +1726,27 @@ msgstr ""
 "Lodges douillets, cascades et plantations de café au pied du plus haut "
 "sommet d'Afrique, pour les couples qui aiment le grand air et l'aventure."
 
-#: core/content_strings.py:339
+#: core/content_strings.py:341
 msgid "Counselling"
 msgstr "Conseil"
 
-#: core/content_strings.py:340
+#: core/content_strings.py:342
 msgid "Counselling, Community"
 msgstr "Conseil, Communauté"
 
-#: core/content_strings.py:341
+#: core/content_strings.py:343
 msgid "Couple's spa massage"
 msgstr "Massage spa en duo"
 
-#: core/content_strings.py:342
+#: core/content_strings.py:344
 msgid "Couple's spa treatment and a private candle-lit dinner."
 msgstr "Soin spa en duo et dîner privé aux chandelles."
 
-#: core/content_strings.py:343
+#: core/content_strings.py:345
 msgid "Couples seeking romance"
 msgstr "Couples en quête de romantisme"
 
-#: core/content_strings.py:344
+#: core/content_strings.py:346
 msgid ""
 "Couples who support each other report more peace at home and more patience "
 "with life's tests."
@@ -1754,235 +1754,235 @@ msgstr ""
 "Les couples qui se soutiennent vivent plus de paix au foyer et plus de "
 "patience face aux épreuves de la vie."
 
-#: core/content_strings.py:345
+#: core/content_strings.py:347
 msgid "Crater Lodge"
 msgstr "Lodge du cratère"
 
-#: core/content_strings.py:346
+#: core/content_strings.py:348
 msgid "Customizable packages"
 msgstr "Forfaits personnalisables"
 
-#: core/content_strings.py:347
+#: core/content_strings.py:349
 msgid "Dar es Salaam"
 msgstr "Dar es Salaam"
 
-#: core/content_strings.py:348
+#: core/content_strings.py:350
 msgid "Day 1 - Arrival in Cape Town"
 msgstr "Jour 1 - Arrivée à Le Cap"
 
-#: core/content_strings.py:349
+#: core/content_strings.py:351
 msgid "Day 1 - Arrival in Dubai"
 msgstr "Jour 1 - Arrivée à Dubaï"
 
-#: core/content_strings.py:350
+#: core/content_strings.py:352
 msgid "Day 1 - Arrival in Kilimanjaro"
 msgstr "Jour 1 - Arrivée à Kilimandjaro"
 
-#: core/content_strings.py:351
+#: core/content_strings.py:353
 msgid "Day 1 - Arrival in Mafia Island"
 msgstr "Jour 1 - Arrivée à Île de Mafia"
 
-#: core/content_strings.py:352
+#: core/content_strings.py:354
 msgid "Day 1 - Arrival in Maldives"
 msgstr "Jour 1 - Arrivée aux Maldives"
 
-#: core/content_strings.py:353
+#: core/content_strings.py:355
 msgid "Day 1 - Arrival in Mauritius"
 msgstr "Jour 1 - Arrivée à Maurice"
 
-#: core/content_strings.py:354
+#: core/content_strings.py:356
 msgid "Day 1 - Arrival in Ngorongoro"
 msgstr "Jour 1 - Arrivée à Ngorongoro"
 
-#: core/content_strings.py:355
+#: core/content_strings.py:357
 msgid "Day 1 - Arrival in Serengeti"
 msgstr "Jour 1 - Arrivée à Serengeti"
 
-#: core/content_strings.py:356
+#: core/content_strings.py:358
 msgid "Day 1 - Arrival in Seychelles"
 msgstr "Jour 1 - Arrivée aux Seychelles"
 
-#: core/content_strings.py:357
+#: core/content_strings.py:359
 msgid "Day 1 - Arrival in Zanzibar"
 msgstr "Jour 1 - Arrivée à Zanzibar"
 
-#: core/content_strings.py:358
+#: core/content_strings.py:360
 msgid "Day 1 - Karibu Zanzibar"
 msgstr "Jour 1 - Bienvenue à Zanzibar"
 
-#: core/content_strings.py:359
+#: core/content_strings.py:361
 msgid "Day 2 - Explore Cape Town"
 msgstr "Jour 2 - Découverte de Le Cap"
 
-#: core/content_strings.py:360
+#: core/content_strings.py:362
 msgid "Day 2 - Explore Dubai"
 msgstr "Jour 2 - Découverte de Dubaï"
 
-#: core/content_strings.py:361
+#: core/content_strings.py:363
 msgid "Day 2 - Explore Kilimanjaro"
 msgstr "Jour 2 - Découverte de Kilimandjaro"
 
-#: core/content_strings.py:362
+#: core/content_strings.py:364
 msgid "Day 2 - Explore Mafia Island"
 msgstr "Jour 2 - Découverte de Île de Mafia"
 
-#: core/content_strings.py:363
+#: core/content_strings.py:365
 msgid "Day 2 - Explore Maldives"
 msgstr "Jour 2 - Découverte des Maldives"
 
-#: core/content_strings.py:364
+#: core/content_strings.py:366
 msgid "Day 2 - Explore Mauritius"
 msgstr "Jour 2 - Découverte de Maurice"
 
-#: core/content_strings.py:365
+#: core/content_strings.py:367
 msgid "Day 2 - Explore Ngorongoro"
 msgstr "Jour 2 - Découverte de Ngorongoro"
 
-#: core/content_strings.py:366
+#: core/content_strings.py:368
 msgid "Day 2 - Explore Serengeti"
 msgstr "Jour 2 - Découverte de Serengeti"
 
-#: core/content_strings.py:367
+#: core/content_strings.py:369
 msgid "Day 2 - Explore Seychelles"
 msgstr "Jour 2 - Découverte des Seychelles"
 
-#: core/content_strings.py:368
+#: core/content_strings.py:370
 msgid "Day 2 - Explore Zanzibar"
 msgstr "Jour 2 - Découverte de Zanzibar"
 
-#: core/content_strings.py:369
+#: core/content_strings.py:371
 msgid "Day 2 - Stone Town & Spice Tour"
 msgstr "Jour 2 - Stone Town et circuit des épices"
 
-#: core/content_strings.py:370
+#: core/content_strings.py:372
 msgid "Day 3 - Bush Dinner"
 msgstr "Jour 3 - Dîner dans la brousse"
 
-#: core/content_strings.py:371
+#: core/content_strings.py:373
 msgid "Day 3 - Butler Service"
 msgstr "Jour 3 - Service de majordome"
 
-#: core/content_strings.py:372
+#: core/content_strings.py:374
 msgid "Day 3 - Candle Dinner"
 msgstr "Jour 3 - Dîner aux chandelles"
 
-#: core/content_strings.py:373
+#: core/content_strings.py:375
 msgid "Day 3 - City Tours"
 msgstr "Jour 3 - Visites de la ville"
 
-#: core/content_strings.py:374
+#: core/content_strings.py:376
 msgid "Day 3 - Departure"
 msgstr "Jour 3 - Départ"
 
-#: core/content_strings.py:375
+#: core/content_strings.py:377
 msgid "Day 3 - Desert Safari"
 msgstr "Jour 3 - Safari dans le désert"
 
-#: core/content_strings.py:376
+#: core/content_strings.py:378
 msgid "Day 3 - Diving"
 msgstr "Jour 3 - Plongée"
 
-#: core/content_strings.py:377
+#: core/content_strings.py:379
 msgid "Day 3 - Flights Included"
 msgstr "Jour 3 - Vols inclus"
 
-#: core/content_strings.py:378
+#: core/content_strings.py:380
 msgid "Day 3 - Game Drives"
 msgstr "Jour 3 - Safaris en véhicule"
 
-#: core/content_strings.py:379
+#: core/content_strings.py:381
 msgid "Day 3 - Island Tours"
 msgstr "Jour 3 - Visites des îles"
 
-#: core/content_strings.py:380
+#: core/content_strings.py:382
 msgid "Day 3 - Ocean Adventure"
 msgstr "Jour 3 - Aventure en mer"
 
-#: core/content_strings.py:381
+#: core/content_strings.py:383
 msgid "Day 3 - Private Tour"
 msgstr "Jour 3 - Visite privée"
 
-#: core/content_strings.py:382
+#: core/content_strings.py:384
 msgid "Day 3 - Scenic Tours"
 msgstr "Jour 3 - Circuits panoramiques"
 
-#: core/content_strings.py:383
+#: core/content_strings.py:385
 msgid "Day 3 - Snorkeling"
 msgstr "Jour 3 - Snorkeling"
 
-#: core/content_strings.py:384
+#: core/content_strings.py:386
 msgid "Day 3 - Spa for Two"
 msgstr "Jour 3 - Spa à deux"
 
-#: core/content_strings.py:385
+#: core/content_strings.py:387
 msgid "Day 3 - Water Activities"
 msgstr "Jour 3 - Activités nautiques"
 
-#: core/content_strings.py:386
+#: core/content_strings.py:388
 msgid "Day 3 - Waterfall Hike"
 msgstr "Jour 3 - Randonnée vers la cascade"
 
-#: core/content_strings.py:387
+#: core/content_strings.py:389
 msgid "Day 4 - Departure"
 msgstr "Jour 4 - Départ"
 
-#: core/content_strings.py:388
+#: core/content_strings.py:390
 msgid "Day 4 - Romance Day"
 msgstr "Jour 4 - Journée romantique"
 
-#: core/content_strings.py:389
+#: core/content_strings.py:391
 msgid "Day 4 - Spa & Candle-lit Dinner"
 msgstr "Jour 4 - Spa et dîner aux chandelles"
 
-#: core/content_strings.py:390
+#: core/content_strings.py:392
 msgid "Day 5 - Departure"
 msgstr "Jour 5 - Départ"
 
-#: core/content_strings.py:391
+#: core/content_strings.py:393
 msgid "Day 5 - Free Day"
 msgstr "Jour 5 - Journée libre"
 
-#: core/content_strings.py:392
+#: core/content_strings.py:394
 msgid "Day 5 - Kwaheri"
 msgstr "Jour 5 - Au revoir"
 
-#: core/content_strings.py:393
+#: core/content_strings.py:395
 msgid "Day 6 - Departure"
 msgstr "Jour 6 - Départ"
 
-#: core/content_strings.py:394
+#: core/content_strings.py:396
 msgid "Day 6 - Sunset Experience"
 msgstr "Jour 6 - Expérience au coucher du soleil"
 
-#: core/content_strings.py:395
+#: core/content_strings.py:397
 msgid "Day 7 - Departure"
 msgstr "Jour 7 - Départ"
 
-#: core/content_strings.py:396
+#: core/content_strings.py:398
 msgid "Day 7 - Leisure"
 msgstr "Jour 7 - Détente"
 
-#: core/content_strings.py:397
+#: core/content_strings.py:399
 msgid "Day 8 - Departure"
 msgstr "Jour 8 - Départ"
 
-#: core/content_strings.py:398
+#: core/content_strings.py:400
 msgid "Dealing with Conflicts in Marriage"
 msgstr "Gérer les conflits dans le mariage"
 
-#: core/content_strings.py:399
+#: core/content_strings.py:401
 msgid "Decoration (custom themes)"
 msgstr "Décoration (thèmes sur mesure)"
 
-#: core/content_strings.py:400
+#: core/content_strings.py:402
 msgid "Desert Safari"
 msgstr "Safari dans le désert"
 
-#: core/content_strings.py:401
+#: core/content_strings.py:403
 msgid "Development"
 msgstr "Développement"
 
-#: core/content_strings.py:402
+#: core/content_strings.py:404
 msgid ""
 "Discover the rewards and wisdom behind marriage in the light of Islamic "
 "teachings."
@@ -1990,42 +1990,42 @@ msgstr ""
 "Découvrez les récompenses et la sagesse du mariage à la lumière des "
 "enseignements islamiques."
 
-#: core/content_strings.py:403
+#: core/content_strings.py:405
 msgid "Discussion"
 msgstr "Discussion"
 
-#: core/content_strings.py:404
+#: core/content_strings.py:406
 msgid "Dodoma"
 msgstr "Dodoma"
 
-#: core/content_strings.py:405
+#: core/content_strings.py:407
 msgid "Dubai"
 msgstr "Dubaï"
 
-#: core/content_strings.py:406
+#: core/content_strings.py:408
 msgid "Dubai Desert & City Romance"
 msgstr "Romance entre désert et ville à Dubaï"
 
-#: core/content_strings.py:407
+#: core/content_strings.py:409
 msgid "Dubai Honeymoon Escape"
 msgstr "Escapade lune de miel à Dubaï"
 
-#: core/content_strings.py:408
+#: core/content_strings.py:410
 msgid "Dubai, UAE"
 msgstr "Dubaï, Émirats arabes unis"
 
-#: core/content_strings.py:409 core/form_labels.py:50
+#: core/content_strings.py:411 core/form_labels.py:50
 #: members/templates/members/profile.html:47
 #: members/templates/members/profile.html:79 templates/member.html:26
 #: templates/member.html:79 templates/member.html:122
 msgid "Education"
 msgstr "Éducation"
 
-#: core/content_strings.py:410
+#: core/content_strings.py:412
 msgid "Enjoy the resort at your own pace."
 msgstr "Profitez du complexe à votre rythme."
 
-#: core/content_strings.py:411
+#: core/content_strings.py:413
 msgid ""
 "Every kind word, every meal shared and every sacrifice made for your spouse "
 "can be an act of worship when done for the sake of Allah."
@@ -2033,27 +2033,27 @@ msgstr ""
 "Chaque mot gentil, chaque repas partagé et chaque sacrifice pour votre "
 "conjoint peut être un acte d'adoration s'il est fait pour Allah."
 
-#: core/content_strings.py:412 templates/member.html:68
+#: core/content_strings.py:414 templates/member.html:68
 msgid "Family"
 msgstr "Famille"
 
-#: core/content_strings.py:413
+#: core/content_strings.py:415
 msgid "Family, Happiness"
 msgstr "Famille, Bonheur"
 
-#: core/content_strings.py:414
+#: core/content_strings.py:416
 msgid "Family, Parenting"
 msgstr "Famille, Éducation des enfants"
 
-#: core/content_strings.py:415
+#: core/content_strings.py:417
 msgid "Financial Planning"
 msgstr "Planification financière"
 
-#: core/content_strings.py:416
+#: core/content_strings.py:418
 msgid "Financial Planning, Family"
 msgstr "Planification financière, Famille"
 
-#: core/content_strings.py:417
+#: core/content_strings.py:419
 msgid ""
 "Five-star hotels, desert safaris, fine dining and the world's tallest tower:"
 " Dubai blends luxury and adventure, with halal food everywhere."
@@ -2062,19 +2062,19 @@ msgstr ""
 " tour du monde : Dubaï allie luxe et aventure, avec de la nourriture halal "
 "partout."
 
-#: core/content_strings.py:418
+#: core/content_strings.py:420
 msgid "Flights Included"
 msgstr "Vols inclus"
 
-#: core/content_strings.py:419
+#: core/content_strings.py:421
 msgid "Free cancellation up to 30 days before arrival"
 msgstr "Annulation gratuite jusqu'à 30 jours avant l'arrivée"
 
-#: core/content_strings.py:420
+#: core/content_strings.py:422
 msgid "Good customer reviews"
 msgstr "Bons avis clients"
 
-#: core/content_strings.py:421
+#: core/content_strings.py:423
 msgid ""
 "Granite boulders, quiet coves and lush forests make the Seychelles one of "
 "the most romantic island groups in the world."
@@ -2082,85 +2082,85 @@ msgstr ""
 "Rochers de granit, criques paisibles et forêts luxuriantes font des "
 "Seychelles l'un des archipels les plus romantiques du monde."
 
-#: core/content_strings.py:422
+#: core/content_strings.py:424
 msgid "Guidance for parents on nurturing Islamic values in the modern era."
 msgstr ""
 "Des conseils aux parents pour transmettre les valeurs islamiques à l'époque "
 "moderne."
 
-#: core/content_strings.py:423
+#: core/content_strings.py:425
 msgid "Guidance from the Qur'an and Sunnah for building a strong family."
 msgstr "Des conseils du Coran et de la Sunna pour bâtir une famille solide."
 
-#: core/content_strings.py:424
+#: core/content_strings.py:426
 msgid "Guidance on the nikah process, rights and responsibilities."
 msgstr ""
 "Conseils sur le déroulement du nikah, les droits et les responsabilités."
 
-#: core/content_strings.py:425
+#: core/content_strings.py:427
 msgid ""
 "Guidance, experience sharing and practical tips for responsible husbandhood."
 msgstr ""
 "Conseils, partage d'expériences et astuces pratiques pour être un mari "
 "responsable."
 
-#: core/content_strings.py:426
+#: core/content_strings.py:428
 msgid "Guided sightseeing"
 msgstr "Visites guidées"
 
-#: core/content_strings.py:427
+#: core/content_strings.py:429
 msgid "Halal and Islamic-compliant services"
 msgstr "Services halal et conformes à l'islam"
 
-#: core/content_strings.py:428
+#: core/content_strings.py:430
 msgid "Halal meals as listed"
 msgstr "Repas halal comme indiqué"
 
-#: core/content_strings.py:429
+#: core/content_strings.py:431
 msgid "Happiness"
 msgstr "Bonheur"
 
-#: core/content_strings.py:430
+#: core/content_strings.py:432
 msgid "Happiness, Trust"
 msgstr "Bonheur, Confiance"
 
-#: core/content_strings.py:431
+#: core/content_strings.py:433
 msgid "Home Page Full Width"
 msgstr "Page d'accueil pleine largeur"
 
-#: core/content_strings.py:432
+#: core/content_strings.py:434
 msgid "Honeymoon Gifts"
 msgstr "Cadeaux de lune de miel"
 
-#: core/content_strings.py:433
+#: core/content_strings.py:435
 msgid "Honeymoon Special"
 msgstr "Spécial lune de miel"
 
-#: core/content_strings.py:434
+#: core/content_strings.py:436
 msgid "Honeymoon room decoration"
 msgstr "Décoration de la chambre de lune de miel"
 
-#: core/content_strings.py:435
+#: core/content_strings.py:437
 msgid "Honeymoon room decoration and gift"
 msgstr "Décoration de la chambre de lune de miel et cadeau"
 
-#: core/content_strings.py:436
+#: core/content_strings.py:438
 msgid "Honeymooners"
 msgstr "Jeunes mariés"
 
-#: core/content_strings.py:437
+#: core/content_strings.py:439
 msgid "How to Build Effective Communication in Marriage"
 msgstr "Comment bâtir une communication efficace dans le mariage"
 
-#: core/content_strings.py:438
+#: core/content_strings.py:440
 msgid "How to Plan a Simple and Meaningful Nikah"
 msgstr "Comment organiser un Nikah simple et porteur de sens"
 
-#: core/content_strings.py:439
+#: core/content_strings.py:441
 msgid "How to handle disagreements calmly, fairly and with mercy."
 msgstr "Comment gérer les désaccords avec calme, équité et miséricorde."
 
-#: core/content_strings.py:440
+#: core/content_strings.py:442
 msgid ""
 "If you are stuck, seek advice from a trusted elder or counsellor from both "
 "families."
@@ -2168,11 +2168,11 @@ msgstr ""
 "Si vous êtes bloqués, demandez conseil à un aîné ou à un conseiller de "
 "confiance des deux familles."
 
-#: core/content_strings.py:441
+#: core/content_strings.py:443
 msgid "Included"
 msgstr "Inclus"
 
-#: core/content_strings.py:442
+#: core/content_strings.py:444
 msgid ""
 "Indulge in a romantic escape to Zanzibar, where turquoise waters, white "
 "sandy beaches and luxury resorts create the perfect setting for your "
@@ -2184,59 +2184,59 @@ msgstr ""
 "miel. Ce forfait allie détente, aventure et expériences inoubliables pensées"
 " pour les couples."
 
-#: core/content_strings.py:443
+#: core/content_strings.py:445
 msgid "Interactive session with qualified Islamic counsellors."
 msgstr "Séance interactive avec des conseillers islamiques qualifiés."
 
-#: core/content_strings.py:444
+#: core/content_strings.py:446
 msgid "International and domestic flights (available on request)"
 msgstr "Vols internationaux et intérieurs (disponibles sur demande)"
 
-#: core/content_strings.py:445
+#: core/content_strings.py:447
 msgid "International flights (available on request)"
 msgstr "Vols internationaux (disponibles sur demande)"
 
-#: core/content_strings.py:446
+#: core/content_strings.py:448
 msgid "Islamic Financial Planning for Newlyweds"
 msgstr "Planification financière islamique pour jeunes mariés"
 
-#: core/content_strings.py:447 templates/articles.html:8
+#: core/content_strings.py:449 templates/articles.html:8
 msgid "Islamic Guidance"
 msgstr "Guidance islamique"
 
-#: core/content_strings.py:448
+#: core/content_strings.py:450
 msgid "Islamic Guidance, Marriage Tips"
 msgstr "Guidance islamique, Conseils de mariage"
 
-#: core/content_strings.py:449
+#: core/content_strings.py:451
 msgid "Islamic Guidance, Nikah"
 msgstr "Guidance islamique, Nikah"
 
-#: core/content_strings.py:450
+#: core/content_strings.py:452
 msgid "Islamic Guidelines for a Successful Marriage"
 msgstr "Principes islamiques pour un mariage réussi"
 
-#: core/content_strings.py:451
+#: core/content_strings.py:453
 msgid "Islamic Lecture"
 msgstr "Conférence islamique"
 
-#: core/content_strings.py:452
+#: core/content_strings.py:454
 msgid "Islamic Lecture, Spiritual"
 msgstr "Conférence islamique, Spirituel"
 
-#: core/content_strings.py:453
+#: core/content_strings.py:455
 msgid "Islamic Marriage Seminar"
 msgstr "Séminaire sur le mariage islamique"
 
-#: core/content_strings.py:454
+#: core/content_strings.py:456
 msgid "Island Tour"
 msgstr "Tour de l'île"
 
-#: core/content_strings.py:455
+#: core/content_strings.py:457
 msgid "Keep the warmth of the early days alive for a lifetime."
 msgstr "Gardez la chaleur des premiers jours toute la vie."
 
-#: core/content_strings.py:456
+#: core/content_strings.py:458
 msgid ""
 "Key principles from the Qur'an and Sunnah to build a strong and lasting "
 "marriage."
@@ -2244,19 +2244,19 @@ msgstr ""
 "Les principes clés du Coran et de la Sunna pour bâtir un mariage solide et "
 "durable."
 
-#: core/content_strings.py:457
+#: core/content_strings.py:459
 msgid "Kilimanjaro"
 msgstr "Kilimandjaro"
 
-#: core/content_strings.py:458
+#: core/content_strings.py:460
 msgid "Kilimanjaro Romance & Adventure"
 msgstr "Romance et aventure au Kilimandjaro"
 
-#: core/content_strings.py:459
+#: core/content_strings.py:461
 msgid "Kilimanjaro, Tanzania"
 msgstr "Kilimandjaro, Tanzanie"
 
-#: core/content_strings.py:460
+#: core/content_strings.py:462
 msgid ""
 "Lagoons, mountains and world-class resorts with spa treatments and private "
 "beach dinners for two."
@@ -2264,22 +2264,22 @@ msgstr ""
 "Lagons, montagnes et complexes de classe mondiale avec soins spa et dîners "
 "privés sur la plage pour deux."
 
-#: core/content_strings.py:461
+#: core/content_strings.py:463
 msgid "Leadership, responsibilities and building a strong family."
 msgstr "Leadership, responsabilités et construction d'une famille solide."
 
-#: core/content_strings.py:462
+#: core/content_strings.py:464
 msgid "Learn Islamic guidance and practical steps for a successful marriage."
 msgstr ""
 "Découvrez les conseils islamiques et les étapes pratiques pour un mariage "
 "réussi."
 
-#: core/content_strings.py:463
+#: core/content_strings.py:465
 msgid "Learn the fundamentals of a blessed Islamic marriage and family life."
 msgstr ""
 "Apprenez les fondements d'un mariage islamique béni et de la vie de famille."
 
-#: core/content_strings.py:464
+#: core/content_strings.py:466
 msgid ""
 "Listen to understand, not to reply. Repeat back what you heard before you "
 "share your view, and speak about how something made you feel instead of "
@@ -2289,11 +2289,11 @@ msgstr ""
 "entendu avant de donner votre avis, et parlez de ce que vous avez ressenti "
 "plutôt que de blâmer."
 
-#: core/content_strings.py:465
+#: core/content_strings.py:467
 msgid "Live streaming (for remote family)"
 msgstr "Diffusion en direct (pour la famille éloignée)"
 
-#: core/content_strings.py:466
+#: core/content_strings.py:468
 msgid ""
 "Love grows with attention. Thank each other, keep your promises and make "
 "time for each other every week."
@@ -2301,39 +2301,39 @@ msgstr ""
 "L'amour grandit avec l'attention. Remerciez-vous, tenez vos promesses et "
 "prenez du temps l'un pour l'autre chaque semaine."
 
-#: core/content_strings.py:467
+#: core/content_strings.py:469
 msgid "Luxury"
 msgstr "Luxe"
 
-#: core/content_strings.py:468
+#: core/content_strings.py:470
 msgid "Luxury Hotel"
 msgstr "Hôtel de luxe"
 
-#: core/content_strings.py:469
+#: core/content_strings.py:471
 msgid "Luxury Tented Camp"
 msgstr "Camp de tentes de luxe"
 
-#: core/content_strings.py:470
+#: core/content_strings.py:472
 msgid "MC / Event coordination"
 msgstr "Animateur / Coordination de l'événement"
 
-#: core/content_strings.py:471
+#: core/content_strings.py:473
 msgid "Mafia Island"
 msgstr "Île de Mafia"
 
-#: core/content_strings.py:472
+#: core/content_strings.py:474
 msgid "Mafia Island Marine Romance"
 msgstr "Romance marine sur l'île de Mafia"
 
-#: core/content_strings.py:473
+#: core/content_strings.py:475
 msgid "Mafia Island, Tanzania"
 msgstr "Île de Mafia, Tanzanie"
 
-#: core/content_strings.py:474
+#: core/content_strings.py:476
 msgid "Maintaining Love and Respect"
 msgstr "Entretenir l'amour et le respect"
 
-#: core/content_strings.py:475
+#: core/content_strings.py:477
 msgid ""
 "Make the home a place of prayer, reading and gentle conversation. Limit "
 "screens together as a family and replace them with shared activities."
@@ -2341,35 +2341,35 @@ msgstr ""
 "Faites de la maison un lieu de prière, de lecture et de conversation douce. "
 "Limitez les écrans en famille et remplacez-les par des activités partagées."
 
-#: core/content_strings.py:476
+#: core/content_strings.py:478
 msgid "Maldives"
 msgstr "Maldives"
 
-#: core/content_strings.py:477
+#: core/content_strings.py:479
 msgid "Maldives All Inclusive Honeymoon"
 msgstr "Lune de miel tout compris aux Maldives"
 
-#: core/content_strings.py:478
+#: core/content_strings.py:480
 msgid "Maldives Overwater Experience"
 msgstr "Séjour sur pilotis aux Maldives"
 
-#: core/content_strings.py:479
+#: core/content_strings.py:481
 msgid "Maldives, Maldives"
 msgstr "Maldives"
 
-#: core/content_strings.py:480
+#: core/content_strings.py:482
 msgid "Mapambo ya harusi ya kifahari na maua halisi"
 msgstr "Décoration de mariage de luxe avec de vraies fleurs"
 
-#: core/content_strings.py:481
+#: core/content_strings.py:483
 msgid "Marriage Counselling Session"
 msgstr "Séance de conseil conjugal"
 
-#: core/content_strings.py:482
+#: core/content_strings.py:484
 msgid "Marriage Tips"
 msgstr "Conseils de mariage"
 
-#: core/content_strings.py:483
+#: core/content_strings.py:485
 msgid ""
 "Marriage in Islam is built on mercy, tranquillity and mutual respect. The "
 "Qur'an describes spouses as garments for one another: they protect, comfort "
@@ -2379,7 +2379,7 @@ msgstr ""
 "mutuel. Le Coran décrit les époux comme un vêtement l'un pour l'autre : ils "
 "se protègent, se réconfortent et s'embellissent."
 
-#: core/content_strings.py:484
+#: core/content_strings.py:486
 msgid ""
 "Marriage is a Sunnah of the prophets, a shield for the heart and the "
 "foundation of a righteous society."
@@ -2387,7 +2387,7 @@ msgstr ""
 "Le mariage est une Sunna des prophètes, un rempart pour le cœur et le "
 "fondement d'une société vertueuse."
 
-#: core/content_strings.py:485
+#: core/content_strings.py:487
 msgid ""
 "Marriage is a Sunnah, a source of peace and a means to build a righteous "
 "society."
@@ -2395,7 +2395,7 @@ msgstr ""
 "Le mariage est une Sunna, une source de paix et un moyen de bâtir une "
 "société vertueuse."
 
-#: core/content_strings.py:486
+#: core/content_strings.py:488
 msgid ""
 "Marriage protects chastity, brings companionship and builds the family that "
 "carries faith to the next generation."
@@ -2403,44 +2403,44 @@ msgstr ""
 "Le mariage préserve la chasteté, apporte la compagnie et bâtit la famille "
 "qui transmet la foi à la génération suivante."
 
-#: core/content_strings.py:487
+#: core/content_strings.py:489
 msgid "Mauritius"
 msgstr "Maurice"
 
-#: core/content_strings.py:488
+#: core/content_strings.py:490
 msgid "Mauritius Luxury Honeymoon"
 msgstr "Lune de miel de luxe à Maurice"
 
-#: core/content_strings.py:489
+#: core/content_strings.py:491
 msgid "Mauritius, Mauritius"
 msgstr "Maurice"
 
-#: core/content_strings.py:490
+#: core/content_strings.py:492
 msgid "Meet and connect with like-minded Muslims in a peaceful environment."
 msgstr ""
 "Rencontrez des musulmans qui partagent vos valeurs dans un cadre paisible."
 
-#: core/content_strings.py:491
+#: core/content_strings.py:493
 msgid "Member Dashboard"
 msgstr "Tableau de bord du membre"
 
-#: core/content_strings.py:492 dashboard/forms.py:8 dashboard/views.py:564
+#: core/content_strings.py:494 dashboard/forms.py:8 dashboard/views.py:564
 msgid "Men"
 msgstr "Hommes"
 
-#: core/content_strings.py:493
+#: core/content_strings.py:495
 msgid "Men's Role in a Successful Marriage"
 msgstr "Le rôle de l'homme dans un mariage réussi"
 
-#: core/content_strings.py:494
+#: core/content_strings.py:496
 msgid "Men, Development"
 msgstr "Hommes, Développement"
 
-#: core/content_strings.py:495
+#: core/content_strings.py:497
 msgid "Mnemba Atoll snorkeling trip"
 msgstr "Excursion de snorkeling à l'atoll de Mnemba"
 
-#: core/content_strings.py:496
+#: core/content_strings.py:498
 msgid ""
 "Most disagreements in marriage come from misunderstanding rather than bad "
 "intentions."
@@ -2448,56 +2448,56 @@ msgstr ""
 "La plupart des désaccords dans le mariage viennent d'un malentendu plutôt "
 "que de mauvaises intentions."
 
-#: core/content_strings.py:497
+#: core/content_strings.py:499
 msgid "Mountain Lodge"
 msgstr "Lodge de montagne"
 
-#: core/content_strings.py:498
+#: core/content_strings.py:500
 msgid "Mwanza"
 msgstr "Mwanza"
 
-#: core/content_strings.py:499
+#: core/content_strings.py:501
 msgid "Networking"
 msgstr "Réseautage"
 
-#: core/content_strings.py:500
+#: core/content_strings.py:502
 msgid "Ngorongoro"
 msgstr "Ngorongoro"
 
-#: core/content_strings.py:501
+#: core/content_strings.py:503
 msgid "Ngorongoro Crater Honeymoon"
 msgstr "Lune de miel au cratère du Ngorongoro"
 
-#: core/content_strings.py:502
+#: core/content_strings.py:504
 msgid "Ngorongoro, Tanzania"
 msgstr "Ngorongoro, Tanzanie"
 
-#: core/content_strings.py:503
+#: core/content_strings.py:505
 msgid "Nikah"
 msgstr "Nikah"
 
-#: core/content_strings.py:504
+#: core/content_strings.py:506
 msgid "Nikah Preparation Workshop"
 msgstr "Atelier de préparation au Nikah"
 
-#: core/content_strings.py:505
+#: core/content_strings.py:507
 msgid "Nikah, Financial Planning"
 msgstr "Nikah, Planification financière"
 
-#: core/content_strings.py:506
+#: core/content_strings.py:508
 msgid "Nikah, Marriage Tips"
 msgstr "Nikah, Conseils de mariage"
 
-#: core/content_strings.py:507
+#: core/content_strings.py:509
 msgid "One couple's spa massage"
 msgstr "Un massage spa en duo"
 
-#: core/content_strings.py:508 templates/partials/member_card.html:6
+#: core/content_strings.py:510 templates/partials/member_card.html:6
 #: templates/partials/profile_card.html:11
 msgid "Online sasa"
 msgstr "En ligne"
 
-#: core/content_strings.py:509
+#: core/content_strings.py:511
 msgid ""
 "Our hall is designed to provide a comfortable, modest and memorable "
 "environment for your special day, with modern facilities and professional "
@@ -2506,11 +2506,11 @@ msgstr ""
 "Notre salle offre un cadre confortable, pudique et mémorable pour votre "
 "grand jour, avec des équipements modernes et des services professionnels."
 
-#: core/content_strings.py:510
+#: core/content_strings.py:512
 msgid "Overwater Villa"
 msgstr "Villa sur pilotis"
 
-#: core/content_strings.py:511
+#: core/content_strings.py:513
 msgid ""
 "Overwater villas, crystal lagoons and complete privacy: the Maldives is the "
 "classic once-in-a-lifetime honeymoon."
@@ -2518,11 +2518,11 @@ msgstr ""
 "Villas sur pilotis, lagons cristallins et intimité totale : les Maldives "
 "sont la lune de miel classique d'une vie."
 
-#: core/content_strings.py:512
+#: core/content_strings.py:514
 msgid "Parenting"
 msgstr "Éducation des enfants"
 
-#: core/content_strings.py:513
+#: core/content_strings.py:515
 msgid ""
 "Pause before reacting, address the issue rather than the person, and look "
 "for a solution you can both accept."
@@ -2530,52 +2530,52 @@ msgstr ""
 "Faites une pause avant de réagir, traitez le problème plutôt que la personne"
 " et cherchez une solution acceptable pour tous les deux."
 
-#: core/content_strings.py:514
+#: core/content_strings.py:516
 msgid "Personal Growth"
 msgstr "Épanouissement personnel"
 
-#: core/content_strings.py:515
+#: core/content_strings.py:517
 msgid "Personal Growth, Happiness"
 msgstr "Épanouissement personnel, Bonheur"
 
-#: core/content_strings.py:516
+#: core/content_strings.py:518
 msgid "Personal expenses"
 msgstr "Dépenses personnelles"
 
-#: core/content_strings.py:517
+#: core/content_strings.py:519
 msgid "Personal expenses and tips"
 msgstr "Dépenses personnelles et pourboires"
 
-#: core/content_strings.py:518
+#: core/content_strings.py:520
 msgid "Photo Moments"
 msgstr "Moments photo"
 
-#: core/content_strings.py:519
+#: core/content_strings.py:521
 msgid "Photography and video coverage"
 msgstr "Photo et vidéo"
 
-#: core/content_strings.py:520
+#: core/content_strings.py:522
 msgid "Platinum Featured"
 msgstr "Annonce en vedette Platine"
 
-#: core/content_strings.py:521
+#: core/content_strings.py:523
 msgid "Please bring a valid passport and your marriage certificate"
 msgstr "Veuillez apporter un passeport valide et votre acte de mariage"
 
-#: core/content_strings.py:522 templates/advertise/dash_base.html:8
+#: core/content_strings.py:524 templates/advertise/dash_base.html:8
 #: templates/advertise/dash_base.html:20 templates/partials/navbar.html:17
 #: templates/services.html:21
 msgid "Post Ad"
 msgstr "Publier une annonce"
 
-#: core/content_strings.py:523
+#: core/content_strings.py:525
 msgid ""
 "Practical tips to improve understanding, trust and love between spouses."
 msgstr ""
 "Des conseils pratiques pour améliorer la compréhension, la confiance et "
 "l'amour entre époux."
 
-#: core/content_strings.py:524
+#: core/content_strings.py:526
 msgid ""
 "Praise good character often, correct with mercy, and pray for your children "
 "by name every day."
@@ -2583,94 +2583,94 @@ msgstr ""
 "Louez souvent le bon comportement, corrigez avec miséricorde et priez chaque"
 " jour pour vos enfants en les nommant."
 
-#: core/content_strings.py:525
+#: core/content_strings.py:527
 msgid "Premium Featured"
 msgstr "Annonce en vedette Premium"
 
-#: core/content_strings.py:526
+#: core/content_strings.py:528
 msgid "Preparing for a Successful Marriage"
 msgstr "Se préparer à un mariage réussi"
 
-#: core/content_strings.py:527
+#: core/content_strings.py:529
 msgid "Prices are per couple and depend on the travel dates"
 msgstr "Les prix sont par couple et dépendent des dates de voyage"
 
-#: core/content_strings.py:528
+#: core/content_strings.py:530
 msgid "Pristine Beaches"
 msgstr "Plages préservées"
 
-#: core/content_strings.py:529
+#: core/content_strings.py:531
 msgid "Private Tour"
 msgstr "Visite privée"
 
-#: core/content_strings.py:530
+#: core/content_strings.py:532
 msgid "Private Villa"
 msgstr "Villa privée"
 
-#: core/content_strings.py:531
+#: core/content_strings.py:533
 msgid ""
 "Private airport pickup, welcome drinks and check-in to your 5 star hotel."
 msgstr ""
 "Accueil privé à l'aéroport, boissons de bienvenue et installation dans votre"
 " hôtel 5 étoiles."
 
-#: core/content_strings.py:532
+#: core/content_strings.py:534
 msgid ""
 "Private airport pickup, welcome drinks and check-in to your 5 star resort."
 msgstr ""
 "Accueil privé à l'aéroport, boissons de bienvenue et installation dans votre"
 " complexe 5 étoiles."
 
-#: core/content_strings.py:533
+#: core/content_strings.py:535
 msgid ""
 "Private airport pickup, welcome drinks and check-in to your beach hotel."
 msgstr ""
 "Accueil privé à l'aéroport, boissons de bienvenue et installation dans votre"
 " hôtel en bord de mer."
 
-#: core/content_strings.py:534
+#: core/content_strings.py:536
 msgid ""
 "Private airport pickup, welcome drinks and check-in to your beach resort."
 msgstr ""
 "Accueil privé à l'aéroport, boissons de bienvenue et installation dans votre"
 " complexe en bord de mer."
 
-#: core/content_strings.py:535
+#: core/content_strings.py:537
 msgid ""
 "Private airport pickup, welcome drinks and check-in to your boutique hotel."
 msgstr ""
 "Accueil privé à l'aéroport, boissons de bienvenue et installation dans votre"
 " hôtel de charme."
 
-#: core/content_strings.py:536
+#: core/content_strings.py:538
 msgid ""
 "Private airport pickup, welcome drinks and check-in to your boutique hotels."
 msgstr ""
 "Accueil privé à l'aéroport, boissons de bienvenue et installation dans votre"
 " hôtels de charme."
 
-#: core/content_strings.py:537
+#: core/content_strings.py:539
 msgid ""
 "Private airport pickup, welcome drinks and check-in to your crater lodge."
 msgstr ""
 "Accueil privé à l'aéroport, boissons de bienvenue et installation dans votre"
 " lodge du cratère."
 
-#: core/content_strings.py:538
+#: core/content_strings.py:540
 msgid ""
 "Private airport pickup, welcome drinks and check-in to your luxury hotel."
 msgstr ""
 "Accueil privé à l'aéroport, boissons de bienvenue et installation dans votre"
 " hôtel de luxe."
 
-#: core/content_strings.py:539
+#: core/content_strings.py:541
 msgid ""
 "Private airport pickup, welcome drinks and check-in to your luxury resort."
 msgstr ""
 "Accueil privé à l'aéroport, boissons de bienvenue et installation dans votre"
 " complexe de luxe."
 
-#: core/content_strings.py:540
+#: core/content_strings.py:542
 msgid ""
 "Private airport pickup, welcome drinks and check-in to your luxury tented "
 "camp."
@@ -2678,35 +2678,35 @@ msgstr ""
 "Accueil privé à l'aéroport, boissons de bienvenue et installation dans votre"
 " camp de tentes de luxe."
 
-#: core/content_strings.py:541
+#: core/content_strings.py:543
 msgid ""
 "Private airport pickup, welcome drinks and check-in to your mountain lodge."
 msgstr ""
 "Accueil privé à l'aéroport, boissons de bienvenue et installation dans votre"
 " lodge de montagne."
 
-#: core/content_strings.py:542
+#: core/content_strings.py:544
 msgid ""
 "Private airport pickup, welcome drinks and check-in to your overwater villa."
 msgstr ""
 "Accueil privé à l'aéroport, boissons de bienvenue et installation dans votre"
 " villa sur pilotis."
 
-#: core/content_strings.py:543
+#: core/content_strings.py:545
 msgid ""
 "Private airport pickup, welcome drinks and check-in to your private villa."
 msgstr ""
 "Accueil privé à l'aéroport, boissons de bienvenue et installation dans votre"
 " villa privée."
 
-#: core/content_strings.py:544
+#: core/content_strings.py:546
 msgid ""
 "Private airport pickup, welcome drinks and check-in to your safari lodge."
 msgstr ""
 "Accueil privé à l'aéroport, boissons de bienvenue et installation dans votre"
 " lodge de safari."
 
-#: core/content_strings.py:545
+#: core/content_strings.py:547
 msgid ""
 "Private airport pickup, welcome drinks and flowers in your suite, then a "
 "relaxed sunset dinner on the beach."
@@ -2714,23 +2714,23 @@ msgstr ""
 "Accueil privé à l'aéroport, boissons de bienvenue et fleurs dans votre "
 "suite, puis un dîner détendu sur la plage au coucher du soleil."
 
-#: core/content_strings.py:546
+#: core/content_strings.py:548
 msgid "Private beach dinner"
 msgstr "Dîner privé sur la plage"
 
-#: core/content_strings.py:547
+#: core/content_strings.py:549
 msgid "Private candle-lit beach dinner"
 msgstr "Dîner privé aux chandelles sur la plage"
 
-#: core/content_strings.py:548
+#: core/content_strings.py:550
 msgid "Professional and experienced team"
 msgstr "Équipe professionnelle et expérimentée"
 
-#: core/content_strings.py:549
+#: core/content_strings.py:551
 msgid "Qur'an and Family Life"
 msgstr "Le Coran et la vie de famille"
 
-#: core/content_strings.py:550
+#: core/content_strings.py:552
 msgid ""
 "Raha Wedding Hall offers a beautiful, spacious and elegant venue for Islamic"
 " weddings (Nikah and Walima)."
@@ -2738,15 +2738,15 @@ msgstr ""
 "Raha Wedding Hall propose un lieu beau, spacieux et élégant pour les "
 "mariages islamiques (Nikah et Walima)."
 
-#: core/content_strings.py:551
+#: core/content_strings.py:553
 msgid "Raha Wedding Hall, Dar es Salaam"
 msgstr "Raha Wedding Hall, Dar es Salaam"
 
-#: core/content_strings.py:552
+#: core/content_strings.py:554
 msgid "Raising Righteous Children in Today's World"
 msgstr "Élever des enfants vertueux dans le monde d'aujourd'hui"
 
-#: core/content_strings.py:553
+#: core/content_strings.py:555
 msgid ""
 "Reflect on your past relationships and family patterns honestly so you can "
 "bring maturity and patience into your new home."
@@ -2754,11 +2754,11 @@ msgstr ""
 "Réfléchissez honnêtement à vos relations passées et aux schémas familiaux "
 "pour apporter maturité et patience dans votre nouveau foyer."
 
-#: core/content_strings.py:554
+#: core/content_strings.py:556
 msgid "Relax, take photos and enjoy local food."
 msgstr "Détendez-vous, prenez des photos et savourez la cuisine locale."
 
-#: core/content_strings.py:555
+#: core/content_strings.py:557
 msgid ""
 "Remember that you are a team working towards the same goal: pleasing Allah "
 "together."
@@ -2766,7 +2766,7 @@ msgstr ""
 "Rappelez-vous que vous êtes une équipe avec un même but : plaire à Allah "
 "ensemble."
 
-#: core/content_strings.py:556
+#: core/content_strings.py:558
 msgid ""
 "Respect shows in how you speak about your spouse when they are not in the "
 "room."
@@ -2774,43 +2774,43 @@ msgstr ""
 "Le respect se voit dans la façon dont vous parlez de votre conjoint en son "
 "absence."
 
-#: core/content_strings.py:557
+#: core/content_strings.py:559
 msgid "Return airport transfers"
 msgstr "Transferts aéroport aller-retour"
 
-#: core/content_strings.py:558
+#: core/content_strings.py:560
 msgid "Romantic Adventure"
 msgstr "Aventure romantique"
 
-#: core/content_strings.py:559
+#: core/content_strings.py:561
 msgid "Romantic Dinners"
 msgstr "Dîners romantiques"
 
-#: core/content_strings.py:560
+#: core/content_strings.py:562
 msgid "Romantic dinner for two"
 msgstr "Dîner romantique pour deux"
 
-#: core/content_strings.py:561
+#: core/content_strings.py:563
 msgid "Safari Lodge"
 msgstr "Lodge de safari"
 
-#: core/content_strings.py:562
+#: core/content_strings.py:564
 msgid "Sakinah Community Iftar & Networking"
 msgstr "Iftar communautaire Sakinah et réseautage"
 
-#: core/content_strings.py:563
+#: core/content_strings.py:565
 msgid "Sakinah Team"
 msgstr "L'équipe Sakinah"
 
-#: core/content_strings.py:564
+#: core/content_strings.py:566
 msgid "Scenic Tours"
 msgstr "Circuits panoramiques"
 
-#: core/content_strings.py:565
+#: core/content_strings.py:567
 msgid "Security and event support staff"
 msgstr "Sécurité et personnel d'assistance"
 
-#: core/content_strings.py:566
+#: core/content_strings.py:568
 msgid ""
 "Self-improvement steps to prepare mentally, spiritually and emotionally for "
 "marriage."
@@ -2818,115 +2818,115 @@ msgstr ""
 "Des étapes pour se préparer mentalement, spirituellement et émotionnellement"
 " au mariage."
 
-#: core/content_strings.py:567
+#: core/content_strings.py:569
 msgid "Seminar"
 msgstr "Séminaire"
 
-#: core/content_strings.py:568
+#: core/content_strings.py:570
 msgid "Seminar, Education"
 msgstr "Séminaire, Éducation"
 
-#: core/content_strings.py:569
+#: core/content_strings.py:571
 msgid "Serengeti"
 msgstr "Serengeti"
 
-#: core/content_strings.py:570
+#: core/content_strings.py:572
 msgid "Serengeti Romantic Safari"
 msgstr "Safari romantique dans le Serengeti"
 
-#: core/content_strings.py:571
+#: core/content_strings.py:573
 msgid "Serengeti Tented Camp Honeymoon"
 msgstr "Lune de miel en camp de tentes dans le Serengeti"
 
-#: core/content_strings.py:572
+#: core/content_strings.py:574
 msgid "Serengeti, Tanzania"
 msgstr "Serengeti, Tanzanie"
 
-#: core/content_strings.py:573 templates/partials/navbar.html:8
+#: core/content_strings.py:575 templates/partials/navbar.html:8
 #: templates/services.html:6
 msgid "Services"
 msgstr "Services"
 
-#: core/content_strings.py:574 templates/services.html:1
+#: core/content_strings.py:576 templates/services.html:1
 #, python-format
 msgid "Services - %(brand)s"
 msgstr "Services - %(brand)s"
 
-#: core/content_strings.py:575
+#: core/content_strings.py:577
 msgid "Seychelles"
 msgstr "Seychelles"
 
-#: core/content_strings.py:576
+#: core/content_strings.py:578
 msgid "Seychelles Honeymoon"
 msgstr "Lune de miel aux Seychelles"
 
-#: core/content_strings.py:577
+#: core/content_strings.py:579
 msgid "Seychelles Island Hopping"
 msgstr "Tour des îles des Seychelles"
 
-#: core/content_strings.py:578
+#: core/content_strings.py:580
 msgid "Seychelles, Seychelles"
 msgstr "Seychelles"
 
-#: core/content_strings.py:579
+#: core/content_strings.py:581
 msgid "Sidebar Square"
 msgstr "Carré latéral"
 
-#: core/content_strings.py:580
+#: core/content_strings.py:582
 msgid "Simple, halal money habits for your first years together."
 msgstr ""
 "Des habitudes financières simples et halal pour vos premières années "
 "ensemble."
 
-#: core/content_strings.py:581
+#: core/content_strings.py:583
 msgid "Singles & Marriage Meeting"
 msgstr "Rencontre célibataires et mariage"
 
-#: core/content_strings.py:582
+#: core/content_strings.py:584
 msgid "Sisters Forum: Building a Sakinah Home"
 msgstr "Forum des sœurs : bâtir un foyer de sérénité"
 
-#: core/content_strings.py:583
+#: core/content_strings.py:585
 msgid "Snorkeling"
 msgstr "Snorkeling"
 
-#: core/content_strings.py:584
+#: core/content_strings.py:586
 msgid "Snorkeling & Marine Life"
 msgstr "Snorkeling et vie marine"
 
-#: core/content_strings.py:585
+#: core/content_strings.py:587
 msgid "Snorkeling at Mnemba Atoll"
 msgstr "Snorkeling à l'atoll de Mnemba"
 
-#: core/content_strings.py:586
+#: core/content_strings.py:588
 msgid "Sound system and microphone"
 msgstr "Sonorisation et microphone"
 
-#: core/content_strings.py:587
+#: core/content_strings.py:589
 msgid "South Africa"
 msgstr "Afrique du Sud"
 
-#: core/content_strings.py:588
+#: core/content_strings.py:590
 msgid "Spa for Two"
 msgstr "Spa à deux"
 
-#: core/content_strings.py:589
+#: core/content_strings.py:591
 msgid "Spacious Parking"
 msgstr "Grand parking"
 
-#: core/content_strings.py:590
+#: core/content_strings.py:592
 msgid "Spacious hall with elegant decoration"
 msgstr "Salle spacieuse à la décoration élégante"
 
-#: core/content_strings.py:591
+#: core/content_strings.py:593
 msgid "Special Honeymoon Gifts"
 msgstr "Cadeaux spéciaux de lune de miel"
 
-#: core/content_strings.py:592
+#: core/content_strings.py:594
 msgid "Special occasions (Anniversary)"
 msgstr "Occasions spéciales (anniversaire de mariage)"
 
-#: core/content_strings.py:593
+#: core/content_strings.py:595
 msgid ""
 "Spend on what will last: counselling, a home and savings for the first years"
 " of marriage."
@@ -2934,19 +2934,19 @@ msgstr ""
 "Dépensez pour ce qui dure : le conseil, un logement et une épargne pour les "
 "premières années de mariage."
 
-#: core/content_strings.py:594
+#: core/content_strings.py:596
 msgid "Spice farm visit"
 msgstr "Visite d'une ferme d'épices"
 
-#: core/content_strings.py:595
+#: core/content_strings.py:597
 msgid "Spiritual"
 msgstr "Spirituel"
 
-#: core/content_strings.py:596
+#: core/content_strings.py:598
 msgid "Standard Featured"
 msgstr "Annonce en vedette Standard"
 
-#: core/content_strings.py:597
+#: core/content_strings.py:599
 msgid ""
 "Start with sincere intentions, choose a partner for their faith and "
 "character, and keep both families involved with honesty."
@@ -2954,7 +2954,7 @@ msgstr ""
 "Commencez avec une intention sincère, choisissez un conjoint pour sa foi et "
 "son caractère, et impliquez les deux familles avec honnêteté."
 
-#: core/content_strings.py:598
+#: core/content_strings.py:600
 msgid ""
 "Stay on the rim of the world's largest intact volcanic caldera and explore a"
 " crater full of lions, rhinos and flamingos."
@@ -2962,7 +2962,7 @@ msgstr ""
 "Séjournez au bord de la plus grande caldeira volcanique intacte du monde et "
 "explorez un cratère peuplé de lions, de rhinocéros et de flamants."
 
-#: core/content_strings.py:599
+#: core/content_strings.py:601
 msgid ""
 "Step by step guide to organizing a beautiful and halal wedding within your "
 "means."
@@ -2970,19 +2970,19 @@ msgstr ""
 "Un guide étape par étape pour organiser un beau mariage halal selon vos "
 "moyens."
 
-#: core/content_strings.py:600
+#: core/content_strings.py:602
 msgid "Stone Town Tour"
 msgstr "Visite de Stone Town"
 
-#: core/content_strings.py:601
+#: core/content_strings.py:603
 msgid "Stone Town and spice tour with a guide"
 msgstr "Visite guidée de Stone Town et des épices"
 
-#: core/content_strings.py:602
+#: core/content_strings.py:604
 msgid "Stone Town walking tour"
 msgstr "Visite à pied de Stone Town"
 
-#: core/content_strings.py:603
+#: core/content_strings.py:605
 msgid ""
 "Strengthen your relationship with Allah, learn the basic rights and duties "
 "of spouses, and build healthy habits with money, time and health."
@@ -2991,15 +2991,15 @@ msgstr ""
 "fondamentaux des époux et prenez de bonnes habitudes avec l'argent, le temps"
 " et la santé."
 
-#: core/content_strings.py:604
+#: core/content_strings.py:606
 msgid "Sunset Cruise"
 msgstr "Croisière au coucher du soleil"
 
-#: core/content_strings.py:605
+#: core/content_strings.py:607
 msgid "Sunset dhow cruise"
 msgstr "Croisière en boutre au coucher du soleil"
 
-#: core/content_strings.py:606
+#: core/content_strings.py:608
 msgid ""
 "Support looks like sharing responsibilities, celebrating small wins and "
 "standing together in hard times."
@@ -3007,7 +3007,7 @@ msgstr ""
 "Se soutenir, c'est partager les responsabilités, célébrer les petites "
 "victoires et rester unis dans les moments difficiles."
 
-#: core/content_strings.py:607
+#: core/content_strings.py:609
 msgid ""
 "Table Mountain, scenic coastal drives and the Cape Winelands: a romantic "
 "city break with endless views."
@@ -3015,26 +3015,26 @@ msgstr ""
 "Table Mountain, routes côtières panoramiques et vignobles du Cap : une "
 "escapade urbaine romantique aux vues infinies."
 
-#: core/content_strings.py:608
+#: core/content_strings.py:610
 msgid "Tables, chairs and VIP seating"
 msgstr "Tables, chaises et places VIP"
 
-#: core/content_strings.py:609
+#: core/content_strings.py:611
 msgid ""
 "Talk openly about income, debts and goals before and after the wedding."
 msgstr ""
 "Parlez ouvertement des revenus, des dettes et des objectifs avant et après "
 "le mariage."
 
-#: core/content_strings.py:610
+#: core/content_strings.py:612
 msgid "Tanzania Safari & Zanzibar Honeymoon"
 msgstr "Safari en Tanzanie et lune de miel à Zanzibar"
 
-#: core/content_strings.py:611
+#: core/content_strings.py:613
 msgid "The Importance of Marriage in Islam"
 msgstr "L'importance du mariage en islam"
 
-#: core/content_strings.py:612
+#: core/content_strings.py:614
 msgid ""
 "The Prophet (peace be upon him) called marriage half of the deen, and the "
 "Qur'an calls it a sign of Allah's mercy."
@@ -3042,7 +3042,7 @@ msgstr ""
 "Le Prophète (paix sur lui) a qualifié le mariage de moitié de la religion, "
 "et le Coran le décrit comme un signe de la miséricorde d'Allah."
 
-#: core/content_strings.py:613
+#: core/content_strings.py:615
 msgid ""
 "The Spice Island is made for newly-weds: powder-white beaches, warm "
 "turquoise water, historic Stone Town and sunsets you will remember for the "
@@ -3052,27 +3052,27 @@ msgstr ""
 "eau turquoise et chaude, la ville historique de Stone Town et des couchers "
 "de soleil inoubliables."
 
-#: core/content_strings.py:614
+#: core/content_strings.py:616
 msgid "The Virtues and Blessings of Marriage in Islam"
 msgstr "Les vertus et bénédictions du mariage en islam"
 
-#: core/content_strings.py:615
+#: core/content_strings.py:617
 msgid "The best preparation for marriage is working on yourself."
 msgstr "La meilleure préparation au mariage, c'est de travailler sur soi."
 
-#: core/content_strings.py:616
+#: core/content_strings.py:618
 msgid "Transport arrangement"
 msgstr "Organisation du transport"
 
-#: core/content_strings.py:617
+#: core/content_strings.py:619
 msgid "Travel insurance"
 msgstr "Assurance voyage"
 
-#: core/content_strings.py:618
+#: core/content_strings.py:620
 msgid "Trust"
 msgstr "Confiance"
 
-#: core/content_strings.py:619
+#: core/content_strings.py:621
 msgid ""
 "Tunapamba ukumbi, jukwaa na meza kwa maua halisi. Tunafanya kazi Arusha na "
 "Moshi."
@@ -3080,23 +3080,23 @@ msgstr ""
 "Nous décorons la salle, la scène et les tables avec de vraies fleurs. Nous "
 "travaillons à Arusha et Moshi."
 
-#: core/content_strings.py:620
+#: core/content_strings.py:622
 msgid "UAE"
 msgstr "Émirats arabes unis"
 
-#: core/content_strings.py:621
+#: core/content_strings.py:623
 msgid "Up to 300 Guests"
 msgstr "Jusqu'à 300 invités"
 
-#: core/content_strings.py:622
+#: core/content_strings.py:624
 msgid "Verified and trusted vendor"
 msgstr "Prestataire vérifié et de confiance"
 
-#: core/content_strings.py:623
+#: core/content_strings.py:625
 msgid "Visa fees"
 msgstr "Frais de visa"
 
-#: core/content_strings.py:624
+#: core/content_strings.py:626
 msgid ""
 "Wake up to the sounds of the savannah, watch the Great Migration together "
 "and end each day with a private dinner under the African stars."
@@ -3104,7 +3104,7 @@ msgstr ""
 "Réveillez-vous au son de la savane, admirez ensemble la Grande Migration et "
 "terminez chaque journée par un dîner privé sous les étoiles africaines."
 
-#: core/content_strings.py:625
+#: core/content_strings.py:627
 msgid ""
 "Walk the narrow streets of historic Stone Town, visit a spice farm and enjoy"
 " a Swahili lunch together."
@@ -3112,11 +3112,11 @@ msgstr ""
 "Flânez dans les ruelles de la vieille ville de Stone Town, visitez une ferme"
 " d'épices et savourez ensemble un déjeuner swahili."
 
-#: core/content_strings.py:626
+#: core/content_strings.py:628
 msgid "Waterfall Hike"
 msgstr "Randonnée vers la cascade"
 
-#: core/content_strings.py:627
+#: core/content_strings.py:629
 msgid ""
 "We cater for small and large gatherings, ensuring your event runs smoothly "
 "with full support from our experienced team."
@@ -3124,23 +3124,23 @@ msgstr ""
 "Nous accueillons petits et grands rassemblements et veillons au bon "
 "déroulement de votre événement avec le soutien complet de notre équipe."
 
-#: core/content_strings.py:628
+#: core/content_strings.py:630
 msgid "Why encouragement at home helps both partners grow."
 msgstr "Pourquoi l'encouragement au foyer aide les deux conjoints à grandir."
 
-#: core/content_strings.py:629 dashboard/forms.py:8 dashboard/views.py:564
+#: core/content_strings.py:631 dashboard/forms.py:8 dashboard/views.py:564
 msgid "Women"
 msgstr "Femmes"
 
-#: core/content_strings.py:630
+#: core/content_strings.py:632
 msgid "Women's Empowerment & Marriage"
 msgstr "Autonomisation des femmes et mariage"
 
-#: core/content_strings.py:631
+#: core/content_strings.py:633
 msgid "Women, Discussion"
 msgstr "Femmes, Discussion"
 
-#: core/content_strings.py:632
+#: core/content_strings.py:634
 msgid ""
 "You stay in an ocean-view honeymoon suite with a king-size canopy bed, "
 "private terrace and outdoor shower. The resort has an infinity pool, a quiet"
@@ -3151,39 +3151,39 @@ msgstr ""
 "d'une piscine à débordement, d'une salle de prière calme, de restaurants "
 "halal et d'un accès direct à une plage de sable blanc."
 
-#: core/content_strings.py:633
+#: core/content_strings.py:635
 msgid "Zanzibar"
 msgstr "Zanzibar"
 
-#: core/content_strings.py:634
+#: core/content_strings.py:636
 msgid "Zanzibar Adventure & Romance"
 msgstr "Aventure et romance à Zanzibar"
 
-#: core/content_strings.py:635
+#: core/content_strings.py:637
 msgid "Zanzibar Beach Romance"
 msgstr "Romance sur les plages de Zanzibar"
 
-#: core/content_strings.py:636
+#: core/content_strings.py:638
 msgid "Zanzibar Luxury Escape"
 msgstr "Escapade de luxe à Zanzibar"
 
-#: core/content_strings.py:637
+#: core/content_strings.py:639
 msgid "Zanzibar Private Villa Experience"
 msgstr "Séjour en villa privée à Zanzibar"
 
-#: core/content_strings.py:638
+#: core/content_strings.py:640
 msgid "Zanzibar Romantic Getaway"
 msgstr "Escapade romantique à Zanzibar"
 
-#: core/content_strings.py:639
+#: core/content_strings.py:641
 msgid "Zanzibar Short Honeymoon"
 msgstr "Courte lune de miel à Zanzibar"
 
-#: core/content_strings.py:640
+#: core/content_strings.py:642
 msgid "Zanzibar Ultimate Honeymoon"
 msgstr "La lune de miel ultime à Zanzibar"
 
-#: core/content_strings.py:641
+#: core/content_strings.py:643
 msgid "Zanzibar, Tanzania"
 msgstr "Zanzibar, Tanzanie"
 
@@ -3261,10 +3261,10 @@ msgstr "À propos de la famille"
 msgid "Accommodation"
 msgstr "Hébergement"
 
-#: core/form_labels.py:9 core/models.py:164 dashboard/resources.py:316
-#: dashboard/resources.py:322 dashboard/resources.py:378
-#: dashboard/resources.py:440 dashboard/resources.py:501
-#: dashboard/resources.py:509 dashboard/resources.py:525
+#: core/form_labels.py:9 core/models.py:165 dashboard/resources.py:328
+#: dashboard/resources.py:334 dashboard/resources.py:390
+#: dashboard/resources.py:452 dashboard/resources.py:513
+#: dashboard/resources.py:521 dashboard/resources.py:537
 #: dashboard/templates/dashboard/overview.html:35
 #: dashboard/templates/dashboard/staff_list.html:6
 #: members/templates/members/membership.html:77
@@ -3308,7 +3308,8 @@ msgstr "Tout compris"
 msgid "Allow messages from"
 msgstr "Autoriser les messages de"
 
-#: core/form_labels.py:18 dashboard/resources.py:269
+#: core/form_labels.py:18 core/models.py:762 core/models.py:796
+#: templates/support/ticket.html:26 templates/support/ticket.html:33
 msgid "Attachment"
 msgstr "Pièce jointe"
 
@@ -3324,7 +3325,7 @@ msgstr "Auteur"
 msgid "Availability"
 msgstr "Disponibilité"
 
-#: core/form_labels.py:22 dashboard/resources.py:506
+#: core/form_labels.py:22 dashboard/resources.py:518
 msgid "Badge"
 msgstr "Badge"
 
@@ -3360,12 +3361,12 @@ msgstr "Texte du bouton"
 msgid "Capacity"
 msgstr "Capacité"
 
-#: core/form_labels.py:31 dashboard/resources.py:536
+#: core/form_labels.py:31 dashboard/resources.py:548
 msgid "Caption"
 msgstr "Légende"
 
-#: core/form_labels.py:32 core/forms_ads.py:24 dashboard/resources.py:320
-#: dashboard/resources.py:456 templates/advert.html:60
+#: core/form_labels.py:32 core/forms_ads.py:24 dashboard/resources.py:332
+#: dashboard/resources.py:468 templates/advert.html:60
 msgid "Category"
 msgstr "Catégorie"
 
@@ -3374,7 +3375,7 @@ msgid "Channel"
 msgstr "Canal"
 
 #: core/form_labels.py:34 core/forms_ads.py:16 core/models_ads.py:89
-#: dashboard/resources.py:448 dashboard/views.py:371
+#: dashboard/resources.py:460 dashboard/views.py:371
 msgid "City"
 msgstr "Ville"
 
@@ -3382,7 +3383,7 @@ msgstr "Ville"
 msgid "Color"
 msgstr "Couleur"
 
-#: core/form_labels.py:36 dashboard/resources.py:546
+#: core/form_labels.py:36 dashboard/resources.py:558
 msgid "Comment"
 msgstr "Commentaire"
 
@@ -3403,7 +3404,7 @@ msgstr "WhatsApp de contact"
 msgid "Country"
 msgstr "Pays"
 
-#: core/form_labels.py:41 dashboard/resources.py:484
+#: core/form_labels.py:41 dashboard/resources.py:496
 msgid "Couples"
 msgstr "Couples"
 
@@ -3412,7 +3413,7 @@ msgid "Currency"
 msgstr "Devise"
 
 #: core/form_labels.py:43 dashboard/resources.py:156
-#: dashboard/resources.py:290 dashboard/resources.py:546
+#: dashboard/resources.py:302 dashboard/resources.py:558
 #: dashboard/templates/dashboard/overview.html:28
 #: dashboard/templates/dashboard/overview.html:33
 #: dashboard/templates/dashboard/overview.html:38
@@ -3423,8 +3424,8 @@ msgstr "Devise"
 msgid "Date"
 msgstr "Date"
 
-#: core/form_labels.py:44 dashboard/resources.py:376
-#: dashboard/resources.py:438
+#: core/form_labels.py:44 dashboard/resources.py:388
+#: dashboard/resources.py:450
 msgid "Days"
 msgstr "Jours"
 
@@ -3433,13 +3434,13 @@ msgstr "Jours"
 msgid "Description"
 msgstr "Description"
 
-#: core/form_labels.py:46 dashboard/resources.py:522
+#: core/form_labels.py:46 dashboard/resources.py:534
 #: templates/honeymoon/packages.html:10 templates/honeymoon/packages.html:11
 msgid "Destination"
 msgstr "Destination"
 
-#: core/form_labels.py:47 dashboard/resources.py:289
-#: dashboard/resources.py:616 templates/advert.html:50
+#: core/form_labels.py:47 dashboard/resources.py:301
+#: dashboard/resources.py:628 templates/advert.html:50
 #: templates/advert.html:59
 msgid "Details"
 msgstr "Détails"
@@ -3453,8 +3454,9 @@ msgstr "Boit de l’alcool"
 msgid "Duration"
 msgstr "Durée"
 
-#: core/form_labels.py:51 core/models.py:697
+#: core/form_labels.py:51 core/models.py:698 core/models.py:758
 #: dashboard/templates/dashboard/staff_list.html:4 dashboard/views.py:371
+#: templates/support/ticket.html:57
 msgid "Email"
 msgstr "E-mail"
 
@@ -3506,7 +3508,7 @@ msgstr "Fonctionnalités"
 msgid "Food preference"
 msgstr "Préférence alimentaire"
 
-#: core/form_labels.py:65 dashboard/resources.py:589
+#: core/form_labels.py:65 dashboard/resources.py:601
 #: dashboard/templates/dashboard/payments.html:16 dashboard/views.py:684
 msgid "Gateway"
 msgstr "Passerelle"
@@ -3554,7 +3556,7 @@ msgstr "Points forts"
 msgid "Hobbies"
 msgstr "Loisirs"
 
-#: core/form_labels.py:75 dashboard/resources.py:379
+#: core/form_labels.py:75 dashboard/resources.py:391
 #: dashboard/views_manage.py:198
 msgid "Home page"
 msgstr "Page d’accueil"
@@ -3613,7 +3615,7 @@ msgid "Lifestyle"
 msgstr "Mode de vie"
 
 #: core/form_labels.py:89 dashboard/resources.py:157
-#: dashboard/resources.py:320
+#: dashboard/resources.py:332
 #: dashboard/templates/dashboard/communications.html:37
 #: dashboard/templates/dashboard/matches.html:11
 #: dashboard/templates/dashboard/members.html:17
@@ -3654,7 +3656,7 @@ msgid "Meals detail"
 msgstr "Détail des repas"
 
 #: core/form_labels.py:97 dashboard/resources.py:176
-#: dashboard/resources.py:545 dashboard/resources.py:599
+#: dashboard/resources.py:557 dashboard/resources.py:611
 #: dashboard/templates/dashboard/matches_all.html:5
 #: dashboard/templates/dashboard/overview.html:38
 #: dashboard/templates/dashboard/overview.html:44
@@ -3666,8 +3668,8 @@ msgstr "Membre"
 msgid "Member since"
 msgstr "Membre depuis"
 
-#: core/form_labels.py:99 core/models.py:435 dashboard/forms.py:19
-#: dashboard/resources.py:304
+#: core/form_labels.py:99 core/models.py:436 core/models.py:761
+#: core/models.py:795 dashboard/forms.py:19 dashboard/resources.py:316
 #: dashboard/templates/dashboard/communications.html:29
 #: dashboard/templates/dashboard/matches.html:19
 #: dashboard/templates/dashboard/matches_messages.html:7
@@ -3734,8 +3736,8 @@ msgstr "Texte de l’offre"
 
 #: core/form_labels.py:112 dashboard/resources.py:166
 #: dashboard/resources.py:201 dashboard/resources.py:223
-#: dashboard/resources.py:231 dashboard/resources.py:456
-#: dashboard/resources.py:536
+#: dashboard/resources.py:231 dashboard/resources.py:468
+#: dashboard/resources.py:548
 msgid "Order"
 msgstr "Ordre"
 
@@ -3747,10 +3749,10 @@ msgstr "Ordre"
 msgid "Overview"
 msgstr "Aperçu"
 
-#: core/form_labels.py:114 dashboard/resources.py:361
-#: dashboard/resources.py:376 dashboard/resources.py:483
-#: dashboard/resources.py:505 dashboard/resources.py:536
-#: dashboard/resources.py:545
+#: core/form_labels.py:114 dashboard/resources.py:373
+#: dashboard/resources.py:388 dashboard/resources.py:495
+#: dashboard/resources.py:517 dashboard/resources.py:548
+#: dashboard/resources.py:557
 #: dashboard/templates/dashboard/res_detail_ad-orders.html:8
 #: templates/advertise/dash_detail.html:85
 #: templates/advertise/dash_new.html:69
@@ -3784,6 +3786,7 @@ msgstr "Période"
 #: core/form_labels.py:121 dashboard/resources.py:177
 #: dashboard/templates/dashboard/receipt.html:7 dashboard/views.py:371
 #: dashboard/views.py:684 templates/payments/checkout.html:23
+#: templates/support/ticket.html:58
 msgid "Phone"
 msgstr "Téléphone"
 
@@ -3831,8 +3834,8 @@ msgid "Premium until"
 msgstr "Premium jusqu’au"
 
 #: core/form_labels.py:131 dashboard/resources.py:190
-#: dashboard/resources.py:321 dashboard/resources.py:376
-#: dashboard/resources.py:438 dashboard/resources.py:505
+#: dashboard/resources.py:333 dashboard/resources.py:388
+#: dashboard/resources.py:450 dashboard/resources.py:517
 #: templates/advert.html:61
 msgid "Price"
 msgstr "Prix"
@@ -3849,12 +3852,12 @@ msgstr "Visibilité du profil"
 msgid "Published"
 msgstr "Publié"
 
-#: core/form_labels.py:135 dashboard/resources.py:524
-#: dashboard/resources.py:545 templates/honeymoon/destinations.html:21
+#: core/form_labels.py:135 dashboard/resources.py:536
+#: dashboard/resources.py:557 templates/honeymoon/destinations.html:21
 msgid "Rating"
 msgstr "Note"
 
-#: core/form_labels.py:136 dashboard/resources.py:289
+#: core/form_labels.py:136 dashboard/resources.py:301
 msgid "Reason"
 msgstr "Motif"
 
@@ -3907,12 +3910,12 @@ msgid "Start time"
 msgstr "Heure de début"
 
 #: core/form_labels.py:148 dashboard/resources.py:252
-#: dashboard/resources.py:271 dashboard/resources.py:290
-#: dashboard/resources.py:304 dashboard/resources.py:322
-#: dashboard/resources.py:364 dashboard/resources.py:378
-#: dashboard/resources.py:424 dashboard/resources.py:440
-#: dashboard/resources.py:485 dashboard/resources.py:509
-#: dashboard/resources.py:525 dashboard/resources.py:591
+#: dashboard/resources.py:278 dashboard/resources.py:302
+#: dashboard/resources.py:316 dashboard/resources.py:334
+#: dashboard/resources.py:376 dashboard/resources.py:390
+#: dashboard/resources.py:436 dashboard/resources.py:452
+#: dashboard/resources.py:497 dashboard/resources.py:521
+#: dashboard/resources.py:537 dashboard/resources.py:603
 #: dashboard/templates/dashboard/communications.html:43
 #: dashboard/templates/dashboard/members.html:19
 #: dashboard/templates/dashboard/members.html:28
@@ -3926,12 +3929,12 @@ msgstr "Heure de début"
 #: dashboard/views.py:684 members/templates/members/membership.html:77
 #: members/templates/members/membership.html:89
 #: templates/advertise/banner_detail.html:79
-#: templates/advertise/dash_detail.html:84
+#: templates/advertise/dash_detail.html:84 templates/support/ticket.html:55
 msgid "Status"
 msgstr "Statut"
 
-#: core/form_labels.py:149 dashboard/resources.py:240
-#: dashboard/resources.py:251 dashboard/resources.py:267
+#: core/form_labels.py:149 core/models.py:760 dashboard/resources.py:240
+#: dashboard/resources.py:251
 #: dashboard/templates/dashboard/communications.html:28
 #: dashboard/templates/dashboard/communications.html:43
 #: dashboard/templates/dashboard/members.html:85
@@ -3954,7 +3957,7 @@ msgstr "Texte"
 msgid "Title"
 msgstr "Titre"
 
-#: core/form_labels.py:154 dashboard/resources.py:484
+#: core/form_labels.py:154 dashboard/resources.py:496
 msgid "Travel date"
 msgstr "Date de voyage"
 
@@ -3967,11 +3970,11 @@ msgstr "Nom d’utilisateur"
 msgid "Values"
 msgstr "Valeurs"
 
-#: core/form_labels.py:157 dashboard/resources.py:448 templates/advert.html:60
+#: core/form_labels.py:157 dashboard/resources.py:460 templates/advert.html:60
 msgid "Vendor"
 msgstr "Prestataire"
 
-#: core/form_labels.py:158 dashboard/forms.py:9 dashboard/resources.py:449
+#: core/form_labels.py:158 dashboard/forms.py:9 dashboard/resources.py:461
 #: dashboard/templates/dashboard/matches.html:12
 #: dashboard/templates/dashboard/members.html:19 dashboard/views.py:170
 #: dashboard/views.py:289 dashboard/views.py:371
@@ -4002,7 +4005,8 @@ msgstr "Lieu de travail"
 msgid "to"
 msgstr "à"
 
-#: core/forms.py:14 core/forms_ads.py:93 core/models_ads.py:28
+#: core/forms.py:14 core/forms_ads.py:93 core/models.py:757
+#: core/models_ads.py:28
 msgid "Full name"
 msgstr "Nom complet"
 
@@ -4022,11 +4026,12 @@ msgstr "Au moins 8 caractères, pas uniquement des chiffres."
 msgid "e.g. amina_28"
 msgstr "par ex. amina_28"
 
-#: core/forms.py:29
+#: core/forms.py:29 core/forms_support.py:25
 msgid "Your full name"
 msgstr "Votre nom complet"
 
 #: core/forms.py:29 core/forms_ads.py:29 core/forms_ads.py:97
+#: core/forms_support.py:26
 msgid "you@example.com"
 msgstr "vous@exemple.com"
 
@@ -4141,7 +4146,7 @@ msgstr "Ceci est un compte annonceur. Utilisez la connexion des annonceurs."
 msgid "Tell the vendor about your event"
 msgstr "Décrivez votre événement au prestataire"
 
-#: core/forms.py:123 dashboard/resources.py:178 dashboard/resources.py:303
+#: core/forms.py:123 dashboard/resources.py:178 dashboard/resources.py:315
 msgid "Event date"
 msgstr "Date de l’événement"
 
@@ -4252,7 +4257,7 @@ msgstr "par ex. Al-Noor Events"
 msgid "e.g. Amina Hassan"
 msgstr "par ex. Amina Hassan"
 
-#: core/forms_ads.py:28 core/forms_ads.py:96
+#: core/forms_ads.py:28 core/forms_ads.py:96 core/forms_support.py:27
 msgid "e.g. 0712 345 678"
 msgstr "par ex. 0712 345 678"
 
@@ -4307,7 +4312,7 @@ msgstr "Cette référence de transaction a déjà été utilisée."
 msgid "Enter a valid phone number, e.g. 0712 345 678."
 msgstr "Saisissez un numéro de téléphone valide, par ex. 0712 345 678."
 
-#: core/forms_ads.py:95 core/models_ads.py:29
+#: core/forms_ads.py:95 core/models.py:759 core/models_ads.py:29
 msgid "Phone number"
 msgstr "Numéro de téléphone"
 
@@ -4365,6 +4370,47 @@ msgstr "Saisissez une adresse de site web ou un numéro WhatsApp."
 #, python-format
 msgid "The picture is too big. Please use one under %(mb)s MB."
 msgstr "L'image est trop lourde. Utilisez-en une de moins de %(mb)s Mo."
+
+#: core/forms_support.py:12
+msgid "The file is too big. The limit is 5 MB."
+msgstr "Le fichier est trop volumineux. La limite est de 5 Mo."
+
+#: core/forms_support.py:13
+msgid "Attach a picture (JPG, PNG, WEBP) or a PDF."
+msgstr "Joignez une image (JPG, PNG, WEBP) ou un PDF."
+
+#: core/forms_support.py:23
+msgid "Tell us what happened, what you expected, and on which page."
+msgstr ""
+"Dites-nous ce qui s'est passé, ce que vous attendiez et sur quelle page."
+
+#: core/forms_support.py:24
+msgid "A short title, e.g. I can't pay for Gold"
+msgstr "Un titre court, par ex. Je n'arrive pas à payer Gold"
+
+#: core/forms_support.py:28 templates/support/support.html:21
+msgid "What is it about?"
+msgstr "De quoi s'agit-il ?"
+
+#: core/forms_support.py:39
+msgid "Give an email or a phone number (or both) so we can answer you."
+msgstr ""
+"Indiquez un e-mail ou un numéro de téléphone (ou les deux) pour que nous "
+"puissions vous répondre."
+
+#: core/forms_support.py:46
+msgid "Give an email or a phone number so we can answer you."
+msgstr ""
+"Indiquez un e-mail ou un numéro de téléphone pour que nous puissions vous "
+"répondre."
+
+#: core/forms_support.py:54
+msgid "Write your reply..."
+msgstr "Écrivez votre réponse..."
+
+#: core/forms_support.py:55
+msgid "Your reply"
+msgstr "Votre réponse"
 
 #: core/js_strings.py:7
 msgid "Call ended"
@@ -4477,7 +4523,7 @@ msgstr "Afficher le mot de passe"
 msgid "Link copied"
 msgstr "Lien copié"
 
-#: core/js_strings.py:33 core/models.py:568
+#: core/js_strings.py:33 core/models.py:569
 msgid "Check availability"
 msgstr "Vérifier la disponibilité"
 
@@ -4524,19 +4570,23 @@ msgstr "Paiement échoué"
 msgid "Opening payment…"
 msgstr "Ouverture du paiement…"
 
-#: core/models.py:21
+#: core/js_strings.py:45
+msgid "Copied"
+msgstr "Copié"
+
+#: core/models.py:22
 msgid "Couple photo on the Go Premium card"
 msgstr "Photo du couple sur la carte Go Premium"
 
-#: core/models.py:22
+#: core/models.py:23
 msgid "Photo on the Advertise Your Marriage Service card"
 msgstr "Photo sur la carte « Annoncez votre service de mariage »"
 
-#: core/models.py:24
+#: core/models.py:25
 msgid "Premium page special offer. Leave blank to hide the offer."
 msgstr "Offre spéciale de la page Premium. Laissez vide pour masquer l’offre."
 
-#: core/models.py:26
+#: core/models.py:27
 msgid ""
 "Shown to members on the Membership page when they upgrade, e.g. your Lipa "
 "Namba / till number."
@@ -4544,7 +4594,7 @@ msgstr ""
 "Affiché aux membres sur la page Abonnement lors de la mise à niveau, par ex."
 " votre Lipa Namba / numéro de caisse."
 
-#: core/models.py:28
+#: core/models.py:29
 msgid ""
 "Shown to vendors when they pay for an advert, e.g. your Lipa Namba / till "
 "number."
@@ -4552,11 +4602,11 @@ msgstr ""
 "Affiché aux prestataires quand ils paient une annonce, par ex. votre Lipa "
 "Namba / numéro de caisse."
 
-#: core/models.py:29
+#: core/models.py:30
 msgid "Days in one month"
 msgstr "Jours dans un mois"
 
-#: core/models.py:30
+#: core/models.py:31
 msgid ""
 "How many days count as one month of membership or advertising. Use a small "
 "number like 3 while testing payments, then 30."
@@ -4564,11 +4614,11 @@ msgstr ""
 "Nombre de jours comptés comme un mois d’abonnement ou d’annonce. Utilisez un"
 " petit nombre comme 3 pendant les tests de paiement, puis 30."
 
-#: core/models.py:34 core/models.py:115
+#: core/models.py:35 core/models.py:116
 msgid "WhatsApp number with country code, e.g. 255712345678"
 msgstr "Numéro WhatsApp avec l’indicatif du pays, par ex. 255712345678"
 
-#: core/models.py:64
+#: core/models.py:65
 msgid ""
 "One feature per line. Start a line with - for a feature the plan does not "
 "include."
@@ -4576,28 +4626,28 @@ msgstr ""
 "Une fonctionnalité par ligne. Commencez une ligne par - pour une "
 "fonctionnalité non incluse dans l’offre."
 
-#: core/models.py:65 core/models_ads.py:55 dashboard/resources.py:194
+#: core/models.py:66 core/models_ads.py:55 dashboard/resources.py:194
 #: templates/advertise/dash_list.html:34 templates/advertise/dash_new.html:23
 #: templates/advertise/landing.html:86
 msgid "Most popular"
 msgstr "Le plus populaire"
 
-#: core/models.py:67
+#: core/models.py:68
 msgid "Messages per day"
 msgstr "Messages par jour"
 
-#: core/models.py:68
+#: core/models.py:69
 msgid ""
 "How many messages this plan may send in 24 hours. 0 = none, -1 = unlimited."
 msgstr ""
 "Nombre de messages que cette offre peut envoyer en 24 heures. 0 = aucun, -1 "
 "= illimité."
 
-#: core/models.py:69
+#: core/models.py:70
 msgid "Call minutes per month"
 msgstr "Minutes d'appel par mois"
 
-#: core/models.py:70
+#: core/models.py:71
 msgid ""
 "Voice and video call minutes for each month of the plan. 0 = none, -1 = "
 "unlimited. When they are used up the member cannot call until the plan is "
@@ -4607,100 +4657,100 @@ msgstr ""
 "-1 = illimité. Une fois épuisées, le membre ne peut plus appeler avant de "
 "renouveler ; tout le reste continue de fonctionner."
 
-#: core/models.py:77
+#: core/models.py:78
 msgid "Start as many chats as you like"
 msgstr "Démarrez autant de conversations que vous voulez"
 
-#: core/models.py:78
+#: core/models.py:79
 #, python-format
 msgid "Start %(n)d new chat a day"
 msgid_plural "Start %(n)d new chats a day"
 msgstr[0] "Démarrez %(n)d nouvelle conversation par jour"
 msgstr[1] "Démarrez %(n)d nouvelles conversations par jour"
 
-#: core/models.py:78
+#: core/models.py:79
 msgid "Cannot start a chat"
 msgstr "Impossible de démarrer une conversation"
 
-#: core/models.py:79
+#: core/models.py:80
 msgid "Unlimited voice and video calls"
 msgstr "Appels vocaux et vidéo illimités"
 
-#: core/models.py:80
+#: core/models.py:81
 msgid "No voice or video calls"
 msgstr "Pas d’appels vocaux ni vidéo"
 
-#: core/models.py:81
+#: core/models.py:82
 #, python-format
 msgid "%(n)d minute of voice and video calls"
 msgid_plural "%(n)d minutes of voice and video calls"
 msgstr[0] "%(n)d minute d'appels vocaux et vidéo"
 msgstr[1] "%(n)d minutes d'appels vocaux et vidéo"
 
-#: core/models.py:98 templates/home.html:10 templates/home.html:11
+#: core/models.py:99 templates/home.html:10 templates/home.html:11
 #: templates/matches.html:6
 msgid "Woman"
 msgstr "Femme"
 
-#: core/models.py:98 templates/home.html:10 templates/home.html:11
+#: core/models.py:99 templates/home.html:10 templates/home.html:11
 #: templates/matches.html:6
 msgid "Man"
 msgstr "Homme"
 
-#: core/models.py:99
+#: core/models.py:100
 msgid "Muislamu"
 msgstr "Musulman"
 
-#: core/models.py:99
+#: core/models.py:100
 msgid "Mkristo"
 msgstr "Chrétien"
 
-#: core/models.py:100
+#: core/models.py:101
 msgid "Single"
 msgstr "Célibataire"
 
-#: core/models.py:100
+#: core/models.py:101
 msgid "Divorced"
 msgstr "Divorcé(e)"
 
-#: core/models.py:100
+#: core/models.py:101
 msgid "Widowed"
 msgstr "Veuf / Veuve"
 
-#: core/models.py:112
+#: core/models.py:113
 msgid "Lengo. Leave blank for the default text."
 msgstr "Objectif. Laissez vide pour le texte par défaut."
 
-#: core/models.py:116
+#: core/models.py:117
 msgid "Allow WhatsApp messages"
 msgstr "Autoriser les messages WhatsApp"
 
-#: core/models.py:123
+#: core/models.py:124
 msgid "Practising"
 msgstr "Pratiquant(e)"
 
-#: core/models.py:123
+#: core/models.py:124
 msgid "Moderately practising"
 msgstr "Moyennement pratiquant(e)"
 
-#: core/models.py:123
+#: core/models.py:124
 msgid "Learning / revert"
 msgstr "En apprentissage / converti(e)"
 
-#: core/models.py:124 members/templates/members/find.html:17
+#: core/models.py:125 members/templates/members/find.html:17
 #: members/templates/members/profile.html:81
 msgid "Religiosity"
 msgstr "Religiosité"
 
-#: core/models.py:127
+#: core/models.py:128
 msgid "Comma separated, e.g. Qur'an, Travel, Reading"
 msgstr "Séparés par des virgules, par ex. Coran, Voyages, Lecture"
 
-#: core/models.py:128
+#: core/models.py:129
 msgid "Comma separated, e.g. Healthy lifestyle, Open-minded"
 msgstr "Séparés par des virgules, par ex. Mode de vie sain, Ouvert d’esprit"
 
-#: core/models.py:130 core/models.py:131
+#: core/models.py:131 core/models.py:132
 #: dashboard/templates/dashboard/base.html:38
 #: dashboard/templates/dashboard/communications.html:23 dashboard/views.py:212
 #: dashboard/views.py:289 dashboard/views.py:564
@@ -4708,45 +4758,45 @@ msgstr "Séparés par des virgules, par ex. Mode de vie sain, Ouvert d’esprit"
 msgid "All Members"
 msgstr "Tous les membres"
 
-#: core/models.py:130 core/models.py:131
+#: core/models.py:131 core/models.py:132
 #: members/templates/members/find.html:20
 msgid "Verified Members Only"
 msgstr "Membres vérifiés uniquement"
 
-#: core/models.py:130
+#: core/models.py:131
 msgid "Premium Members Only"
 msgstr "Membres Premium uniquement"
 
-#: core/models.py:130 dashboard/resources.py:316 dashboard/resources.py:322
-#: dashboard/resources.py:378 dashboard/resources.py:440
-#: dashboard/resources.py:501 dashboard/resources.py:509
-#: dashboard/resources.py:525 members/templates/members/profile.html:68
+#: core/models.py:131 dashboard/resources.py:328 dashboard/resources.py:334
+#: dashboard/resources.py:390 dashboard/resources.py:452
+#: dashboard/resources.py:513 dashboard/resources.py:521
+#: dashboard/resources.py:537 members/templates/members/profile.html:68
 msgid "Hidden"
 msgstr "Masqué"
 
-#: core/models.py:131
+#: core/models.py:132
 msgid "Matched Members Only"
 msgstr "Membres compatibles uniquement"
 
-#: core/models.py:132
+#: core/models.py:133
 msgid "City/Region Only"
 msgstr "Ville/Région uniquement"
 
-#: core/models.py:132
+#: core/models.py:133
 msgid "Country Only"
 msgstr "Pays uniquement"
 
-#: core/models.py:137
+#: core/models.py:138
 msgid "A small copy of the photo, made automatically, for cards and avatars."
 msgstr ""
 "Une petite copie de la photo, créée automatiquement, pour les cartes et les "
 "avatars."
 
-#: core/models.py:138
+#: core/models.py:139
 msgid "Hide my face on new photos"
 msgstr "Masquer mon visage sur les nouvelles photos"
 
-#: core/models.py:139
+#: core/models.py:140
 msgid ""
 "The member's choice when uploading: faces are covered with a soft blur "
 "before the photo is saved."
@@ -4754,44 +4804,44 @@ msgstr ""
 "Le choix du membre lors de l’envoi : les visages sont couverts d’un flou "
 "doux avant l’enregistrement de la photo."
 
-#: core/models.py:151
+#: core/models.py:152
 msgid "Default (Kiswahili)"
 msgstr "Par défaut (swahili)"
 
-#: core/models.py:152
+#: core/models.py:153
 msgid "Light Mode"
 msgstr "Mode clair"
 
-#: core/models.py:152
+#: core/models.py:153
 msgid "Dark Mode"
 msgstr "Mode sombre"
 
-#: core/models.py:153 members/templates/members/profile.html:46
+#: core/models.py:154 members/templates/members/profile.html:46
 #: members/templates/members/settings.html:11
 #: members/templates/members/settings.html:79
 #: templates/partials/lang_menu.html:3
 msgid "Language"
 msgstr "Langue"
 
-#: core/models.py:154 members/templates/members/settings.html:80
+#: core/models.py:155 members/templates/members/settings.html:80
 msgid "Theme"
 msgstr "Thème"
 
-#: core/models.py:157 core/models_ads.py:30
+#: core/models.py:158 core/models_ads.py:30
 msgid "Email verified"
 msgstr "E-mail vérifié"
 
-#: core/models.py:164 dashboard/templates/dashboard/members.html:19
+#: core/models.py:165 dashboard/templates/dashboard/members.html:19
 #: dashboard/views.py:169 dashboard/views.py:289
 msgid "Rejected"
 msgstr "Rejeté"
 
-#: core/models.py:164 dashboard/templates/dashboard/members.html:19
+#: core/models.py:165 dashboard/templates/dashboard/members.html:19
 #: dashboard/views.py:168 dashboard/views.py:289
 msgid "Suspended"
 msgstr "Suspendu"
 
-#: core/models.py:166
+#: core/models.py:167
 msgid ""
 "Rejected and suspended members are hidden from everyone and cannot use the "
 "member area."
@@ -4799,152 +4849,152 @@ msgstr ""
 "Les membres rejetés et suspendus sont masqués pour tous et ne peuvent pas "
 "utiliser l’espace membre."
 
-#: core/models.py:168
+#: core/models.py:169
 msgid "Height (cm)"
 msgstr "Taille (cm)"
 
-#: core/models.py:181
+#: core/models.py:182
 msgid "Hijab / dress"
 msgstr "Hijab / tenue"
 
-#: core/models.py:182
+#: core/models.py:183
 msgid "Qur'an / scripture reading"
 msgstr "Lecture du Coran / des Écritures"
 
-#: core/models.py:187
+#: core/models.py:188
 msgid "Number of siblings"
 msgstr "Nombre de frères et sœurs"
 
-#: core/models.py:192 members/forms.py:35
+#: core/models.py:193 members/forms.py:35
 msgid "Preferred age from"
 msgstr "Âge préféré à partir de"
 
-#: core/models.py:193
+#: core/models.py:194
 msgid "Preferred age to"
 msgstr "Âge préféré jusqu’à"
 
-#: core/models.py:194
+#: core/models.py:195
 msgid "Preferred marital status"
 msgstr "Situation matrimoniale préférée"
 
-#: core/models.py:195
+#: core/models.py:196
 msgid "Preferred location"
 msgstr "Lieu préféré"
 
-#: core/models.py:196
+#: core/models.py:197
 msgid "Preferred education"
 msgstr "Niveau d’études préféré"
 
-#: core/models.py:197 members/forms.py:36
+#: core/models.py:198 members/forms.py:36
 msgid "Preferred occupation"
 msgstr "Profession préférée"
 
-#: core/models.py:198
+#: core/models.py:199
 msgid "Preferred prayer habit"
 msgstr "Pratique de la prière préférée"
 
-#: core/models.py:199
+#: core/models.py:200
 msgid "Preferred values"
 msgstr "Valeurs préférées"
 
-#: core/models.py:200 members/forms.py:37
+#: core/models.py:201 members/forms.py:37
 msgid "Partner willing to relocate"
 msgstr "Partenaire prêt(e) à déménager"
 
-#: core/models.py:201 members/forms.py:37
+#: core/models.py:202 members/forms.py:37
 msgid "Additional preferences"
 msgstr "Préférences supplémentaires"
 
-#: core/models.py:208
+#: core/models.py:209
 msgid "Mke wa Ndoa"
 msgstr "Une épouse"
 
-#: core/models.py:208
+#: core/models.py:209
 msgid "Mume wa Ndoa"
 msgstr "Un époux"
 
-#: core/models.py:213
+#: core/models.py:214
 msgid "Ameachika"
 msgstr "Divorcé(e)"
 
-#: core/models.py:214
+#: core/models.py:215
 msgid "Mgane"
 msgstr "Veuf"
 
-#: core/models.py:214
+#: core/models.py:215
 msgid "Mjane"
 msgstr "Veuve"
 
-#: core/models.py:215
+#: core/models.py:216
 msgid "Hajaoa"
 msgstr "Célibataire"
 
-#: core/models.py:215
+#: core/models.py:216
 msgid "Hajaolewa"
 msgstr "Célibataire"
 
-#: core/models.py:219
+#: core/models.py:220
 msgid "Ndoa yenye utulivu, upendo, heshima na misingi ya Kiislamu."
 msgstr ""
 "Un mariage serein, plein d’amour et de respect, fondé sur des principes "
 "islamiques."
 
-#: core/models.py:220
+#: core/models.py:221
 msgid "Ndoa yenye utulivu, upendo, heshima na misingi ya Kikristo."
 msgstr ""
 "Un mariage serein, plein d’amour et de respect, fondé sur des principes "
 "chrétiens."
 
-#: core/models.py:240
+#: core/models.py:241
 msgid "Practising Muslim"
 msgstr "Musulman pratiquant"
 
-#: core/models.py:240
+#: core/models.py:241
 msgid "Moderately practising Muslim"
 msgstr "Musulman moyennement pratiquant"
 
-#: core/models.py:241
+#: core/models.py:242
 msgid "Learning Muslim"
 msgstr "Musulman en apprentissage"
 
-#: core/models.py:242
+#: core/models.py:243
 msgid "Practising Christian"
 msgstr "Chrétien pratiquant"
 
-#: core/models.py:242
+#: core/models.py:243
 msgid "Moderately practising Christian"
 msgstr "Chrétien moyennement pratiquant"
 
-#: core/models.py:243
+#: core/models.py:244
 msgid "Learning Christian"
 msgstr "Chrétien en apprentissage"
 
-#: core/models.py:406
+#: core/models.py:407
 msgid "People already going before online registration (e.g. walk-ins)."
 msgstr ""
 "Personnes déjà inscrites avant l’inscription en ligne (par ex. sur place)."
 
-#: core/models.py:407
+#: core/models.py:408
 msgid "Number of seats. Leave blank for no limit."
 msgstr "Nombre de places. Laissez vide pour aucune limite."
 
-#: core/models.py:408
+#: core/models.py:409
 msgid "Comma separated, e.g. Seminar, Education"
 msgstr "Séparés par des virgules, par ex. Séminaire, Éducation"
 
-#: core/models.py:433
+#: core/models.py:434
 msgid "Voice note"
 msgstr "Message vocal"
 
-#: core/models.py:434
+#: core/models.py:435
 msgid "Voice note length in seconds"
 msgstr "Durée du message vocal en secondes"
 
-#: core/models.py:435
+#: core/models.py:436
 msgid "Call log"
 msgstr "Journal d’appel"
 
-#: core/models.py:436
+#: core/models.py:437
 msgid ""
 "This message started the conversation, so it counts against the sender's "
 "daily allowance."
@@ -4952,27 +5002,27 @@ msgstr ""
 "Ce message a lancé la conversation, il compte donc dans le quota quotidien "
 "de l’expéditeur."
 
-#: core/models.py:475
+#: core/models.py:476
 msgid "Fake profile"
 msgstr "Faux profil"
 
-#: core/models.py:475
+#: core/models.py:476
 msgid "Rude or offensive"
 msgstr "Grossier ou offensant"
 
-#: core/models.py:475
+#: core/models.py:476
 msgid "Scam or asking for money"
 msgstr "Arnaque ou demande d’argent"
 
-#: core/models.py:475 core/models.py:619
+#: core/models.py:476 core/models.py:620
 msgid "Other"
 msgstr "Autre"
 
-#: core/models.py:493
+#: core/models.py:494
 msgid "One reason per line."
 msgstr "Une raison par ligne."
 
-#: core/models.py:518
+#: core/models.py:519
 msgid ""
 "One per line as icon|text, e.g. people|Up to 300 Guests. Icons: people, "
 "parking, snow, food, camera, star."
@@ -4980,210 +5030,232 @@ msgstr ""
 "Un par ligne sous la forme icône|texte, par ex. people|Jusqu’à 300 invités. "
 "Icônes : people, parking, snow, food, camera, star."
 
-#: core/models.py:519
+#: core/models.py:520
 msgid "Package includes, one per line."
 msgstr "Ce que comprend le forfait, un par ligne."
 
-#: core/models.py:520
+#: core/models.py:521
 msgid "Optional additional services, one per line."
 msgstr "Services supplémentaires facultatifs, un par ligne."
 
-#: core/models.py:522
+#: core/models.py:523
 msgid "Extra details, one per line as Label|Value."
 msgstr "Détails supplémentaires, un par ligne sous la forme Libellé|Valeur."
 
-#: core/models.py:523
+#: core/models.py:524
 msgid "Address used for the map, e.g. Kariakoo, Dar es Salaam"
 msgstr "Adresse utilisée pour la carte, par ex. Kariakoo, Dar es Salaam"
 
-#: core/models.py:526
+#: core/models.py:527
 msgid "Last day on the site. Leave empty for no end date."
 msgstr "Dernier jour sur le site. Laissez vide pour aucune date de fin."
 
-#: core/models.py:568
+#: core/models.py:569
 msgid "Inquiry"
 msgstr "Demande"
 
-#: core/models.py:599
+#: core/models.py:600
 msgid "Comma separated, e.g. Nikah, Communication"
 msgstr "Séparés par des virgules, par ex. Nikah, Communication"
 
-#: core/models.py:619
+#: core/models.py:620
 msgid "Premium plan"
 msgstr "Offre Premium"
 
-#: core/models.py:619
+#: core/models.py:620
 msgid "Advert listing"
 msgstr "Annonce"
 
-#: core/models.py:619
+#: core/models.py:620
 msgid "Banner advert"
 msgstr "Bannière publicitaire"
 
-#: core/models.py:619
+#: core/models.py:620
 msgid "Event registration"
 msgstr "Inscription à un événement"
 
-#: core/models.py:619
+#: core/models.py:620
 msgid "Membership fee"
 msgstr "Frais d’adhésion"
 
-#: core/models.py:620
+#: core/models.py:621
 msgid "Pesapal"
 msgstr "Pesapal"
 
-#: core/models.py:620
+#: core/models.py:621
 msgid "M-Pesa"
 msgstr "M-Pesa"
 
-#: core/models.py:620
+#: core/models.py:621
 msgid "Mixx by Yas"
 msgstr "Mixx by Yas"
 
-#: core/models.py:620
+#: core/models.py:621
 msgid "Airtel Money"
 msgstr "Airtel Money"
 
-#: core/models.py:620
+#: core/models.py:621
 msgid "Selcom"
 msgstr "Selcom"
 
-#: core/models.py:621
+#: core/models.py:622
 msgid "DPO"
 msgstr "DPO"
 
-#: core/models.py:621
+#: core/models.py:622
 msgid "Visa / Mastercard"
 msgstr "Visa / Mastercard"
 
-#: core/models.py:621
+#: core/models.py:622
 msgid "PayPal"
 msgstr "PayPal"
 
-#: core/models.py:621 templates/advertise/landing.html:96
+#: core/models.py:622 templates/advertise/landing.html:96
 msgid "Bank transfer"
 msgstr "Virement bancaire"
 
-#: core/models.py:621
+#: core/models.py:622
 msgid "Cash"
 msgstr "Espèces"
 
-#: core/models.py:622 dashboard/templates/dashboard/members.html:19
+#: core/models.py:623 dashboard/templates/dashboard/members.html:19
 #: dashboard/views.py:170 dashboard/views.py:289
 msgid "Pending"
 msgstr "En attente"
 
-#: core/models.py:622
+#: core/models.py:623
 msgid "Completed"
 msgstr "Terminé"
 
-#: core/models.py:622
+#: core/models.py:623
 msgid "Failed"
 msgstr "Échoué"
 
-#: core/models.py:622
+#: core/models.py:623
 msgid "Refunded"
 msgstr "Remboursé"
 
-#: core/models.py:633
+#: core/models.py:634
 msgid "Transaction / receipt number from the gateway"
 msgstr "Numéro de transaction / reçu fourni par la passerelle de paiement"
 
-#: core/models.py:639
+#: core/models.py:640
 msgid "Pesapal's order tracking id."
 msgstr "Identifiant de suivi Pesapal."
 
-#: core/models.py:640
+#: core/models.py:641
 msgid "Pesapal's payment page, shown inside our own checkout page."
 msgstr ""
 "La page de paiement Pesapal, affichée dans notre propre page de paiement."
 
-#: core/models.py:641
+#: core/models.py:642
 msgid "How the payer paid inside Pesapal, e.g. M-Pesa or Visa."
 msgstr "Moyen de paiement utilisé sur Pesapal, par ex. M-Pesa ou Visa."
 
-#: core/models.py:689
+#: core/models.py:690
 #, python-brace-format
 msgid "You can use {name} for the member's name."
 msgstr "Vous pouvez utiliser {name} pour le nom du membre."
 
-#: core/models.py:697
+#: core/models.py:698
 msgid "In-App Message"
 msgstr "Message dans l’application"
 
-#: core/models.py:697
+#: core/models.py:698
 msgid "Notification"
 msgstr "Notification"
 
-#: core/models.py:698 dashboard/resources.py:249
+#: core/models.py:699 dashboard/resources.py:249
 msgid "Draft"
 msgstr "Brouillon"
 
-#: core/models.py:698 dashboard/resources.py:249
+#: core/models.py:699 dashboard/resources.py:249
 #: dashboard/templates/dashboard/matches_messages.html:7
 msgid "Sent"
 msgstr "Envoyé"
 
-#: core/models.py:745
+#: core/models.py:750
+msgid "Problem"
+msgstr "Problème"
+
+#: core/models.py:750
+msgid "Question"
+msgstr "Question"
+
+#: core/models.py:750
+msgid "Suggestion"
+msgstr "Suggestion"
+
+#: core/models.py:750
+msgid "Complaint"
+msgstr "Réclamation"
+
+#: core/models.py:751 dashboard/resources.py:375 dashboard/resources.py:435
+#: dashboard/templates/dashboard/res_detail_ad-orders.html:10
+#: dashboard/templates/dashboard/res_detail_ad-orders.html:11
+#: dashboard/templates/dashboard/res_detail_banners.html:12
+#: dashboard/templates/dashboard/res_detail_banners.html:13
+#: templates/advertise/banner_detail.html:11
+#: templates/advertise/banner_new.html:8
+#: templates/advertise/dash_detail.html:11 templates/advertise/dash_new.html:8
+#: templates/payments/return.html:2
+msgid "Payment"
+msgstr "Paiement"
+
+#: core/models.py:752
 msgid "Message to support"
 msgstr "Message au support"
 
-#: core/models.py:745
+#: core/models.py:752
 msgid "Technical ticket"
 msgstr "Ticket technique"
 
-#: core/models.py:745
+#: core/models.py:752
 msgid "Report an issue"
 msgstr "Signaler un problème"
 
-#: core/models.py:745
+#: core/models.py:753
 msgid "Verification request"
 msgstr "Demande de vérification"
 
-#: core/models.py:746
+#: core/models.py:753
 msgid "Feedback"
 msgstr "Avis"
 
-#: core/models.py:746
+#: core/models.py:753
 msgid "Discount code"
 msgstr "Code de réduction"
 
-#: core/models.py:746
+#: core/models.py:753
 msgid "Live chat request"
 msgstr "Demande de chat en direct"
 
-#: core/models.py:747 dashboard/resources.py:159 dashboard/resources.py:285
-#: dashboard/resources.py:290 dashboard/templates/dashboard/matches.html:37
-#: dashboard/templates/dashboard/overview.html:52
-#: dashboard/templates/dashboard/overview.html:53
-#: dashboard/templates/dashboard/overview.html:54
-#: dashboard/templates/dashboard/overview.html:55
-#: dashboard/templates/dashboard/overview.html:56
-#: dashboard/templates/dashboard/overview.html:57
-#: dashboard/templates/dashboard/overview.html:58
-#: dashboard/templates/dashboard/overview.html:62
-#: dashboard/templates/dashboard/overview.html:63
-#: dashboard/templates/dashboard/overview.html:64
-#: dashboard/templates/dashboard/overview.html:65
-#: dashboard/templates/dashboard/overview.html:66
-#: dashboard/templates/dashboard/overview.html:67
-#: dashboard/templates/dashboard/overview.html:68
-#: dashboard/templates/dashboard/overview.html:69
-#: members/templates/members/help.html:19 templates/notifications.html:7
-msgid "Open"
-msgstr "Ouvert"
+#: core/models.py:754 core/models_honeymoon.py:116 dashboard/resources.py:311
+#: dashboard/resources.py:316 dashboard/templates/dashboard/overview.html:40
+#: templates/partials/ad_card.html:8
+msgid "New"
+msgstr "Nouveau"
 
-#: core/models.py:747
+#: core/models.py:754 core/models_calls.py:13
+msgid "In progress"
+msgstr "En cours"
+
+#: core/models.py:754
+msgid "Answered"
+msgstr "Répondu"
+
+#: core/models.py:754
 msgid "Closed"
 msgstr "Fermé"
 
-#: core/models.py:755
+#: core/models.py:767
 msgid "Answer from the support team; the member sees it as a notification."
 msgstr ""
 "Réponse de l’équipe de support ; le membre la voit comme une notification."
 
 #: core/models_ads.py:33
 #: dashboard/templates/dashboard/res_detail_banners.html:11
+#: dashboard/templates/dashboard/res_detail_tickets.html:7
 #: templates/advertise/dash_base.html:14
 msgid "Advertiser"
 msgstr "Annonceur"
@@ -5318,8 +5390,8 @@ msgstr "Payée - en attente de validation"
 msgid "Paused"
 msgstr "En pause"
 
-#: core/models_banners.py:60 dashboard/resources.py:421
-#: dashboard/resources.py:438
+#: core/models_banners.py:60 dashboard/resources.py:433
+#: dashboard/resources.py:450
 #: dashboard/templates/dashboard/res_detail_banners.html:9
 #: templates/advertise/banner_detail.html:80
 #: templates/advertise/banner_new.html:38
@@ -5365,11 +5437,11 @@ msgid "Shown on the advertiser's banner page, e.g. why it was not approved."
 msgstr ""
 "Affichée sur la page de la bannière, ex. pourquoi elle n'a pas été validée."
 
-#: core/models_banners.py:76 dashboard/resources.py:421
+#: core/models_banners.py:76 dashboard/resources.py:433
 msgid "Banner"
 msgstr "Bannière"
 
-#: core/models_banners.py:76 dashboard/resources.py:411
+#: core/models_banners.py:76 dashboard/resources.py:423
 #: dashboard/templates/dashboard/base.html:68
 #: templates/advertise/banner_detail.html:6
 #: templates/advertise/banner_new.html:6 templates/advertise/banners.html:1
@@ -5393,10 +5465,6 @@ msgstr "Appel vidéo"
 #: core/models_calls.py:13
 msgid "Ringing"
 msgstr "Sonnerie"
-
-#: core/models_calls.py:13
-msgid "In progress"
-msgstr "En cours"
 
 #: core/models_calls.py:13
 msgid "Declined"
@@ -5666,12 +5734,6 @@ msgstr "Réduction lune de miel"
 msgid "Free add-ons"
 msgstr "Extras gratuits"
 
-#: core/models_honeymoon.py:116 dashboard/resources.py:299
-#: dashboard/resources.py:304 dashboard/templates/dashboard/overview.html:40
-#: templates/partials/ad_card.html:8
-msgid "New"
-msgstr "Nouveau"
-
 #: core/models_honeymoon.py:116 dashboard/templates/dashboard/overview.html:40
 msgid "Contacted"
 msgstr "Contacté"
@@ -5679,6 +5741,69 @@ msgstr "Contacté"
 #: core/models_honeymoon.py:116
 msgid "Confirmed"
 msgstr "Confirmé"
+
+#: core/support.py:22
+#, python-format
+msgid "%(number)s received - %(brand)s"
+msgstr "%(number)s reçu - %(brand)s"
+
+#: core/support.py:23
+#, python-format
+msgid ""
+"Hello %(name)s,\n"
+"\n"
+"We received your ticket %(number)s: \"%(subject)s\".\n"
+"Our team will answer as soon as possible. Follow it and reply here:\n"
+"%(link)s\n"
+"\n"
+"Keep this link private: anyone with it can read the ticket.\n"
+"\n"
+"%(brand)s"
+msgstr ""
+"Bonjour %(name)s,\n"
+"\n"
+"Nous avons reçu votre ticket %(number)s : « %(subject)s ».\n"
+"Notre équipe vous répondra dès que possible. Suivez-le et répondez ici :\n"
+"%(link)s\n"
+"\n"
+"Gardez ce lien privé : toute personne qui l'a peut lire le ticket.\n"
+"\n"
+"%(brand)s"
+
+#: core/support.py:30
+#, python-format
+msgid "%(number)s: we answered - %(brand)s"
+msgstr "%(number)s : nous avons répondu - %(brand)s"
+
+#: core/support.py:31
+#, python-format
+msgid ""
+"Hello %(name)s,\n"
+"\n"
+"Our team answered your ticket %(number)s:\n"
+"\n"
+"%(body)s\n"
+"\n"
+"Reply or see the whole conversation here:\n"
+"%(link)s\n"
+"\n"
+"%(brand)s"
+msgstr ""
+"Bonjour %(name)s,\n"
+"\n"
+"Notre équipe a répondu à votre ticket %(number)s :\n"
+"\n"
+"%(body)s\n"
+"\n"
+"Répondez ou voyez toute la conversation ici :\n"
+"%(link)s\n"
+"\n"
+"%(brand)s"
+
+#: core/support.py:34
+#, python-format
+msgid "Support answered %(number)s"
+msgstr "Le support a répondu à %(number)s"
 
 #: core/views.py:93
 #, python-format
@@ -5947,7 +6072,7 @@ msgid "Home"
 msgstr "Accueil"
 
 #: core/views_honeymoon.py:129 core/views_honeymoon.py:156
-#: dashboard/resources.py:514 templates/honeymoon/destinations.html:5
+#: dashboard/resources.py:526 templates/honeymoon/destinations.html:5
 msgid "Honeymoon Destinations"
 msgstr "Destinations lune de miel"
 
@@ -6047,6 +6172,31 @@ msgid_plural "%(n)d days"
 msgstr[0] "%(n)d jour"
 msgstr[1] "%(n)d jours"
 
+#: core/views_support.py:25
+msgid ""
+"You have sent several tickets in the last hour. Please wait a little, or "
+"reply in a ticket you already opened."
+msgstr ""
+"Vous avez envoyé plusieurs tickets au cours de la dernière heure. Patientez "
+"un peu, ou répondez dans un ticket déjà ouvert."
+
+#: core/views_support.py:34
+#, python-format
+msgid ""
+"Thank you! Your ticket number is %(number)s. Keep this page's link to follow"
+" it."
+msgstr ""
+"Merci ! Votre numéro de ticket est %(number)s. Gardez le lien de cette page "
+"pour le suivre."
+
+#: core/views_support.py:46
+msgid "Ticket closed. Thank you! You can still reply to open it again."
+msgstr "Ticket fermé. Merci ! Vous pouvez encore répondre pour le rouvrir."
+
+#: core/views_support.py:54
+msgid "Reply sent. Our team will get back to you."
+msgstr "Réponse envoyée. Notre équipe vous recontactera."
+
 #: core/views_verify.py:39 core/views_verify.py:66
 msgid "Your email is verified. Welcome to Sakinah!"
 msgstr "Votre e-mail est vérifié. Bienvenue sur Sakinah !"
@@ -6078,8 +6228,8 @@ msgstr ""
 "Ce lien a expiré ou a déjà été utilisé. Connectez-vous pour recevoir un "
 "nouveau code."
 
-#: dashboard/forms.py:8 dashboard/forms.py:9 dashboard/resources.py:299
-#: dashboard/resources.py:316 dashboard/resources.py:501
+#: dashboard/forms.py:8 dashboard/forms.py:9 dashboard/resources.py:311
+#: dashboard/resources.py:328 dashboard/resources.py:513
 #: dashboard/templates/dashboard/matches.html:12
 #: dashboard/templates/dashboard/members.html:15
 #: dashboard/templates/dashboard/members.html:16 templates/services.html:14
@@ -6193,7 +6343,7 @@ msgid "Past"
 msgstr "Passés"
 
 #: dashboard/resources.py:153 dashboard/resources.py:211
-#: dashboard/resources.py:315
+#: dashboard/resources.py:327
 msgid "All categories"
 msgstr "Toutes les catégories"
 
@@ -6212,6 +6362,27 @@ msgstr "Inscriptions"
 #: dashboard/resources.py:159 members/templates/members/event_detail.html:14
 msgid "Seats"
 msgstr "Places"
+
+#: dashboard/resources.py:159 dashboard/resources.py:297
+#: dashboard/resources.py:302 dashboard/templates/dashboard/matches.html:37
+#: dashboard/templates/dashboard/overview.html:52
+#: dashboard/templates/dashboard/overview.html:53
+#: dashboard/templates/dashboard/overview.html:54
+#: dashboard/templates/dashboard/overview.html:55
+#: dashboard/templates/dashboard/overview.html:56
+#: dashboard/templates/dashboard/overview.html:57
+#: dashboard/templates/dashboard/overview.html:58
+#: dashboard/templates/dashboard/overview.html:62
+#: dashboard/templates/dashboard/overview.html:63
+#: dashboard/templates/dashboard/overview.html:64
+#: dashboard/templates/dashboard/overview.html:65
+#: dashboard/templates/dashboard/overview.html:66
+#: dashboard/templates/dashboard/overview.html:67
+#: dashboard/templates/dashboard/overview.html:68
+#: dashboard/templates/dashboard/overview.html:69
+#: templates/notifications.html:7
+msgid "Open"
+msgstr "Ouvert"
 
 #: dashboard/resources.py:163 dashboard/templates/dashboard/base.html:47
 #: members/templates/members/events.html:28 templates/events.html:48
@@ -6293,15 +6464,15 @@ msgstr ""
 msgid "Article"
 msgstr "Article"
 
-#: dashboard/resources.py:215 dashboard/resources.py:321
+#: dashboard/resources.py:215 dashboard/resources.py:333
 #: templates/advertise/banner_detail.html:41
 #: templates/advertise/banners.html:12 templates/advertise/dash_detail.html:38
 #: templates/advertise/dash_list.html:14
 msgid "Views"
 msgstr "Vues"
 
-#: dashboard/resources.py:216 dashboard/resources.py:323
-#: dashboard/resources.py:510
+#: dashboard/resources.py:216 dashboard/resources.py:335
+#: dashboard/resources.py:522
 msgid "Feature / unfeature"
 msgstr "Mettre en avant / retirer"
 
@@ -6341,9 +6512,9 @@ msgstr "Historique des messages"
 msgid "All channels"
 msgstr "Tous les canaux"
 
-#: dashboard/resources.py:249 dashboard/resources.py:263
-#: dashboard/resources.py:358 dashboard/resources.py:417
-#: dashboard/resources.py:478 dashboard/resources.py:582
+#: dashboard/resources.py:249 dashboard/resources.py:270
+#: dashboard/resources.py:370 dashboard/resources.py:429
+#: dashboard/resources.py:490 dashboard/resources.py:594
 msgid "All statuses"
 msgstr "Tous les statuts"
 
@@ -6356,116 +6527,135 @@ msgstr "Destinataires"
 msgid "Created"
 msgstr "Créé"
 
-#: dashboard/resources.py:253 dashboard/resources.py:289
+#: dashboard/resources.py:253 dashboard/resources.py:301
 msgid "By"
 msgstr "Par"
 
-#: dashboard/resources.py:258 dashboard/templates/dashboard/overview.html:69
+#: dashboard/resources.py:258
+msgid "Your answer"
+msgstr "Votre réponse"
+
+#: dashboard/resources.py:258
+msgid "Write the answer the person will receive..."
+msgstr "Écrivez la réponse que la personne recevra..."
+
+#: dashboard/resources.py:259
+msgid ""
+"Sent by email (when we have one) and as a notification for accounts. Leave "
+"empty to only change the status."
+msgstr ""
+"Envoyée par e-mail (si nous en avons un) et en notification pour les "
+"comptes. Laissez vide pour changer seulement le statut."
+
+#: dashboard/resources.py:266 dashboard/templates/dashboard/overview.html:69
 msgid "Support Tickets"
 msgstr "Tickets de support"
 
-#: dashboard/resources.py:261
-msgid "The member gets this answer as a notification in their dashboard."
-msgstr ""
-"Le membre reçoit cette réponse comme notification dans son tableau de bord."
-
-#: dashboard/resources.py:264 dashboard/resources.py:518
-#: dashboard/resources.py:583
+#: dashboard/resources.py:271 dashboard/resources.py:530
+#: dashboard/resources.py:595
 msgid "All types"
 msgstr "Tous les types"
 
-#: dashboard/resources.py:268 dashboard/resources.py:303
-#: dashboard/resources.py:615
+#: dashboard/resources.py:274
+msgid "Ticket"
+msgstr "Ticket"
+
+#: dashboard/resources.py:275 dashboard/resources.py:315
+#: dashboard/resources.py:627
 #: dashboard/templates/dashboard/communications.html:43 dashboard/views.py:684
+#: templates/support/ticket.html:54
 msgid "Type"
 msgstr "Type"
 
-#: dashboard/resources.py:268 dashboard/resources.py:522
+#: dashboard/resources.py:276 dashboard/resources.py:534
 #: dashboard/templates/dashboard/_range.html:1
 #: dashboard/templates/dashboard/matches_messages.html:7
 #: templates/honeymoon/package.html:72
 msgid "From"
 msgstr "Du"
 
-#: dashboard/resources.py:270 dashboard/resources.py:304
-#: dashboard/resources.py:485
-msgid "Received"
-msgstr "Reçu"
+#: dashboard/resources.py:276
+msgid "No contact"
+msgstr "Aucun contact"
 
-#: dashboard/resources.py:271 members/templates/members/help.html:19
-msgid "Answered"
-msgstr "Répondu"
+#: dashboard/resources.py:277
+msgid "Updated"
+msgstr "Mis à jour"
 
-#: dashboard/resources.py:272
+#: dashboard/resources.py:279
 msgid "Close / reopen"
 msgstr "Fermer / rouvrir"
 
-#: dashboard/resources.py:282 dashboard/templates/dashboard/base.html:64
+#: dashboard/resources.py:294 dashboard/templates/dashboard/base.html:64
 msgid "Member Reports"
 msgstr "Signalements de membres"
 
-#: dashboard/resources.py:285
+#: dashboard/resources.py:297
 msgid "Open and resolved"
 msgstr "Ouverts et résolus"
 
-#: dashboard/resources.py:285 dashboard/resources.py:290
+#: dashboard/resources.py:297 dashboard/resources.py:302
 msgid "Resolved"
 msgstr "Résolu"
 
-#: dashboard/resources.py:288
+#: dashboard/resources.py:300
 msgid "Reported member"
 msgstr "Membre signalé"
 
-#: dashboard/resources.py:291
+#: dashboard/resources.py:303
 msgid "Mark resolved / open"
 msgstr "Marquer résolu / ouvert"
 
-#: dashboard/resources.py:292
+#: dashboard/resources.py:304
 msgid "Suspend this member"
 msgstr "Suspendre ce membre"
 
-#: dashboard/resources.py:296 dashboard/templates/dashboard/base.html:64
+#: dashboard/resources.py:308 dashboard/templates/dashboard/base.html:64
 msgid "Vendor Inquiries"
 msgstr "Demandes aux prestataires"
 
-#: dashboard/resources.py:299 dashboard/resources.py:304
+#: dashboard/resources.py:311 dashboard/resources.py:316
 msgid "Handled"
 msgstr "Traité"
 
-#: dashboard/resources.py:302
+#: dashboard/resources.py:314
 msgid "Customer"
 msgstr "Client"
 
-#: dashboard/resources.py:302
+#: dashboard/resources.py:314
 msgid "Service"
 msgstr "Service"
 
-#: dashboard/resources.py:305
+#: dashboard/resources.py:316 dashboard/resources.py:497
+msgid "Received"
+msgstr "Reçu"
+
+#: dashboard/resources.py:317
 msgid "Mark handled / new"
 msgstr "Marquer traité / nouveau"
 
-#: dashboard/resources.py:310 dashboard/resources.py:448
-#: dashboard/resources.py:456 dashboard/templates/dashboard/base.html:68
+#: dashboard/resources.py:322 dashboard/resources.py:460
+#: dashboard/resources.py:468 dashboard/templates/dashboard/base.html:68
 #: dashboard/templates/dashboard/login.html:12
 #: templates/advertise/dash_list.html:12
 msgid "Adverts"
 msgstr "Annonces"
 
-#: dashboard/resources.py:320 dashboard/resources.py:361
+#: dashboard/resources.py:332 dashboard/resources.py:373
 msgid "Advert"
 msgstr "Annonce"
 
-#: dashboard/resources.py:323 dashboard/resources.py:380
-#: dashboard/resources.py:441 dashboard/resources.py:510
-#: dashboard/resources.py:526
+#: dashboard/resources.py:335 dashboard/resources.py:392
+#: dashboard/resources.py:453 dashboard/resources.py:522
+#: dashboard/resources.py:538
 msgid "Show / hide"
 msgstr "Afficher / masquer"
 
-#: dashboard/resources.py:351 dashboard/templates/dashboard/base.html:68
+#: dashboard/resources.py:363 dashboard/templates/dashboard/base.html:68
 msgid "Advert Requests"
 msgstr "Demandes d’annonces"
 
-#: dashboard/resources.py:356
+#: dashboard/resources.py:368
 msgid ""
 "Vendors who used Advertise with us. Confirm the payment to publish the "
 "advert; it then runs for the package's days."
@@ -6474,30 +6664,18 @@ msgstr ""
 "pour publier l’annonce ; elle reste ensuite en ligne le nombre de jours de "
 "la formule."
 
-#: dashboard/resources.py:362 dashboard/resources.py:422
-#: dashboard/resources.py:590 dashboard/templates/dashboard/overview.html:44
+#: dashboard/resources.py:374 dashboard/resources.py:434
+#: dashboard/resources.py:602 dashboard/templates/dashboard/overview.html:44
 #: dashboard/templates/dashboard/receipt.html:9 dashboard/views.py:684
 #: members/templates/members/membership.html:89
 msgid "Amount"
 msgstr "Montant"
 
-#: dashboard/resources.py:363 dashboard/resources.py:423
-#: dashboard/templates/dashboard/res_detail_ad-orders.html:10
-#: dashboard/templates/dashboard/res_detail_ad-orders.html:11
-#: dashboard/templates/dashboard/res_detail_banners.html:12
-#: dashboard/templates/dashboard/res_detail_banners.html:13
-#: templates/advertise/banner_detail.html:11
-#: templates/advertise/banner_new.html:8
-#: templates/advertise/dash_detail.html:11 templates/advertise/dash_new.html:8
-#: templates/payments/return.html:2
-msgid "Payment"
-msgstr "Paiement"
-
-#: dashboard/resources.py:363 dashboard/resources.py:423
+#: dashboard/resources.py:375 dashboard/resources.py:435
 msgid "Not paid"
 msgstr "Non payé"
 
-#: dashboard/resources.py:364 dashboard/resources.py:424
+#: dashboard/resources.py:376 dashboard/resources.py:436
 #: dashboard/templates/dashboard/res_detail_ad-orders.html:7
 #: dashboard/templates/dashboard/res_detail_banners.html:8
 #: templates/advertise/banner_detail.html:79
@@ -6506,47 +6684,47 @@ msgstr "Non payé"
 msgid "Expired"
 msgstr "Expirée"
 
-#: dashboard/resources.py:365 dashboard/resources.py:426
+#: dashboard/resources.py:377 dashboard/resources.py:438
 #: dashboard/templates/dashboard/res_detail_ad-orders.html:12
 #: templates/advertise/banner_detail.html:82
 #: templates/advertise/dash_detail.html:86
 msgid "Runs until"
 msgstr "En ligne jusqu’au"
 
-#: dashboard/resources.py:366
+#: dashboard/resources.py:378
 #: dashboard/templates/dashboard/res_detail_ad-orders.html:18
 #: dashboard/templates/dashboard/res_detail_banners.html:20
 msgid "Confirm payment & publish"
 msgstr "Confirmer le paiement et publier"
 
-#: dashboard/resources.py:366 dashboard/resources.py:428
+#: dashboard/resources.py:378 dashboard/resources.py:440
 #: dashboard/templates/dashboard/res_detail_ad-orders.html:21
 #: dashboard/templates/dashboard/res_detail_banners.html:26
 msgid "Do not approve"
 msgstr "Ne pas approuver"
 
-#: dashboard/resources.py:371 dashboard/templates/dashboard/base.html:68
+#: dashboard/resources.py:383 dashboard/templates/dashboard/base.html:68
 msgid "Advert Packages"
 msgstr "Formules d’annonces"
 
-#: dashboard/resources.py:374
+#: dashboard/resources.py:386
 msgid "The packages vendors choose on the Advertise with us page."
 msgstr ""
 "Les formules que les prestataires choisissent sur la page « Annoncez chez "
 "nous »."
 
-#: dashboard/resources.py:377 dashboard/resources.py:507 members/data.py:62
+#: dashboard/resources.py:389 dashboard/resources.py:519 members/data.py:62
 #: members/data.py:63 members/templates/members/_ptabs.html:4
 #: templates/advert.html:52 templates/advert.html:63
 #: templates/advertise/dash_new.html:45 templates/member.html:66
 msgid "Photos"
 msgstr "Photos"
 
-#: dashboard/resources.py:377
+#: dashboard/resources.py:389
 msgid "Requests"
 msgstr "Demandes"
 
-#: dashboard/resources.py:415
+#: dashboard/resources.py:427
 msgid ""
 "Banners booked by advertisers. Check the picture, then approve it to "
 "publish; it runs for the place's days."
@@ -6554,28 +6732,28 @@ msgstr ""
 "Bannières réservées par les annonceurs. Vérifiez l'image puis validez pour "
 "la publier ; elle s'affiche pendant la durée de l'emplacement."
 
-#: dashboard/resources.py:418
+#: dashboard/resources.py:430
 msgid "All places"
 msgstr "Tous les emplacements"
 
-#: dashboard/resources.py:425
+#: dashboard/resources.py:437
 msgid "Views / clicks"
 msgstr "Vues / clics"
 
-#: dashboard/resources.py:427
+#: dashboard/resources.py:439
 #: dashboard/templates/dashboard/res_detail_banners.html:20
 msgid "Approve & publish"
 msgstr "Valider et publier"
 
-#: dashboard/resources.py:427
+#: dashboard/resources.py:439
 msgid "Pause / show again"
 msgstr "Mettre en pause / réafficher"
 
-#: dashboard/resources.py:433 dashboard/templates/dashboard/base.html:68
+#: dashboard/resources.py:445 dashboard/templates/dashboard/base.html:68
 msgid "Banner Places"
 msgstr "Emplacements de bannières"
 
-#: dashboard/resources.py:436
+#: dashboard/resources.py:448
 msgid ""
 "The three places where banners appear, with their price, days and how many "
 "banners take turns there."
@@ -6583,23 +6761,23 @@ msgstr ""
 "Les trois emplacements où s'affichent les bannières, avec leur prix, leur "
 "durée et le nombre de bannières qui alternent."
 
-#: dashboard/resources.py:439
+#: dashboard/resources.py:451
 msgid "Size"
 msgstr "Taille"
 
-#: dashboard/resources.py:439
+#: dashboard/resources.py:451
 msgid "Booked"
 msgstr "Réservés"
 
-#: dashboard/resources.py:445 dashboard/templates/dashboard/base.html:68
+#: dashboard/resources.py:457 dashboard/templates/dashboard/base.html:68
 msgid "Vendors"
 msgstr "Prestataires"
 
-#: dashboard/resources.py:453 dashboard/templates/dashboard/base.html:68
+#: dashboard/resources.py:465 dashboard/templates/dashboard/base.html:68
 msgid "Service Categories"
 msgstr "Catégories de services"
 
-#: dashboard/resources.py:465
+#: dashboard/resources.py:477
 msgid ""
 "Hongera! Your honeymoon booking is confirmed. Our team will share the travel"
 " details with you."
@@ -6607,7 +6785,7 @@ msgstr ""
 "Félicitations ! Votre réservation de lune de miel est confirmée. Notre "
 "équipe vous communiquera les détails du voyage."
 
-#: dashboard/resources.py:466
+#: dashboard/resources.py:478
 msgid ""
 "Your honeymoon booking request was cancelled. Contact us if you would like "
 "to choose other dates."
@@ -6615,138 +6793,138 @@ msgstr ""
 "Votre demande de réservation de lune de miel a été annulée. Contactez-nous "
 "si vous souhaitez choisir d’autres dates."
 
-#: dashboard/resources.py:474
+#: dashboard/resources.py:486
 msgid "Honeymoon Bookings"
 msgstr "Réservations lune de miel"
 
-#: dashboard/resources.py:479 dashboard/resources.py:500
+#: dashboard/resources.py:491 dashboard/resources.py:512
 msgid "All destinations"
 msgstr "Toutes les destinations"
 
-#: dashboard/resources.py:482
+#: dashboard/resources.py:494
 msgid "Couple"
 msgstr "Couple"
 
-#: dashboard/resources.py:484
+#: dashboard/resources.py:496
 msgid "Estimated total"
 msgstr "Total estimé"
 
-#: dashboard/resources.py:486
+#: dashboard/resources.py:498
 msgid "Mark contacted"
 msgstr "Marquer contacté"
 
-#: dashboard/resources.py:487
+#: dashboard/resources.py:499
 msgid "Confirm booking"
 msgstr "Confirmer la réservation"
 
-#: dashboard/resources.py:488
+#: dashboard/resources.py:500
 msgid "Cancel booking"
 msgstr "Annuler la réservation"
 
-#: dashboard/resources.py:492 templates/honeymoon/packages.html:1
+#: dashboard/resources.py:504 templates/honeymoon/packages.html:1
 #: templates/honeymoon/packages.html:33
 msgid "Honeymoon Packages"
 msgstr "Forfaits lune de miel"
 
-#: dashboard/resources.py:508
+#: dashboard/resources.py:520
 msgid "Bookings"
 msgstr "Réservations"
 
-#: dashboard/resources.py:519
+#: dashboard/resources.py:531
 msgid "All regions"
 msgstr "Toutes les régions"
 
-#: dashboard/resources.py:523 dashboard/templates/dashboard/base.html:66
+#: dashboard/resources.py:535 dashboard/templates/dashboard/base.html:66
 #: templates/advertise/dash_base.html:23 templates/advertise/dash_list.html:32
 #: templates/honeymoon/packages.html:3 templates/partials/footer.html:11
 #: templates/partials/navbar.html:15
 msgid "Packages"
 msgstr "Forfaits"
 
-#: dashboard/resources.py:525
+#: dashboard/resources.py:537
 msgid "On home page"
 msgstr "Sur l’accueil"
 
-#: dashboard/resources.py:526
+#: dashboard/resources.py:538
 msgid "Show on home page / remove"
 msgstr "Afficher sur l’accueil / retirer"
 
-#: dashboard/resources.py:530 dashboard/templates/dashboard/base.html:66
+#: dashboard/resources.py:542 dashboard/templates/dashboard/base.html:66
 msgid "Package Photos"
 msgstr "Photos des forfaits"
 
-#: dashboard/resources.py:533
+#: dashboard/resources.py:545
 msgid "All packages"
 msgstr "Tous les forfaits"
 
-#: dashboard/resources.py:540
+#: dashboard/resources.py:552
 msgid "Package Reviews"
 msgstr "Avis sur les forfaits"
 
-#: dashboard/resources.py:578 dashboard/templates/dashboard/base.html:50
+#: dashboard/resources.py:590 dashboard/templates/dashboard/base.html:50
 msgid "All Transactions"
 msgstr "Toutes les transactions"
 
-#: dashboard/resources.py:584
+#: dashboard/resources.py:596
 msgid "All gateways"
 msgstr "Toutes les passerelles"
 
-#: dashboard/resources.py:588 dashboard/templates/dashboard/payments.html:16
+#: dashboard/resources.py:600 dashboard/templates/dashboard/payments.html:16
 #: dashboard/views.py:684 members/templates/members/membership.html:89
 #: templates/payments/checkout.html:21
 msgid "Invoice"
 msgstr "Facture"
 
-#: dashboard/resources.py:588 dashboard/views.py:684
+#: dashboard/resources.py:600 dashboard/views.py:684
 msgid "Payer"
 msgstr "Payeur"
 
-#: dashboard/resources.py:589 dashboard/templates/dashboard/receipt.html:8
+#: dashboard/resources.py:601 dashboard/templates/dashboard/receipt.html:8
 msgid "For"
 msgstr "Pour"
 
-#: dashboard/resources.py:593
+#: dashboard/resources.py:605
 msgid "Approve payment"
 msgstr "Approuver le paiement"
 
-#: dashboard/resources.py:593 dashboard/templates/dashboard/payments.html:21
+#: dashboard/resources.py:605 dashboard/templates/dashboard/payments.html:21
 msgid "Refund"
 msgstr "Rembourser"
 
-#: dashboard/resources.py:605 dashboard/resources.py:611
+#: dashboard/resources.py:617 dashboard/resources.py:623
 #: members/templates/members/settings.html:46
 msgid "Added"
 msgstr "Ajoutée"
 
-#: dashboard/resources.py:605 dashboard/resources.py:611
+#: dashboard/resources.py:617 dashboard/resources.py:623
 msgid "Changed"
 msgstr "Modifié"
 
-#: dashboard/resources.py:605 dashboard/resources.py:611
+#: dashboard/resources.py:617 dashboard/resources.py:623
 msgid "Deleted"
 msgstr "Supprimé"
 
-#: dashboard/resources.py:608 dashboard/templates/dashboard/base.html:62
+#: dashboard/resources.py:620 dashboard/templates/dashboard/base.html:62
 msgid "Audit Logs"
 msgstr "Journaux d’audit"
 
-#: dashboard/resources.py:611
+#: dashboard/resources.py:623
 msgid "All actions"
 msgstr "Toutes les actions"
 
-#: dashboard/resources.py:614
+#: dashboard/resources.py:626
 msgid "When"
 msgstr "Quand"
 
-#: dashboard/resources.py:614
+#: dashboard/resources.py:626
 msgid "Staff"
 msgstr "Personnel"
 
-#: dashboard/resources.py:615
+#: dashboard/resources.py:627
 msgid "Action"
 msgstr "Action"
 
-#: dashboard/resources.py:616
+#: dashboard/resources.py:628
 msgid "Item"
 msgstr "Élément"
 
@@ -7671,7 +7849,7 @@ msgstr[0] "%(n_reports)s signalement"
 msgstr[1] "%(n_reports)s signalements"
 
 #: dashboard/templates/dashboard/members.html:43
-#: dashboard/templates/dashboard/res_detail_tickets.html:4
+#: dashboard/templates/dashboard/res_detail_tickets.html:7
 #: members/templates/members/activity.html:24
 #: members/templates/members/messages.html:45
 msgid "View profile"
@@ -8252,28 +8430,38 @@ msgstr ""
 msgid "Advertiser's page"
 msgstr "Page de l'annonceur"
 
-#: dashboard/templates/dashboard/res_detail_tickets.html:1
-#, python-format
-msgid "%(get_kind_display)s from"
-msgstr "%(get_kind_display)s de"
-
-#: dashboard/templates/dashboard/res_detail_tickets.html:1
+#: dashboard/templates/dashboard/res_detail_tickets.html:4
 msgid "a visitor"
 msgstr "un visiteur"
 
-#: dashboard/templates/dashboard/res_detail_tickets.html:3
+#: dashboard/templates/dashboard/res_detail_tickets.html:7
+msgid "No account"
+msgstr "Sans compte"
+
+#: dashboard/templates/dashboard/res_detail_tickets.html:8
+msgid ""
+"Phone only: call or WhatsApp them, the answer will not reach them by itself"
+msgstr ""
+"Téléphone uniquement : appelez-le ou écrivez-lui sur WhatsApp, la réponse ne"
+" lui parviendra pas seule"
+
+#: dashboard/templates/dashboard/res_detail_tickets.html:9
+msgid "Open the visitor's page"
+msgstr "Ouvrir la page du visiteur"
+
+#: dashboard/templates/dashboard/res_detail_tickets.html:12
+#: dashboard/templates/dashboard/res_detail_tickets.html:14
+msgid "Visitor"
+msgstr "Visiteur"
+
+#: dashboard/templates/dashboard/res_detail_tickets.html:13
+#: dashboard/templates/dashboard/res_detail_tickets.html:15
 msgid "Open attachment"
 msgstr "Ouvrir la pièce jointe"
 
-#: dashboard/templates/dashboard/res_detail_tickets.html:4
-#, python-format
-msgid "Email: %(email)s"
-msgstr "E-mail : %(email)s"
-
-#: dashboard/templates/dashboard/res_detail_tickets.html:5
-#, python-format
-msgid "Replied %(replied_at)s"
-msgstr "Répondu le %(replied_at)s"
+#: dashboard/templates/dashboard/res_detail_tickets.html:14
+msgid "Support team"
+msgstr "Équipe d'assistance"
 
 #: dashboard/templates/dashboard/res_form.html:1
 msgid "Add"
@@ -8417,6 +8605,7 @@ msgid "Last sign in"
 msgstr "Dernière connexion"
 
 #: dashboard/templates/dashboard/staff_list.html:5
+#: templates/support/ticket.html:24 templates/support/ticket.html:31
 msgid "You"
 msgstr "Vous"
 
@@ -9575,7 +9764,7 @@ msgid "Safety &amp; Privacy"
 msgstr "Sécurité et confidentialité"
 
 #: members/templates/members/base.html:55
-#: members/templates/members/help.html:1 templates/advertise/dash_base.html:26
+#: members/templates/members/help.html:1 templates/advertise/dash_base.html:27
 msgid "Help &amp; Support"
 msgstr "Aide et support"
 
@@ -10101,7 +10290,7 @@ msgstr ""
 "Aucun membre ne correspond à ces filtres. Essayez d’élargir la tranche d’âge"
 " ou le lieu."
 
-#: members/templates/members/help.html:3
+#: members/templates/members/help.html:3 templates/advertise/dash_base.html:25
 msgid "Help & Support"
 msgstr "Aide et support"
 
@@ -10130,17 +10319,17 @@ msgid "Get help from our support team."
 msgstr "Obtenez de l’aide de notre équipe de support."
 
 #: members/templates/members/help.html:6
-#: members/templates/members/help.html:35
+#: members/templates/members/help.html:36
 msgid "Send a Message"
 msgstr "Envoyer un message"
 
 #: members/templates/members/help.html:7
-#: members/templates/members/help.html:36
+#: members/templates/members/help.html:37
 msgid "Live Chat"
 msgstr "Chat en direct"
 
 #: members/templates/members/help.html:7
-#: members/templates/members/help.html:36
+#: members/templates/members/help.html:37
 msgid "Chat with our support agent (when online)."
 msgstr "Discutez avec notre agent de support (quand il est en ligne)."
 
@@ -10157,7 +10346,7 @@ msgid "Report problems or suspicious behaviour."
 msgstr "Signalez des problèmes ou des comportements suspects."
 
 #: members/templates/members/help.html:8
-#: members/templates/members/help.html:44
+#: members/templates/members/help.html:45
 msgid "Report Now"
 msgstr "Signaler maintenant"
 
@@ -10180,84 +10369,88 @@ msgstr "Envoyer"
 msgid "Your recent requests"
 msgstr "Vos demandes récentes"
 
-#: members/templates/members/help.html:25
+#: members/templates/members/help.html:20
+msgid "See all my tickets in the Help Centre"
+msgstr "Voir tous mes tickets dans le centre d'aide"
+
+#: members/templates/members/help.html:26
 msgid "Frequently Asked Questions (FAQ)"
 msgstr "Questions fréquentes (FAQ)"
 
-#: members/templates/members/help.html:25
+#: members/templates/members/help.html:26
 msgid "View All FAQs"
 msgstr "Voir toutes les FAQ"
 
-#: members/templates/members/help.html:33
+#: members/templates/members/help.html:34
 msgid "Contact Our Support Team"
 msgstr "Contacter notre équipe de support"
 
-#: members/templates/members/help.html:33
+#: members/templates/members/help.html:34
 msgid ""
 "Our team is ready to assist you. Choose your preferred way to get support."
 msgstr ""
 "Notre équipe est prête à vous aider. Choisissez votre moyen de contact "
 "préféré."
 
-#: members/templates/members/help.html:35
+#: members/templates/members/help.html:36
 msgid "Fill the support form and we will respond to your email."
 msgstr ""
 "Remplissez le formulaire de support et nous vous répondrons par e-mail."
 
-#: members/templates/members/help.html:35 templates/honeymoon/package.html:91
+#: members/templates/members/help.html:36 templates/honeymoon/package.html:91
 #: templates/partials/footer.html:13
 msgid "Contact Us"
 msgstr "Nous contacter"
 
-#: members/templates/members/help.html:36
+#: members/templates/members/help.html:37
 msgid "Start Chat"
 msgstr "Démarrer le chat"
 
-#: members/templates/members/help.html:37
+#: members/templates/members/help.html:38
 msgid "Submit a Ticket"
 msgstr "Soumettre un ticket"
 
-#: members/templates/members/help.html:37
+#: members/templates/members/help.html:38
 msgid "Report a technical issue or request assistance."
 msgstr "Signalez un problème technique ou demandez de l’aide."
 
-#: members/templates/members/help.html:37
+#: members/templates/members/help.html:38
 msgid "Create Ticket"
 msgstr "Créer un ticket"
 
-#: members/templates/members/help.html:41
+#: members/templates/members/help.html:42
 msgid "Support Hours"
 msgstr "Horaires du support"
 
-#: members/templates/members/help.html:41
+#: members/templates/members/help.html:42
 msgid "Our support team is available (EAT):"
 msgstr "Notre équipe de support est disponible (EAT) :"
 
-#: members/templates/members/help.html:42
+#: members/templates/members/help.html:43
 msgid "Monday &ndash; Friday"
 msgstr "Lundi &ndash; Vendredi"
 
-#: members/templates/members/help.html:42
+#: members/templates/members/help.html:43
 msgid "8:00 AM &ndash; 8:00 PM"
 msgstr "8 h 00 &ndash; 20 h 00"
 
-#: members/templates/members/help.html:42
+#: members/templates/members/help.html:43
 msgid "Saturday"
 msgstr "Samedi"
 
-#: members/templates/members/help.html:42
+#: members/templates/members/help.html:43
 msgid "9:00 AM &ndash; 5:00 PM"
 msgstr "9 h 00 &ndash; 17 h 00"
 
-#: members/templates/members/help.html:42
+#: members/templates/members/help.html:43
 msgid "Sunday"
 msgstr "Dimanche"
 
-#: members/templates/members/help.html:43
+#: members/templates/members/help.html:44
 msgid "Emergency &amp; Safety"
 msgstr "Urgence et sécurité"
 
-#: members/templates/members/help.html:44
+#: members/templates/members/help.html:45
 msgid ""
 "If you notice suspicious activity, inappropriate content or feel unsafe, "
 "please report immediately."
@@ -10265,53 +10458,53 @@ msgstr ""
 "Si vous remarquez une activité suspecte, un contenu inapproprié ou si vous "
 "ne vous sentez pas en sécurité, signalez-le immédiatement."
 
-#: members/templates/members/help.html:49
+#: members/templates/members/help.html:50
 msgid "Help Topics"
 msgstr "Rubriques d’aide"
 
-#: members/templates/members/help.html:49
+#: members/templates/members/help.html:50
 #, python-format
 msgid "Find guides and tutorials on using %(brand)s."
 msgstr "Trouvez des guides et tutoriels pour utiliser %(brand)s."
 
-#: members/templates/members/help.html:49
+#: members/templates/members/help.html:50
 msgid "Browse Help Topics"
 msgstr "Parcourir les rubriques d’aide"
 
-#: members/templates/members/help.html:50
+#: members/templates/members/help.html:51
 msgid "Video Guides"
 msgstr "Guides vidéo"
 
-#: members/templates/members/help.html:50
+#: members/templates/members/help.html:51
 msgid "Step-by-step guides and articles."
 msgstr "Guides et articles pas à pas."
 
-#: members/templates/members/help.html:50
+#: members/templates/members/help.html:51
 msgid "Read Guides"
 msgstr "Lire les guides"
 
-#: members/templates/members/help.html:51 members/views.py:727
+#: members/templates/members/help.html:52 members/views.py:727
 msgid "Community Guidelines"
 msgstr "Règles de la communauté"
 
-#: members/templates/members/help.html:51
+#: members/templates/members/help.html:52
 msgid "Learn about our rules and values."
 msgstr "Découvrez nos règles et nos valeurs."
 
-#: members/templates/members/help.html:51
+#: members/templates/members/help.html:52
 msgid "View Guidelines"
 msgstr "Voir les règles"
 
-#: members/templates/members/help.html:52
+#: members/templates/members/help.html:53
 msgid "Give Feedback"
 msgstr "Donner votre avis"
 
-#: members/templates/members/help.html:52
+#: members/templates/members/help.html:53
 #, python-format
 msgid "Help us improve %(brand)s."
 msgstr "Aidez-nous à améliorer %(brand)s."
 
-#: members/templates/members/help.html:52
+#: members/templates/members/help.html:53
 msgid "Send Feedback"
 msgstr "Envoyer l’avis"
 
@@ -13039,7 +13232,7 @@ msgstr "Réserver %(name)s"
 
 #: templates/advertise/dash_account.html:1
 #: templates/advertise/dash_account.html:3
-#: templates/advertise/dash_base.html:15 templates/advertise/dash_base.html:25
+#: templates/advertise/dash_base.html:15 templates/advertise/dash_base.html:26
 msgid "My account"
 msgstr "Mon compte"
 
@@ -14140,6 +14333,30 @@ msgstr ""
 msgid "Advertise Now"
 msgstr "Publier une annonce"
 
+#: templates/home.html:106
+msgid "Have a problem, a question or an idea?"
+msgstr "Un problème, une question ou une idée ?"
+
+#: templates/home.html:107
+msgid ""
+"Send us a ticket. You don't need an account: you get a ticket number, and "
+"our team answers you by email or phone."
+msgstr ""
+"Envoyez-nous un ticket. Pas besoin de compte : vous recevez un numéro de "
+"ticket et notre équipe vous répond par e-mail ou téléphone."
+
+#: templates/home.html:109
+msgid "Report a problem"
+msgstr "Signaler un problème"
+
+#: templates/home.html:110
+msgid "Ask a question"
+msgstr "Poser une question"
+
+#: templates/home.html:111
+msgid "Share an idea"
+msgstr "Partager une idée"
+
 #: templates/honeymoon/_dest_card.html:8 templates/honeymoon/_pkg_card.html:8
 #: templates/honeymoon/package.html:24
 #, python-format
@@ -15132,9 +15349,14 @@ msgstr "Comment ça marche"
 msgid "Help"
 msgstr "Aide"
 
-#: templates/partials/footer.html:13
+#: templates/partials/footer.html:13 templates/support/support.html:7
+#: templates/support/ticket.html:7
 msgid "Help Centre"
 msgstr "Centre d’aide"
+
+#: templates/partials/footer.html:13
+msgid "Send a suggestion"
+msgstr "Envoyer une suggestion"
 
 #: templates/partials/footer.html:13 templates/partials/signup_fields.html:18
 msgid "Terms"
@@ -15148,6 +15370,18 @@ msgstr "Confidentialité"
 #, python-format
 msgid "Tanzania (%(currency)s)"
 msgstr "Tanzanie (%(currency)s)"
+
+#: templates/partials/help_fab.html:2
+msgid "Help Centre: send a ticket"
+msgstr "Centre d'aide : envoyer un ticket"
+
+#: templates/partials/help_fab.html:4
+msgid "Need help?"
+msgstr "Besoin d'aide ?"
+
+#: templates/partials/help_fab.html:4
+msgid "Send a ticket"
+msgstr "Envoyer un ticket"
 
 #: templates/partials/incoming_call.html:2
 msgid "Incoming call"
@@ -15849,3 +16083,190 @@ msgid ""
 msgstr ""
 "Touchez des milliers de personnes sur Sakinah. Créez votre annonce en "
 "quelques minutes et payez avec Pesapal."
+
+#: templates/support/support.html:2
+#, python-format
+msgid "Help Centre - %(brand)s"
+msgstr "Centre d'aide - %(brand)s"
+
+#: templates/support/support.html:8
+msgid "How can we help you?"
+msgstr "Comment pouvons-nous vous aider ?"
+
+#: templates/support/support.html:9
+msgid ""
+"Report a problem, ask a question or share an idea. You don't need an "
+"account: you get a ticket number and a private link to follow the answer."
+msgstr ""
+"Signalez un problème, posez une question ou partagez une idée. Pas besoin de"
+" compte : vous recevez un numéro de ticket et un lien privé pour suivre la "
+"réponse."
+
+#: templates/support/support.html:11
+msgid "Fast answers"
+msgstr "Réponses rapides"
+
+#: templates/support/support.html:11
+msgid "Usually within 24 hours"
+msgstr "Généralement sous 24 heures"
+
+#: templates/support/support.html:12
+msgid "Private"
+msgstr "Privé"
+
+#: templates/support/support.html:12
+msgid "Only you and our team see it"
+msgstr "Seuls vous et notre équipe le voyez"
+
+#: templates/support/support.html:13
+msgid "A real conversation"
+msgstr "Une vraie conversation"
+
+#: templates/support/support.html:13
+msgid "Reply back and forth until it's solved"
+msgstr "Échangez jusqu'à ce que ce soit réglé"
+
+#: templates/support/support.html:27
+msgid "How can we reach you?"
+msgstr "Comment vous joindre ?"
+
+#: templates/support/support.html:34
+#, python-format
+msgid "Signed in as %(name)s: we will answer you by notification and email."
+msgstr ""
+"Connecté en tant que %(name)s : nous vous répondrons par notification et "
+"e-mail."
+
+#: templates/support/support.html:37
+msgid "Tell us more"
+msgstr "Dites-nous en plus"
+
+#: templates/support/support.html:40 templates/support/ticket.html:43
+msgid "Add a screenshot or document"
+msgstr "Ajouter une capture d'écran ou un document"
+
+#: templates/support/support.html:40
+msgid "Optional · JPG, PNG or PDF up to 5 MB"
+msgstr "Facultatif · JPG, PNG ou PDF jusqu'à 5 Mo"
+
+#: templates/support/support.html:42
+msgid "Send ticket"
+msgstr "Envoyer le ticket"
+
+#: templates/support/support.html:46
+msgid "My tickets"
+msgstr "Mes tickets"
+
+#: templates/support/support.html:48
+msgid "What happens next"
+msgstr "Et ensuite ?"
+
+#: templates/support/support.html:49
+msgid "You get a ticket number"
+msgstr "Vous recevez un numéro de ticket"
+
+#: templates/support/support.html:49
+msgid "And a private link, also sent to your email."
+msgstr "Et un lien privé, envoyé aussi par e-mail."
+
+#: templates/support/support.html:50
+msgid "Our team reads it"
+msgstr "Notre équipe le lit"
+
+#: templates/support/support.html:50
+msgid "We may ask you a question in the ticket."
+msgstr "Nous pourrons vous poser une question dans le ticket."
+
+#: templates/support/support.html:51
+msgid "You get the answer"
+msgstr "Vous recevez la réponse"
+
+#: templates/support/support.html:51
+msgid "By email or notification, and on the ticket page."
+msgstr "Par e-mail ou notification, et sur la page du ticket."
+
+#: templates/support/support.html:52
+msgid "Urgent?"
+msgstr "Urgent ?"
+
+#: templates/support/support.html:52
+msgid "Chat with us on WhatsApp"
+msgstr "Écrivez-nous sur WhatsApp"
+
+#: templates/support/ticket.html:11
+#, python-format
+msgid "Opened %(date)s"
+msgstr "Ouvert le %(date)s"
+
+#: templates/support/ticket.html:31
+#, python-format
+msgid "%(brand)s support"
+msgstr "Assistance %(brand)s"
+
+#: templates/support/ticket.html:36
+msgid "Our team will answer here soon"
+msgstr "Notre équipe répondra ici bientôt"
+
+#: templates/support/ticket.html:36
+msgid "We will also let you know by email or notification."
+msgstr "Nous vous préviendrons aussi par e-mail ou notification."
+
+#: templates/support/ticket.html:40
+msgid ""
+"This ticket is closed. Write a reply if you need more help and it opens "
+"again."
+msgstr ""
+"Ce ticket est fermé. Écrivez une réponse si vous avez besoin d'aide et il "
+"sera rouvert."
+
+#: templates/support/ticket.html:43
+msgid "Attach"
+msgstr "Joindre"
+
+#: templates/support/ticket.html:44
+msgid "My problem is solved"
+msgstr "Mon problème est résolu"
+
+#: templates/support/ticket.html:45
+msgid "Send reply"
+msgstr "Envoyer la réponse"
+
+#: templates/support/ticket.html:52
+msgid "Ticket details"
+msgstr "Détails du ticket"
+
+#: templates/support/ticket.html:53
+msgid "Number"
+msgstr "Numéro"
+
+#: templates/support/ticket.html:56
+msgid "Last update"
+msgstr "Dernière mise à jour"
+
+#: templates/support/ticket.html:59
+msgid ""
+"Keep this page's link private: anyone with it can read this ticket. Bookmark"
+" it to come back."
+msgstr ""
+"Gardez le lien de cette page privé : toute personne qui l'a peut lire ce "
+"ticket. Ajoutez-le à vos favoris pour revenir."
+
+#: templates/support/ticket.html:60
+msgid "Copy link"
+msgstr "Copier le lien"
+
+#~ msgid "The member gets this answer as a notification in their dashboard."
+#~ msgstr ""
+#~ "Le membre reçoit cette réponse comme notification dans son tableau de bord."
+
+#, python-format
+#~ msgid "%(get_kind_display)s from"
+#~ msgstr "%(get_kind_display)s de"
+
+#, python-format
+#~ msgid "Email: %(email)s"
+#~ msgstr "E-mail : %(email)s"
+
+#, python-format
+#~ msgid "Replied %(replied_at)s"
+#~ msgstr "Répondu le %(replied_at)s"

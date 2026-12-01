@@ -42,4 +42,5 @@ JS_STRINGS = [
     N('Payment received'),
     N('Payment failed'),
     N('Opening payment…'),
+    N('Copied'),
 ]

@@ -1,0 +1,55 @@
+{% extends "base.html" %}{% load i18n lang assets %}
+{% block title %}{% blocktranslate with brand=site.brand %}Help Centre - {{ brand }}{% endblocktranslate %}{% endblock %}
+{% block head %}<link rel="stylesheet" href="{% asset 'css/support.css' %}">{% endblock %}
+{% block content %}
+<section class="sp-hero">
+  <div class="sp-hero-in">
+    <span class="sp-eyebrow"><svg><use href="{{ icons }}#i-headset"/></svg>{% translate "Help Centre" %}</span>
+    <h1>{% translate "How can we help you?" %}</h1>
+    <p>{% translate "Report a problem, ask a question or share an idea. You don't need an account: you get a ticket number and a private link to follow the answer." %}</p>
+    <ul class="sp-promise">
+      <li><svg><use href="{{ icons }}#i-clock"/></svg><span><b>{% translate "Fast answers" %}</b><small>{% translate "Usually within 24 hours" %}</small></span></li>
+      <li><svg><use href="{{ icons }}#i-shield-c"/></svg><span><b>{% translate "Private" %}</b><small>{% translate "Only you and our team see it" %}</small></span></li>
+      <li><svg><use href="{{ icons }}#i-chat"/></svg><span><b>{% translate "A real conversation" %}</b><small>{% translate "Reply back and forth until it's solved" %}</small></span></li>
+    </ul>
+  </div>
+</section>
+
+<div class="sp-wrap">
+  <form method="post" enctype="multipart/form-data" class="sp-card sp-form" novalidate>{% csrf_token %}
+    <div class="sp-hp" aria-hidden="true"><label>Website {{ form.website }}</label></div>
+    <h2><span class="sp-num">1</span>{% translate "What is it about?" %}</h2>
+    <div class="sp-kinds">{% for r in form.kind %}
+      <label class="sp-kind">{{ r.tag }}<span class="sp-kind-b"><svg><use href="{{ icons }}#i-{% cycle 'flag' 'info' 'bulb' 'msg-sq' 'tag' %}"/></svg><b>{{ r.choice_label }}</b></span></label>{% endfor %}</div>
+    {% if form.kind.errors %}<p class="sp-err">{{ form.kind.errors.0 }}</p>{% endif %}
+
+    {% if not form.signed_in %}
+    <h2><span class="sp-num">2</span>{% translate "How can we reach you?" %}</h2>
+    <div class="sp-grid">
+      {% include "partials/field.html" with f=form.name icon="user" wide=1 %}
+      {% include "partials/field.html" with f=form.email icon="mail" %}
+      {% include "partials/field.html" with f=form.phone icon="phone" %}
+    </div>
+    {% else %}
+    <p class="sp-signed"><svg><use href="{{ icons }}#i-check-c"/></svg>{% blocktranslate with name=user.get_full_name|default:user.get_username %}Signed in as {{ name }}: we will answer you by notification and email.{% endblocktranslate %}</p>
+    {% endif %}
+
+    <h2><span class="sp-num">{% if form.signed_in %}2{% else %}3{% endif %}</span>{% translate "Tell us more" %}</h2>
+    {% include "partials/field.html" with f=form.subject icon="doc" %}
+    {% include "partials/field.html" with f=form.message %}
+    <label class="sp-file"><svg><use href="{{ icons }}#i-clip"/></svg><span><b>{% translate "Add a screenshot or document" %}</b><small>{% translate "Optional · JPG, PNG or PDF up to 5 MB" %}</small></span>{{ form.attachment }}</label>
+    {% if form.attachment.errors %}<p class="sp-err">{{ form.attachment.errors.0 }}</p>{% endif %}
+    <button class="btn btn-s btn-lg block sp-send"><svg><use href="{{ icons }}#i-send"/></svg>{% translate "Send ticket" %}</button>
+  </form>
+
+  <aside class="sp-side">
+    {% if mine %}<section class="sp-card"><h3><svg><use href="{{ icons }}#i-list"/></svg>{% translate "My tickets" %}</h3>
+      <ul class="sp-mine">{% for t in mine %}<li><a href="{{ t.get_absolute_url }}"><span><b>{{ t.subject }}</b><small>{{ t.number }} · {{ t.updated|date:"d M Y" }}</small></span><em class="sp-st st-{{ t.status }}">{{ t.get_status_display }}</em></a></li>{% endfor %}</ul></section>{% endif %}
+    <section class="sp-card sp-how"><h3><svg><use href="{{ icons }}#i-route"/></svg>{% translate "What happens next" %}</h3>
+      <ol><li><b>{% translate "You get a ticket number" %}</b><small>{% translate "And a private link, also sent to your email." %}</small></li>
+        <li><b>{% translate "Our team reads it" %}</b><small>{% translate "We may ask you a question in the ticket." %}</small></li>
+        <li><b>{% translate "You get the answer" %}</b><small>{% translate "By email or notification, and on the ticket page." %}</small></li></ol></section>
+    {% if site.contact_url %}<a class="sp-card sp-wa" href="{{ site.contact_url }}" target="_blank" rel="noopener"><svg><use href="{{ icons }}#i-wa-f"/></svg><span><b>{% translate "Urgent?" %}</b><small>{% translate "Chat with us on WhatsApp" %}</small></span></a>{% endif %}
+  </aside>
+</div>
+{% endblock %}

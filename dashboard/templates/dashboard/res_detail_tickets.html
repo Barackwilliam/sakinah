@@ -1,6 +1,17 @@
-{% load i18n %}<section class="apanel tdetail"><div class="aph"><svg><use href="#m-headset"/></svg><h2>{% blocktranslate with get_kind_display=obj.get_kind_display %}{{ get_kind_display }} from{% endblocktranslate %} {% if obj.user.member %}{{ obj.user.member.name }}{% else %}{{ obj.user.get_username|default:_("a visitor") }}{% endif %}</h2><span class="muted sm-r">{{ obj.created|date:"j M Y H:i" }}</span></div>
-  <p class="tmsg">{{ obj.message|linebreaksbr }}</p>
-  {% if obj.attachment %}<p><a class="ab o sm" href="{{ obj.attachment.url }}" target="_blank"><svg><use href="#m-clip"/></svg>{% translate "Open attachment" %}</a></p>{% endif %}
-  {% if obj.user %}<p class="muted">{% blocktranslate with email=obj.user.email|default:"—" %}Email: {{ email }}{% endblocktranslate %}{% if obj.user.member %} &middot; <a class="va" href="{% url 'member' obj.user.member.pk %}" target="_blank">{% translate "View profile" %}</a>{% endif %}</p>{% endif %}
-  {% if obj.replied_at %}<p class="pill ok">{% blocktranslate with replied_at=obj.replied_at|date:"j M Y H:i" %}Replied {{ replied_at }}{% endblocktranslate %}</p>{% endif %}
+{% load i18n lang %}<section class="apanel tdetail">
+  <div class="aph"><svg><use href="#m-headset"/></svg><h2>{{ obj.number }} &middot; {{ obj.subject }}</h2><span class="muted sm-r">{{ obj.get_kind_display }} &middot; {{ obj.created|date:"j M Y H:i" }}</span></div>
+  <div class="tk-who">
+    <b>{{ obj.who|default:_("a visitor") }}</b>
+    {% if obj.contact_email %}<a class="va" href="mailto:{{ obj.contact_email }}">{{ obj.contact_email }}</a>{% endif %}
+    {% if obj.contact_phone %}<a class="va" href="tel:{{ obj.contact_phone }}">{{ obj.contact_phone }}</a>{% endif %}
+    {% if obj.user %}{% if obj.user.member %}<a class="va" href="{% url 'member' obj.user.member.pk %}" target="_blank">{% translate "View profile" %}</a>{% elif obj.user.advertiser %}<span class="pill">{% translate "Advertiser" %}</span>{% endif %}{% else %}<span class="pill">{% translate "No account" %}</span>{% endif %}
+    {% if not obj.contact_email and not obj.user %}<span class="pill warn">{% translate "Phone only: call or WhatsApp them, the answer will not reach them by itself" %}</span>{% endif %}
+    <a class="va" href="{{ obj.get_absolute_url }}" target="_blank">{% translate "Open the visitor's page" %}</a>
+  </div>
+  <div class="tk-thread">
+    <div class="tk-m"><header><b>{{ obj.who|default:_("Visitor") }}</b><time>{{ obj.created|date:"j M H:i" }}</time></header><p>{{ obj.message|linebreaksbr }}</p>
+      {% if obj.attachment %}<a class="ab o sm" href="{{ obj.attachment.url }}" target="_blank"><svg><use href="#m-clip"/></svg>{% translate "Open attachment" %}</a>{% endif %}</div>
+    {% for r in obj.replies.all %}<div class="tk-m{% if r.staff %} staff{% endif %}"><header><b>{% if r.staff %}{% translate "Support team" %}{% if r.user %} ({{ r.user.get_username }}){% endif %}{% else %}{{ obj.who|default:_("Visitor") }}{% endif %}</b><time>{{ r.created|date:"j M H:i" }}</time></header><p>{{ r.body|linebreaksbr }}</p>
+      {% if r.attachment %}<a class="ab o sm" href="{{ r.attachment.url }}" target="_blank"><svg><use href="#m-clip"/></svg>{% translate "Open attachment" %}</a>{% endif %}</div>{% endfor %}
+  </div>
 </section>

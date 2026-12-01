@@ -87,3 +87,9 @@ td.nw,th.nw{white-space:nowrap}
 .mc-form{display:flex;gap:8px;flex:0 1 420px}
 .mc-form input{flex:1;min-width:0;border:1px solid #e5e7eb;border-radius:10px;padding:9px 12px;font:inherit}
 @media (max-width:600px){.mc-form{flex-basis:100%}}
+.tk-who{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:13px;margin:4px 0 14px}
+.tk-thread{display:flex;flex-direction:column;gap:10px}
+.tk-m{max-width:86%;padding:12px 14px;border-radius:4px 14px 14px 14px;background:#f6f3f5;border:1px solid #ece6ea}
+.tk-m.staff{align-self:flex-end;border-radius:14px 4px 14px 14px;background:#ecf8f1;border-color:#cfeedd}
+.tk-m header{display:flex;justify-content:space-between;gap:12px;font-size:12px;margin-bottom:4px}.tk-m time{color:#6b7280}
+.tk-m p{font-size:13.5px;line-height:1.55;word-break:break-word}.tk-m .ab{margin-top:8px}
