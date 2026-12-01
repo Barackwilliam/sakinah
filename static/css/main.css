@@ -1,5 +1,5 @@
 /* ===== Sakinah design tokens ===== */
-:root{--green:#0b7a4b;--green-2:#0e9058;--green-d:#064a2e;--mag:#d0186b;--mag-d:#a3104f;--pink:#fdf2f7;--pink2:#fbe3ee;
+:root{--green:#b3125c;--green-2:#d0186b;--green-d:#6e0b38;--emerald:#0b7a4b;--emerald-2:#0e9058;--emerald-d:#064a2e;--gold-line:rgba(212,166,42,.65);--mag:#d0186b;--mag-d:#a3104f;--pink:#fdf2f7;--pink2:#fbe3ee;
 --gold:#d4a62a;--gold-2:#f3cc6b;--cream:#ffffff;--ok:#2fa45a;--heart:#e0263f;--star:#f5a01a;--navy:#1d2133;
 --ink:#1b1f2e;--mut:#6b6f7b;--line:#e7eae8;--r:18px;--maroon:var(--mag-d);--crimson:var(--mag);
 --sh-1:0 2px 10px rgba(15,40,28,.06);--sh-2:0 14px 40px rgba(15,40,28,.11);--sh-3:0 24px 60px rgba(10,35,24,.17);
@@ -22,7 +22,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:700;letter-spacing:-.01em;line-hei
 .btn:hover{transform:translateY(-1px)}.btn:active{transform:none}.btn svg{width:16px;height:16px}
 .btn-s{background:linear-gradient(135deg,#f20d78,var(--mag) 55%,var(--mag-d));color:#fff;box-shadow:0 8px 20px rgba(213,7,103,.28)}.btn-s:hover{box-shadow:0 12px 26px rgba(213,7,103,.36)}
 .btn-o{background:#fff;border-color:#eab3cd;color:var(--mag)}.btn-o:hover{background:var(--pink);border-color:var(--mag)}
-.btn-p{background:var(--pink2);color:var(--mag)}.btn-v{background:var(--green);color:#fff}.btn-v:hover{background:var(--green-2)}
+.btn-p{background:var(--pink2);color:var(--mag)}.btn-v{background:var(--emerald);color:#fff}.btn-v:hover{background:var(--emerald-2)}
 .btn-gold{background:linear-gradient(135deg,var(--gold-2),var(--gold));color:#3a2606;box-shadow:0 10px 24px rgba(212,162,76,.35)}
 .btn-ghost{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.4);color:#fff}.btn-ghost:hover{background:rgba(255,255,255,.16)}
 .btn-like{background:#fff;border-color:#eab3cd;color:var(--mag)}.btn-like svg{color:var(--heart)}.btn-like.on{background:var(--mag);border-color:var(--mag);color:#fff}.btn-like.on svg{color:#fff}
@@ -34,8 +34,8 @@ h1,h2,h3{font-family:var(--serif);font-weight:700;letter-spacing:-.01em;line-hei
 .nav.scrolled{box-shadow:0 6px 24px rgba(40,20,40,.08)}
 .nav-in{max-width:1280px;margin:auto;display:flex;align-items:center;gap:18px;padding:0 24px;height:72px}
 .logo{display:flex;align-items:center;gap:10px;flex:none}
-.logo-mark{width:44px;height:42px}.lm-a{fill:var(--green)}.lm-b{fill:var(--mag)}
-.logo-text b{display:block;font:800 30px/1 var(--serif);color:var(--green);letter-spacing:-.02em}
+.logo-mark{width:44px;height:42px}.lm-a{fill:var(--emerald)}.lm-b{fill:var(--mag)}
+.logo-text b{display:block;font:800 30px/1 var(--serif);color:var(--emerald);letter-spacing:-.02em}
 .logo-text small{display:block;font-size:8.5px;letter-spacing:.2em;color:#555b6b;font-weight:700;margin-top:4px;text-transform:uppercase;white-space:nowrap}
 .nav-links{display:flex;gap:4px;margin:0 auto;font-weight:600;font-size:14px}
 :is(.nav-links>a,.nav-dd>a){position:relative;display:flex;align-items:center;gap:7px;padding:9px 12px;border-radius:10px;color:#30333f;white-space:nowrap;transition:background .2s,color .2s}
@@ -145,7 +145,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:700;letter-spacing:-.01em;line-hei
 .js .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}.js .reveal.in{opacity:1;transform:none}
 /* footer */
 .foot{background:#fff;color:#4a4f5c;position:relative;margin-top:24px;border-top:1px solid var(--line)}
-.cta-band{background:radial-gradient(120% 140% at 0% 0%,#0e9058,#0b7a4b 45%,#064a2e);border-top:3px solid var(--gold);position:relative;overflow:hidden}
+.cta-band{background:radial-gradient(120% 140% at 0% 0%,#ea2a83,#c2155f 45%,#7d0b3f);border-top:3px solid var(--gold);position:relative;overflow:hidden}
 .cta-band:before{content:"";position:absolute;inset:0;background:var(--pattern);opacity:.45}
 .cta-in{position:relative;max-width:1240px;margin:auto;padding:52px 24px;display:flex;gap:24px;align-items:center;justify-content:space-between}
 .cta-in h2{color:#fff;font-size:clamp(26px,3vw,38px)}.cta-in p{color:#dfe8e3;margin-top:6px;max-width:520px}.cta-b{display:flex;gap:12px;flex-wrap:wrap}
@@ -202,7 +202,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:700;letter-spacing:-.01em;line-hei
 /* auth pages */
 .auth-page .foot .cta-band{display:none}
 .auth{max-width:1180px;margin:32px auto 56px;padding:0 24px;display:grid;grid-template-columns:.9fr 1.1fr;gap:0;align-items:stretch}
-.auth-art{position:relative;overflow:hidden;border-radius:28px 0 0 28px;color:#fff;background:radial-gradient(120% 90% at 20% 10%,#0e9058,#0b7a4b 50%,#064a2e)}
+.auth-art{position:relative;overflow:hidden;border-radius:28px 0 0 28px;color:#fff;background:radial-gradient(120% 90% at 20% 10%,#ea2a83,#c2155f 50%,#7d0b3f)}
 .auth-art:before{content:"";position:absolute;inset:0;background:var(--pattern);opacity:.55}
 .auth-art:after{content:"";position:absolute;inset-inline-end:-120px;bottom:-120px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(213,7,103,.45),transparent 70%)}
 .aa-in{position:relative;z-index:1;padding:44px 40px;height:100%;display:flex;flex-direction:column}
@@ -539,14 +539,14 @@ body{font-size:14.5px}.wrap,.page{padding-inline-start:16px;padding-inline-end:1
 /* ===== login page ===== */
 .login-page .foot,.login-page .tabbar{display:none}.login-page{padding-bottom:0}
 .lg{display:grid;grid-template-columns:1.42fr 1fr;min-height:calc(100vh - 72px)}
-.lg-art{position:relative;overflow:hidden;background:linear-gradient(180deg,#ffffff,#fbeef4)}
+.lg-art{position:relative;overflow:hidden;background:linear-gradient(180deg,#fdeef5,#f9d9e8)}
 .lg-art:before{content:"";position:absolute;top:0;bottom:0;inset-inline-end:0;width:46%;background:var(--img) center 30%/cover no-repeat;-webkit-mask:linear-gradient(90deg,transparent,#000 22%);mask:linear-gradient(90deg,transparent,#000 22%)}
 .lg-art-in{position:relative;z-index:1;max-width:520px;padding:48px 44px}
 .lg-art h1{font:700 clamp(32px,3.6vw,46px)/1.12 var(--serif);color:var(--green)}
 .lg-art>div>p{font-size:16px;color:#3a3d48;margin:14px 0 22px;max-width:440px}
 .lg-feats li{display:flex;gap:16px;align-items:center;margin:14px 0}.lg-feats span{width:52px;height:52px;flex:none;border-radius:50%;display:grid;place-items:center;background:rgba(253,227,239,.9);color:var(--mag)}.lg-feats span svg{width:26px;height:26px}
 .lg-feats b{display:block;font:700 17px var(--serif);color:var(--green)}.lg-feats small{color:#3b3f4a;font-size:13px}
-.lg-q{margin-top:30px;max-width:380px;background:rgba(6,74,46,.78);backdrop-filter:blur(6px);color:#fff;border-radius:14px;padding:20px 22px;font:italic 500 15px/1.5 var(--serif)}
+.lg-q{margin-top:30px;max-width:380px;background:rgba(163,16,79,.86);backdrop-filter:blur(6px);color:#fff;border-radius:14px;padding:20px 22px;font:italic 500 15px/1.5 var(--serif)}
 .lg-q cite{display:block;font:500 12.5px var(--sans);font-style:normal;text-align:center;margin-top:12px;padding-top:12px;border-top:1px solid rgba(212,162,76,.6)}
 .lg-side{background:#fff;padding:20px 40px 40px;display:flex;flex-direction:column}
 .lg-top{display:flex;justify-content:flex-end;align-items:center;gap:14px;font-size:14px;color:var(--navy);margin-bottom:22px}
@@ -854,3 +854,13 @@ html[lang=ar] *{letter-spacing:0!important}
   background:linear-gradient(135deg,#0e5337,#d50767);color:#fff;box-shadow:none}
 .sb-invite b{font:700 20px/1.2 var(--serif,serif)}.sb-invite small{opacity:.85;font-size:13px}.sb-invite span{margin-top:6px;color:#f3c66b;font-weight:700;font-size:14px}
 .ad-grid .sbanner.sb-sidebar{margin:0;height:100%}
+
+/* ===== brand: magenta leads, emerald supports, a hairline of gold frames buttons, cards and decorations ===== */
+.btn-s,.btn-v,.btn-p,.btn-o,.btn-gold{border:1px solid var(--gold-line)}
+.btn-s{background:linear-gradient(135deg,#ea2a83,var(--mag) 55%,var(--mag-d))}
+:is(.search,.mcard,.svc,.ev,.card,.authbox,.auth-card,.box,.plan,.lg-card,.hm-filter,.hm-card,.hm-book,.adc,.art,.why-i,.pcard,.chip,.st-ic,.phero-feats,.evc,.offer,.prem,.ad-sec,.irows,.mbanner,.bn,.pkg,.apk){border:1px solid var(--gold-line)!important}
+:is(.hero-q,.lg-q,.ev-d,.date,.svc-img,.adc-img,.art-img,.pc-ph){outline:1px solid var(--gold-line);outline-offset:-1px}
+.hero-art img{outline:1px solid var(--gold-line);outline-offset:3px}
+.nav{border-bottom:1px solid var(--gold-line)}.foot{border-top:1px solid var(--gold-line)}
+.eyebrow{color:var(--mag)}
+.foot{background:linear-gradient(180deg,#fff,#fdf0f6)}

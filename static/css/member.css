@@ -25,13 +25,13 @@ svg{width:18px;height:18px;flex:none}.gold{color:var(--gold)}.hot{color:#ff6b8b}
 .mh-menu a,.mh-menu button{display:block;width:100%;text-align:start;padding:9px 12px;border-radius:8px;border:0;background:none;cursor:pointer}.mh-menu a:hover,.mh-menu button:hover{background:var(--m-l);color:var(--m)}
 /* layout + sidebar */
 .mwrap{display:flex;align-items:flex-start}
-.msb{position:sticky;top:var(--hh);width:var(--sb);flex:none;height:calc(100vh - var(--hh));overflow-y:auto;overflow-x:hidden;scrollbar-width:none;background:linear-gradient(180deg,#0b7a4b,#086340 60%,#064d31);color:#fff;display:flex;flex-direction:column}
+.msb{position:sticky;top:var(--hh);width:var(--sb);flex:none;height:calc(100vh - var(--hh));overflow-y:auto;overflow-x:hidden;scrollbar-width:none;background:linear-gradient(180deg,#c2155f,#a3104f 60%,#7d0b3f);color:#fff;display:flex;flex-direction:column;border-inline-end:1px solid rgba(212,166,42,.65)}
 .msb::-webkit-scrollbar{display:none}.msb nav{padding:6px 0}
 .msb nav a{position:relative;display:flex;align-items:center;gap:13px;padding:9px 18px;font-size:14.5px;color:#f4f7f5;transition:background .15s}
-.msb nav a svg{width:22px;height:22px}.msb nav a:hover{background:rgba(255,255,255,.07)}.msb nav a.on{background:var(--m);font-weight:500}
+.msb nav a svg{width:22px;height:22px}.msb nav a:hover{background:rgba(255,255,255,.07)}.msb nav a.on{background:var(--g);font-weight:500;box-shadow:inset 3px 0 0 #d4a62a}
 .msb nav a i{margin-inline-start:auto;min-width:24px;height:24px;border-radius:12px;background:var(--red);color:#fff;font:600 12px/24px var(--sans);font-style:normal;text-align:center;padding:0 6px;border:2px solid rgba(255,255,255,.85)}
 .msb-art{margin-top:auto;flex:1 1 auto;min-height:150px;max-height:270px;display:flex;flex-direction:column}.msb-art img{flex:1;min-height:0;width:100%;object-fit:cover;object-position:center 45%}
-.msb-art p{background:#064d31;padding:4px 14px 22px;text-align:center;font:500 14px/1.5 var(--sans);color:#f4efe2}.msb-art p span{display:block;margin-top:2px}
+.msb-art p{background:#6e0b38;padding:4px 14px 22px;text-align:center;font:500 14px/1.5 var(--sans);color:#f4efe2}.msb-art p span{display:block;margin-top:2px}
 .mscrim{position:fixed;inset:var(--hh) 0 0;background:rgba(0,0,0,.45);z-index:30}.mscrim[hidden]{display:none}
 .mmain{flex:1;min-width:0;padding:12px 12px 28px 14px}
 .no-sb .mmain{padding:12px 12px 28px}
