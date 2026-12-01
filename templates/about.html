@@ -1,0 +1,68 @@
+{% extends "base.html" %}{% load i18n assets %}
+{% block title %}{% blocktranslate with brand=site.brand %}About {{ brand }}{% endblocktranslate %}{% endblock %}
+{% block head %}<link rel="stylesheet" href="{% asset 'css/legal.css' %}">{% endblock %}
+{% block content %}
+<section class="lg-hero ab-hero">
+  <div class="lg-hero-in">
+    <span class="lg-eyebrow"><svg><use href="{{ icons }}#i-heart-f"/></svg>{% blocktranslate with brand=site.brand %}About {{ brand }}{% endblocktranslate %}</span>
+    <h1>{% translate "Pata Mwenza, Pata Utulivu" %}</h1>
+    <p>{% blocktranslate with brand=site.brand %}{{ brand }} is a modern marriage-oriented matchmaking platform dedicated to helping individuals find compatible life partners and build meaningful relationships with the intention of marriage.{% endblocktranslate %}</p>
+    <div class="ab-cta"><a class="btn btn-gold" href="{% url 'signup' %}">{% translate "Join Free" %} <svg><use href="{{ icons }}#i-arrow"/></svg></a><a class="btn btn-ghost-w" href="{% url 'matches' %}">{% translate "Find a Match" %}</a></div>
+  </div>
+</section>
+
+<div class="ab-wrap">
+  <section class="ab-intro lx-card">
+    <svg class="ab-quote"><use href="{{ icons }}#i-quote"/></svg>
+    <p class="ab-big">{% translate "We believe that marriage is more than finding someone to love; it is about finding a companion with whom you can build a peaceful, respectful, loving and lasting family." %}</p>
+    <p>{% translate "Our platform provides a welcoming and secure environment where individuals can discover potential partners, connect, communicate and explore meaningful relationships with marriage as the ultimate goal." %}</p>
+  </section>
+
+  <section class="ab-mv">
+    <article class="lx-card"><span class="ab-ic"><svg><use href="{{ icons }}#i-route"/></svg></span><h2>{% translate "Our Mission" %}</h2>
+      <p>{% translate "To simplify the journey of finding a suitable marriage partner by providing a trusted, accessible and respectful digital matchmaking platform." %}</p></article>
+    <article class="lx-card"><span class="ab-ic"><svg><use href="{{ icons }}#i-eye"/></svg></span><h2>{% translate "Our Vision" %}</h2>
+      <p>{% translate "To become a trusted marriage matchmaking platform in Tanzania and beyond, helping individuals build successful marriages and peaceful families." %}</p></article>
+  </section>
+
+  <section class="ab-sec">
+    <div class="sec-h center"><span class="eyebrow">{% translate "What guides us" %}</span><h2>{% translate "Our Core Values" %}</h2></div>
+    <div class="ab-values">
+      <div class="lx-card"><span class="ab-ic"><svg><use href="{{ icons }}#i-shield-c"/></svg></span><b>{% translate "Trust" %}</b><p>{% translate "Promoting honesty and transparency among members." %}</p></div>
+      <div class="lx-card"><span class="ab-ic"><svg><use href="{{ icons }}#i-people"/></svg></span><b>{% translate "Respect" %}</b><p>{% translate "Encouraging dignity and mutual respect." %}</p></div>
+      <div class="lx-card"><span class="ab-ic"><svg><use href="{{ icons }}#i-lock"/></svg></span><b>{% translate "Privacy" %}</b><p>{% translate "Protecting members' personal information." %}</p></div>
+      <div class="lx-card"><span class="ab-ic"><svg><use href="{{ icons }}#i-heart-f"/></svg></span><b>{% translate "Compatibility" %}</b><p>{% translate "Encouraging meaningful connections based on shared values and life goals." %}</p></div>
+      <div class="lx-card"><span class="ab-ic"><svg><use href="{{ icons }}#i-ring2"/></svg></span><b>{% translate "Commitment" %}</b><p>{% translate "Promoting serious relationships with marriage intentions." %}</p></div>
+      <div class="lx-card"><span class="ab-ic"><svg><use href="{{ icons }}#i-home"/></svg></span><b>{% translate "Family" %}</b><p>{% translate "Supporting the foundation of strong and peaceful families." %}</p></div>
+    </div>
+  </section>
+
+  <section class="ab-sec">
+    <div class="sec-h center"><span class="eyebrow">{% translate "What We Offer" %}</span><h2>{% translate "Everything for your marriage journey" %}</h2></div>
+    <div class="ab-offer">
+      <a class="lx-card" href="{% url 'matches' %}"><svg><use href="{{ icons }}#i-search"/></svg><span><b>{% translate "Find a Match" %}</b><small>{% translate "Discover potential marriage partners." %}</small></span></a>
+      <a class="lx-card" href="{% url 'signup' %}"><svg><use href="{{ icons }}#i-user"/></svg><span><b>{% translate "Member Profiles" %}</b><small>{% translate "Create and manage your personal profile." %}</small></span></a>
+      <a class="lx-card" href="{% url 'matches' %}"><svg><use href="{{ icons }}#i-heart"/></svg><span><b>{% translate "Matching Services" %}</b><small>{% translate "Explore compatible members." %}</small></span></a>
+      <a class="lx-card" href="{% url 'signup' %}"><svg><use href="{{ icons }}#i-chat"/></svg><span><b>{% translate "Private Messaging" %}</b><small>{% translate "Communicate with other members through the platform." %}</small></span></a>
+      <a class="lx-card" href="{% url 'signup' %}"><svg><use href="{{ icons }}#i-eye"/></svg><span><b>{% translate "Profile Views" %}</b><small>{% translate "See who has viewed your profile." %}</small></span></a>
+      <a class="lx-card" href="{% url 'events' %}"><svg><use href="{{ icons }}#i-cal-f"/></svg><span><b>{% translate "Marriage Events" %}</b><small>{% translate "Discover marriage-related events and activities." %}</small></span></a>
+      <a class="lx-card" href="{% url 'services' %}"><svg><use href="{{ icons }}#i-ring"/></svg><span><b>{% translate "Marriage Services" %}</b><small>{% translate "Explore services related to weddings and marriage preparation." %}</small></span></a>
+      <a class="lx-card" href="{% url 'safety' %}"><svg><use href="{{ icons }}#i-shield"/></svg><span><b>{% translate "Safety and Privacy" %}</b><small>{% translate "Access tools and guidance to support a safer experience." %}</small></span></a>
+    </div>
+  </section>
+
+  <section class="ab-commit lx-card">
+    <div><span class="eyebrow">{% translate "Our Commitment" %}</span>
+      <h2>{% translate "Choosing a life partner is one of the most important decisions in life." %}</h2>
+      <p>{% translate "We are committed to creating an environment that encourages responsible connections, protects members' privacy and promotes genuine intentions towards marriage." %}</p>
+      <p class="ab-honest"><svg><use href="{{ icons }}#i-info"/></svg>{% translate "We do not promise marriage or guarantee compatibility. Instead, we provide the platform and tools to help individuals make informed decisions." %}</p></div>
+  </section>
+
+  <section class="ab-join">
+    <h2>{% translate "Join Sakinah Today" %}</h2>
+    <p>{% translate "Your journey towards finding a suitable life partner starts here. Register today and take the first step towards building a meaningful future together." %}</p>
+    <a class="btn btn-gold btn-lg" href="{% url 'signup' %}">{% translate "Join Free" %} <svg><use href="{{ icons }}#i-arrow"/></svg></a>
+    <small>{% blocktranslate with brand=site.brand %}{{ brand }} – Pata Mwenza, Pata Utulivu.{% endblocktranslate %}</small>
+  </section>
+</div>
+{% endblock %}

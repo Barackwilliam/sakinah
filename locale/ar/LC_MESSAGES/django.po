@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Sakinah\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-01 04:22+0300\n"
+"POT-Creation-Date: 2026-12-01 04:31+0300\n"
 "PO-Revision-Date: 2026-11-20 00:00+0300\n"
 "Last-Translator: Sakinah\n"
 "Language-Team: Sakinah\n"
@@ -406,10 +406,11 @@ msgstr "برامج النساء"
 #: members/templates/members/matches.html:15
 #: members/templates/members/messages.html:23
 #: members/templates/members/messages.html:85
-#: members/templates/members/preferences.html:16 templates/likes.html:3
-#: templates/matches.html:3 templates/member.html:4
-#: templates/partials/footer.html:11 templates/partials/navbar.html:6
-#: templates/profile_edit.html:3 templates/registration/login.html:9
+#: members/templates/members/preferences.html:16 templates/about.html:10
+#: templates/about.html:43 templates/likes.html:3 templates/matches.html:3
+#: templates/member.html:4 templates/partials/footer.html:11
+#: templates/partials/navbar.html:6 templates/profile_edit.html:3
+#: templates/registration/login.html:9
 msgid "Find a Match"
 msgstr "ابحث عن شريك"
 
@@ -417,7 +418,7 @@ msgstr "ابحث عن شريك"
 msgid "Verified & genuine members"
 msgstr "أعضاء موثّقون وحقيقيون"
 
-#: core/content_strings.py:102 templates/advert.html:5
+#: core/content_strings.py:102 templates/about.html:49 templates/advert.html:5
 #: templates/partials/footer.html:11 templates/registration/login.html:10
 msgid "Marriage Services"
 msgstr "خدمات الزواج"
@@ -1918,7 +1919,8 @@ msgstr ""
 "كل كلمة طيبة وكل وجبة مشتركة وكل تضحية لأجل شريكك قد تكون عبادة إذا كانت "
 "لوجه الله."
 
-#: core/content_strings.py:414 templates/member.html:68
+#: core/content_strings.py:414 templates/about.html:36
+#: templates/member.html:68
 msgid "Family"
 msgstr "الأسرة"
 
@@ -2884,7 +2886,7 @@ msgstr "ترتيب المواصلات"
 msgid "Travel insurance"
 msgstr "تأمين السفر"
 
-#: core/content_strings.py:620
+#: core/content_strings.py:620 templates/about.html:31
 msgid "Trust"
 msgstr "الثقة"
 
@@ -3221,7 +3223,7 @@ msgstr "اللون"
 msgid "Comment"
 msgstr "التعليق"
 
-#: core/form_labels.py:37 templates/member.html:109
+#: core/form_labels.py:37 templates/about.html:34 templates/member.html:109
 #: templates/partials/member_card.html:11
 msgid "Compatibility"
 msgstr "التوافق"
@@ -4387,6 +4389,1663 @@ msgstr "جارٍ فتح صفحة الدفع…"
 #: core/js_strings.py:45
 msgid "Copied"
 msgstr "تم النسخ"
+
+#: core/legal.py:10
+msgid "Acceptance of Terms"
+msgstr "قبول الشروط"
+
+#: core/legal.py:11
+msgid ""
+"By registering, signing in, or using Sakinah, you confirm that you have "
+"read, understood and agreed to these Terms and Conditions, our Privacy "
+"Policy and Community Guidelines."
+msgstr ""
+"بالتسجيل أو تسجيل الدخول أو استخدام سكينة، فإنك تؤكد أنك قرأت وفهمت ووافقت "
+"على هذه الشروط والأحكام وسياسة الخصوصية وإرشادات المجتمع."
+
+#: core/legal.py:12
+msgid "If you do not agree with these terms, you must not use the platform."
+msgstr "إذا لم توافق على هذه الشروط، فيجب ألا تستخدم المنصة."
+
+#: core/legal.py:13
+msgid "Purpose of Sakinah"
+msgstr "غاية سكينة"
+
+#: core/legal.py:14
+msgid ""
+"Sakinah is an online matrimonial platform designed to help individuals find "
+"suitable marriage partners with sincere intentions, respect, dignity and "
+"Islamic values."
+msgstr ""
+"سكينة منصة زواج إلكترونية صُممت لمساعدة الأفراد على إيجاد شركاء زواج مناسبين"
+" بنية صادقة واحترام وكرامة وقيم إسلامية."
+
+#: core/legal.py:15
+msgid ""
+"The platform is intended for people seeking meaningful introductions for "
+"marriage, not casual dating, entertainment or inappropriate relationships."
+msgstr ""
+"المنصة مخصصة لمن يبحثون عن تعارف جاد بهدف الزواج، لا للمواعدة العابرة أو "
+"التسلية أو العلاقات غير اللائقة."
+
+#: core/legal.py:16
+msgid "Eligibility and Age Requirement"
+msgstr "الأهلية وشرط السن"
+
+#: core/legal.py:17
+msgid "To register on Sakinah, you must:"
+msgstr "للتسجيل في سكينة، يجب أن:"
+
+#: core/legal.py:18
+msgid "Be at least 18 years old."
+msgstr "يكون عمرك 18 عامًا على الأقل."
+
+#: core/legal.py:18
+msgid "Have the legal capacity to use the platform."
+msgstr "تتمتع بالأهلية القانونية لاستخدام المنصة."
+
+#: core/legal.py:18
+msgid "Provide genuine and accurate personal information."
+msgstr "تقدم معلومات شخصية حقيقية ودقيقة."
+
+#: core/legal.py:19
+msgid "Have sincere intentions of seeking marriage."
+msgstr "تكون لديك نية صادقة في البحث عن الزواج."
+
+#: core/legal.py:19
+msgid "Agree to respect other members and the values of the platform."
+msgstr "توافق على احترام الأعضاء الآخرين وقيم المنصة."
+
+#: core/legal.py:20
+msgid "Account Registration and Security"
+msgstr "تسجيل الحساب وأمانه"
+
+#: core/legal.py:21
+msgid "Every member is responsible for:"
+msgstr "كل عضو مسؤول عن:"
+
+#: core/legal.py:22
+msgid "Providing accurate registration information."
+msgstr "تقديم معلومات تسجيل دقيقة."
+
+#: core/legal.py:22
+msgid "Keeping login credentials confidential."
+msgstr "الحفاظ على سرية بيانات تسجيل الدخول."
+
+#: core/legal.py:22
+msgid "Not sharing their account with another person."
+msgstr "عدم مشاركة حسابه مع شخص آخر."
+
+#: core/legal.py:23
+msgid "Not creating fake, duplicate or misleading accounts."
+msgstr "عدم إنشاء حسابات مزيفة أو مكررة أو مضللة."
+
+#: core/legal.py:23
+msgid "Informing Sakinah of any suspected unauthorised access."
+msgstr "إبلاغ سكينة بأي دخول غير مصرح به يُشتبه فيه."
+
+#: core/legal.py:24
+msgid ""
+"Sakinah reserves the right to review, suspend or terminate accounts that "
+"violate these conditions."
+msgstr ""
+"تحتفظ سكينة بحق مراجعة الحسابات المخالفة لهذه الشروط أو تعليقها أو إنهائها."
+
+#: core/legal.py:25
+msgid "Honesty and Profile Information"
+msgstr "الصدق ومعلومات الملف الشخصي"
+
+#: core/legal.py:26
+msgid "Members must provide truthful information regarding:"
+msgstr "يجب على الأعضاء تقديم معلومات صحيحة بشأن:"
+
+#: core/legal.py:27
+msgid "Full name and age."
+msgstr "الاسم الكامل والعمر."
+
+#: core/legal.py:27 core/legal.py:91
+msgid "Marital status."
+msgstr "الحالة الاجتماعية."
+
+#: core/legal.py:27
+msgid "Education and occupation."
+msgstr "التعليم والمهنة."
+
+#: core/legal.py:27
+msgid "Location and background."
+msgstr "مكان الإقامة والخلفية."
+
+#: core/legal.py:27 core/legal.py:91
+msgid "Marriage intentions."
+msgstr "نوايا الزواج."
+
+#: core/legal.py:28
+msgid "Personal and family information."
+msgstr "المعلومات الشخصية والعائلية."
+
+#: core/legal.py:29
+msgid ""
+"Providing false information or impersonating another person is prohibited."
+msgstr "يُحظر تقديم معلومات كاذبة أو انتحال شخصية شخص آخر."
+
+#: core/legal.py:30
+msgid "Respectful Communication and Islamic Values"
+msgstr "التواصل المحترم والقيم الإسلامية"
+
+#: core/legal.py:31
+msgid "All members must:"
+msgstr "يجب على جميع الأعضاء:"
+
+#: core/legal.py:32
+msgid "Communicate respectfully and responsibly."
+msgstr "التواصل باحترام ومسؤولية."
+
+#: core/legal.py:32
+msgid "Maintain appropriate Islamic manners."
+msgstr "الالتزام بالآداب الإسلامية المناسبة."
+
+#: core/legal.py:32
+msgid "Avoid sexual, abusive or inappropriate messages."
+msgstr "تجنب الرسائل الجنسية أو المسيئة أو غير اللائقة."
+
+#: core/legal.py:33
+msgid "Respect the decisions and boundaries of other members."
+msgstr "احترام قرارات الأعضاء الآخرين وحدودهم."
+
+#: core/legal.py:33
+msgid "Avoid pressuring anyone into accepting a marriage proposal."
+msgstr "تجنب الضغط على أي شخص لقبول عرض زواج."
+
+#: core/legal.py:34
+msgid ""
+"Consider involving a Wali or trusted family member in the marriage process."
+msgstr ""
+"التفكير في إشراك الولي أو أحد أفراد الأسرة الموثوقين في إجراءات الزواج."
+
+#: core/legal.py:35
+msgid ""
+"Harassment, intimidation, discrimination and inappropriate behaviour are "
+"prohibited."
+msgstr "يُحظر التحرش والترهيب والتمييز والسلوك غير اللائق."
+
+#: core/legal.py:36
+msgid "Privacy and Confidentiality"
+msgstr "الخصوصية والسرية"
+
+#: core/legal.py:37
+msgid "Members agree not to:"
+msgstr "يوافق الأعضاء على عدم:"
+
+#: core/legal.py:38
+msgid ""
+"Share another member's photographs or personal information without "
+"permission."
+msgstr "مشاركة صور عضو آخر أو معلوماته الشخصية دون إذن."
+
+#: core/legal.py:38
+msgid "Distribute private messages or conversations."
+msgstr "نشر الرسائل أو المحادثات الخاصة."
+
+#: core/legal.py:39
+msgid "Use another member's contact information for unauthorised purposes."
+msgstr "استخدام معلومات الاتصال الخاصة بعضو آخر لأغراض غير مصرح بها."
+
+#: core/legal.py:39
+msgid "Publish screenshots of private profiles without consent."
+msgstr "نشر لقطات شاشة لملفات خاصة دون موافقة."
+
+#: core/legal.py:40
+msgid ""
+"Sakinah will handle personal information in accordance with its Privacy "
+"Policy and applicable data protection laws."
+msgstr ""
+"ستتعامل سكينة مع المعلومات الشخصية وفقًا لسياسة الخصوصية وقوانين حماية "
+"البيانات المعمول بها."
+
+#: core/legal.py:41
+msgid "Profile Verification and Matching"
+msgstr "التحقق من الملفات والتوفيق"
+
+#: core/legal.py:42
+msgid ""
+"Sakinah may review profiles and conduct verification procedures to improve "
+"platform safety."
+msgstr "قد تراجع سكينة الملفات وتجري إجراءات تحقق لتحسين أمان المنصة."
+
+#: core/legal.py:43
+msgid ""
+"However, profile approval or verification does not constitute an absolute "
+"guarantee of a member's identity, marital status, character, background or "
+"intentions."
+msgstr ""
+"ومع ذلك، فإن الموافقة على الملف أو التحقق منه لا يشكل ضمانًا مطلقًا لهوية "
+"العضو أو حالته الاجتماعية أو أخلاقه أو خلفيته أو نواياه."
+
+#: core/legal.py:44
+msgid ""
+"Members are encouraged to undertake independent verification before making "
+"important personal or marriage decisions."
+msgstr ""
+"يُشجَّع الأعضاء على التحقق بأنفسهم قبل اتخاذ قرارات شخصية أو زوجية مهمة."
+
+#: core/legal.py:45
+msgid "Prohibited Activities"
+msgstr "الأنشطة المحظورة"
+
+#: core/legal.py:46
+msgid "The following activities are strictly prohibited:"
+msgstr "الأنشطة التالية محظورة تمامًا:"
+
+#: core/legal.py:47
+msgid "Fraudulent activities and financial scams."
+msgstr "الأنشطة الاحتيالية وعمليات النصب المالي."
+
+#: core/legal.py:47
+msgid "Requesting money or financial assistance through deception."
+msgstr "طلب المال أو المساعدة المالية بالخداع."
+
+#: core/legal.py:47
+msgid "Harassment or stalking."
+msgstr "التحرش أو الملاحقة."
+
+#: core/legal.py:48
+msgid "Creating fake profiles."
+msgstr "إنشاء ملفات مزيفة."
+
+#: core/legal.py:48
+msgid "Sharing inappropriate or offensive content."
+msgstr "مشاركة محتوى غير لائق أو مسيء."
+
+#: core/legal.py:48
+msgid "Using the platform for commercial solicitation without authorisation."
+msgstr "استخدام المنصة للترويج التجاري دون إذن."
+
+#: core/legal.py:49
+msgid "Threatening or abusing other members."
+msgstr "تهديد الأعضاء الآخرين أو الإساءة إليهم."
+
+#: core/legal.py:49
+msgid "Misusing members' personal information."
+msgstr "إساءة استخدام المعلومات الشخصية للأعضاء."
+
+#: core/legal.py:50
+msgid "Reporting and Blocking"
+msgstr "الإبلاغ والحظر"
+
+#: core/legal.py:51
+msgid ""
+"Members have the right to report suspicious profiles, inappropriate messages"
+" and misconduct."
+msgstr ""
+"يحق للأعضاء الإبلاغ عن الملفات المريبة والرسائل غير اللائقة وسوء السلوك."
+
+#: core/legal.py:52
+msgid ""
+"Sakinah may investigate reported incidents and take appropriate action, "
+"including warnings, suspension or permanent account termination."
+msgstr ""
+"قد تحقق سكينة في الحوادث المبلغ عنها وتتخذ الإجراء المناسب، بما في ذلك "
+"التحذير أو التعليق أو الإنهاء الدائم للحساب."
+
+#: core/legal.py:53
+msgid "Members may also block other members to prevent unwanted interactions."
+msgstr "يمكن للأعضاء أيضًا حظر أعضاء آخرين لمنع التفاعلات غير المرغوب فيها."
+
+#: core/legal.py:54
+msgid "Account Suspension and Termination"
+msgstr "تعليق الحساب وإنهاؤه"
+
+#: core/legal.py:55
+msgid ""
+"Sakinah reserves the right to restrict, suspend or terminate accounts where "
+"members:"
+msgstr ""
+"تحتفظ سكينة بحق تقييد الحسابات أو تعليقها أو إنهائها إذا قام الأعضاء بما "
+"يلي:"
+
+#: core/legal.py:56
+msgid "Violate these Terms and Conditions."
+msgstr "مخالفة هذه الشروط والأحكام."
+
+#: core/legal.py:56
+msgid "Provide misleading information."
+msgstr "تقديم معلومات مضللة."
+
+#: core/legal.py:56
+msgid "Engage in fraudulent activities."
+msgstr "الانخراط في أنشطة احتيالية."
+
+#: core/legal.py:57
+msgid "Threaten the safety or privacy of other members."
+msgstr "تهديد أمان الأعضاء الآخرين أو خصوصيتهم."
+
+#: core/legal.py:57
+msgid "Misuse the platform."
+msgstr "إساءة استخدام المنصة."
+
+#: core/legal.py:58
+msgid ""
+"Members may request account closure or deletion in accordance with the "
+"Privacy Policy."
+msgstr "يمكن للأعضاء طلب إغلاق حساباتهم أو حذفها وفقًا لسياسة الخصوصية."
+
+#: core/legal.py:59
+msgid "No Guarantee of Marriage"
+msgstr "لا ضمان للزواج"
+
+#: core/legal.py:60
+msgid ""
+"Sakinah provides a platform for matrimonial introductions and compatibility "
+"discovery."
+msgstr "توفر سكينة منصة للتعارف بهدف الزواج واكتشاف التوافق."
+
+#: core/legal.py:61
+msgid ""
+"Sakinah does not guarantee that any member will find a suitable partner, "
+"enter into a marriage or achieve a particular relationship outcome."
+msgstr ""
+"لا تضمن سكينة أن يجد أي عضو شريكًا مناسبًا أو يتزوج أو يحقق نتيجة معينة في "
+"العلاقة."
+
+#: core/legal.py:62
+msgid ""
+"The final decision to proceed with marriage rests entirely with the "
+"individuals concerned."
+msgstr "القرار النهائي بالمضي في الزواج يعود بالكامل إلى الأفراد المعنيين."
+
+#: core/legal.py:63
+msgid "Limitation of Responsibility"
+msgstr "حدود المسؤولية"
+
+#: core/legal.py:64
+msgid ""
+"Sakinah is not responsible for personal decisions, representations or "
+"agreements made between members outside the platform."
+msgstr ""
+"لا تتحمل سكينة مسؤولية القرارات الشخصية أو التصريحات أو الاتفاقات بين "
+"الأعضاء خارج المنصة."
+
+#: core/legal.py:65
+msgid ""
+"Members are responsible for their own interactions, verification and safety "
+"when communicating or meeting other members."
+msgstr ""
+"الأعضاء مسؤولون عن تفاعلاتهم وتحققهم وسلامتهم عند التواصل مع الأعضاء الآخرين"
+" أو لقائهم."
+
+#: core/legal.py:66
+msgid ""
+"Nothing in these terms excludes responsibilities that cannot legally be "
+"excluded under applicable law."
+msgstr ""
+"لا يوجد في هذه الشروط ما يستثني المسؤوليات التي لا يجوز استثناؤها قانونًا."
+
+#: core/legal.py:67
+msgid "Changes to Terms and Conditions"
+msgstr "التغييرات على الشروط والأحكام"
+
+#: core/legal.py:68
+msgid ""
+"Sakinah reserves the right to update these Terms and Conditions when "
+"necessary."
+msgstr "تحتفظ سكينة بحق تحديث هذه الشروط والأحكام عند الضرورة."
+
+#: core/legal.py:69
+msgid ""
+"Members will be notified of significant changes where appropriate. Continued"
+" use of the platform after changes take effect constitutes acceptance of the"
+" revised terms, subject to applicable law."
+msgstr ""
+"سيُبلَّغ الأعضاء بالتغييرات الجوهرية عند الاقتضاء. ويُعد الاستمرار في "
+"استخدام المنصة بعد سريان التغييرات قبولًا للشروط المعدلة، مع مراعاة القانون "
+"المعمول به."
+
+#: core/legal.py:70
+msgid "Governing Law"
+msgstr "القانون الحاكم"
+
+#: core/legal.py:71
+msgid ""
+"These Terms and Conditions shall be governed by the applicable laws of the "
+"United Republic of Tanzania."
+msgstr ""
+"تخضع هذه الشروط والأحكام للقوانين المعمول بها في جمهورية تنزانيا المتحدة."
+
+#: core/legal.py:72
+msgid ""
+"Any disputes shall be handled through the appropriate legal procedures in "
+"Tanzania."
+msgstr "تُعالج أي نزاعات عبر الإجراءات القانونية المناسبة في تنزانيا."
+
+#: core/legal.py:73
+msgid "Contact and Support"
+msgstr "التواصل والدعم"
+
+#: core/legal.py:74
+msgid ""
+"For questions, complaints or assistance concerning these Terms and "
+"Conditions, please contact the Sakinah administration through the official "
+"website or our Help Centre."
+msgstr ""
+"للأسئلة أو الشكاوى أو المساعدة بشأن هذه الشروط والأحكام، يرجى التواصل مع "
+"إدارة سكينة عبر الموقع الرسمي أو مركز المساعدة."
+
+#: core/legal.py:81
+msgid "Introduction"
+msgstr "مقدمة"
+
+#: core/legal.py:82
+msgid "Welcome to Sakinah."
+msgstr "مرحبًا بك في سكينة."
+
+#: core/legal.py:83
+msgid ""
+"Sakinah is an online matrimonial platform dedicated to helping individuals "
+"find suitable marriage partners through meaningful introductions, mutual "
+"understanding, trust and respect."
+msgstr ""
+"سكينة منصة زواج إلكترونية مكرسة لمساعدة الأفراد على إيجاد شركاء زواج مناسبين"
+" من خلال تعارف هادف وتفاهم متبادل وثقة واحترام."
+
+#: core/legal.py:84
+msgid ""
+"We value your privacy and are committed to protecting your personal "
+"information. This Privacy Policy explains how we collect, use, store, "
+"process, share and protect your information when you visit or use our "
+"website and services."
+msgstr ""
+"نحن نقدّر خصوصيتك ونلتزم بحماية معلوماتك الشخصية. توضح سياسة الخصوصية هذه "
+"كيف نجمع معلوماتك ونستخدمها ونخزنها ونعالجها ونشاركها ونحميها عند زيارة "
+"موقعنا أو استخدام خدماتنا."
+
+#: core/legal.py:85
+msgid ""
+"By registering or using Sakinah, you acknowledge that you have read this "
+"Privacy Policy."
+msgstr ""
+"بالتسجيل في سكينة أو استخدامها، فإنك تقرّ بأنك قرأت سياسة الخصوصية هذه."
+
+#: core/legal.py:86
+msgid "Information We Collect"
+msgstr "المعلومات التي نجمعها"
+
+#: core/legal.py:87
+msgid ""
+"When you register and use Sakinah, we may collect the following information:"
+msgstr "عند تسجيلك واستخدامك لسكينة، قد نجمع المعلومات التالية:"
+
+#: core/legal.py:88
+msgid "Personal Identification Information"
+msgstr "معلومات التعريف الشخصية"
+
+#: core/legal.py:89
+msgid "Full name."
+msgstr "الاسم الكامل."
+
+#: core/legal.py:89
+msgid "Date of birth and age."
+msgstr "تاريخ الميلاد والعمر."
+
+#: core/legal.py:89
+msgid "Gender."
+msgstr "الجنس."
+
+#: core/legal.py:89
+msgid "Nationality."
+msgstr "الجنسية."
+
+#: core/legal.py:89
+msgid "Profile photograph."
+msgstr "صورة الملف الشخصي."
+
+#: core/legal.py:89
+msgid "Email address."
+msgstr "عنوان البريد الإلكتروني."
+
+#: core/legal.py:89
+msgid "Mobile phone number."
+msgstr "رقم الهاتف المحمول."
+
+#: core/legal.py:90
+msgid "Matrimonial and Personal Information"
+msgstr "المعلومات الزوجية والشخصية"
+
+#: core/legal.py:91
+msgid "Number of children, where voluntarily provided."
+msgstr "عدد الأطفال، إذا قُدّم طوعًا."
+
+#: core/legal.py:91
+msgid "Preferred partner characteristics."
+msgstr "صفات الشريك المفضلة."
+
+#: core/legal.py:92
+msgid "Religious information, where voluntarily provided."
+msgstr "المعلومات الدينية، إذا قُدمت طوعًا."
+
+#: core/legal.py:92
+msgid "Personal interests and lifestyle preferences."
+msgstr "الاهتمامات الشخصية وتفضيلات نمط الحياة."
+
+#: core/legal.py:93
+msgid "Educational and Professional Information"
+msgstr "المعلومات التعليمية والمهنية"
+
+#: core/legal.py:94
+msgid "Education level."
+msgstr "المستوى التعليمي."
+
+#: core/legal.py:94
+msgid "Occupation."
+msgstr "المهنة."
+
+#: core/legal.py:94
+msgid "Employment information."
+msgstr "معلومات العمل."
+
+#: core/legal.py:94
+msgid "Professional background."
+msgstr "الخلفية المهنية."
+
+#: core/legal.py:95
+msgid "Location Information"
+msgstr "معلومات الموقع"
+
+#: core/legal.py:96
+msgid "Country."
+msgstr "الدولة."
+
+#: core/legal.py:96
+msgid "Region and city."
+msgstr "المنطقة والمدينة."
+
+#: core/legal.py:96
+msgid "General residential location."
+msgstr "منطقة السكن العامة."
+
+#: core/legal.py:97
+msgid "Technical Information"
+msgstr "المعلومات التقنية"
+
+#: core/legal.py:98
+msgid "IP address."
+msgstr "عنوان IP."
+
+#: core/legal.py:98
+msgid "Browser type."
+msgstr "نوع المتصفح."
+
+#: core/legal.py:98
+msgid "Device information."
+msgstr "معلومات الجهاز."
+
+#: core/legal.py:98
+msgid "Login history."
+msgstr "سجل تسجيل الدخول."
+
+#: core/legal.py:98
+msgid "Website usage and activity."
+msgstr "استخدام الموقع والنشاط عليه."
+
+#: core/legal.py:98
+msgid "Cookies and related technologies."
+msgstr "ملفات تعريف الارتباط والتقنيات المشابهة."
+
+#: core/legal.py:99
+msgid ""
+"We aim to collect only information that is relevant and necessary for "
+"providing our services."
+msgstr "نسعى إلى جمع المعلومات ذات الصلة والضرورية فقط لتقديم خدماتنا."
+
+#: core/legal.py:100
+msgid "How We Use Your Information"
+msgstr "كيف نستخدم معلوماتك"
+
+#: core/legal.py:101
+msgid "Sakinah may use your information to:"
+msgstr "قد تستخدم سكينة معلوماتك من أجل:"
+
+#: core/legal.py:102
+msgid "Create and manage member accounts."
+msgstr "إنشاء حسابات الأعضاء وإدارتها."
+
+#: core/legal.py:102
+msgid "Build and display member profiles according to privacy settings."
+msgstr "بناء ملفات الأعضاء وعرضها وفق إعدادات الخصوصية."
+
+#: core/legal.py:102
+msgid "Recommend potential marriage partners."
+msgstr "اقتراح شركاء زواج محتملين."
+
+#: core/legal.py:103
+msgid "Facilitate communication between members."
+msgstr "تسهيل التواصل بين الأعضاء."
+
+#: core/legal.py:103
+msgid "Verify account information where necessary."
+msgstr "التحقق من معلومات الحساب عند الضرورة."
+
+#: core/legal.py:103
+msgid "Improve matching services and platform functionality."
+msgstr "تحسين خدمات التوفيق ووظائف المنصة."
+
+#: core/legal.py:104
+msgid "Prevent fraud, impersonation and misuse."
+msgstr "منع الاحتيال وانتحال الشخصية وإساءة الاستخدام."
+
+#: core/legal.py:104
+msgid "Respond to customer enquiries and complaints."
+msgstr "الرد على استفسارات العملاء وشكاواهم."
+
+#: core/legal.py:104
+msgid "Send account notifications and service updates."
+msgstr "إرسال إشعارات الحساب وتحديثات الخدمة."
+
+#: core/legal.py:105
+msgid "Meet applicable legal and regulatory obligations."
+msgstr "الوفاء بالالتزامات القانونية والتنظيمية المعمول بها."
+
+#: core/legal.py:106
+msgid ""
+"We will not use your personal information for unrelated purposes without an "
+"appropriate legal basis."
+msgstr "لن نستخدم معلوماتك الشخصية لأغراض غير ذات صلة دون أساس قانوني مناسب."
+
+#: core/legal.py:107
+msgid "Profile Visibility and Information Sharing"
+msgstr "ظهور الملف الشخصي ومشاركة المعلومات"
+
+#: core/legal.py:108
+msgid ""
+"Sakinah understands that matrimonial information is personal and "
+"confidential."
+msgstr "تدرك سكينة أن المعلومات الزوجية شخصية وسرية."
+
+#: core/legal.py:109
+msgid "Accordingly:"
+msgstr "وعليه:"
+
+#: core/legal.py:110
+msgid ""
+"Members' profiles may be displayed to other registered members according to "
+"their privacy settings."
+msgstr ""
+"قد تُعرض ملفات الأعضاء على الأعضاء المسجلين الآخرين وفق إعدادات خصوصيتهم."
+
+#: core/legal.py:111
+msgid "Contact information will not automatically be made publicly available."
+msgstr "لن تُتاح معلومات الاتصال للعامة تلقائيًا."
+
+#: core/legal.py:111
+msgid "Private messages are intended only for the participants involved."
+msgstr "الرسائل الخاصة مخصصة للمشاركين فيها فقط."
+
+#: core/legal.py:112
+msgid ""
+"Members should not disclose another member's information without permission."
+msgstr "يجب ألا يكشف الأعضاء معلومات عضو آخر دون إذن."
+
+#: core/legal.py:113
+msgid ""
+"Sakinah will not sell members' personal information to third parties for "
+"their independent marketing purposes."
+msgstr ""
+"لن تبيع سكينة المعلومات الشخصية للأعضاء لأطراف ثالثة لأغراضها التسويقية "
+"المستقلة."
+
+#: core/legal.py:114
+msgid ""
+"We may disclose information to authorised service providers, regulators or "
+"other parties where necessary and legally permitted."
+msgstr ""
+"قد نفصح عن المعلومات لمزودي خدمات معتمدين أو جهات تنظيمية أو أطراف أخرى عند "
+"الضرورة وبما يسمح به القانون."
+
+#: core/legal.py:115
+msgid "Sensitive Personal Information"
+msgstr "المعلومات الشخصية الحساسة"
+
+#: core/legal.py:116
+msgid ""
+"Certain information collected through a matrimonial platform may be "
+"sensitive, including religious beliefs, marital status, family information "
+"and other personal details."
+msgstr ""
+"قد تكون بعض المعلومات التي تُجمع عبر منصة زواج حساسة، مثل المعتقدات الدينية "
+"والحالة الاجتماعية والمعلومات العائلية وغيرها من التفاصيل الشخصية."
+
+#: core/legal.py:117
+msgid ""
+"Sakinah will apply appropriate safeguards when handling such information."
+msgstr "ستطبق سكينة ضمانات مناسبة عند التعامل مع هذه المعلومات."
+
+#: core/legal.py:118
+msgid ""
+"Where consent is required, we will obtain it before processing the relevant "
+"information."
+msgstr "حيثما تكون الموافقة مطلوبة، سنحصل عليها قبل معالجة المعلومات المعنية."
+
+#: core/legal.py:119
+msgid ""
+"Members are encouraged not to disclose unnecessary sensitive information in "
+"public profile descriptions or private communications."
+msgstr ""
+"يُنصح الأعضاء بعدم الإفصاح عن معلومات حساسة غير ضرورية في أوصاف الملف العامة"
+" أو المراسلات الخاصة."
+
+#: core/legal.py:120
+msgid "Data Security"
+msgstr "أمن البيانات"
+
+#: core/legal.py:121
+msgid ""
+"We take reasonable technical and organisational measures to protect members'"
+" information against:"
+msgstr "نتخذ تدابير تقنية وتنظيمية معقولة لحماية معلومات الأعضاء من:"
+
+#: core/legal.py:122
+msgid "Unauthorised access."
+msgstr "الوصول غير المصرح به."
+
+#: core/legal.py:122
+msgid "Loss or destruction."
+msgstr "الفقدان أو الإتلاف."
+
+#: core/legal.py:122
+msgid "Unlawful disclosure."
+msgstr "الإفصاح غير القانوني."
+
+#: core/legal.py:122
+msgid "Alteration or misuse."
+msgstr "التعديل أو إساءة الاستخدام."
+
+#: core/legal.py:122
+msgid "Fraudulent activities."
+msgstr "الأنشطة الاحتيالية."
+
+#: core/legal.py:123
+msgid ""
+"Security measures may include password protection, access restrictions, "
+"secure connections, system monitoring and authorised administrative "
+"controls."
+msgstr ""
+"قد تشمل التدابير الأمنية الحماية بكلمة مرور وتقييد الوصول والاتصالات الآمنة "
+"ومراقبة الأنظمة والضوابط الإدارية المعتمدة."
+
+#: core/legal.py:124
+msgid "However, no internet-based system can guarantee absolute security."
+msgstr "ومع ذلك، لا يمكن لأي نظام قائم على الإنترنت ضمان الأمان المطلق."
+
+#: core/legal.py:125
+msgid "Data Retention"
+msgstr "الاحتفاظ بالبيانات"
+
+#: core/legal.py:126
+msgid "We retain personal information only for as long as necessary to:"
+msgstr "نحتفظ بالمعلومات الشخصية فقط للمدة اللازمة من أجل:"
+
+#: core/legal.py:127
+msgid "Provide Sakinah services."
+msgstr "تقديم خدمات سكينة."
+
+#: core/legal.py:127
+msgid "Maintain membership records."
+msgstr "الحفاظ على سجلات العضوية."
+
+#: core/legal.py:127
+msgid "Resolve complaints and disputes."
+msgstr "حل الشكاوى والنزاعات."
+
+#: core/legal.py:127
+msgid "Meet applicable legal obligations."
+msgstr "الوفاء بالالتزامات القانونية المعمول بها."
+
+#: core/legal.py:128
+msgid "Protect the security and integrity of the platform."
+msgstr "حماية أمان المنصة وسلامتها."
+
+#: core/legal.py:129
+msgid ""
+"When information is no longer required, it will be securely deleted, "
+"anonymised or otherwise handled in accordance with applicable laws."
+msgstr ""
+"عندما لا تعود المعلومات مطلوبة، ستُحذف بأمان أو تُجعل مجهولة الهوية أو "
+"تُعالج بطريقة أخرى وفق القوانين المعمول بها."
+
+#: core/legal.py:130
+msgid "Cookies and Tracking Technologies"
+msgstr "ملفات تعريف الارتباط وتقنيات التتبع"
+
+#: core/legal.py:131
+msgid "Sakinah may use cookies and similar technologies to:"
+msgstr "قد تستخدم سكينة ملفات تعريف الارتباط والتقنيات المشابهة من أجل:"
+
+#: core/legal.py:132
+msgid "Remember login sessions."
+msgstr "تذكر جلسات تسجيل الدخول."
+
+#: core/legal.py:132
+msgid "Improve website performance."
+msgstr "تحسين أداء الموقع."
+
+#: core/legal.py:132
+msgid "Understand website usage."
+msgstr "فهم طريقة استخدام الموقع."
+
+#: core/legal.py:132
+msgid "Enhance user experience."
+msgstr "تحسين تجربة المستخدم."
+
+#: core/legal.py:132
+msgid "Maintain security."
+msgstr "الحفاظ على الأمان."
+
+#: core/legal.py:133
+msgid ""
+"Members may manage cookies through their browser settings. Disabling certain"
+" cookies may affect some website functions."
+msgstr ""
+"يمكن للأعضاء إدارة ملفات تعريف الارتباط من إعدادات المتصفح. وقد يؤثر تعطيل "
+"بعضها على بعض وظائف الموقع."
+
+#: core/legal.py:134
+msgid "Third-Party Service Providers"
+msgstr "مزودو الخدمات من الأطراف الثالثة"
+
+#: core/legal.py:135
+msgid "Sakinah may use trusted third-party providers for services such as:"
+msgstr "قد تستعين سكينة بمزودي خدمات موثوقين من أطراف ثالثة لخدمات مثل:"
+
+#: core/legal.py:136
+msgid "Website hosting."
+msgstr "استضافة الموقع."
+
+#: core/legal.py:136
+msgid "Email communication."
+msgstr "التواصل عبر البريد الإلكتروني."
+
+#: core/legal.py:136
+msgid "SMS notifications."
+msgstr "إشعارات الرسائل القصيرة."
+
+#: core/legal.py:136
+msgid "Payment processing."
+msgstr "معالجة المدفوعات."
+
+#: core/legal.py:136
+msgid "Website analytics."
+msgstr "تحليلات الموقع."
+
+#: core/legal.py:136
+msgid "Security and technical support."
+msgstr "الأمان والدعم الفني."
+
+#: core/legal.py:137
+msgid ""
+"Such providers may process information on behalf of Sakinah under "
+"appropriate contractual and legal safeguards."
+msgstr ""
+"قد يعالج هؤلاء المزودون المعلومات نيابة عن سكينة وفق ضمانات تعاقدية وقانونية"
+" مناسبة."
+
+#: core/legal.py:138
+msgid ""
+"Sakinah is not responsible for the independent privacy practices of external"
+" websites or services. Members should review their respective privacy "
+"policies."
+msgstr ""
+"سكينة غير مسؤولة عن ممارسات الخصوصية المستقلة للمواقع أو الخدمات الخارجية. "
+"ينبغي للأعضاء مراجعة سياسات الخصوصية الخاصة بها."
+
+#: core/legal.py:139
+msgid "International Data Transfers"
+msgstr "نقل البيانات دوليًا"
+
+#: core/legal.py:140
+msgid "Some service providers may operate outside Tanzania."
+msgstr "قد يعمل بعض مزودي الخدمات خارج تنزانيا."
+
+#: core/legal.py:141
+msgid ""
+"Where personal information is transferred or processed outside Tanzania, "
+"Sakinah will take the required legal steps and apply appropriate safeguards "
+"in accordance with applicable data protection laws."
+msgstr ""
+"عند نقل المعلومات الشخصية أو معالجتها خارج تنزانيا، ستتخذ سكينة الخطوات "
+"القانونية اللازمة وتطبق ضمانات مناسبة وفق قوانين حماية البيانات المعمول بها."
+
+#: core/legal.py:142
+msgid "Your Privacy Rights"
+msgstr "حقوقك في الخصوصية"
+
+#: core/legal.py:143
+msgid "Subject to applicable laws, members may have the right to:"
+msgstr "مع مراعاة القوانين المعمول بها، قد يحق للأعضاء:"
+
+#: core/legal.py:144
+msgid "Request access to their personal information."
+msgstr "طلب الاطلاع على معلوماتهم الشخصية."
+
+#: core/legal.py:144
+msgid "Request correction of inaccurate information."
+msgstr "طلب تصحيح المعلومات غير الدقيقة."
+
+#: core/legal.py:145
+msgid "Request deletion of personal information where legally permitted."
+msgstr "طلب حذف المعلومات الشخصية حيثما يسمح القانون."
+
+#: core/legal.py:145
+msgid "Withdraw consent where processing is based on consent."
+msgstr "سحب الموافقة إذا كانت المعالجة قائمة عليها."
+
+#: core/legal.py:146
+msgid "Object to certain forms of processing."
+msgstr "الاعتراض على بعض أشكال المعالجة."
+
+#: core/legal.py:146
+msgid "Request information about how their data is used."
+msgstr "طلب معلومات حول كيفية استخدام بياناتهم."
+
+#: core/legal.py:147
+msgid "Lodge a complaint with the relevant data protection authority."
+msgstr "تقديم شكوى إلى سلطة حماية البيانات المختصة."
+
+#: core/legal.py:148
+msgid "Requests may be submitted through Sakinah's official website."
+msgstr "يمكن تقديم الطلبات عبر الموقع الرسمي لسكينة."
+
+#: core/legal.py:149
+msgid "Account Deletion"
+msgstr "حذف الحساب"
+
+#: core/legal.py:150
+msgid "Members may request the closure or deletion of their accounts."
+msgstr "يمكن للأعضاء طلب إغلاق حساباتهم أو حذفها."
+
+#: core/legal.py:151
+msgid ""
+"Upon receiving a valid request, Sakinah will assess and process it in "
+"accordance with applicable laws."
+msgstr "عند استلام طلب صحيح، ستقيّمه سكينة وتعالجه وفق القوانين المعمول بها."
+
+#: core/legal.py:152
+msgid ""
+"Some information may need to be retained for legal, regulatory, security or "
+"dispute-resolution purposes."
+msgstr ""
+"قد يلزم الاحتفاظ ببعض المعلومات لأغراض قانونية أو تنظيمية أو أمنية أو لحل "
+"النزاعات."
+
+#: core/legal.py:153
+msgid ""
+"Deleting an account may result in the loss of profile information, matches, "
+"messages and membership-related services."
+msgstr ""
+"قد يؤدي حذف الحساب إلى فقدان معلومات الملف والتوافقات والرسائل وخدمات "
+"العضوية."
+
+#: core/legal.py:154
+msgid "Children's Privacy"
+msgstr "خصوصية الأطفال"
+
+#: core/legal.py:155
+msgid "Sakinah is exclusively intended for adults aged 18 years and above."
+msgstr "سكينة مخصصة حصريًا للبالغين من سن 18 عامًا فما فوق."
+
+#: core/legal.py:156
+msgid ""
+"We do not knowingly permit individuals under 18 years of age to register or "
+"use the platform."
+msgstr "لا نسمح عن علم لمن هم دون 18 عامًا بالتسجيل أو استخدام المنصة."
+
+#: core/legal.py:157
+msgid ""
+"If we discover that an underage person has registered, we may suspend the "
+"account and take appropriate steps concerning the associated information."
+msgstr ""
+"إذا اكتشفنا أن قاصرًا قد سجّل، فقد نعلّق الحساب ونتخذ الخطوات المناسبة بشأن "
+"المعلومات المرتبطة به."
+
+#: core/legal.py:158
+msgid "Direct Marketing and Communication"
+msgstr "التسويق المباشر والتواصل"
+
+#: core/legal.py:159
+msgid "Sakinah may send essential communications relating to:"
+msgstr "قد ترسل سكينة مراسلات أساسية تتعلق بـ:"
+
+#: core/legal.py:160
+msgid "Account registration."
+msgstr "تسجيل الحساب."
+
+#: core/legal.py:160
+msgid "Account verification."
+msgstr "التحقق من الحساب."
+
+#: core/legal.py:160
+msgid "Security notifications."
+msgstr "إشعارات الأمان."
+
+#: core/legal.py:160
+msgid "Membership updates."
+msgstr "تحديثات العضوية."
+
+#: core/legal.py:160
+msgid "Service announcements."
+msgstr "إعلانات الخدمة."
+
+#: core/legal.py:161
+msgid ""
+"Promotional messages will be handled in accordance with applicable consent "
+"and communication requirements."
+msgstr "ستُدار الرسائل الترويجية وفق متطلبات الموافقة والتواصل المعمول بها."
+
+#: core/legal.py:162
+msgid "Members may opt out of promotional communications where applicable."
+msgstr "يمكن للأعضاء إلغاء الاشتراك في الرسائل الترويجية حيثما ينطبق ذلك."
+
+#: core/legal.py:163
+msgid "Changes to This Privacy Policy"
+msgstr "التغييرات على سياسة الخصوصية"
+
+#: core/legal.py:164
+msgid ""
+"Sakinah may update this Privacy Policy to reflect changes in its services, "
+"technology or applicable laws."
+msgstr ""
+"قد تحدّث سكينة سياسة الخصوصية هذه لتعكس التغييرات في خدماتها أو التقنية أو "
+"القوانين المعمول بها."
+
+#: core/legal.py:165
+msgid ""
+"Where significant changes are made, members will be notified through "
+"appropriate communication channels."
+msgstr ""
+"عند إجراء تغييرات جوهرية، سيُبلَّغ الأعضاء عبر قنوات التواصل المناسبة."
+
+#: core/legal.py:166
+msgid "The updated policy will be published on www.sakinah.co.tz."
+msgstr "ستُنشر السياسة المحدثة على www.sakinah.co.tz."
+
+#: core/legal.py:167
+msgid "Legal and Regulatory Compliance"
+msgstr "الامتثال القانوني والتنظيمي"
+
+#: core/legal.py:168
+msgid ""
+"Sakinah aims to comply with applicable personal data protection and privacy "
+"laws of the United Republic of Tanzania, including:"
+msgstr ""
+"تسعى سكينة إلى الامتثال لقوانين حماية البيانات الشخصية والخصوصية المعمول بها"
+" في جمهورية تنزانيا المتحدة، ومنها:"
+
+#: core/legal.py:169
+msgid "The Personal Data Protection Act, 2022 (Chapter 44)."
+msgstr "قانون حماية البيانات الشخصية لعام 2022 (الفصل 44)."
+
+#: core/legal.py:170
+msgid ""
+"We recognise the importance of responsible data collection, processing, "
+"storage, disclosure and protection."
+msgstr ""
+"ندرك أهمية جمع البيانات ومعالجتها وتخزينها والإفصاح عنها وحمايتها بمسؤولية."
+
+#: core/legal.py:171 members/templates/members/help.html:36
+#: templates/honeymoon/package.html:91 templates/partials/footer.html:13
+msgid "Contact Us"
+msgstr "اتصل بنا"
+
+#: core/legal.py:172
+msgid ""
+"For privacy questions, requests, complaints or concerns about the handling "
+"of your personal information, please contact the Sakinah Administration "
+"through the official website or our Help Centre."
+msgstr ""
+"للأسئلة أو الطلبات أو الشكاوى أو المخاوف المتعلقة بمعالجة معلوماتك الشخصية، "
+"يرجى التواصل مع إدارة سكينة عبر الموقع الرسمي أو مركز المساعدة."
+
+#: core/legal.py:179
+msgid "Our Safety Commitment"
+msgstr "التزامنا بالأمان"
+
+#: core/legal.py:180
+msgid "Sakinah is committed to:"
+msgstr "تلتزم سكينة بـ:"
+
+#: core/legal.py:181
+msgid "Promoting genuine matrimonial intentions."
+msgstr "تعزيز النوايا الصادقة للزواج."
+
+#: core/legal.py:181
+msgid "Protecting members from harassment and abuse."
+msgstr "حماية الأعضاء من التحرش والإساءة."
+
+#: core/legal.py:181
+msgid "Encouraging honesty and responsible communication."
+msgstr "تشجيع الصدق والتواصل المسؤول."
+
+#: core/legal.py:182
+msgid "Protecting personal and private information."
+msgstr "حماية المعلومات الشخصية والخاصة."
+
+#: core/legal.py:182
+msgid "Taking action against fraudulent accounts."
+msgstr "اتخاذ إجراءات ضد الحسابات الاحتيالية."
+
+#: core/legal.py:182
+msgid "Providing channels for reporting suspicious activities."
+msgstr "توفير قنوات للإبلاغ عن الأنشطة المريبة."
+
+#: core/legal.py:183
+msgid "Promoting respect, dignity and Islamic values."
+msgstr "تعزيز الاحترام والكرامة والقيم الإسلامية."
+
+#: core/legal.py:184
+msgid "Protect Your Personal Information"
+msgstr "احمِ معلوماتك الشخصية"
+
+#: core/legal.py:185
+msgid "Your personal information should remain private and protected."
+msgstr "يجب أن تبقى معلوماتك الشخصية خاصة ومحمية."
+
+#: core/legal.py:186
+msgid "We recommend that you:"
+msgstr "ننصحك بما يلي:"
+
+#: core/legal.py:187
+msgid "Avoid sharing your home address with strangers."
+msgstr "تجنب مشاركة عنوان منزلك مع الغرباء."
+
+#: core/legal.py:187
+msgid "Do not disclose bank account details, passwords or PINs."
+msgstr "لا تكشف تفاصيل حسابك المصرفي أو كلمات المرور أو الأرقام السرية."
+
+#: core/legal.py:188
+msgid "Avoid sharing identity documents through private messages."
+msgstr "تجنب مشاركة وثائق الهوية عبر الرسائل الخاصة."
+
+#: core/legal.py:188
+msgid "Keep your workplace and daily routines confidential."
+msgstr "احتفظ بمكان عملك وروتينك اليومي سرًا."
+
+#: core/legal.py:189
+msgid "Be careful when sharing personal photographs."
+msgstr "كن حذرًا عند مشاركة صورك الشخصية."
+
+#: core/legal.py:189
+msgid "Use available privacy settings to control profile visibility."
+msgstr "استخدم إعدادات الخصوصية المتاحة للتحكم في ظهور ملفك."
+
+#: core/legal.py:190
+msgid ""
+"Never share your account password or verification codes with another member."
+msgstr "لا تشارك أبدًا كلمة مرور حسابك أو رموز التحقق مع عضو آخر."
+
+#: core/legal.py:191
+msgid "Beware of Romance Scams"
+msgstr "احذر من الاحتيال العاطفي"
+
+#: core/legal.py:192
+msgid ""
+"Fraudsters may create fake matrimonial profiles to gain trust and exploit "
+"members financially."
+msgstr ""
+"قد ينشئ المحتالون ملفات زواج مزيفة لكسب الثقة واستغلال الأعضاء ماليًا."
+
+#: core/legal.py:193
+msgid "Watch out for people who:"
+msgstr "احذر من الأشخاص الذين:"
+
+#: core/legal.py:194
+msgid "Ask for money shortly after meeting online."
+msgstr "يطلبون المال بعد وقت قصير من التعارف عبر الإنترنت."
+
+#: core/legal.py:194
+msgid "Claim to have urgent medical or family emergencies."
+msgstr "يدّعون وجود حالات طارئة صحية أو عائلية عاجلة."
+
+#: core/legal.py:195
+msgid "Request financial assistance for travel or marriage arrangements."
+msgstr "يطلبون مساعدة مالية للسفر أو لترتيبات الزواج."
+
+#: core/legal.py:195
+msgid "Introduce suspicious investment opportunities."
+msgstr "يعرضون فرص استثمار مشبوهة."
+
+#: core/legal.py:196
+msgid "Ask for bank details, mobile money PINs or passwords."
+msgstr ""
+"يطلبون تفاصيل مصرفية أو الأرقام السرية للمحافظ الإلكترونية أو كلمات المرور."
+
+#: core/legal.py:196
+msgid "Promise marriage in exchange for financial support."
+msgstr "يعدون بالزواج مقابل الدعم المالي."
+
+#: core/legal.py:197
+msgid ""
+"Never send money to someone simply because they claim to love you or intend "
+"to marry you."
+msgstr "لا ترسل المال أبدًا لشخص لمجرد أنه يدّعي حبك أو نيته الزواج منك."
+
+#: core/legal.py:198
+msgid "Identify Fake Profiles"
+msgstr "تعرّف على الملفات المزيفة"
+
+#: core/legal.py:199
+msgid "Be cautious when interacting with profiles that:"
+msgstr "كن حذرًا عند التعامل مع ملفات:"
+
+#: core/legal.py:200
+msgid "Use photographs that may belong to someone else."
+msgstr "تستخدم صورًا قد تكون لشخص آخر."
+
+#: core/legal.py:200
+msgid "Provide inconsistent personal information."
+msgstr "تقدم معلومات شخصية متناقضة."
+
+#: core/legal.py:200
+msgid "Refuse reasonable identity verification."
+msgstr "ترفض التحقق المعقول من الهوية."
+
+#: core/legal.py:201
+msgid "Avoid genuine conversations or video communication."
+msgstr "تتجنب المحادثات الحقيقية أو التواصل بالفيديو."
+
+#: core/legal.py:201
+msgid "Make unrealistic claims about their background."
+msgstr "تقدّم ادعاءات غير واقعية عن خلفيتها."
+
+#: core/legal.py:202
+msgid "Pressure you to make quick marriage decisions."
+msgstr "تضغط عليك لاتخاذ قرارات زواج سريعة."
+
+#: core/legal.py:203
+msgid ""
+"Remember that a verified photograph does not automatically prove someone's "
+"identity, marital status or intentions."
+msgstr ""
+"تذكر أن الصورة الموثقة لا تثبت تلقائيًا هوية الشخص أو حالته الاجتماعية أو "
+"نواياه."
+
+#: core/legal.py:204
+msgid "Safe Communication"
+msgstr "التواصل الآمن"
+
+#: core/legal.py:205
+msgid "Always communicate respectfully."
+msgstr "تواصل باحترام دائمًا."
+
+#: core/legal.py:206
+msgid "Sakinah does not tolerate:"
+msgstr "لا تتسامح سكينة مع:"
+
+#: core/legal.py:207
+msgid "Harassment or intimidation."
+msgstr "التحرش أو الترهيب."
+
+#: core/legal.py:207
+msgid "Sexual harassment."
+msgstr "التحرش الجنسي."
+
+#: core/legal.py:207
+msgid "Threatening messages."
+msgstr "رسائل التهديد."
+
+#: core/legal.py:207
+msgid "Unwanted explicit photographs."
+msgstr "الصور الفاضحة غير المرغوب فيها."
+
+#: core/legal.py:207
+msgid "Blackmail or extortion."
+msgstr "الابتزاز."
+
+#: core/legal.py:208
+msgid "Religious or personal insults."
+msgstr "الإهانات الدينية أو الشخصية."
+
+#: core/legal.py:208
+msgid "Persistent unwanted communication."
+msgstr "التواصل المستمر غير المرغوب فيه."
+
+#: core/legal.py:208
+msgid "Requests for inappropriate content."
+msgstr "طلبات المحتوى غير اللائق."
+
+#: core/legal.py:209
+msgid ""
+"You have the right to end any conversation that makes you uncomfortable."
+msgstr "لك الحق في إنهاء أي محادثة تشعرك بعدم الارتياح."
+
+#: core/legal.py:210
+msgid "Protect Your Photographs"
+msgstr "احمِ صورك"
+
+#: core/legal.py:211
+msgid "Your photographs are personal."
+msgstr "صورك شخصية."
+
+#: core/legal.py:212
+msgid "Never feel pressured to share private or intimate photographs."
+msgstr "لا تشعر أبدًا بالضغط لمشاركة صور خاصة أو حميمة."
+
+#: core/legal.py:213
+msgid ""
+"Do not send photographs or videos that could expose you to blackmail, "
+"embarrassment or exploitation."
+msgstr ""
+"لا ترسل صورًا أو مقاطع فيديو قد تعرضك للابتزاز أو الإحراج أو الاستغلال."
+
+#: core/legal.py:214
+msgid "Sharing another member's photographs without permission is prohibited."
+msgstr "يُحظر نشر صور عضو آخر دون إذن."
+
+#: core/legal.py:215
+msgid "Safe First Meeting"
+msgstr "اللقاء الأول الآمن"
+
+#: core/legal.py:216
+msgid "When you decide to meet a potential marriage partner:"
+msgstr "عندما تقرر لقاء شريك زواج محتمل:"
+
+#: core/legal.py:217
+msgid "Consider involving your Wali, family member or trusted person."
+msgstr "فكّر في إشراك وليّك أو أحد أفراد أسرتك أو شخص تثق به."
+
+#: core/legal.py:217
+msgid "Choose a public and familiar meeting location."
+msgstr "اختر مكانًا عامًا ومألوفًا للقاء."
+
+#: core/legal.py:218
+msgid "Inform someone you trust about the meeting."
+msgstr "أخبر شخصًا تثق به عن اللقاء."
+
+#: core/legal.py:218
+msgid "Arrange your own transportation."
+msgstr "رتّب وسيلة تنقلك بنفسك."
+
+#: core/legal.py:218
+msgid "Keep your phone accessible."
+msgstr "أبقِ هاتفك في متناول يدك."
+
+#: core/legal.py:219
+msgid "Do not share your home address unnecessarily."
+msgstr "لا تشارك عنوان منزلك دون داعٍ."
+
+#: core/legal.py:219
+msgid "Do not feel obligated to continue the meeting if uncomfortable."
+msgstr "لا تشعر بأنك ملزم بمواصلة اللقاء إن لم تكن مرتاحًا."
+
+#: core/legal.py:220
+msgid "Always prioritise your personal safety."
+msgstr "اجعل سلامتك الشخصية أولويتك دائمًا."
+
+#: core/legal.py:221
+msgid "Report Suspicious Members"
+msgstr "أبلغ عن الأعضاء المريبين"
+
+#: core/legal.py:222
+msgid ""
+"If you encounter a suspicious profile or inappropriate behaviour, report it "
+"to Sakinah."
+msgstr "إذا صادفت ملفًا مريبًا أو سلوكًا غير لائق، فأبلغ سكينة."
+
+#: core/legal.py:223
+msgid "You should report:"
+msgstr "يجب أن تبلغ عن:"
+
+#: core/legal.py:224
+msgid "Fake accounts."
+msgstr "الحسابات المزيفة."
+
+#: core/legal.py:224
+msgid "Financial scams."
+msgstr "عمليات النصب المالي."
+
+#: core/legal.py:224
+msgid "Harassment."
+msgstr "التحرش."
+
+#: core/legal.py:224
+msgid "Threats and intimidation."
+msgstr "التهديد والترهيب."
+
+#: core/legal.py:224
+msgid "Impersonation."
+msgstr "انتحال الشخصية."
+
+#: core/legal.py:224
+msgid "Inappropriate content."
+msgstr "المحتوى غير اللائق."
+
+#: core/legal.py:225
+msgid "Blackmail and extortion."
+msgstr "الابتزاز والتهديد."
+
+#: core/legal.py:225
+msgid "Attempts to misuse personal information."
+msgstr "محاولات إساءة استخدام المعلومات الشخصية."
+
+#: core/legal.py:226
+msgid ""
+"Reports will be reviewed by the Sakinah administration and appropriate "
+"action may be taken."
+msgstr "ستراجع إدارة سكينة البلاغات وقد تتخذ الإجراء المناسب."
+
+#: core/legal.py:227
+msgid "Block and Restrict Members"
+msgstr "حظر الأعضاء وتقييدهم"
+
+#: core/legal.py:228
+msgid "You have the right to stop unwanted communication."
+msgstr "لك الحق في إيقاف التواصل غير المرغوب فيه."
+
+#: core/legal.py:229
+msgid "Use the available blocking and restriction features to:"
+msgstr "استخدم ميزات الحظر والتقييد المتاحة من أجل:"
+
+#: core/legal.py:230
+msgid "Prevent unwanted messages."
+msgstr "منع الرسائل غير المرغوب فيها."
+
+#: core/legal.py:230
+msgid "Stop contact from suspicious members."
+msgstr "إيقاف تواصل الأعضاء المريبين."
+
+#: core/legal.py:230
+msgid "Restrict access to your profile where supported."
+msgstr "تقييد الوصول إلى ملفك حيثما أمكن."
+
+#: core/legal.py:231
+msgid "Protect yourself from repeated harassment."
+msgstr "حماية نفسك من التحرش المتكرر."
+
+#: core/legal.py:232
+msgid "Account Security"
+msgstr "أمان الحساب"
+
+#: core/legal.py:233
+msgid "Protect your Sakinah account by:"
+msgstr "احمِ حسابك في سكينة من خلال:"
+
+#: core/legal.py:234
+msgid "Using a strong and unique password."
+msgstr "استخدام كلمة مرور قوية وفريدة."
+
+#: core/legal.py:234
+msgid "Avoiding shared or public computers for sensitive activities."
+msgstr "تجنب الحواسيب المشتركة أو العامة للأنشطة الحساسة."
+
+#: core/legal.py:234
+msgid "Logging out after using shared devices."
+msgstr "تسجيل الخروج بعد استخدام الأجهزة المشتركة."
+
+#: core/legal.py:235
+msgid "Updating your password if you suspect unauthorised access."
+msgstr "تغيير كلمة المرور إذا اشتبهت في دخول غير مصرح به."
+
+#: core/legal.py:235
+msgid "Enabling additional login security where available."
+msgstr "تفعيل وسائل أمان إضافية لتسجيل الدخول عند توفرها."
+
+#: core/legal.py:236
+msgid "If You Experience Abuse or Fraud"
+msgstr "إذا تعرضت للإساءة أو الاحتيال"
+
+#: core/legal.py:237
+msgid "If you become a victim of fraud, blackmail or harassment:"
+msgstr "إذا وقعت ضحية احتيال أو ابتزاز أو تحرش:"
+
+#: core/legal.py:238
+msgid "Stop communicating with the suspected offender."
+msgstr "توقف عن التواصل مع المشتبه به."
+
+#: core/legal.py:238
+msgid "Preserve relevant messages, screenshots and transaction records."
+msgstr "احتفظ بالرسائل ولقطات الشاشة وسجلات المعاملات ذات الصلة."
+
+#: core/legal.py:239
+msgid "Report the account to Sakinah."
+msgstr "أبلغ سكينة عن الحساب."
+
+#: core/legal.py:239
+msgid ""
+"Contact your bank or mobile money provider immediately if financial "
+"information or money is involved."
+msgstr ""
+"تواصل فورًا مع بنكك أو مزود المحفظة الإلكترونية إذا تعلق الأمر بمعلومات "
+"مالية أو أموال."
+
+#: core/legal.py:240
+msgid "Report criminal conduct to the appropriate Tanzanian authorities."
+msgstr "أبلغ السلطات التنزانية المختصة عن السلوك الإجرامي."
+
+#: core/legal.py:240
+msgid ""
+"Seek assistance from a trusted family member or relevant support service."
+msgstr "اطلب المساعدة من أحد أفراد أسرتك الموثوقين أو من جهة دعم مختصة."
+
+#: core/legal.py:241
+msgid ""
+"If you are in immediate danger, contact the police or appropriate emergency "
+"services."
+msgstr "إذا كنت في خطر داهم، فاتصل بالشرطة أو بخدمات الطوارئ المختصة."
+
+#: core/legal.py:242
+msgid "Our Reporting and Response Process"
+msgstr "إجراءاتنا للإبلاغ والاستجابة"
+
+#: core/legal.py:243
+msgid "Sakinah may take the following actions after receiving a report:"
+msgstr "قد تتخذ سكينة الإجراءات التالية بعد تلقي بلاغ:"
+
+#: core/legal.py:244
+msgid "Review the reported profile or communication."
+msgstr "مراجعة الملف أو التواصل المبلغ عنه."
+
+#: core/legal.py:244
+msgid "Request additional information where necessary."
+msgstr "طلب معلومات إضافية عند الضرورة."
+
+#: core/legal.py:244
+msgid "Issue warnings."
+msgstr "إصدار تحذيرات."
+
+#: core/legal.py:245
+msgid "Restrict certain account activities."
+msgstr "تقييد بعض أنشطة الحساب."
+
+#: core/legal.py:245
+msgid "Temporarily suspend accounts."
+msgstr "تعليق الحسابات مؤقتًا."
+
+#: core/legal.py:245
+msgid "Permanently terminate accounts."
+msgstr "إنهاء الحسابات نهائيًا."
+
+#: core/legal.py:246
+msgid "Preserve relevant information where legally permitted and necessary."
+msgstr "الاحتفاظ بالمعلومات ذات الصلة حيثما يسمح القانون وتقتضي الضرورة."
+
+#: core/legal.py:246
+msgid ""
+"Refer serious matters to the appropriate authorities where required by law."
+msgstr "إحالة المسائل الخطيرة إلى السلطات المختصة عندما يقتضي القانون ذلك."
+
+#: core/legal.py:247
+msgid "Sakinah will handle reports as confidentially as reasonably possible."
+msgstr "ستتعامل سكينة مع البلاغات بأكبر قدر معقول من السرية."
+
+#: core/legal.py:248
+msgid "Family and Wali Involvement"
+msgstr "إشراك الأسرة والولي"
+
+#: core/legal.py:249
+msgid "Sakinah encourages responsible matrimonial introductions."
+msgstr "تشجع سكينة التعارف المسؤول بهدف الزواج."
+
+#: core/legal.py:250
+msgid ""
+"Members are encouraged to involve a Wali, family members or trusted "
+"representatives when appropriate."
+msgstr ""
+"يُشجَّع الأعضاء على إشراك الولي أو أفراد الأسرة أو ممثلين موثوقين عند "
+"الاقتضاء."
+
+#: core/legal.py:251
+msgid ""
+"Marriage decisions should be made freely, without threats, manipulation or "
+"financial pressure."
+msgstr "يجب اتخاذ قرارات الزواج بحرية، دون تهديد أو تلاعب أو ضغط مالي."
+
+#: core/legal.py:252
+msgid "Our Safety Principle"
+msgstr "مبدؤنا في الأمان"
+
+#: core/legal.py:253
+msgid ""
+"At Sakinah, we believe that finding a marriage partner should be a process "
+"built on:"
+msgstr "في سكينة، نؤمن بأن إيجاد شريك الزواج يجب أن يقوم على:"
+
+#: core/legal.py:254
+msgid "Trust."
+msgstr "الثقة."
+
+#: core/legal.py:254
+msgid "Honesty."
+msgstr "الصدق."
+
+#: core/legal.py:254
+msgid "Respect."
+msgstr "الاحترام."
+
+#: core/legal.py:254
+msgid "Privacy."
+msgstr "الخصوصية."
+
+#: core/legal.py:254
+msgid "Responsibility."
+msgstr "المسؤولية."
+
+#: core/legal.py:254
+msgid "Islamic values."
+msgstr "القيم الإسلامية."
+
+#: core/legal.py:255
+msgid "Your dignity matters. Your safety matters. Your future matters."
+msgstr "كرامتك تهمنا. أمانك يهمنا. مستقبلك يهمنا."
+
+#: core/legal.py:256
+msgid "Contact the Safety Team"
+msgstr "تواصل مع فريق الأمان"
+
+#: core/legal.py:257
+msgid ""
+"For safety complaints, suspicious profiles, fraud reports or assistance, "
+"please contact the Sakinah Administration through the Help Centre: choose "
+"\"Complaint\" to report a concern."
+msgstr ""
+"للشكاوى الأمنية أو الملفات المريبة أو بلاغات الاحتيال أو طلب المساعدة، يرجى "
+"التواصل مع إدارة سكينة عبر مركز المساعدة: اختر \"شكوى\" للإبلاغ عن مشكلة."
 
 #: core/models.py:22
 msgid "Couple photo on the Go Premium card"
@@ -5895,6 +7554,91 @@ msgstr "تم حفظ %(item)s في المفضلة."
 msgid "%(item)s removed from your favourites."
 msgstr "تمت إزالة %(item)s من المفضلة."
 
+#: core/views_legal.py:10 templates/legal/page.html:14
+msgid "Terms and Conditions of Use"
+msgstr "الشروط والأحكام"
+
+#: core/views_legal.py:11
+msgid ""
+"The rules that keep Sakinah safe, respectful and true to its purpose: "
+"helping people find a spouse with sincere intentions."
+msgstr ""
+"القواعد التي تحافظ على أمان سكينة واحترامها ووفائها لغايتها: مساعدة الناس "
+"على إيجاد شريك الحياة بنية صادقة."
+
+#: core/views_legal.py:12
+msgid ""
+"By registering, signing in or using Sakinah you agree to these terms. Please"
+" read them carefully."
+msgstr ""
+"بالتسجيل أو تسجيل الدخول أو استخدام سكينة فإنك توافق على هذه الشروط. يرجى "
+"قراءتها بعناية."
+
+#: core/views_legal.py:13
+msgid ""
+"A platform dedicated to meaningful matrimonial connections, trust, respect "
+"and family values."
+msgstr ""
+"منصة مكرسة لعلاقات زوجية هادفة قائمة على الثقة والاحترام والقيم الأسرية."
+
+#: core/views_legal.py:19 templates/legal/page.html:14
+#: templates/partials/signup_fields.html:18
+msgid "Privacy Policy"
+msgstr "سياسة الخصوصية"
+
+#: core/views_legal.py:20
+msgid ""
+"How Sakinah collects, uses, protects and shares your personal information, "
+"and the rights you have over it."
+msgstr ""
+"كيف تجمع سكينة معلوماتك الشخصية وتستخدمها وتحميها وتشاركها، والحقوق التي "
+"تملكها عليها."
+
+#: core/views_legal.py:21
+msgid ""
+"Matrimonial information is personal. We collect only what we need, never "
+"sell it, and protect it under Tanzania's Personal Data Protection Act, 2022."
+msgstr ""
+"المعلومات الزوجية شخصية. نجمع ما نحتاجه فقط، ولا نبيعها أبدًا، ونحميها وفق "
+"قانون حماية البيانات الشخصية في تنزانيا لعام 2022."
+
+#: core/views_legal.py:22
+msgid "Your privacy, dignity and trust matter to us."
+msgstr "خصوصيتك وكرامتك وثقتك تهمنا."
+
+#: core/views_legal.py:22
+msgid "Meaningful Connections. Marriage. Family. Trust."
+msgstr "علاقات هادفة. زواج. أسرة. ثقة."
+
+#: core/views_legal.py:27
+msgid "Safety Center"
+msgstr "مركز الأمان"
+
+#: core/views_legal.py:28
+msgid "Your Safety. Your Privacy. Your Dignity."
+msgstr "أمانك. خصوصيتك. كرامتك."
+
+#: core/views_legal.py:29
+msgid ""
+"Guidance on spotting suspicious behaviour, protecting your personal "
+"information, preventing fraud and reporting inappropriate conduct."
+msgstr ""
+"إرشادات لاكتشاف السلوك المريب وحماية معلوماتك الشخصية ومنع الاحتيال والإبلاغ"
+" عن التصرفات غير اللائقة."
+
+#: core/views_legal.py:30
+msgid ""
+"Welcome to the Sakinah Safety Center. Your safety and well-being are "
+"important to us: we are committed to a respectful, secure and trustworthy "
+"place for adults seeking a spouse."
+msgstr ""
+"مرحبًا بك في مركز الأمان في سكينة. أمانك وراحتك يهمّاننا: نلتزم بتوفير مكان "
+"محترم وآمن وموثوق للبالغين الباحثين عن شريك الحياة."
+
+#: core/views_legal.py:31
+msgid "Building Trust. Protecting Dignity. Supporting Meaningful Marriages."
+msgstr "نبني الثقة. نحمي الكرامة. ندعم الزيجات الهادفة."
+
 #: core/views_market.py:46
 #, python-format
 msgid "%(title)s added to your wishlist."
@@ -6759,7 +8503,8 @@ msgid "Menu"
 msgstr "القائمة"
 
 #: dashboard/templates/dashboard/base.html:19
-#: members/templates/members/base.html:19
+#: members/templates/members/base.html:19 templates/about.html:8
+#: templates/legal/page.html:38
 msgid "Pata Mwenza, Pata Utulivu"
 msgstr "اعثر على شريك، اعثر على السكينة"
 
@@ -9518,7 +11263,7 @@ msgstr "تطابقاتي"
 #: members/templates/members/base.html:48
 #: members/templates/members/views.html:1
 #: members/templates/members/views.html:3 members/views.py:466
-#: members/views.py:469 members/views.py:487
+#: members/views.py:469 members/views.py:487 templates/about.html:47
 msgid "Profile Views"
 msgstr "مشاهدات الملف الشخصي"
 
@@ -10161,11 +11906,6 @@ msgstr "فريقنا مستعد لمساعدتك. اختر الطريقة الم
 #: members/templates/members/help.html:36
 msgid "Fill the support form and we will respond to your email."
 msgstr "املأ نموذج الدعم وسنرد على بريدك الإلكتروني."
-
-#: members/templates/members/help.html:36 templates/honeymoon/package.html:91
-#: templates/partials/footer.html:13
-msgid "Contact Us"
-msgstr "اتصل بنا"
 
 #: members/templates/members/help.html:37
 msgid "Start Chat"
@@ -12472,6 +14212,218 @@ msgstr ""
 msgid "Search members, topics, or help articles..."
 msgstr "ابحث عن الأعضاء أو المواضيع أو مقالات المساعدة..."
 
+#: templates/about.html:2 templates/about.html:7
+#, python-format
+msgid "About %(brand)s"
+msgstr "عن %(brand)s"
+
+#: templates/about.html:9
+#, python-format
+msgid ""
+"%(brand)s is a modern marriage-oriented matchmaking platform dedicated to "
+"helping individuals find compatible life partners and build meaningful "
+"relationships with the intention of marriage."
+msgstr ""
+"%(brand)s منصة حديثة للتعارف بهدف الزواج، مكرسة لمساعدة الأفراد على إيجاد "
+"شركاء حياة متوافقين وبناء علاقات هادفة بنية الزواج."
+
+#: templates/about.html:10 templates/about.html:64
+#: templates/partials/auth_links.html:12 templates/partials/footer.html:5
+#: templates/premium.html:24 templates/registration/login.html:18
+#: templates/registration/login.html:26
+msgid "Join Free"
+msgstr "انضم مجانًا"
+
+#: templates/about.html:17
+msgid ""
+"We believe that marriage is more than finding someone to love; it is about "
+"finding a companion with whom you can build a peaceful, respectful, loving "
+"and lasting family."
+msgstr ""
+"نؤمن بأن الزواج أكثر من إيجاد من تحب؛ إنه إيجاد رفيق تبني معه أسرة يسودها "
+"السلام والاحترام والمحبة وتدوم."
+
+#: templates/about.html:18
+msgid ""
+"Our platform provides a welcoming and secure environment where individuals "
+"can discover potential partners, connect, communicate and explore meaningful"
+" relationships with marriage as the ultimate goal."
+msgstr ""
+"توفر منصتنا بيئة ودودة وآمنة يمكن فيها للأفراد اكتشاف شركاء محتملين والتواصل"
+" والتحدث واستكشاف علاقات هادفة يكون الزواج غايتها."
+
+#: templates/about.html:22
+msgid "Our Mission"
+msgstr "رسالتنا"
+
+#: templates/about.html:23
+msgid ""
+"To simplify the journey of finding a suitable marriage partner by providing "
+"a trusted, accessible and respectful digital matchmaking platform."
+msgstr ""
+"تبسيط رحلة إيجاد شريك الزواج المناسب عبر منصة رقمية للتعارف موثوقة وسهلة "
+"الوصول ومحترمة."
+
+#: templates/about.html:24
+msgid "Our Vision"
+msgstr "رؤيتنا"
+
+#: templates/about.html:25
+msgid ""
+"To become a trusted marriage matchmaking platform in Tanzania and beyond, "
+"helping individuals build successful marriages and peaceful families."
+msgstr ""
+"أن نصبح منصة موثوقة للتعارف بهدف الزواج في تنزانيا وخارجها، نساعد الأفراد "
+"على بناء زيجات ناجحة وأسر يسودها السلام."
+
+#: templates/about.html:29
+msgid "What guides us"
+msgstr "ما يوجهنا"
+
+#: templates/about.html:29
+msgid "Our Core Values"
+msgstr "قيمنا الأساسية"
+
+#: templates/about.html:31
+msgid "Promoting honesty and transparency among members."
+msgstr "تعزيز الصدق والشفافية بين الأعضاء."
+
+#: templates/about.html:32
+msgid "Respect"
+msgstr "الاحترام"
+
+#: templates/about.html:32
+msgid "Encouraging dignity and mutual respect."
+msgstr "تشجيع الكرامة والاحترام المتبادل."
+
+#: templates/about.html:33 templates/partials/footer.html:13
+msgid "Privacy"
+msgstr "الخصوصية"
+
+#: templates/about.html:33
+msgid "Protecting members' personal information."
+msgstr "حماية المعلومات الشخصية للأعضاء."
+
+#: templates/about.html:34
+msgid ""
+"Encouraging meaningful connections based on shared values and life goals."
+msgstr "تشجيع علاقات هادفة قائمة على قيم وأهداف حياة مشتركة."
+
+#: templates/about.html:35
+msgid "Commitment"
+msgstr "الالتزام"
+
+#: templates/about.html:35
+msgid "Promoting serious relationships with marriage intentions."
+msgstr "تعزيز العلاقات الجادة بنية الزواج."
+
+#: templates/about.html:36
+msgid "Supporting the foundation of strong and peaceful families."
+msgstr "دعم أساس الأسر القوية والمطمئنة."
+
+#: templates/about.html:41
+msgid "What We Offer"
+msgstr "ما نقدمه"
+
+#: templates/about.html:41
+msgid "Everything for your marriage journey"
+msgstr "كل ما تحتاجه لرحلة زواجك"
+
+#: templates/about.html:43
+msgid "Discover potential marriage partners."
+msgstr "اكتشف شركاء زواج محتملين."
+
+#: templates/about.html:44
+msgid "Member Profiles"
+msgstr "ملفات الأعضاء"
+
+#: templates/about.html:44
+msgid "Create and manage your personal profile."
+msgstr "أنشئ ملفك الشخصي وأدره."
+
+#: templates/about.html:45
+msgid "Matching Services"
+msgstr "خدمات التوفيق"
+
+#: templates/about.html:45
+msgid "Explore compatible members."
+msgstr "استكشف الأعضاء المتوافقين معك."
+
+#: templates/about.html:46
+msgid "Private Messaging"
+msgstr "المراسلة الخاصة"
+
+#: templates/about.html:46
+msgid "Communicate with other members through the platform."
+msgstr "تواصل مع الأعضاء الآخرين عبر المنصة."
+
+#: templates/about.html:47
+msgid "See who has viewed your profile."
+msgstr "اعرف من شاهد ملفك."
+
+#: templates/about.html:48
+msgid "Marriage Events"
+msgstr "فعاليات الزواج"
+
+#: templates/about.html:48
+msgid "Discover marriage-related events and activities."
+msgstr "اكتشف الفعاليات والأنشطة المتعلقة بالزواج."
+
+#: templates/about.html:49
+msgid "Explore services related to weddings and marriage preparation."
+msgstr "استكشف خدمات حفلات الزفاف والتحضير للزواج."
+
+#: templates/about.html:50
+msgid "Safety and Privacy"
+msgstr "الأمان والخصوصية"
+
+#: templates/about.html:50
+msgid "Access tools and guidance to support a safer experience."
+msgstr "احصل على أدوات وإرشادات لتجربة أكثر أمانًا."
+
+#: templates/about.html:55
+msgid "Our Commitment"
+msgstr "التزامنا"
+
+#: templates/about.html:56
+msgid ""
+"Choosing a life partner is one of the most important decisions in life."
+msgstr "اختيار شريك الحياة من أهم قرارات الحياة."
+
+#: templates/about.html:57
+msgid ""
+"We are committed to creating an environment that encourages responsible "
+"connections, protects members' privacy and promotes genuine intentions "
+"towards marriage."
+msgstr ""
+"نلتزم بخلق بيئة تشجع العلاقات المسؤولة وتحمي خصوصية الأعضاء وتعزز النوايا "
+"الصادقة نحو الزواج."
+
+#: templates/about.html:58
+msgid ""
+"We do not promise marriage or guarantee compatibility. Instead, we provide "
+"the platform and tools to help individuals make informed decisions."
+msgstr ""
+"نحن لا نعد بالزواج ولا نضمن التوافق، بل نوفر المنصة والأدوات لمساعدة الأفراد"
+" على اتخاذ قرارات واعية."
+
+#: templates/about.html:62
+msgid "Join Sakinah Today"
+msgstr "انضم إلى سكينة اليوم"
+
+#: templates/about.html:63
+msgid ""
+"Your journey towards finding a suitable life partner starts here. Register "
+"today and take the first step towards building a meaningful future together."
+msgstr ""
+"رحلتك نحو إيجاد شريك الحياة المناسب تبدأ هنا. سجّل اليوم واتخذ الخطوة الأولى"
+" لبناء مستقبل هادف معًا."
+
+#: templates/about.html:65
+#, python-format
+msgid "%(brand)s – Pata Mwenza, Pata Utulivu."
+msgstr "%(brand)s – ابحث عن شريك، واعثر على السكينة."
+
 #: templates/advert.html:4 templates/honeymoon/destinations.html:5
 #: templates/partials/crumbs.html:1
 msgid "Breadcrumb"
@@ -14354,6 +16306,44 @@ msgstr "جرّب وجهة أخرى أو أزل فلترًا."
 msgid "Show all packages"
 msgstr "عرض كل الباقات"
 
+#: templates/legal/page.html:7
+msgid "Legal"
+msgstr "قانوني"
+
+#: templates/legal/page.html:11
+#, python-format
+msgid "Effective %(date)s"
+msgstr "سارية من %(date)s"
+
+#: templates/legal/page.html:12
+#, python-format
+msgid "%(n)s section"
+msgid_plural "%(n)s sections"
+msgstr[0] "%(n)s أقسام"
+msgstr[1] "%(n)s أقسام"
+msgstr[2] "%(n)s أقسام"
+msgstr[3] "%(n)s أقسام"
+msgstr[4] "%(n)s أقسام"
+msgstr[5] "%(n)s أقسام"
+
+#: templates/legal/page.html:21 templates/legal/page.html:22
+msgid "Contents"
+msgstr "المحتويات"
+
+#: templates/legal/page.html:32
+#, python-format
+msgid "%(brand)s WARNING"
+msgstr "تحذير %(brand)s"
+
+#: templates/legal/page.html:33
+msgid "Report a concern"
+msgstr "أبلغ عن مشكلة"
+
+#: templates/legal/page.html:33 templates/partials/footer.html:13
+#: templates/support/support.html:7 templates/support/ticket.html:7
+msgid "Help Centre"
+msgstr "مركز المساعدة"
+
 #: templates/likes.html:1
 #, python-format
 msgid "My Likes - %(brand)s"
@@ -14868,12 +16858,6 @@ msgstr "لوحتي"
 msgid "My Dashboard"
 msgstr "لوحتي"
 
-#: templates/partials/auth_links.html:12 templates/partials/footer.html:5
-#: templates/premium.html:24 templates/registration/login.html:18
-#: templates/registration/login.html:26
-msgid "Join Free"
-msgstr "انضم مجانًا"
-
 #: templates/partials/auth_modal.html:3
 msgid "Funga"
 msgstr "إغلاق"
@@ -14992,11 +16976,6 @@ msgstr "كيف يعمل"
 msgid "Help"
 msgstr "المساعدة"
 
-#: templates/partials/footer.html:13 templates/support/support.html:7
-#: templates/support/ticket.html:7
-msgid "Help Centre"
-msgstr "مركز المساعدة"
-
 #: templates/partials/footer.html:13
 msgid "Send a suggestion"
 msgstr "أرسل اقتراحًا"
@@ -15004,10 +16983,6 @@ msgstr "أرسل اقتراحًا"
 #: templates/partials/footer.html:13 templates/partials/signup_fields.html:18
 msgid "Terms"
 msgstr "الشروط"
-
-#: templates/partials/footer.html:13
-msgid "Privacy"
-msgstr "الخصوصية"
 
 #: templates/partials/footer.html:15
 #, python-format
@@ -15150,10 +17125,6 @@ msgstr "أوافق على"
 #: templates/partials/signup_fields.html:18
 msgid "and"
 msgstr "و"
-
-#: templates/partials/signup_fields.html:18
-msgid "Privacy Policy"
-msgstr "سياسة الخصوصية"
 
 #: templates/partials/signup_fields.html:18
 msgid ", and I am 18 or older."

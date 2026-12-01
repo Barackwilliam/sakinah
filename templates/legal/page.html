@@ -1,0 +1,46 @@
+{% extends "base.html" %}{% load i18n assets %}
+{% block title %}{{ title }} - {{ site.brand }}{% endblock %}
+{% block head %}<link rel="stylesheet" href="{% asset 'css/legal.css' %}">{% endblock %}
+{% block content %}
+<section class="lg-hero">
+  <div class="lg-hero-in">
+    <span class="lg-eyebrow"><svg><use href="{{ icons }}#i-{{ icon }}"/></svg>{% if eyebrow %}{{ eyebrow }}{% else %}{% translate "Legal" %}{% endif %}</span>
+    <h1>{{ title }}</h1>
+    <p>{{ lead }}</p>
+    <ul class="lg-meta">
+      <li><svg><use href="{{ icons }}#i-cal-f"/></svg>{% blocktranslate with date=effective|date:"j F Y" %}Effective {{ date }}{% endblocktranslate %}</li>
+      <li><svg><use href="{{ icons }}#i-list"/></svg>{% blocktranslate count n=sections|length %}{{ n }} section{% plural %}{{ n }} sections{% endblocktranslate %}</li>
+      <li><svg><use href="{{ icons }}#i-globe"/></svg>www.sakinah.co.tz</li>
+      <li><a href="{% if here == 'privacy' %}{% url 'terms' %}{% else %}{% url 'privacy' %}{% endif %}"><svg><use href="{{ icons }}#i-arrow"/></svg>{% if here == 'privacy' %}{% translate "Terms and Conditions of Use" %}{% else %}{% translate "Privacy Policy" %}{% endif %}</a></li>
+    </ul>
+  </div>
+</section>
+
+<div class="lg-wrap">
+  <aside class="lg-toc">
+    <nav class="lx-card" aria-label="{% translate 'Contents' %}">
+      <h2>{% translate "Contents" %}</h2>
+      <ol>{% for key, title, blocks in sections %}<li><a href="#{{ key }}"><span>{{ forloop.counter }}</span>{{ title }}</a></li>{% endfor %}</ol>
+    </nav>
+  </aside>
+
+  <article class="lg-doc">
+    <div class="lg-note"><svg><use href="{{ icons }}#i-info"/></svg><p>{{ note }}</p></div>
+    {% for key, title, blocks in sections %}
+    <section class="lg-sec" id="{{ key }}">
+      <h2><span class="lg-n">{{ forloop.counter }}</span>{{ title }}</h2>
+      {% for kind, body in blocks %}{% if kind == "ul" %}<ul class="lg-list">{% for item in body %}<li>{{ item }}</li>{% endfor %}</ul>{% elif kind == "ol" %}<ol class="lg-list lg-ol">{% for item in body %}<li>{{ item }}</li>{% endfor %}</ol>{% elif kind == "h" %}<h3>{{ body }}</h3>{% elif kind == "warn" %}<div class="lg-warn"><svg><use href="{{ icons }}#i-ban"/></svg><p><b>{% blocktranslate with brand=site.brand|upper %}{{ brand }} WARNING{% endblocktranslate %}</b>{{ body }}</p></div>{% else %}<p>{{ body }}</p>{% endif %}{% endfor %}
+      {% if key == "contact" %}<div class="lg-contact"><a class="btn btn-s" href="{% url 'support' %}{% if here == 'safety' %}?kind=complaint{% endif %}"><svg><use href="{{ icons }}#i-headset"/></svg>{% if here == 'safety' %}{% translate "Report a concern" %}{% else %}{% translate "Help Centre" %}{% endif %}</a><a class="btn btn-o" href="{% url 'home' %}"><svg><use href="{{ icons }}#i-globe"/></svg>www.sakinah.co.tz</a></div>{% endif %}
+    </section>
+    {% endfor %}
+    <footer class="lg-sign">
+      <b>{{ site.brand }}</b>
+      <em>{% translate "Pata Mwenza, Pata Utulivu" %}</em>
+      <p>{{ closing }}</p>{% if closing2 %}<small>{{ site.brand|upper }} &ndash; {{ closing2 }}</small>{% endif %}
+    </footer>
+  </article>
+</div>
+<script>(function(){var links=document.querySelectorAll(".lg-toc a");if(!("IntersectionObserver" in window))return;
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id)})}})},{rootMargin:"-30% 0px -60% 0px"});
+document.querySelectorAll(".lg-sec").forEach(function(s){io.observe(s)})})();</script>
+{% endblock %}
