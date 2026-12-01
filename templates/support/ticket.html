@@ -1,0 +1,65 @@
+{% extends "base.html" %}{% load i18n lang assets %}
+{% block title %}{{ t.number }} - {{ site.brand }}{% endblock %}
+{% block head %}<link rel="stylesheet" href="{% asset 'css/support.css' %}"><meta name="robots" content="noindex">{% endblock %}
+{% block content %}
+<section class="sp-hero sp-hero-s">
+  <div class="sp-hero-in">
+    <a class="sp-back" href="{% url 'support' %}"><svg><use href="{{ icons }}#i-chev-l"/></svg>{% translate "Help Centre" %}</a>
+    <div class="sp-th">
+      <div><span class="sp-eyebrow"><svg><use href="{{ icons }}#i-tag"/></svg>{{ t.number }} · {{ t.get_kind_display }}</span>
+        <h1>{{ t.subject }}</h1>
+        <p>{% blocktranslate with date=t.created|date:"d M Y, H:i" %}Opened {{ date }}{% endblocktranslate %}</p></div>
+      <em class="sp-st big st-{{ t.status }}">{{ t.get_status_display }}</em>
+    </div>
+    <ol class="sp-steps">
+      {% for key, label in t.STATUS %}<li class="{% if t.status == key %}on{% endif %}{% if forloop.counter0 < step %} done{% endif %}"><i>{% if forloop.counter0 < step %}<svg><use href="{{ icons }}#i-check"/></svg>{% else %}{{ forloop.counter }}{% endif %}</i><span>{{ label }}</span></li>{% endfor %}
+    </ol>
+  </div>
+</section>
+
+<div class="sp-wrap sp-wrap-t">
+  <section class="sp-card sp-thread">
+    <div class="sp-msg me">
+      <span class="sp-av">{{ t.who|default:"?"|slice:":1"|upper }}</span>
+      <div class="sp-bub"><header><b>{{ t.who|default:_("You") }}</b><time>{{ t.created|date:"d M, H:i" }}</time></header>
+        <p>{{ t.message|linebreaksbr }}</p>
+        {% if t.attachment %}<a class="sp-att" href="{{ t.attachment.url }}" target="_blank" rel="noopener"><svg><use href="{{ icons }}#i-clip"/></svg>{% translate "Attachment" %}</a>{% endif %}</div>
+    </div>
+    {% for r in replies %}
+    <div class="sp-msg {% if r.staff %}team{% else %}me{% endif %}">
+      <span class="sp-av">{% if r.staff %}<svg><use href="{{ icons }}#i-headset"/></svg>{% else %}{{ t.who|default:"?"|slice:":1"|upper }}{% endif %}</span>
+      <div class="sp-bub"><header><b>{% if r.staff %}{% blocktranslate with brand=site.brand %}{{ brand }} support{% endblocktranslate %}{% else %}{{ t.who|default:_("You") }}{% endif %}</b><time>{{ r.created|date:"d M, H:i" }}</time></header>
+        <p>{{ r.body|linebreaksbr }}</p>
+        {% if r.attachment %}<a class="sp-att" href="{{ r.attachment.url }}" target="_blank" rel="noopener"><svg><use href="{{ icons }}#i-clip"/></svg>{% translate "Attachment" %}</a>{% endif %}</div>
+    </div>
+    {% empty %}
+    <div class="sp-wait"><svg><use href="{{ icons }}#i-clock"/></svg><span><b>{% translate "Our team will answer here soon" %}</b><small>{% translate "We will also let you know by email or notification." %}</small></span></div>
+    {% endfor %}
+
+    <form method="post" enctype="multipart/form-data" class="sp-compose" novalidate>{% csrf_token %}
+      {% if t.status == "closed" %}<p class="sp-note">{% translate "This ticket is closed. Write a reply if you need more help and it opens again." %}</p>{% endif %}
+      <div class="fld{% if form.body.errors %} bad{% endif %}"><label for="{{ form.body.id_for_label }}">{{ form.body.label }}</label>{{ form.body }}{{ form.body.errors }}</div>
+      <div class="sp-compose-b">
+        <label class="sp-clip" title="{% translate 'Add a screenshot or document' %}"><svg><use href="{{ icons }}#i-clip"/></svg><span>{% translate "Attach" %}</span>{{ form.attachment }}</label>
+        {% if t.status != "closed" %}<button class="btn btn-o" name="action" value="close" formnovalidate>{% translate "My problem is solved" %}</button>{% endif %}
+        <button class="btn btn-s"><svg><use href="{{ icons }}#i-send"/></svg>{% translate "Send reply" %}</button>
+      </div>
+      {% if form.attachment.errors %}<p class="sp-err">{{ form.attachment.errors.0 }}</p>{% endif %}
+    </form>
+  </section>
+
+  <aside class="sp-side">
+    <section class="sp-card sp-facts"><h3><svg><use href="{{ icons }}#i-info"/></svg>{% translate "Ticket details" %}</h3>
+      <dl><div><dt>{% translate "Number" %}</dt><dd>{{ t.number }}</dd></div>
+        <div><dt>{% translate "Type" %}</dt><dd>{{ t.get_kind_display }}</dd></div>
+        <div><dt>{% translate "Status" %}</dt><dd>{{ t.get_status_display }}</dd></div>
+        <div><dt>{% translate "Last update" %}</dt><dd>{{ t.updated|date:"d M Y, H:i" }}</dd></div>
+        {% if t.contact_email %}<div><dt>{% translate "Email" %}</dt><dd>{{ t.contact_email }}</dd></div>{% endif %}
+        {% if t.contact_phone %}<div><dt>{% translate "Phone" %}</dt><dd>{{ t.contact_phone }}</dd></div>{% endif %}</dl></section>
+    <section class="sp-card sp-keep"><svg><use href="{{ icons }}#i-lock"/></svg><p>{% translate "Keep this page's link private: anyone with it can read this ticket. Bookmark it to come back." %}</p>
+      <button type="button" class="btn btn-o block" data-copy="{{ request.build_absolute_uri }}">{% translate "Copy link" %}</button></section>
+  </aside>
+</div>
+<script>document.querySelectorAll("[data-copy]").forEach(function(b){b.addEventListener("click",function(){navigator.clipboard&&navigator.clipboard.writeText(b.dataset.copy).then(function(){b.textContent=gettext("Copied")})})});
+document.querySelectorAll(".sp-clip input,.sp-file input").forEach(function(i){i.addEventListener("change",function(){var s=i.parentNode.querySelector("b,span");if(s&&i.files[0])s.textContent=i.files[0].name})});</script>
+{% endblock %}

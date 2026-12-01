@@ -273,10 +273,16 @@ class ManagePagesTests(TestCase):
     def test_ticket_reply_notifies_member(self):
         url = reverse("dash_manage_edit", args=["tickets", self.ticket.pk])
         self.assertContains(self.client.get(url), "How do I upgrade?")
-        self.client.post(url, {"reply": "Open Membership and choose a plan.", "status": "open"})
+        self.client.post(url, {"answer": "Open Membership and choose a plan.", "status": "open"})
         self.ticket.refresh_from_db()
-        self.assertEqual(self.ticket.status, "closed"); self.assertIsNotNone(self.ticket.replied_at)
-        self.assertTrue(Notification.objects.filter(user=self.mu, body="Open Membership and choose a plan.").exists())
+        self.assertEqual(self.ticket.status, "answered"); self.assertIsNotNone(self.ticket.replied_at)
+        self.assertTrue(self.ticket.replies.filter(staff=True, body="Open Membership and choose a plan.").exists())
+        n = Notification.objects.get(user=self.mu, body="Open Membership and choose a plan.")
+        self.assertEqual(n.link, self.ticket.get_absolute_url())
+        self.assertContains(self.client.get(url), "Open Membership and choose a plan.")   # the conversation shows on the admin page
+        self.client.post(url, {"answer": "", "status": "closed"})
+        self.ticket.refresh_from_db(); self.assertEqual(self.ticket.status, "closed")
+        self.assertEqual(self.ticket.replies.count(), 1)   # changing only the status sends nothing
 
     def test_staff_accounts_settings_and_roles(self):
         r = self.client.post(reverse("dash_staff_add"), {"username": "newadmin", "email": "new@example.com", "role": "admin", "is_active": "on", "password": "An0ther-Strong-pass"})

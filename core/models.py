@@ -1,3 +1,4 @@
+import secrets
 from django.conf import settings
 from django.db import models
 from django.utils.translation import gettext_lazy as _
@@ -741,21 +742,60 @@ class SearchLog(models.Model):
     created = models.DateTimeField(auto_now_add=True)
     class Meta: ordering = ["-created"]
 
+def _ticket_token(): return secrets.token_urlsafe(18)
+
 class SupportTicket(models.Model):
-    KINDS = [("contact", _("Message to support")), ("ticket", _("Technical ticket")), ("report", _("Report an issue")), ("verification", _("Verification request")),
-             ("feedback", _("Feedback")), ("discount", _("Discount code")), ("chat", _("Live chat request"))]
-    STATUS = [("open", _("Open")), ("closed", _("Closed"))]
+    """A problem, question or suggestion for the team. Anyone can open one, with or without an account (core/views_support.py);
+    the private link (token) lets a visitor follow it and reply without signing in."""
+    PUBLIC_KINDS = [("problem", _("Problem")), ("question", _("Question")), ("suggestion", _("Suggestion")), ("complaint", _("Complaint")),
+                    ("payment", _("Payment"))]
+    KINDS = PUBLIC_KINDS + [("contact", _("Message to support")), ("ticket", _("Technical ticket")), ("report", _("Report an issue")),
+             ("verification", _("Verification request")), ("feedback", _("Feedback")), ("discount", _("Discount code")), ("chat", _("Live chat request"))]
+    STATUS = [("open", _("New")), ("progress", _("In progress")), ("answered", _("Answered")), ("closed", _("Closed"))]
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, blank=True, related_name="tickets")
-    kind = models.CharField(max_length=12, choices=KINDS, default="contact")
-    subject = models.CharField(max_length=150)
-    message = models.TextField(max_length=3000)
-    attachment = models.FileField(upload_to="support/", blank=True)
-    status = models.CharField(max_length=6, choices=STATUS, default="open")
+    kind = models.CharField(max_length=12, choices=KINDS, default="question")
+    name = models.CharField(_("Full name"), max_length=100, blank=True)
+    email = models.EmailField(_("Email"), blank=True)
+    phone = models.CharField(_("Phone number"), max_length=20, blank=True)
+    subject = models.CharField(_("Subject"), max_length=150)
+    message = models.TextField(_("Message"), max_length=3000)
+    attachment = models.FileField(_("Attachment"), upload_to="support/", blank=True)
+    status = models.CharField(max_length=10, choices=STATUS, default="open", db_index=True)
+    token = models.CharField(max_length=32, unique=True, default=_ticket_token, editable=False)
     created = models.DateTimeField(auto_now_add=True)
-    reply = models.TextField(blank=True, help_text=_("Answer from the support team; the member sees it as a notification."))
+    updated = models.DateTimeField(auto_now=True)
+    reply = models.TextField(blank=True, help_text=_("Answer from the support team; the member sees it as a notification."))   # older single answers
     replied_at = models.DateTimeField(null=True, blank=True)
     class Meta: ordering = ["-created"]
-    def __str__(self): return f"{self.get_kind_display()}: {self.subject}"
+    def __str__(self): return f"{self.number}: {self.subject}"
+    @property
+    def number(self): return f"TKT-{self.pk or 0:05d}"
+    def get_absolute_url(self): return reverse("ticket", args=[self.token])
+    @property
+    def who(self):
+        """The name to show for the person who opened it."""
+        if self.name: return self.name
+        u = self.user
+        if u is None: return ""
+        m = getattr(u, "member", None) or getattr(u, "advertiser", None)
+        return getattr(m, "name", "") or getattr(m, "full_name", "") or u.get_full_name() or u.get_username()
+    @property
+    def contact_email(self): return self.email or (self.user.email if self.user_id else "")
+    @property
+    def contact_phone(self):
+        if self.phone or not self.user_id: return self.phone
+        m = getattr(self.user, "member", None) or getattr(self.user, "advertiser", None)
+        return getattr(m, "phone", "") or ""
+
+class TicketReply(models.Model):
+    """One message in a ticket's conversation, from the team (staff=True) or from the person who opened it."""
+    ticket = models.ForeignKey(SupportTicket, on_delete=models.CASCADE, related_name="replies")
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, blank=True, related_name="+")
+    staff = models.BooleanField(default=False)
+    body = models.TextField(_("Message"), max_length=3000)
+    attachment = models.FileField(_("Attachment"), upload_to="support/", blank=True)
+    created = models.DateTimeField(auto_now_add=True)
+    class Meta: ordering = ["created"]
 
 
 # ---- keep the cached admin badge counts honest: a new or answered ticket, report or inquiry refreshes them at once ----

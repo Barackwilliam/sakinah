@@ -1,0 +1,5 @@
+{% load i18n %}{% with n=request.resolver_match.url_name %}{% if n != "support" and n != "ticket" %}
+<a class="help-fab" href="{% url 'support' %}" aria-label="{% translate 'Help Centre: send a ticket' %}">
+  <span class="hf-ic"><svg><use href="{{ icons }}#i-headset"/></svg></span>
+  <span class="hf-t"><b>{% translate "Need help?" %}</b><small>{% translate "Send a ticket" %}</small></span>
+</a>{% endif %}{% endwith %}

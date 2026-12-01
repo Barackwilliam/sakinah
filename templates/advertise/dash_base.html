@@ -22,6 +22,7 @@
       <a href="{% url 'ad_notifications' %}" class="{% if nav == 'notifications' %}on{% endif %}"><svg><use href="{{ micons }}#m-bell"/></svg>{% translate "Notifications" %}{% if n_notes %}<i>{{ n_notes }}</i>{% endif %}</a>
       <a href="{% url 'advertise' %}#packages"><svg class="gold"><use href="{{ micons }}#m-tag"/></svg>{% translate "Packages" %}</a>
       <a href="{% url 'services' %}"><svg><use href="{{ micons }}#m-eye"/></svg>{% translate "See services on the site" %}</a>
+      <a href="{% url 'support' %}"><svg><use href="{{ micons }}#m-headset"/></svg>{% translate "Help & Support" %}</a>
       <a href="{% url 'ad_account' %}" class="{% if nav == 'account' %}on{% endif %}"><svg><use href="{{ micons }}#m-gear"/></svg>{% translate "My account" %}</a>
       {% if site.contact_url %}<a href="{{ site.contact_url }}" target="_blank" rel="noopener"><svg><use href="{{ micons }}#m-help"/></svg>{% translate "Help &amp; Support" %}</a>{% endif %}
     </nav>

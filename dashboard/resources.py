@@ -253,27 +253,39 @@ class Broadcasts(Resource):
                (_l("Created"), when("created", "%d %b %Y %H:%M")), (_l("By"), lambda o: user_label(o.created_by))]
 
 # ---------- support ----------
+class TicketAnswerForm(forms.ModelForm):
+    """Change the status and, optionally, write an answer: it joins the conversation and reaches the person by email or notification."""
+    answer = forms.CharField(label=_l("Your answer"), required=False, widget=forms.Textarea(attrs={"rows": 6, "placeholder": _l("Write the answer the person will receive...")}),
+                             help_text=_l("Sent by email (when we have one) and as a notification for accounts. Leave empty to only change the status."))
+    class Meta:
+        model = SupportTicket
+        fields = ["status"]
+
 @register("tickets")
 class Tickets(Resource):
     title, icon, nav, model = _l("Support Tickets"), "m-headset", "support", SupportTicket
     can_add = False
-    form = model_form(SupportTicket, ["reply", "status"], widgets={"reply": AREA(6)},
-                      help={"reply": _l("The member gets this answer as a notification in their dashboard.")})
-    search = ["subject", "message", "user__username", "user__email"]
+    form = TicketAnswerForm
+    search = ["subject", "message", "name", "email", "phone", "user__username", "user__email"]
     filters = [("status", _l("All statuses"), lambda: list(SupportTicket.STATUS), lambda qs, v: qs.filter(status=v)),
                ("kind", _l("All types"), lambda: list(SupportTicket.KINDS), lambda qs, v: qs.filter(kind=v))]
-    ordering = ["status", "-created"]
-    def queryset(self): return SupportTicket.objects.select_related("user__member")
-    columns = [(_l("Subject"), lambda o: format_html('<b class="mn">{}</b><small class="mc">{}</small>', o.subject, o.message[:90])),
-               (_l("Type"), lambda o: o.get_kind_display()), (_l("From"), lambda o: user_label(o.user)),
-               (_l("Attachment"), lambda o: format_html('<a class="va" href="{}" target="_blank">Open file</a>', o.attachment.url) if o.attachment else "—"),
-               (_l("Received"), when("created", "%d %b %Y %H:%M")),
-               (_l("Status"), lambda o: pill(_l("Answered") if o.reply and o.status == "closed" else o.get_status_display(), "warn" if o.status == "open" else "ok"))]
-    actions = {"close": (_l("Close / reopen"), "", lambda o, r: (set_field("status", "closed" if o.status == "open" else "open", "updated")(o, r)))}
+    ordering = ["status", "-updated"]
+    def queryset(self): return SupportTicket.objects.select_related("user__member", "user__advertiser")
+    columns = [(_l("Ticket"), lambda o: format_html('<b class="mn">{} &middot; {}</b><small class="mc">{}</small>', o.number, o.subject, o.message[:90])),
+               (_l("Type"), lambda o: o.get_kind_display()),
+               (_l("From"), lambda o: format_html('<b class="mn">{}</b><small class="mc">{}</small>', o.who or "—", o.contact_email or o.contact_phone or _l("No contact"))),
+               (_l("Updated"), when("updated", "%d %b %Y %H:%M")),
+               (_l("Status"), lambda o: pill(o.get_status_display(), {"open": "bad", "progress": "warn"}.get(o.status, "ok")))]
+    actions = {"close": (_l("Close / reopen"), "", lambda o, r: (set_field("status", "closed" if o.status != "closed" else "open", "updated")(o, r)))}
     def after_save(self, obj, request, created):
-        if obj.reply and obj.user_id and not obj.replied_at:
-            obj.replied_at = timezone.now(); obj.status = "closed"; obj.save(update_fields=["replied_at", "status"])
-            Notification.objects.create(user=obj.user, title=f"Support replied: {obj.subject}"[:120], body=obj.reply, link=reverse("m_help"))
+        from core import support
+        from core.models import TicketReply
+        text = (request.POST.get("answer") or "").strip()
+        if text:
+            reply = TicketReply.objects.create(ticket=obj, user=request.user, staff=True, body=text[:3000])
+            if obj.status in ("open", "progress"): obj.status = "answered"
+            obj.replied_at = timezone.now(); obj.save(update_fields=["status", "replied_at", "updated"])
+            support.answered(request, obj, reply)
         if obj.kind == "verification" and obj.status == "closed" and request.POST.get("verify_member") and obj.user_id and hasattr(obj.user, "member"):
             obj.user.member.verified = True; obj.user.member.save(update_fields=["verified"])
 

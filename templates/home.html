@@ -101,4 +101,13 @@
 <section class="wrap why reveal">
   {% for s in strip %}<div class="why-i"><span class="ic ic-{{ s.icon }}"><svg><use href="{{ icons }}#i-{{ s.icon }}"/></svg></span><b>{{ s.title|tr }}</b><small>{{ s.text|tr }}</small></div>{% endfor %}
 </section>
+<section class="help-band reveal"><div class="help-band-in">
+  <svg><use href="{{ icons }}#i-headset"/></svg>
+  <div><h2>{% translate "Have a problem, a question or an idea?" %}</h2>
+    <p>{% translate "Send us a ticket. You don't need an account: you get a ticket number, and our team answers you by email or phone." %}</p></div>
+  <div class="help-band-b">
+    <a class="btn btn-s" href="{% url 'support' %}?kind=problem"><svg><use href="{{ icons }}#i-flag"/></svg>{% translate "Report a problem" %}</a>
+    <a class="btn btn-o" href="{% url 'support' %}?kind=question"><svg><use href="{{ icons }}#i-info"/></svg>{% translate "Ask a question" %}</a>
+    <a class="btn btn-o" href="{% url 'support' %}?kind=suggestion"><svg><use href="{{ icons }}#i-bulb"/></svg>{% translate "Share an idea" %}</a>
+  </div></div></section>
 {% endblock %}

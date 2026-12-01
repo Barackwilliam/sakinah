@@ -1357,3 +1357,60 @@ class EmailVerificationTests(TestCase):
         with override_settings(EMAIL_LIVE=False):
             self.client.logout()
             self.assertRedirects(self.signup(), reverse("m_profile_edit"), fetch_redirect_response=False)
+
+
+@override_settings(EMAIL_BACKEND="django.core.mail.backends.locmem.EmailBackend")
+class SupportTicketTests(TestCase):
+    def setUp(self):
+        from django.core.cache import cache
+        cache.clear()
+
+    def test_a_visitor_without_an_account_opens_a_ticket_and_follows_it(self):
+        from django.core import mail
+        from core.models import SupportTicket
+        r = self.client.get(reverse("support"))
+        self.assertContains(r, 'name="name"'); self.assertContains(r, 'name="phone"')
+        # an email or a phone is needed to answer them
+        r = self.client.post(reverse("support"), {"kind": "problem", "name": "Neema", "subject": "Can't pay", "message": "The page stops."})
+        self.assertEqual(SupportTicket.objects.count(), 0)
+        self.assertContains(r, "Give an email or a phone number")
+        r = self.client.post(reverse("support"), {"kind": "problem", "name": "Neema", "email": "neema@example.com", "subject": "Can't pay", "message": "The page stops."})
+        t = SupportTicket.objects.get()
+        self.assertRedirects(r, t.get_absolute_url())
+        self.assertIsNone(t.user); self.assertEqual(t.status, "open"); self.assertTrue(t.number.startswith("TKT-"))
+        self.assertIn(t.get_absolute_url(), mail.outbox[-1].body)   # the private link goes to their email
+        page = self.client.get(t.get_absolute_url())
+        self.assertContains(page, "Can&#x27;t pay"); self.assertContains(page, t.number)
+        # they reply, and later mark it solved
+        t.status = "answered"; t.save()
+        self.client.post(t.get_absolute_url(), {"body": "Still not working on my phone."})
+        t.refresh_from_db(); self.assertEqual(t.status, "open"); self.assertEqual(t.replies.get().staff, False)
+        self.client.post(t.get_absolute_url(), {"action": "close"})
+        t.refresh_from_db(); self.assertEqual(t.status, "closed")
+        self.assertEqual(self.client.get(reverse("ticket", args=["wrong-token"])).status_code, 404)
+
+    def test_a_phone_number_is_enough_and_bots_are_ignored(self):
+        from core.models import SupportTicket
+        self.client.post(reverse("support"), {"kind": "suggestion", "name": "Juma", "phone": "0712345678", "subject": "Idea", "message": "Add Swahili poems."})
+        self.assertEqual(SupportTicket.objects.get().contact_phone, "0712345678")
+        self.client.post(reverse("support"), {"kind": "question", "name": "Bot", "email": "bot@example.com", "subject": "x", "message": "y", "website": "spam.example"})
+        self.assertEqual(SupportTicket.objects.count(), 1)
+
+    def test_too_many_tickets_from_one_place_are_held_back(self):
+        from core.models import SupportTicket
+        for i in range(7):
+            self.client.post(reverse("support"), {"kind": "question", "name": "A", "email": "a@example.com", "subject": f"Q{i}", "message": "?"})
+        self.assertEqual(SupportTicket.objects.count(), 5)
+
+    def test_members_and_advertisers_open_tickets_without_retyping_their_details(self):
+        from core.models import Advertiser, SupportTicket
+        u = User.objects.create_user("biz", "biz@example.com", "S3cure-pass-123")
+        Advertiser.objects.create(user=u, name="Neema Decor", phone="0755000111")
+        self.client.force_login(u)
+        r = self.client.get(reverse("support"))
+        self.assertNotContains(r, 'name="email"')
+        self.client.post(reverse("support"), {"kind": "payment", "subject": "Banner payment", "message": "Paid twice."})
+        t = SupportTicket.objects.get()
+        self.assertEqual(t.user, u); self.assertEqual(t.who, "Neema Decor")
+        self.assertEqual(t.contact_email, "biz@example.com"); self.assertEqual(t.contact_phone, "0755000111")
+        self.assertContains(self.client.get(reverse("support")), "Banner payment")   # listed under My tickets

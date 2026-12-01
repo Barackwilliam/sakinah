@@ -102,6 +102,7 @@ python manage.py makemessages -l sw -l ar -l fr -l en && msgfmt --check (compile
 - **"1 month" = 30 days (`days_per_month`).** Test prices are low: plans 1,000–1,300, banners 1,000–1,500, adverts 50–150.
 - **Call minutes per month: Basic 5, Silver 10, Gold 15, Tanzanite 20.** When they run out, only calls stop.
 - **Colours: Magenta Pink (#d0186b) leads, Emerald (#0b7a4b) supports, white background, and gold framing: a double gold line around the hero photos, chips, quotes, icons and cards, plus a gold ornament under section headings (end of `main.css`).** This applies to the public pages and the member area; the admin dashboard is unchanged.
+- **Tickets are followed through a private link (token), not a login.** Visitors without an account can still read and reply; anyone with the link can read the ticket.
 - **The admin dashboard is on its own subdomain (`ADMIN_HOST`, `AdminHostMiddleware`).** This keeps it away from the public site.
 
 ## 📐 Conventions
@@ -128,19 +129,23 @@ python manage.py makemessages -l sw -l ar -l fr -l en && msgfmt --check (compile
 - Honeymoon destinations/packages, Services with a dropdown, Post Ad in the menu.
 - Email verification (code and link), Communication Center with a "Send test email" button.
 - Four languages, including all starter content.
-- New colours (magenta leads, gold hairline).
+- New colours (magenta leads, gold framing).
+- Help Centre `/support/` (`core/views_support.py`, `core/support.py`, `templates/support/`):
+  - Anyone can open a ticket, with or without an account. A visitor gives an email or a phone number; members and advertisers are recognised automatically.
+  - Each ticket gets a number (TKT-00001) and a private link (`/support/t/<token>/`).
+  - Replies go back and forth in a conversation; statuses are New, In progress, Answered and Closed.
+  - The admin answers in Support Tickets, and the person gets an email and/or a notification.
+  - A floating "Need help?" button shows on every public page, and the home page has a help section.
+  - Spam: a hidden honeypot field and a limit of 5 tickets per IP per hour.
 
 **In progress:**
-- PR #28 (colours, translations, prices, email check) is waiting for "merge".
+- PR for the ticket system is waiting for "merge".
 
 ## 🐛 Known bugs
 - No known bugs right now. Live Pesapal and Brevo have not been tested here, because the network blocks those sites.
 
 ## 🎯 Next steps (by priority)
-1. **Ticket system open to everyone, no account needed** (problems, questions, suggestions):
-   - Ticket number, a private link to follow the ticket, and back-and-forth replies.
-   - Admin replies by email or notification.
-2. Confirm live payments (TSh 1,000) and Brevo email after deploy.
-3. Terms, Privacy and Refund pages for Pesapal approval.
+1. Confirm live payments (TSh 1,000) and Brevo email (the "Send test email" button) after deploy.
+2. Terms, Privacy and Refund pages for Pesapal approval (the footer links still point to `#`).
 
 Last updated: 2026-12-01.
