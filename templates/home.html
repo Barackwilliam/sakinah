@@ -17,7 +17,7 @@
       <ul class="trust"><li><svg class="ok"><use href="{{ icons }}#i-check-c"/></svg>{% translate "Verified Profiles" %}</li><li><svg class="mag"><use href="{{ icons }}#i-heart-f"/></svg>{% translate "Serious Intentions" %}</li><li><svg class="gold"><use href="{{ icons }}#i-shield-c"/></svg>{% translate "Safe &amp; Secure" %}</li><li><svg class="mag"><use href="{{ icons }}#i-people"/></svg>{% translate "Real People" %}</li></ul>
     </div>
     <div class="hero-art" aria-hidden="true">
-      <div class="ring r1"></div><div class="ring r2"></div>
+      <div class="ring r2"></div>
       {% with a=faces.0 b=faces.1 %}
       <div class="arch big">{% if a %}<img loading="lazy" decoding="async" src="{{ a.card_photo.url }}" alt="">{% endif %}</div>
       <div class="arch small">{% if b %}<img loading="lazy" decoding="async" src="{{ b.card_photo.url }}" alt="">{% endif %}</div>
