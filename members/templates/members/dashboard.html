@@ -12,7 +12,7 @@
 </section>
 {% banner "dashboard" %}
 <div class="dtiles">
-  <a class="dt pink" href="{% url 'm_matches' %}"><span class="dt-ic" style="background:#a0123c"><svg><use href="{{ micons }}#m-heart"/></svg></span><div><b>{{ n_matches }}</b><h3>{% translate "Matches" %}</h3><small>{% translate "People matched with you" %}</small></div><svg class="chev"><use href="{{ micons }}#m-chev-r"/></svg></a>
+  <a class="dt pink" href="{% url 'm_matches' %}"><span class="dt-ic" style="background:#d3186f"><svg><use href="{{ micons }}#m-heart"/></svg></span><div><b>{{ n_matches }}</b><h3>{% translate "Matches" %}</h3><small>{% translate "People matched with you" %}</small></div><svg class="chev"><use href="{{ micons }}#m-chev-r"/></svg></a>
   <a class="dt grn" href="{% url 'm_find' %}"><span class="dt-ic" style="background:#16883f"><svg><use href="{{ micons }}#m-search"/></svg></span><div><h3>{% translate "Find a Match" %}</h3><small>{% translate "Search members by your preference" %}</small></div><svg class="chev"><use href="{{ micons }}#m-chev-r"/></svg></a>
   <a class="dt blu" href="{% url 'm_messages' %}"><span class="dt-ic" style="background:#3b82d6"><svg><use href="{{ micons }}#m-chat"/></svg></span><div><b>{{ unread }}</b><h3>{% translate "Messages" %}</h3><small>{% translate "Unread messages" %}</small></div><svg class="chev"><use href="{{ micons }}#m-chev-r"/></svg></a>
   <a class="dt yel" href="{% url 'm_profile' %}"><span class="dt-ic" style="background:#c8902f"><svg><use href="{{ micons }}#m-user"/></svg></span><div><h3>{% translate "My Profile" %}</h3><small>{% blocktranslate with pct=comp.pct %}{{ pct }}% Complete{% endblocktranslate %}</small><small>{% translate "Update your profile" %}</small></div><svg class="chev"><use href="{{ micons }}#m-chev-r"/></svg></a>
@@ -25,7 +25,7 @@
   <div class="dpair">
   <section class="box dev"><div class="box-h"><svg><use href="{{ micons }}#m-cal"/></svg><h2>{% translate "Sakinah Events" %}</h2><a class="va" href="{% url 'm_events' %}">{% translate "View All" %}</a></div>
     <ul class="box-b">{% for e in events %}<li><a href="{% url 'm_event' e.pk %}">{% if forloop.first and e.image %}<img loading="lazy" decoding="async" src="{{ e.image.url }}" alt="">{% else %}<span class="dev-ic"><svg><use href="{{ micons }}#m-cal"/></svg></span>{% endif %}
-      <div><b>{{ e.title }}</b><small><svg><use href="{{ micons }}#m-cal-o"/></svg>{{ e.date|date:"d M Y" }}</small><small><svg class="mag"><use href="{{ micons }}#m-pin"/></svg>{{ e.city }}</small></div></a></li>{% empty %}<li class="empty">{% translate "No upcoming events." %}</li>{% endfor %}</ul></section>
+      <div><b>{{ e.title|tr }}</b><small><svg><use href="{{ micons }}#m-cal-o"/></svg>{{ e.date|date:"d M Y" }}</small><small><svg class="mag"><use href="{{ micons }}#m-pin"/></svg>{{ e.city }}</small></div></a></li>{% empty %}<li class="empty">{% translate "No upcoming events." %}</li>{% endfor %}</ul></section>
   <section class="box dsafe"><div class="box-h"><svg><use href="{{ micons }}#m-shield"/></svg><h2>{% translate "Safety &amp; Privacy" %}</h2></div>
     <ul class="box-b">
       <li><a href="{% url 'm_verify' %}"><span class="ok"><svg><use href="{{ micons }}#m-check-c"/></svg></span>{% translate "Profile Verification" %}<svg class="chev"><use href="{{ micons }}#m-chev-r"/></svg></a></li>

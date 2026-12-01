@@ -19,7 +19,7 @@
         {% with a=examples.0 %}
         <div class="av-mock">
           <div class="av-mock-img">{% if a and a.image %}<img src="{{ a.image.url }}" alt="" loading="lazy">{% endif %}<span class="av-badge"><svg><use href="{{ icons }}#i-star"/></svg>{% translate "Featured" %}</span></div>
-          <div class="av-mock-b"><b>{% if a %}{{ a.title }}{% else %}{% translate "Your business name" %}{% endif %}</b>
+          <div class="av-mock-b"><b>{% if a %}{{ a.title|tr }}{% else %}{% translate "Your business name" %}{% endif %}</b>
             <small><svg><use href="{{ icons }}#i-pin"/></svg>{% if a %}{{ a.city }}{% else %}Dar es Salaam{% endif %}</small>
             <span class="av-mock-p">{% if a %}{{ site.currency }} {{ a.price|intcomma }}{% else %}{{ site.currency }} 500,000{% endif %}</span>
             <span class="av-mock-btns"><i>{% translate "Inquire Now" %}</i><i class="o"><svg><use href="{{ icons }}#i-wa-f"/></svg></i></span></div>
@@ -47,7 +47,7 @@
   <h2>{% translate "Your adverts" %}</h2>
   <div class="av-mine-l">{% for o in mine %}<a href="{{ o.get_absolute_url }}" class="av-mine-i">
     <span class="av-mine-img">{% if o.image %}<img src="{{ o.image.url }}" alt="" loading="lazy">{% endif %}</span>
-    <span><b>{{ o.title }}</b><small>{{ o.package.name }}{% if o.expires %} &middot; {% blocktranslate with d=o.expires|date:"j M Y" %}until {{ d }}{% endblocktranslate %}{% endif %}</small></span>
+    <span><b>{{ o.title|tr }}</b><small>{{ o.package.name|tr }}{% if o.expires %} &middot; {% blocktranslate with d=o.expires|date:"j M Y" %}until {{ d }}{% endblocktranslate %}{% endif %}</small></span>
     <span class="av-st st-{{ o.status }}{% if o.is_expired %} st-expired{% endif %}">{% if o.is_expired %}{% translate "Expired" %}{% else %}{{ o.get_status_display }}{% endif %}</span></a>{% endfor %}</div>
 </section>{% endif %}
 
@@ -84,11 +84,11 @@
     {% for p in packages %}
     <article class="av-pk-c{% if p.popular %} top{% endif %}">
       {% if p.popular %}<span class="av-pk-badge"><svg><use href="{{ icons }}#i-crown"/></svg>{% translate "Most popular" %}</span>{% endif %}
-      <h3>{{ p.name }}</h3><p class="av-pk-tag">{{ p.tagline|tr }}</p>
+      <h3>{{ p.name|tr }}</h3><p class="av-pk-tag">{{ p.tagline|tr }}</p>
       <div class="av-pk-price"><small>{{ site.currency }}</small><b>{{ p.price|intcomma }}</b></div>
       <p class="av-pk-days">{% blocktranslate count days=p.days %}for {{ days }} day{% plural %}for {{ days }} days{% endblocktranslate %}</p>
       <ul>{% for ok, text in p.feature_list %}<li class="{% if not ok %}no{% endif %}"><svg><use href="{{ icons }}#i-{% if ok %}check-c{% else %}x-c{% endif %}"/></svg>{{ text }}</li>{% endfor %}</ul>
-      <a class="btn {% if p.popular %}btn-s{% else %}btn-o{% endif %} block" href="{% url 'ad_new' %}?package={{ p.slug }}">{% blocktranslate with name=p.name %}Choose {{ name }}{% endblocktranslate %}</a>
+      <a class="btn {% if p.popular %}btn-s{% else %}btn-o{% endif %} block" href="{% url 'ad_new' %}?package={{ p.slug }}">{% blocktranslate with name=p.name|tr %}Choose {{ name }}{% endblocktranslate %}</a>
     </article>
     {% endfor %}
   </div>
@@ -102,11 +102,11 @@
   <div class="bn-places">{% for s in slots %}
     <article class="bn-place bn-{{ s.place }}">
       <div class="bn-shape"><span>{{ s.size_text }}</span></div>
-      <h3>{{ s.name }}</h3><p>{{ s.description|tr }}</p>
+      <h3>{{ s.name|tr }}</h3><p>{{ s.description|tr }}</p>
       <div class="av-pk-price"><small>{{ site.currency }}</small><b>{{ s.price|intcomma }}</b></div>
       <p class="av-pk-days">{% blocktranslate count days=s.days %}for {{ days }} day{% plural %}for {{ days }} days{% endblocktranslate %}</p>
       <p class="bn-free{% if not s.free %} full{% endif %}">{% if s.free %}{% blocktranslate count n=s.free %}{{ n }} place free{% plural %}{{ n }} places free{% endblocktranslate %}{% else %}{% translate "Fully booked" %}{% endif %}</p>
-      <a class="btn btn-o block" href="{% url 'ad_banner_new' %}?place={{ s.place }}">{% blocktranslate with name=s.name %}Book {{ name }}{% endblocktranslate %}</a>
+      <a class="btn btn-o block" href="{% url 'ad_banner_new' %}?place={{ s.place }}">{% blocktranslate with name=s.name|tr %}Book {{ name }}{% endblocktranslate %}</a>
     </article>{% endfor %}</div>
 </section>{% endif %}
 

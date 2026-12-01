@@ -4,8 +4,13 @@ from django.db import models
 from django.utils.translation import gettext_lazy as _
 from django.urls import reverse
 
+def tline(line):
+    """Translate each part of a starter line ('icon|text', 'Day 1 - Title|What happens'); text the admin wrote stays as it is."""
+    from django.utils.translation import gettext
+    return "|".join(gettext(p.strip()) if p.strip() else p for p in line.split("|"))
+
 def lines(text):
-    return [l.strip() for l in (text or "").splitlines() if l.strip()]
+    return [tline(l.strip()) for l in (text or "").splitlines() if l.strip()]
 
 def icon_lines(text, default="star"):
     """'icon|text' lines -> [(icon, text)]; lines without an icon get the default one."""

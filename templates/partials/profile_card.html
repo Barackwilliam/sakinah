@@ -1,13 +1,13 @@
-{% load i18n %}{% url 'member' m.pk as u_view %}{% url 'thread' m.pk as u_chat %}{% url 'login' as u_login %}
+{% load i18n lang %}{% url 'member' m.pk as u_view %}{% url 'thread' m.pk as u_chat %}{% url 'login' as u_login %}
 <article class="pcard">
   <div class="pc-ph">
-    {% if m.photo %}<img id="pc-main-{{ m.pk }}" src="{{ m.card_photo.url }}" alt="{{ m.name }}" loading="lazy">{% endif %}
+    {% if m.photo %}<img id="pc-main-{{ m.pk }}" src="{{ m.card_photo.url }}" alt="{{ m.name|tr }}" loading="lazy">{% endif %}
     {% if m.verified %}<span class="pc-ver"><svg><use href="{{ icons }}#i-check-o"/></svg>{% translate "Imethibitishwa" %}</span>{% endif %}
     {% if m.photo_total %}<span class="pc-cnt"><svg><use href="{{ icons }}#i-camera-f"/></svg><span><span id="pc-n-{{ m.pk }}">1</span> / {{ m.photo_total }}</span></span>{% endif %}
   </div>
   <div class="pc-b">
     <span class="pc-seek"><svg><use href="{{ icons }}#i-ring2"/></svg>{% blocktranslate with seeking=m.seeking %}Anatafuta {{ seeking }}{% endblocktranslate %}</span>
-    <h3>{{ m.name }}</h3>
+    <h3>{{ m.name|tr }}</h3>
     <div class="pc-age">{% blocktranslate with age=m.age %}Miaka {{ age }}{% endblocktranslate %}{% if m.is_online %}<span class="pc-on">{% translate "Online sasa" %}</span>{% endif %}</div>
     <dl class="pc-facts">
       <div><dt><svg><use href="{{ icons }}#i-pin"/></svg>{% translate "Mahali:" %}</dt><dd>{% blocktranslate with city=m.city %}{{ city }}, Tanzania{% endblocktranslate %}</dd></div>

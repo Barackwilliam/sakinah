@@ -1,0 +1,146 @@
+# CLAUDE.md — Sakinah
+
+This file is the project's "memory". It is read automatically at the start of every session. It is the main source of truth about this project: read it first, trust it, and keep it accurate.
+
+## 🔒 Standing rules (Claude: read and follow these every session)
+
+### A. Start of a session
+- Read this whole file before doing anything.
+- Give a 3–5 line summary of where things stand and the next step, then ask what to start with. Do not start work until the user replies.
+- Do not read files without a reason. Read only what the task needs, to save tokens.
+
+### B. During work
+- Follow the Key decisions and Conventions below. Do not re-argue them without a reason.
+- If you want to do something that goes against this file, ask first.
+- Before large changes (deleting files, changing the database schema, changing the stack, installing new dependencies), explain the plan briefly and wait for approval.
+- When a task has several steps, do them one at a time and confirm each one works.
+- Keep answers short and direct. Do not repeat whole files when only a few lines changed.
+
+### C. Updating this file (automatically)
+- Whenever a whole piece of work is finished (a feature, bug fix, refactor or structural change), update this file BEFORE committing, and include the change in that same commit.
+- Sections to update:
+  - Current state: add what is done, remove what is out of date.
+  - Next steps: remove finished items, add new ones, order by priority.
+  - Key decisions: add a new decision with its reason (one line).
+  - Known bugs: add new ones, remove fixed ones.
+  - Stack / Structure / Commands / Env vars: if they changed.
+- Do not update it for every small change (a typo, one line). Only for finished work.
+- When the user says "tumemaliza" (we're done), do a final update, commit, push, then briefly show what changed.
+
+### D. Quality of this file
+- Write the current state only, not history (no "today we did…").
+- Keep it under about 200 lines. When it gets close, shorten it and remove outdated detail.
+- Do not touch sections that have not changed.
+- NEVER put passwords, API keys, tokens or personal data in here.
+
+### E. Git
+- Commit messages must be clear, e.g. `feat: add Google login`, `fix: correct price calculation`.
+- Do not push to main directly. See Conventions.
+- Do not commit `.env` or files that hold secrets.
+
+## 📌 What the project is
+Sakinah (sakinah.co.tz) is a Tanzanian marriage-matchmaking site built on Islamic and family values. Members find a spouse through profiles, messages and calls. The same site also has a marketplace for wedding services (adverts and banners), honeymoon destinations, events and articles. The aim is a trustworthy place to find a spouse and plan a nikah, paid for through Pesapal.
+
+## 🛠️ Tech stack
+- **Language:** Python 3.12, with plain HTML/CSS/JS (no build step).
+- **Frontend:** Django templates, hand-written CSS (`static/css/*.css`), small vanilla JS.
+- **Backend:** Django 5.
+- **Database:** Postgres on Supabase in production (`DATABASE_URL`), SQLite locally.
+- **Auth:** Django auth (members, advertisers, staff), with email verification by code or link.
+- **Hosting:** Render (`render.yaml`, `build.sh`). Media is stored in Supabase Storage (S3), static files are served by WhiteNoise.
+- **External services:**
+  - Pesapal API 3.0 (payments)
+  - Brevo or Resend (email)
+  - Cloudflare TURN (calls)
+  - OpenCV (hiding faces in photos)
+
+## 📁 Project structure
+```
+config/      # settings, urls, wsgi
+core/        # main models (Member, Plan, Payment, Advert, Article, Event, honeymoon, banners, ads), public views, pesapal.py, verify.py, seed data, translation registries
+members/     # member area: dashboard, matches, messages, calls, membership, help
+dashboard/   # admin dashboard (admin.sakinah.co.tz): manage resources, payments, communication
+templates/   # public templates, advertise/, honeymoon/, payments/, registration/, partials/
+static/      # css/, js/, img/, icons.svg
+locale/      # en, sw, ar, fr (.po/.mo)
+seed_images/ # starter pictures used by `manage.py seed`
+```
+
+## ▶️ How to run
+```
+pip install -r requirements.txt
+python manage.py migrate && python manage.py seed && python manage.py runserver
+python manage.py test
+python manage.py makemessages -l sw -l ar -l fr -l en && msgfmt --check (compile each .po)
+```
+- **Deploy:** Render runs `./build.sh`, which does `migrate`, `ensure_admin`, `seed`, `restore_media` and `make_thumbs`.
+
+## 🔑 Environment variables
+- **Django:**
+  - `SECRET_KEY`, `DEBUG`, `ALLOWED_HOSTS`, `CSRF_TRUSTED_ORIGINS`, `SITE_URL`, `ADMIN_HOST`, `DJANGO_ADMIN_URL`
+  - `HTTPS_ONLY`, `SECURE_SSL_REDIRECT`, `SECURE_HSTS_SECONDS`
+- **Database and storage:**
+  - `DATABASE_URL`, `DB_SSL`
+  - `SUPABASE_PROJECT_REF`, `SUPABASE_BUCKET`, `SUPABASE_S3_KEY`, `SUPABASE_S3_SECRET`, `SUPABASE_REGION`
+  - `MEDIA_ROOT`, `SERVE_MEDIA`, `WATERMARK_TEXT`
+- **Admin:** `ADMIN_EMAIL`, `ADMIN_PASSWORD` (the first Super Admin)
+- **Payments:** `PESAPAL_CONSUMER_KEY`, `PESAPAL_CONSUMER_SECRET`, `PESAPAL_SANDBOX`
+- **Email:**
+  - `BREVO_API_KEY` or `RESEND_API_KEY`
+  - or `EMAIL_HOST`, `EMAIL_PORT`, `EMAIL_HOST_USER`, `EMAIL_HOST_PASSWORD`, `EMAIL_USE_TLS`
+  - `DEFAULT_FROM_EMAIL`
+- **Calls:** `CLOUDFLARE_TURN_KEY_ID`, `CLOUDFLARE_TURN_API_TOKEN` (or `TURN_URLS`, `TURN_USERNAME`, `TURN_CREDENTIAL`)
+- **Other:** `SITE_LANGUAGE`, `SEED_ON_DEPLOY`, `WATERMARK_EXISTING`
+
+## 🧭 Key decisions
+- **Kiswahili is the default language, with four in total (sw/en/ar/fr).** The audience is Tanzanian; the language is kept in a cookie.
+- **Starter database content is translated with `|tr`/`|trlines`, registered in `core/content_strings.py`.** Text the admin writes is shown exactly as written.
+- **In the sw catalogue, an entry that matches the msgid keeps msgstr = msgid.** If it is empty, Django falls back to English.
+- **Pesapal is embedded in an iframe on our own checkout page (`payments/pay/<invoice>/`).** Payment is one tap, and the page follows the status itself.
+- **Advertisers have separate accounts and login (`/advertise/`).** Members and advertisers must not mix.
+- **Email verification is skipped if email cannot be sent.** That way nobody gets locked out; the error is shown in Communication.
+- **"1 month" = 30 days (`days_per_month`).** Test prices are low: plans 1,000–1,300, banners 1,000–1,500, adverts 50–150.
+- **Call minutes per month: Basic 5, Silver 10, Gold 15, Tanzanite 20.** When they run out, only calls stop.
+- **Colours: Magenta Pink (#d0186b) leads, Emerald (#0b7a4b) supports, white background, and gold framing: a double gold line around the hero photos, chips, quotes, icons and cards, plus a gold ornament under section headings (end of `main.css`).** This applies to the public pages and the member area; the admin dashboard is unchanged.
+- **The admin dashboard is on its own subdomain (`ADMIN_HOST`, `AdminHostMiddleware`).** This keeps it away from the public site.
+
+## 📐 Conventions
+- **Naming:**
+  - Python snake_case.
+  - Short CSS class names per page (`.hm-*` honeymoon, `.adc` advert card, `.msb` member sidebar).
+- **Code:**
+  - Server-rendered Django, with no JS framework.
+  - Every UI string goes through `{% translate %}`/`_()`. JS strings go in `core/js_strings.py`.
+- **UI language:** Kiswahili first, then translations in en/ar/fr (Arabic is RTL).
+- **Git workflow:**
+  - Work on a branch (`claude/...`), then a PR to main.
+  - Merge only when the user says "merge".
+- **Avoid:**
+  - Secrets in code or chat.
+  - Force-push.
+  - Editing old migrations; write a new one.
+
+## ✅ Current state
+**Done:**
+- Member profiles, matching, messages, voice/video calls (call minutes per plan), likes, events, articles.
+- Membership plans with Pesapal; one-tap checkout with Pesapal inside our page.
+- Advertisers: own accounts, adverts by days (Standard/Platinum/Premium Featured), banners (Home, Sidebar, Member Dashboard).
+- Honeymoon destinations/packages, Services with a dropdown, Post Ad in the menu.
+- Email verification (code and link), Communication Center with a "Send test email" button.
+- Four languages, including all starter content.
+- New colours (magenta leads, gold hairline).
+
+**In progress:**
+- PR #28 (colours, translations, prices, email check) is waiting for "merge".
+
+## 🐛 Known bugs
+- No known bugs right now. Live Pesapal and Brevo have not been tested here, because the network blocks those sites.
+
+## 🎯 Next steps (by priority)
+1. **Ticket system open to everyone, no account needed** (problems, questions, suggestions):
+   - Ticket number, a private link to follow the ticket, and back-and-forth replies.
+   - Admin replies by email or notification.
+2. Confirm live payments (TSh 1,000) and Brevo email after deploy.
+3. Terms, Privacy and Refund pages for Pesapal approval.
+
+Last updated: 2026-12-01.

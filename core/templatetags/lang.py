@@ -30,3 +30,10 @@ def js_catalog():
 def tr(value):
     if not value: return value
     return translation.gettext(str(value))
+
+
+@register.filter
+def trlines(value):
+    """Translate text line by line (article bodies, overviews): each starter paragraph is its own entry in the catalog."""
+    if not value: return value
+    return "\n".join(translation.gettext(l) if l.strip() else l for l in str(value).split("\n"))

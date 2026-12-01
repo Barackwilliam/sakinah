@@ -1,11 +1,11 @@
-{% extends "members/base.html" %}{% load i18n %}{% load member_tags %}{% block title %}{% translate "Notifications" %}{% endblock %}
+{% extends "members/base.html" %}{% load i18n lang %}{% load member_tags %}{% block title %}{% translate "Notifications" %}{% endblock %}
 {% block content %}
 {% include "members/_banner.html" with icon="bell" title=_("Notifications") sub=_("Updates about your likes, matches, messages, events and membership.") quote=_("Na katika kila kitu tumeumba kwa jozi.") ref=_("Qur'an 51:49") art="lantern" %}
 <div class="page-g">
   <section class="box afeed">
     <h3 class="bh"><span class="bh-ic"><svg><use href="{{ micons }}#m-bell"/></svg></span>{% translate "All Notifications" %}<a class="ed" href="{% url 'm_settings' %}#notify">{% translate "Notification settings" %}</a></h3>
-    <ul class="nlist">{% for n in notes %}<li class="{% if not n.read %}new{% endif %}">{% if n.link %}<a href="{{ n.link }}">{% else %}<div>{% endif %}<span class="fi" style="--c:#a0123c"><svg><use href="{{ micons }}#m-bell"/></svg></span>
-      <span><b>{{ n.title }}</b>{% if n.body %}<small>{{ n.body }}</small>{% endif %}</span><time>{{ n.created|ago }}</time>{% if n.link %}</a>{% else %}</div>{% endif %}</li>
+    <ul class="nlist">{% for n in notes %}<li class="{% if not n.read %}new{% endif %}">{% if n.link %}<a href="{{ n.link }}">{% else %}<div>{% endif %}<span class="fi" style="--c:#d3186f"><svg><use href="{{ micons }}#m-bell"/></svg></span>
+      <span><b>{{ n.title|tr }}</b>{% if n.body %}<small>{{ n.body }}</small>{% endif %}</span><time>{{ n.created|ago }}</time>{% if n.link %}</a>{% else %}</div>{% endif %}</li>
     {% empty %}<li class="empty">{% translate "You have no notifications yet." %}</li>{% endfor %}</ul>
   </section>
   <aside><div class="sumbox pink"><h3><svg class="mag"><use href="{{ micons }}#m-heart"/></svg>{% translate "Quick links" %}</h3>

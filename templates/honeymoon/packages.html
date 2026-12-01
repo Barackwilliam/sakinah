@@ -1,4 +1,4 @@
-{% extends "base.html" %}{% load i18n %}{% block title %}{% translate "Honeymoon Packages" %}{% if dest %} {% blocktranslate with name=dest.name %}in {{ name }}{% endblocktranslate %}{% endif %} - {{ site.brand }}{% endblock %}
+{% extends "base.html" %}{% load i18n lang %}{% block title %}{% translate "Honeymoon Packages" %}{% if dest %} {% blocktranslate with name=dest.name|tr %}in {{ name }}{% endblocktranslate %}{% endif %} - {{ site.brand }}{% endblock %}
 {% block content %}
 {% include "honeymoon/_hero.html" with t1=_("Honeymoon") t2=_("Packages") lead=_("Choose from our carefully curated honeymoon packages for a romantic and unforgettable experience.") feats=hero_feats crumbs=crumbs %}
 
@@ -9,7 +9,7 @@
       <div class="hm-fb">
         <fieldset><legend>{% translate "Destination" %}</legend>
           <div class="hm-sel"><select data-goto aria-label="{% translate 'Destination' %}"><option value="{% url 'hm_packages' %}">{% translate "All Destinations" %}</option>
-            {% for d in dests %}<option value="{{ d.get_absolute_url }}" {% if dest == d %}selected{% endif %}>{{ d.name }} ({{ d.n }})</option>{% endfor %}</select></div></fieldset>
+            {% for d in dests %}<option value="{{ d.get_absolute_url }}" {% if dest == d %}selected{% endif %}>{{ d.name|tr }} ({{ d.n }})</option>{% endfor %}</select></div></fieldset>
         <fieldset><legend>{% translate "Package Type" %}</legend>
           {% for k, label, c in types %}<label class="hm-chk"><input type="checkbox" name="type" value="{{ k }}" {% if k in sel_types %}checked{% endif %}>{{ label }} <i>({{ c }})</i></label>{% endfor %}</fieldset>
         <fieldset><legend>{% translate "Duration" %}</legend>
@@ -28,9 +28,9 @@
 
   <div class="hm-main">
     {% if dest %}<div class="hm-dest-intro">{% if dest.image %}<img src="{{ dest.image.url }}" alt="" loading="lazy">{% endif %}
-      <div><h3>{{ dest.name }}, {{ dest.country }} <span class="hm-rate"><svg><use href="{{ icons }}#i-star"/></svg>{{ dest.rating }} <small>{% blocktranslate with reviews=dest.reviews %}({{ reviews }} reviews){% endblocktranslate %}</small></span></h3><p>{{ dest.description|default:dest.tagline }}</p></div></div>{% endif %}
+      <div><h3>{{ dest.name|tr }}, {{ dest.country|tr }} <span class="hm-rate"><svg><use href="{{ icons }}#i-star"/></svg>{{ dest.rating }} <small>{% blocktranslate with reviews=dest.reviews %}({{ reviews }} reviews){% endblocktranslate %}</small></span></h3><p>{{ dest.description|tr|default:dest.tagline }}</p></div></div>{% endif %}
     <div class="hm-head">
-      <div><h2>{% translate "Honeymoon Packages" %}{% if dest %} {% blocktranslate with name=dest.name %}in {{ name }}{% endblocktranslate %}{% endif %} <span>({{ pg.paginator.count }})</span></h2></div>
+      <div><h2>{% translate "Honeymoon Packages" %}{% if dest %} {% blocktranslate with name=dest.name|tr %}in {{ name }}{% endblocktranslate %}{% endif %} <span>({{ pg.paginator.count }})</span></h2></div>
       <div class="hm-tools">
         <button type="button" class="btn btn-o xs hm-ftoggle" data-toggle-filters><svg><use href="{{ icons }}#i-filter"/></svg>{% translate "Filters" %}</button>
         <label class="hm-sort">{% translate "Sort by:" %} <span class="hm-sel"><select data-nav-param="sort">{% for k, label in sorts %}<option value="{{ k }}" {% if k == sort %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></span></label>

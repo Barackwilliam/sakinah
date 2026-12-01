@@ -1,10 +1,10 @@
-{% extends "base.html" %}{% load i18n %}{% block title %}{{ m.name }} - {{ site.brand }}{% endblock %}
+{% extends "base.html" %}{% load i18n lang %}{% block title %}{{ m.name|tr }} - {{ site.brand }}{% endblock %}
 {% block content %}
 {% url 'member' m.pk as m_url %}
 {% include "partials/crumbs.html" with c1=_("Find a Match") c1u="matches" c2=_("Search Results") c2u="matches" here=_("View Profile") %}
 <div class="wrap pf">
   <div class="pf-left">
-    <div class="pf-photo">{% if m.photo %}<img id="pc-main-{{ m.pk }}" src="{{ m.photo.url }}" alt="{{ m.name }}">{% endif %}
+    <div class="pf-photo">{% if m.photo %}<img id="pc-main-{{ m.pk }}" src="{{ m.photo.url }}" alt="{{ m.name|tr }}">{% endif %}
       {% if m.verified %}<span class="vbadge"><svg><use href="{{ icons }}#i-check-o"/></svg>{% translate "Verified" %}</span>{% endif %}
       {% if not is_me %}<form method="post" action="{% url 'like' m.pk %}" class="pf-heart">{% csrf_token %}<input type="hidden" name="next" value="{{ m_url }}"><button aria-label="{% translate 'Send interest' %}"><svg><use href="{{ icons }}#i-heart{% if m.pk in liked %}-f{% endif %}"/></svg></button></form>{% endif %}
       <span class="pc-cnt"><svg><use href="{{ icons }}#i-camera-f"/></svg><span id="pc-n-{{ m.pk }}">1</span>/{{ m.photo_total }}</span></div>
@@ -33,10 +33,10 @@
 
   <div class="pf-main">
     <div class="pf-head">
-      <div><h1>{{ m.name }}, {{ m.age }} {% if m.is_online %}<span class="pc-on">{% translate "Online Now" %}</span>{% endif %}</h1>
+      <div><h1>{{ m.name|tr }}, {{ m.age }} {% if m.is_online %}<span class="pc-on">{% translate "Online Now" %}</span>{% endif %}</h1>
         <ul class="pf-facts"><li><svg><use href="{{ icons }}#i-pin"/></svg>{% blocktranslate with city=m.city %}{{ city }}, Tanzania{% endblocktranslate %}</li><li><svg><use href="{{ icons }}#i-heart-f"/></svg>{% translate "Looking for: Marriage" %}</li>
           <li><svg><use href="{{ icons }}#i-cal-f"/></svg>{% blocktranslate with joined=m.joined|date:"M Y" %}Member since: {{ joined }}{% endblocktranslate %}</li></ul></div>
-      <div class="pf-tools">{% if m.whatsapp_url and not is_me %}<a class="ibtn wa" href="{{ m.whatsapp_url }}" target="_blank" rel="noopener" aria-label="{% blocktranslate with name=m.name %}WhatsApp {{ name }}{% endblocktranslate %}"><svg><use href="{{ icons }}#i-wa-f"/></svg></a>{% endif %}<button type="button" class="ibtn" data-share="{{ m.name }} on {{ site.brand }}" aria-label="{% translate 'Share' %}"><svg><use href="{{ icons }}#i-share"/></svg></button>
+      <div class="pf-tools">{% if m.whatsapp_url and not is_me %}<a class="ibtn wa" href="{{ m.whatsapp_url }}" target="_blank" rel="noopener" aria-label="{% blocktranslate with name=m.name|tr %}WhatsApp {{ name }}{% endblocktranslate %}"><svg><use href="{{ icons }}#i-wa-f"/></svg></a>{% endif %}<button type="button" class="ibtn" data-share="{{ m.name|tr }} on {{ site.brand }}" aria-label="{% translate 'Share' %}"><svg><use href="{{ icons }}#i-share"/></svg></button>
         {% if not is_me %}<details class="menu"><summary class="ibtn" aria-label="{% translate 'More' %}"><svg><use href="{{ icons }}#i-dots"/></svg></summary>
           <div class="menu-pop"><button type="button" data-open-dlg="report-dlg"><svg><use href="{{ icons }}#i-flag"/></svg>{% translate "Report profile" %}</button></div></details>{% endif %}</div>
     </div>
@@ -134,7 +134,7 @@
 
 {% if not is_me %}<dialog class="inq" id="report-dlg"><form method="post" action="{% url 'report' m.pk %}" class="form">{% csrf_token %}
   <button type="button" class="am-x" data-close-dlg aria-label="{% translate 'Close' %}">&times;</button>
-  <h2>{% blocktranslate with name=m.name %}Report {{ name }}{% endblocktranslate %}</h2><p class="muted">{% translate "Reports are private. Our team reviews every report." %}</p>
+  <h2>{% blocktranslate with name=m.name|tr %}Report {{ name }}{% endblocktranslate %}</h2><p class="muted">{% translate "Reports are private. Our team reviews every report." %}</p>
   {% include "partials/field.html" with f=report_form.reason %}{% include "partials/field.html" with f=report_form.details %}
   <button class="btn btn-s btn-lg block">{% translate "Send Report" %}</button></form></dialog>{% endif %}
 {% endblock %}
