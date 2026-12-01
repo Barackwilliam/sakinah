@@ -101,7 +101,7 @@ python manage.py makemessages -l sw -l ar -l fr -l en && msgfmt --check (compile
 - **Email verification is skipped if email cannot be sent.** That way nobody gets locked out; the error is shown in Communication.
 - **"1 month" = 30 days (`days_per_month`).** Test prices are low: plans 1,000–1,300, banners 1,000–1,500, adverts 50–150.
 - **Call minutes per month: Basic 5, Silver 10, Gold 15, Tanzanite 20.** When they run out, only calls stop.
-- **Colours: Magenta Pink (#d0186b) leads, Emerald (#0b7a4b) supports, white background, gold hairline (`--gold-line`).** This applies to the public pages and the member area; the admin dashboard is unchanged.
+- **Colours: Magenta Pink (#d0186b) leads, Emerald (#0b7a4b) supports, white background, and gold framing: a double gold line around the hero photos, chips, quotes, icons and cards, plus a gold ornament under section headings (end of `main.css`).** This applies to the public pages and the member area; the admin dashboard is unchanged.
 - **The admin dashboard is on its own subdomain (`ADMIN_HOST`, `AdminHostMiddleware`).** This keeps it away from the public site.
 
 ## 📐 Conventions
