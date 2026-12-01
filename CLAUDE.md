@@ -104,7 +104,7 @@ python manage.py makemessages -l sw -l ar -l fr -l en && msgfmt --check (compile
 - **Colours: Green (#00831e) leads, Magenta (#d0186b) supports, gold (#d4a62a) on every border, card and icon, white background.** Green menu bar, green "Anza safari" band, magenta footer; the hero photo frames, hero quote, Premium card and the Advertise hero stay magenta. The theme layer is the last section of `main.css`. Applies to public pages and the member area; the admin dashboard is unchanged.
 - **Legal text is kept as translatable sections in `core/legal.py`, not in the database.** It changes rarely and must read the same in all four languages.
 - **Tickets are followed through a private link (token), not a login.** Visitors without an account can still read and reply; anyone with the link can read the ticket.
-- **The logo is the image `static/img/logo.png` (name and tagline inside it, transparent background), shown by `partials/logo.html`.** A logo uploaded in Site Settings still overrides it.
+- **The logo is the image `static/img/logo.png` (transparent background), shown by `partials/logo.html`; the green menu and the footer use `logo-outline.png` (white + gold outline that follows the logo shape, no white box).** A logo uploaded in Site Settings still overrides it.
 - **Service categories no longer include Property & Land, Food & Restaurants, Vehicles, Electronics, Jobs or Health** (migration 0034 moves any adverts in them to Other Services).
 - **The admin dashboard is on its own subdomain (`ADMIN_HOST`, `AdminHostMiddleware`).** This keeps it away from the public site.
 

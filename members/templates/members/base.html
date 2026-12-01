@@ -12,7 +12,7 @@
 <header class="mh">
   <button class="mh-burger" id="sb-open" aria-label="{% translate 'Menu' %}"><span></span><span></span><span></span></button>
   <a class="mh-logo" href="{% block home_url %}{% url 'm_dashboard' %}{% endblock %}">
-    <img class="mh-logo-img" src="{% if site.logo %}{{ site.logo.url }}{% else %}{% static 'img/logo.png' %}{% endif %}" alt="{{ site.brand }}" width="387" height="180"><small class="mh-sub">{% block logo_sub %}{% endblock %}</small></a>
+    <img class="mh-logo-img" src="{% if site.logo %}{{ site.logo.url }}{% else %}{% static 'img/logo.png' %}{% endif %}" alt="{{ site.brand }}" width="429" height="180"><small class="mh-sub">{% block logo_sub %}{% endblock %}</small></a>
 {% block search %}  {% if not no_search %}<form class="mh-search" action="{% url 'm_find' %}" method="get"><input name="q" placeholder="{{ search_hint|default:_('Search members by name, location, age...') }}" value="{{ request.GET.q|default:'' }}"><button aria-label="{% translate 'Search' %}"><svg><use href="{{ micons }}#m-search"/></svg></button></form>{% endif %}
 {% endblock %}{% block mh_nav %}  <nav class="mh-nav">
     {% if header_nav == 'notify' %}

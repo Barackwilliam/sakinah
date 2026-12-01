@@ -917,8 +917,8 @@ html[lang=ar] *{letter-spacing:0!important}
 /* ===== Theme: green (#00831e) leads, magenta supports, gold on borders, cards and icons ===== */
 .nav:before{background:linear-gradient(90deg,#006417,#00821e 55%,#006417)!important}
 .nav{background:linear-gradient(90deg,#006417,#00821e 55%,#006417)!important;border-bottom:3px solid #d4a62a!important}
-.nav .logo{background:#fff;border-radius:14px;padding:3px 10px;box-shadow:0 0 0 1px #d4a62a,0 0 0 3px #fff,0 0 0 4px #d4a62a}
-.nav .logo-img{height:56px}
+.nav .logo{background:none;padding:0}
+.nav .logo-img{height:62px}@media(max-width:760px){.nav .logo-img{height:52px}}
 @media(min-width:1101px){
  .nav .nav-links>a,.nav .nav-dd>a{color:#f1f7f3!important}
  .nav .nav-links>a:hover,.nav .nav-dd>a:hover,.nav .nav-links>a.on{color:#f3cc6b!important}
@@ -931,7 +931,7 @@ html[lang=ar] *{letter-spacing:0!important}
 .nav .lang summary{color:#fff;border-color:rgba(255,255,255,.45)}
 .nav .burger{background:rgba(255,255,255,.14)!important}.nav .burger span{background:#fff!important}
 .nav .ibtn.plain{color:#fff!important}
-.foot .f-brand .logo{display:inline-flex;background:#fff;border-radius:14px;padding:4px 12px;box-shadow:0 0 0 1px #d4a62a,0 0 0 3px #a3104f,0 0 0 4px #d4a62a}
+.foot .f-brand .logo{display:inline-flex}.foot .f-brand .logo-img{height:84px}
 .foot .f-brand p,.foot .f-col a,.foot .foot-bot{color:#cfe5d8!important}
 .foot .f-col h4{color:#f3cc6b!important}
 .foot .f-col a:hover{color:#fff!important}
