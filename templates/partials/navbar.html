@@ -1,6 +1,6 @@
 {% load i18n lang %}<header class="nav" id="nav">
   <div class="nav-in">
-    {% include "partials/logo.html" %}
+    {% include "partials/logo.html" with outline=1 %}
     <nav class="nav-links" id="navlinks">
       <a href="{% url 'home' %}" class="{% if current == 'home' %}on{% endif %}"><svg><use href="{{ icons }}#i-home"/></svg>{% translate "Home" %}</a>
       <a href="{% url 'matches' %}" class="{% if current == 'matches' or current == 'member' %}on{% endif %}"><svg><use href="{{ icons }}#i-heart"/></svg>{% translate "Find a Match" %}</a>
