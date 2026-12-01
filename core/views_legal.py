@@ -1,0 +1,35 @@
+"""Legal and safety pages: Terms, Privacy and the Safety Center share one template (templates/legal/page.html)."""
+from django.shortcuts import render
+from django.utils.translation import gettext_lazy as _
+from . import legal
+
+
+def terms(request):
+    return render(request, "legal/page.html", {
+        "sections": legal.TERMS, "effective": legal.TERMS_EFFECTIVE, "icon": "doc", "here": "terms",
+        "title": _("Terms and Conditions of Use"),
+        "lead": _("The rules that keep Sakinah safe, respectful and true to its purpose: helping people find a spouse with sincere intentions."),
+        "note": _("By registering, signing in or using Sakinah you agree to these terms. Please read them carefully."),
+        "closing": _("A platform dedicated to meaningful matrimonial connections, trust, respect and family values."), "closing2": ""})
+
+
+def privacy(request):
+    return render(request, "legal/page.html", {
+        "sections": legal.PRIVACY, "effective": legal.PRIVACY_EFFECTIVE, "icon": "shield-c", "here": "privacy",
+        "title": _("Privacy Policy"),
+        "lead": _("How Sakinah collects, uses, protects and shares your personal information, and the rights you have over it."),
+        "note": _("Matrimonial information is personal. We collect only what we need, never sell it, and protect it under Tanzania's Personal Data Protection Act, 2022."),
+        "closing": _("Your privacy, dignity and trust matter to us."), "closing2": _("Meaningful Connections. Marriage. Family. Trust.")})
+
+
+def safety(request):
+    return render(request, "legal/page.html", {
+        "sections": legal.SAFETY, "effective": legal.SAFETY_EFFECTIVE, "icon": "shield", "here": "safety", "eyebrow": _("Safety Center"),
+        "title": _("Your Safety. Your Privacy. Your Dignity."),
+        "lead": _("Guidance on spotting suspicious behaviour, protecting your personal information, preventing fraud and reporting inappropriate conduct."),
+        "note": _("Welcome to the Sakinah Safety Center. Your safety and well-being are important to us: we are committed to a respectful, secure and trustworthy place for adults seeking a spouse."),
+        "closing": _("Building Trust. Protecting Dignity. Supporting Meaningful Marriages."), "closing2": ""})
+
+
+def about(request):
+    return render(request, "about.html")

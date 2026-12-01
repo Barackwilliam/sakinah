@@ -102,6 +102,7 @@ python manage.py makemessages -l sw -l ar -l fr -l en && msgfmt --check (compile
 - **"1 month" = 30 days (`days_per_month`).** Test prices are low: plans 1,000–1,300, banners 1,000–1,500, adverts 50–150.
 - **Call minutes per month: Basic 5, Silver 10, Gold 15, Tanzanite 20.** When they run out, only calls stop.
 - **Colours: Magenta Pink (#d0186b) leads, Emerald (#0b7a4b) supports, white background, and gold framing: a double gold line around the hero photos, chips, quotes, icons and cards, plus a gold ornament under section headings (end of `main.css`).** This applies to the public pages and the member area; the admin dashboard is unchanged.
+- **Legal text is kept as translatable sections in `core/legal.py`, not in the database.** It changes rarely and must read the same in all four languages.
 - **Tickets are followed through a private link (token), not a login.** Visitors without an account can still read and reply; anyone with the link can read the ticket.
 - **The admin dashboard is on its own subdomain (`ADMIN_HOST`, `AdminHostMiddleware`).** This keeps it away from the public site.
 
@@ -137,6 +138,7 @@ python manage.py makemessages -l sw -l ar -l fr -l en && msgfmt --check (compile
   - The admin answers in Support Tickets, and the person gets an email and/or a notification.
   - A floating "Need help?" button shows on every public page, and the home page has a help section.
   - Spam: a hidden honeypot field and a limit of 5 tickets per IP per hour.
+- Info pages, all in four languages and linked from the footer: About (`/about/`), Terms (`/terms/`), Privacy Policy (`/privacy/`) and Safety Center (`/safety/`). Their text lives in `core/legal.py`; Terms, Privacy and Safety share `templates/legal/page.html`, and their styles are in `static/css/legal.css`.
 
 **In progress:**
 - Nothing right now.
@@ -146,6 +148,7 @@ python manage.py makemessages -l sw -l ar -l fr -l en && msgfmt --check (compile
 
 ## 🎯 Next steps (by priority)
 1. Confirm live payments (TSh 1,000) and Brevo email (the "Send test email" button) after deploy.
-2. Terms, Privacy and Refund pages for Pesapal approval (the footer links still point to `#`).
+2. Refund Policy page for Pesapal approval (same template as Terms/Privacy).
+3. Social media links in the footer (Facebook, Instagram, YouTube, WhatsApp) still point to `#`.
 
 Last updated: 2026-12-01.

@@ -1414,3 +1414,20 @@ class SupportTicketTests(TestCase):
         self.assertEqual(t.user, u); self.assertEqual(t.who, "Neema Decor")
         self.assertEqual(t.contact_email, "biz@example.com"); self.assertEqual(t.contact_phone, "0755000111")
         self.assertContains(self.client.get(reverse("support")), "Banner payment")   # listed under My tickets
+
+
+class InfoPagesTests(TestCase):
+    def test_about_terms_privacy_and_safety_pages_open_in_every_language_and_the_footer_links_them(self):
+        pages = {"about": "Our Mission", "terms": "Eligibility and Age Requirement", "privacy": "Information We Collect", "safety": "Beware of Romance Scams"}
+        for name, text in pages.items():
+            self.assertContains(self.client.get(reverse(name)), reverse(name))   # the footer links every page
+        self.client.cookies["django_language"] = "en"
+        for name, text in pages.items():
+            self.assertContains(self.client.get(reverse(name)), text)
+        self.client.cookies["django_language"] = "sw"
+        self.assertContains(self.client.get(reverse("terms")), "Kukubali Masharti")
+        self.assertContains(self.client.get(reverse("safety")), "Jihadhari na Utapeli wa Mapenzi")
+        self.client.cookies["django_language"] = "ar"
+        self.assertContains(self.client.get(reverse("privacy")), "المعلومات التي نجمعها")
+        self.client.cookies["django_language"] = "fr"
+        self.assertContains(self.client.get(reverse("about")), "Notre mission")
