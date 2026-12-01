@@ -34,6 +34,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:700;letter-spacing:-.01em;line-hei
 .nav.scrolled{box-shadow:0 6px 24px rgba(40,20,40,.08)}
 .nav-in{max-width:1280px;margin:auto;display:flex;align-items:center;gap:18px;padding:0 24px;height:72px}
 .logo{display:flex;align-items:center;gap:10px;flex:none}
+.logo-img{height:64px;width:auto;display:block}
 .logo-mark{width:44px;height:42px}.lm-a{fill:var(--emerald)}.lm-b{fill:var(--mag)}
 .logo-text b{display:block;font:800 30px/1 var(--serif);color:var(--emerald);letter-spacing:-.02em}
 .logo-text small{display:block;font-size:8.5px;letter-spacing:.2em;color:#555b6b;font-weight:700;margin-top:4px;text-transform:uppercase;white-space:nowrap}
@@ -470,7 +471,7 @@ dialog.inq h2{color:var(--green);font-size:24px;padding-inline-end:40px}dialog.i
 @media(max-width:760px){
 :root{--tabbar:calc(66px + env(safe-area-inset-bottom))}
 body{font-size:14.5px}.wrap,.page{padding-inline-start:16px;padding-inline-end:16px}
-.logo-mark{width:38px;height:36px}.logo-text b{font-size:25px}.logo-text small{font-size:7.5px;letter-spacing:.16em}
+.logo-img{height:50px}.logo-mark{width:38px;height:36px}.logo-text b{font-size:25px}.logo-text small{font-size:7.5px;letter-spacing:.16em}
 .hero-in{padding:26px 16px 40px;gap:22px}.hero h1{font-size:clamp(34px,10vw,44px)}.lead{font-size:16px;margin:12px 0 18px}
 .hero-txt{display:flex;flex-direction:column}.hero-art{order:-1;height:300px;max-width:400px}
 .arch.big{width:60%;height:92%;inset-inline-end:6%}.arch.small{width:42%;height:58%;inset-inline-start:4%}.ring.r1{width:300px;height:300px;inset-inline-end:-40px}

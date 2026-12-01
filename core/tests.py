@@ -1253,8 +1253,10 @@ class AdPackageDaysTests(TestCase):
         self.assertEqual([x.run_days for x in AdPackage.objects.order_by("days")], [7, 15, 30])
 
     def test_general_categories_exist(self):
-        self.assertTrue(ServiceCategory.objects.filter(slug="vehicles").exists())
-        self.assertTrue(ServiceCategory.objects.filter(slug="property-land").exists())
+        self.assertTrue(ServiceCategory.objects.filter(slug="business-shops").exists())
+        self.assertTrue(ServiceCategory.objects.filter(slug="other-services").exists())
+        for slug in ("property-land", "food-restaurants", "vehicles", "electronics", "jobs", "health"):
+            self.assertFalse(ServiceCategory.objects.filter(slug=slug).exists(), slug)
 
 
 class AdminLoginTests(TestCase):
