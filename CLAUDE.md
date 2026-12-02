@@ -131,7 +131,7 @@ python manage.py makemessages -l sw -l ar -l fr -l en && msgfmt --check (compile
 - Advertisers: own accounts, adverts by days (Standard/Platinum/Premium Featured), banners (Home, Sidebar, Member Dashboard).
 - Honeymoon destinations/packages, Services with a dropdown, Post Ad in the menu.
 - Email verification (code and link), Communication Center with a "Send test email" button.
-- Four languages, including all starter content.
+- Four languages, including all starter content. The site tagline is "Pata Mwenza, Pata Utulivu" (migration 0035), translated through `|tr`.
 - Colours: green leads, magenta supports, gold framing; new image logo on the public site and in the member area.
 - Help Centre `/support/` (`core/views_support.py`, `core/support.py`, `templates/support/`):
   - Anyone can open a ticket, with or without an account. A visitor gives an email or a phone number; members and advertisers are recognised automatically.

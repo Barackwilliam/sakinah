@@ -822,8 +822,10 @@ class LanguageTests(TestCase):
         self.assertContains(r, "Paramètres enregistrés.")
 
     def test_starter_content_is_translated_until_the_admin_rewrites_it(self):
-        SiteSetting.objects.update_or_create(pk=1, defaults={"tagline": "Imani • Mapenzi • Ndoa"})
-        self.assertContains(self.home("fr"), "Foi • Amour • Mariage")
+        SiteSetting.objects.update_or_create(pk=1, defaults={"tagline": "Pata Mwenza, Pata Utulivu"})
+        self.assertContains(self.home("fr"), "Trouvez un partenaire, trouvez la sérénité")
+        self.assertContains(self.home("en"), "Find a Partner, Find Peace")
+        self.assertContains(self.home("ar"), "اعثر على شريك، اعثر على السكينة")
         SiteSetting.objects.filter(pk=1).update(tagline="Our own words")
         from django.core.cache import cache; cache.clear()
         self.assertContains(self.home("fr"), "Our own words")
