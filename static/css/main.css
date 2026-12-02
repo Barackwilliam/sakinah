@@ -926,8 +926,6 @@ html[lang=ar] *{letter-spacing:0!important}
  .nav .nav-links svg{color:#f3cc6b!important}
  .nav .nav-links>a.gold,.nav .nav-links>a[class*=post]{color:#3a2606!important}
 }
-.nav .btn-o{background:transparent!important;border-color:rgba(255,255,255,.6)!important;color:#fff!important}
-.nav .btn-s{background:linear-gradient(135deg,#f3cc6b,#d4a62a)!important;color:#3a2606!important;box-shadow:0 6px 16px rgba(0,0,0,.18)!important}
 .nav .lang summary{color:#fff;border-color:rgba(255,255,255,.45)}
 .nav .burger{background:rgba(255,255,255,.14)!important}.nav .burger span{background:#fff!important}
 .nav .ibtn.plain{color:#fff!important}
@@ -950,7 +948,6 @@ html[lang=ar] *{letter-spacing:0!important}
 .prem{background:radial-gradient(120% 90% at 85% 30%,#e41b79 0%,#a50d54 50%,#6e0b38 100%)!important}
 .help-fab{background:linear-gradient(135deg,#d0186b,#a3104f)!important}
 .hf-ic{color:#d0186b!important}
-.search .btn-s,.search button{background:linear-gradient(135deg,#009b24,#00821e 55%,#004e12)!important}
 .hm-hero h1 span{color:#00821e!important}.hm-hero h1 em{color:#d0186b!important}
 i.heart, .heart, svg.heart{color:#d0186b}
 .arch{box-shadow:0 0 0 2px #d4a62a,0 0 0 7px #d0186b,0 0 0 8.5px rgba(212,166,42,.9),0 24px 60px rgba(10,35,24,.17)!important}
@@ -965,3 +962,9 @@ main *,main *:before,main *:after,.foot *{border-color:#e2c46f!important}
 main svg{color:#d4a62a!important}
 main .btn svg,main button svg,main .btn-s svg,main [class*=badge] svg,main .stars svg,main .star svg{color:inherit!important}
 main :is(.st-ic,.ci,.ic,.hm-home-ic,.av-ic,.ab-ic,.lg-ic,.sup-ic){border:1.5px solid #d4a62a!important}
+
+/* every button: magenta with white text (gold edge) */
+:is(.btn,.btn-filter,.hbtn,.hm-go,.hm-view a.on,.av-mock-btns i){background:linear-gradient(135deg,#e31c79,#d0186b 55%,#a3104f)!important;color:#fff!important;border-color:#d4a62a!important;-webkit-text-fill-color:#fff}
+:is(.btn,.btn-filter,.hbtn,.hm-go):hover{background:linear-gradient(135deg,#d0186b,#a3104f)!important;color:#fff!important}
+:is(.btn,.btn-filter,.hbtn,.hm-go,.hm-view a.on) svg{color:#fff!important}
+:is(.btn,.btn-filter,.hbtn):disabled{opacity:.6}

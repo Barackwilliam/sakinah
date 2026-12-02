@@ -531,3 +531,9 @@ html[lang=ar] *{letter-spacing:0!important}
 .plan form.buy{margin-top:auto;width:100%}.plan form.buy .pbtn{margin-top:0}
 .ctable form.buy{display:inline}
 .btn.wait{opacity:.75;pointer-events:none}
+
+/* every button: magenta with white text (gold edge) */
+:is(.btn,.btn-filter,.hbtn,.av-mock-btns i){background:linear-gradient(135deg,#e31c79,#d0186b 55%,#a3104f)!important;color:#fff!important;border-color:#d4a62a!important;-webkit-text-fill-color:#fff}
+:is(.btn,.btn-filter,.hbtn):hover{background:linear-gradient(135deg,#d0186b,#a3104f)!important;color:#fff!important}
+:is(.btn,.btn-filter,.hbtn) svg{color:#fff!important}
+:is(.btn,.btn-filter,.hbtn):disabled{opacity:.6}
