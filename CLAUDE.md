@@ -52,7 +52,7 @@ Sakinah (sakinah.co.tz) is a Tanzanian marriage-matchmaking site built on Islami
   - Pesapal API 3.0 (payments)
   - Brevo or Resend (email)
   - Cloudflare TURN (calls)
-  - OpenCV (hiding faces in photos)
+  - OpenCV YuNet (finds faces and eyes, to mask eyes in photos)
 
 ## 📁 Project structure
 ```
@@ -107,6 +107,7 @@ python manage.py makemessages -l sw -l ar -l fr -l en && msgfmt --check (compile
 - **The logo is the image `static/img/logo.png` (transparent background), shown by `partials/logo.html`; the green menu and the footer use `logo-outline.png` (white + gold outline that follows the logo shape, no white box).** A logo uploaded in Site Settings still overrides it.
 - **Service categories no longer include Property & Land, Food & Restaurants, Vehicles, Electronics, Jobs or Health** (migration 0034 moves any adverts in them to Other Services).
 - **Packages and prices are shown only to signed-in people.** Prices seen too early scare visitors away. `/premium/` sends visitors to signup; the menu, footer and home Premium card hide the link and the price. Signup goes: form → verify email → choose a package (`/account/membership/?welcome=1`, with "Continue for free for now") → profile.
+- **"Hide my eyes" covers only the eyes with a magenta masquerade mask edged in gold (`core/faces.py`), not the whole face.** Members stay recognisable as people but harder to identify; YuNet gives the eye positions. Photos hidden earlier keep their old blur.
 - **The admin dashboard is on its own subdomain (`ADMIN_HOST`, `AdminHostMiddleware`).** This keeps it away from the public site.
 
 ## 📐 Conventions
@@ -154,4 +155,4 @@ python manage.py makemessages -l sw -l ar -l fr -l en && msgfmt --check (compile
 2. Refund Policy page for Pesapal approval (same template as Terms/Privacy).
 3. Social media links in the footer (Facebook, Instagram, YouTube, WhatsApp) still point to `#`.
 
-Last updated: 2026-12-01.
+Last updated: 2026-12-02.

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Sakinah\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-01 04:31+0300\n"
+"POT-Creation-Date: 2026-12-03 01:44+0300\n"
 "PO-Revision-Date: 2026-11-20 00:00+0300\n"
 "Last-Translator: Sakinah\n"
 "Language-Team: Sakinah\n"
@@ -18,9 +18,10 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: core/content_strings.py:8
-msgid "Imani • Mapenzi • Ndoa"
-msgstr "Faith • Love • Marriage"
+#: core/content_strings.py:8 dashboard/templates/dashboard/base.html:19
+#: templates/about.html:8 templates/legal/page.html:38
+msgid "Pata Mwenza, Pata Utulivu"
+msgstr "Find a Partner, Find Peace"
 
 #: core/content_strings.py:9
 msgid "Find Someone Special."
@@ -124,7 +125,7 @@ msgstr ""
 
 #: core/content_strings.py:32 dashboard/templates/dashboard/members.html:18
 #: dashboard/templates/dashboard/members.html:38 dashboard/views.py:374
-#: members/templates/members/membership.html:105
+#: members/templates/members/membership.html:111
 msgid "Free"
 msgstr ""
 
@@ -397,11 +398,10 @@ msgid "Women's Programs"
 msgstr ""
 
 #: core/content_strings.py:100 members/templates/members/activity.html:32
-#: members/templates/members/base.html:26
-#: members/templates/members/base.html:44
+#: members/templates/members/base.html:22
+#: members/templates/members/base.html:40
 #: members/templates/members/dashboard.html:16
-#: members/templates/members/find.html:1
-#: members/templates/members/find.html:28
+#: members/templates/members/find.html:1 members/templates/members/find.html:28
 #: members/templates/members/liked.html:19
 #: members/templates/members/matches.html:15
 #: members/templates/members/messages.html:23
@@ -548,8 +548,7 @@ msgid ""
 msgstr ""
 "Pay with M-Pesa, Mixx by Yas or Airtel Money to our payment number (Lipa "
 "Namba), then enter the phone number you used and the transaction reference "
-"below. We will confirm the payment and your advert will appear straight "
-"away."
+"below. We will confirm the payment and your advert will appear straight away."
 
 #: core/content_strings.py:133
 msgid "Per Event / Day"
@@ -591,9 +590,8 @@ msgstr ""
 #: dashboard/resources.py:215 dashboard/resources.py:334
 #: dashboard/resources.py:391 dashboard/resources.py:521
 #: dashboard/templates/dashboard/members.html:39 templates/advert.html:11
-#: templates/advertise/dash_detail.html:79
-#: templates/advertise/dash_new.html:25 templates/advertise/dash_new.html:63
-#: templates/advertise/landing.html:21
+#: templates/advertise/dash_detail.html:79 templates/advertise/dash_new.html:25
+#: templates/advertise/dash_new.html:63 templates/advertise/landing.html:21
 msgid "Featured"
 msgstr ""
 
@@ -934,8 +932,8 @@ msgstr ""
 
 #: core/content_strings.py:218
 msgid ""
-"A carefully planned honeymoon in Kilimanjaro for 4 days and 3 nights. Relax,"
-" explore and celebrate the start of your marriage with experiences made for "
+"A carefully planned honeymoon in Kilimanjaro for 4 days and 3 nights. Relax, "
+"explore and celebrate the start of your marriage with experiences made for "
 "couples."
 msgstr ""
 
@@ -1174,8 +1172,8 @@ msgstr ""
 
 #: core/content_strings.py:264
 msgid ""
-"A romantic room at a beach hotel chosen for couples, with a private bathroom"
-" and beautiful views."
+"A romantic room at a beach hotel chosen for couples, with a private bathroom "
+"and beautiful views."
 msgstr ""
 
 #: core/content_strings.py:265
@@ -1271,8 +1269,8 @@ msgstr ""
 #: core/content_strings.py:281
 msgid ""
 "Agree on a calm time to discuss serious matters, never in front of the "
-"children, and close every difficult conversation with a sincere dua for each"
-" other."
+"children, and close every difficult conversation with a sincere dua for each "
+"other."
 msgstr ""
 
 #: core/content_strings.py:282
@@ -1392,8 +1390,8 @@ msgstr ""
 
 #: core/content_strings.py:307
 msgid ""
-"Boat trip to Mnemba Atoll for snorkeling with turtles and dolphins, followed"
-" by a sunset dhow cruise."
+"Boat trip to Mnemba Atoll for snorkeling with turtles and dolphins, followed "
+"by a sunset dhow cruise."
 msgstr ""
 
 #: core/content_strings.py:308
@@ -1494,8 +1492,8 @@ msgstr ""
 
 #: core/content_strings.py:331
 msgid ""
-"Clear agreement about money removes one of the most common sources of stress"
-" at home."
+"Clear agreement about money removes one of the most common sources of stress "
+"at home."
 msgstr ""
 
 #: core/content_strings.py:332 dashboard/templates/dashboard/base.html:55
@@ -1839,8 +1837,7 @@ msgid ""
 "can be an act of worship when done for the sake of Allah."
 msgstr ""
 
-#: core/content_strings.py:414 templates/about.html:36
-#: templates/member.html:68
+#: core/content_strings.py:414 templates/about.html:36 templates/member.html:68
 msgid "Family"
 msgstr ""
 
@@ -1862,8 +1859,8 @@ msgstr ""
 
 #: core/content_strings.py:419
 msgid ""
-"Five-star hotels, desert safaris, fine dining and the world's tallest tower:"
-" Dubai blends luxury and adventure, with halal food everywhere."
+"Five-star hotels, desert safaris, fine dining and the world's tallest tower: "
+"Dubai blends luxury and adventure, with halal food everywhere."
 msgstr ""
 
 #: core/content_strings.py:420
@@ -2457,8 +2454,8 @@ msgstr ""
 
 #: core/content_strings.py:552
 msgid ""
-"Raha Wedding Hall offers a beautiful, spacious and elegant venue for Islamic"
-" weddings (Nikah and Walima)."
+"Raha Wedding Hall offers a beautiful, spacious and elegant venue for Islamic "
+"weddings (Nikah and Walima)."
 msgstr ""
 
 #: core/content_strings.py:553
@@ -2641,8 +2638,8 @@ msgstr ""
 
 #: core/content_strings.py:595
 msgid ""
-"Spend on what will last: counselling, a home and savings for the first years"
-" of marriage."
+"Spend on what will last: counselling, a home and savings for the first years "
+"of marriage."
 msgstr ""
 
 #: core/content_strings.py:596
@@ -2665,8 +2662,8 @@ msgstr ""
 
 #: core/content_strings.py:600
 msgid ""
-"Stay on the rim of the world's largest intact volcanic caldera and explore a"
-" crater full of lions, rhinos and flamingos."
+"Stay on the rim of the world's largest intact volcanic caldera and explore a "
+"crater full of lions, rhinos and flamingos."
 msgstr ""
 
 #: core/content_strings.py:601
@@ -2718,8 +2715,7 @@ msgid "Tables, chairs and VIP seating"
 msgstr ""
 
 #: core/content_strings.py:611
-msgid ""
-"Talk openly about income, debts and goals before and after the wedding."
+msgid "Talk openly about income, debts and goals before and after the wedding."
 msgstr ""
 
 #: core/content_strings.py:612
@@ -2795,8 +2791,8 @@ msgstr ""
 
 #: core/content_strings.py:627
 msgid ""
-"Walk the narrow streets of historic Stone Town, visit a spice farm and enjoy"
-" a Swahili lunch together."
+"Walk the narrow streets of historic Stone Town, visit a spice farm and enjoy "
+"a Swahili lunch together."
 msgstr ""
 
 #: core/content_strings.py:628
@@ -2828,8 +2824,8 @@ msgstr ""
 #: core/content_strings.py:634
 msgid ""
 "You stay in an ocean-view honeymoon suite with a king-size canopy bed, "
-"private terrace and outdoor shower. The resort has an infinity pool, a quiet"
-" prayer room, halal restaurants and direct access to a white-sand beach."
+"private terrace and outdoor shower. The resort has an infinity pool, a quiet "
+"prayer room, halal restaurants and direct access to a white-sand beach."
 msgstr ""
 
 #: core/content_strings.py:635
@@ -2910,21 +2906,19 @@ msgid_plural "%(num)d minutes"
 msgstr[0] ""
 msgstr[1] ""
 
-#: core/faces.py:67
+#: core/faces.py:78
 msgid ""
 "We could not find a face in this photo, so it was not saved. Use a clear "
-"photo of your face, or switch off \"Hide my face\"."
+"photo of your face, or switch off \"Hide my eyes\"."
 msgstr ""
 
-#: core/faces.py:74 members/templates/members/photos.html:8
+#: core/faces.py:85 members/templates/members/photos.html:8
 #: members/templates/members/settings.html:26
-msgid "Hide my face"
+msgid "Hide my eyes"
 msgstr ""
 
-#: core/faces.py:75
-msgid ""
-"Cover your face with a soft blur so only people you choose can recognise "
-"you."
+#: core/faces.py:86
+msgid "Cover your eyes with a mask, so you are harder to recognise."
 msgstr ""
 
 #: core/form_labels.py:7
@@ -2943,8 +2937,8 @@ msgstr ""
 #: dashboard/resources.py:521 dashboard/resources.py:537
 #: dashboard/templates/dashboard/overview.html:35
 #: dashboard/templates/dashboard/staff_list.html:6
-#: members/templates/members/membership.html:77
-#: members/templates/members/membership.html:105
+#: members/templates/members/membership.html:83
+#: members/templates/members/membership.html:111
 #: members/templates/members/profile.html:68
 msgid "Active"
 msgstr ""
@@ -3088,20 +3082,18 @@ msgstr ""
 msgid "Currency"
 msgstr ""
 
-#: core/form_labels.py:43 dashboard/resources.py:156
-#: dashboard/resources.py:302 dashboard/resources.py:558
-#: dashboard/templates/dashboard/overview.html:28
+#: core/form_labels.py:43 dashboard/resources.py:156 dashboard/resources.py:302
+#: dashboard/resources.py:558 dashboard/templates/dashboard/overview.html:28
 #: dashboard/templates/dashboard/overview.html:33
 #: dashboard/templates/dashboard/overview.html:38
 #: dashboard/templates/dashboard/overview.html:44
 #: dashboard/templates/dashboard/receipt.html:7 dashboard/views.py:684
 #: members/templates/members/event_detail.html:11
-#: members/templates/members/membership.html:89
+#: members/templates/members/membership.html:95
 msgid "Date"
 msgstr ""
 
-#: core/form_labels.py:44 dashboard/resources.py:388
-#: dashboard/resources.py:450
+#: core/form_labels.py:44 dashboard/resources.py:388 dashboard/resources.py:450
 msgid "Days"
 msgstr ""
 
@@ -3115,9 +3107,8 @@ msgstr ""
 msgid "Destination"
 msgstr ""
 
-#: core/form_labels.py:47 dashboard/resources.py:301
-#: dashboard/resources.py:628 templates/advert.html:50
-#: templates/advert.html:59
+#: core/form_labels.py:47 dashboard/resources.py:301 dashboard/resources.py:628
+#: templates/advert.html:50 templates/advert.html:59
 msgid "Details"
 msgstr ""
 
@@ -3290,8 +3281,7 @@ msgstr ""
 msgid "Lifestyle"
 msgstr ""
 
-#: core/form_labels.py:89 dashboard/resources.py:157
-#: dashboard/resources.py:332
+#: core/form_labels.py:89 dashboard/resources.py:157 dashboard/resources.py:332
 #: dashboard/templates/dashboard/communications.html:37
 #: dashboard/templates/dashboard/matches.html:11
 #: dashboard/templates/dashboard/members.html:17
@@ -3331,12 +3321,11 @@ msgstr ""
 msgid "Meals detail"
 msgstr ""
 
-#: core/form_labels.py:97 dashboard/resources.py:176
-#: dashboard/resources.py:557 dashboard/resources.py:611
-#: dashboard/templates/dashboard/matches_all.html:5
+#: core/form_labels.py:97 dashboard/resources.py:176 dashboard/resources.py:557
+#: dashboard/resources.py:611 dashboard/templates/dashboard/matches_all.html:5
 #: dashboard/templates/dashboard/overview.html:38
 #: dashboard/templates/dashboard/overview.html:44
-#: members/templates/members/base.html:35
+#: members/templates/members/base.html:31
 msgid "Member"
 msgstr ""
 
@@ -3430,8 +3419,7 @@ msgstr ""
 #: dashboard/resources.py:517 dashboard/resources.py:548
 #: dashboard/resources.py:557
 #: dashboard/templates/dashboard/res_detail_ad-orders.html:8
-#: templates/advertise/dash_detail.html:85
-#: templates/advertise/dash_new.html:69
+#: templates/advertise/dash_detail.html:85 templates/advertise/dash_new.html:69
 msgid "Package"
 msgstr ""
 
@@ -3492,8 +3480,8 @@ msgstr ""
 #: dashboard/templates/dashboard/overview.html:44
 #: dashboard/templates/dashboard/payments.html:24 dashboard/views.py:371
 #: dashboard/views.py:684 members/forms.py:105
-#: members/templates/members/membership.html:77
-#: members/templates/members/membership.html:89
+#: members/templates/members/membership.html:83
+#: members/templates/members/membership.html:95
 msgid "Plan"
 msgstr ""
 
@@ -3602,8 +3590,8 @@ msgstr ""
 #: dashboard/templates/dashboard/res_detail_ad-orders.html:7
 #: dashboard/templates/dashboard/res_detail_banners.html:8
 #: dashboard/templates/dashboard/staff_list.html:4 dashboard/views.py:371
-#: dashboard/views.py:684 members/templates/members/membership.html:77
-#: members/templates/members/membership.html:89
+#: dashboard/views.py:684 members/templates/members/membership.html:83
+#: members/templates/members/membership.html:95
 #: templates/advertise/banner_detail.html:79
 #: templates/advertise/dash_detail.html:84 templates/support/ticket.html:55
 msgid "Status"
@@ -3675,8 +3663,7 @@ msgstr ""
 msgid "Workplace"
 msgstr ""
 
-#: core/form_labels.py:163
-#: dashboard/templates/dashboard/communications.html:36
+#: core/form_labels.py:163 dashboard/templates/dashboard/communications.html:36
 #: members/templates/members/settings.html:66
 msgid "to"
 msgstr ""
@@ -3940,8 +3927,7 @@ msgstr ""
 
 #: core/forms_ads.py:32
 msgid ""
-"What you offer, what is included, where you are and why customers choose "
-"you."
+"What you offer, what is included, where you are and why customers choose you."
 msgstr ""
 
 #: core/forms_ads.py:33
@@ -3957,7 +3943,7 @@ msgid "Photos can be up to 8 MB each."
 msgstr ""
 
 #: core/forms_ads.py:63 members/forms.py:112
-#: members/templates/members/membership.html:89
+#: members/templates/members/membership.html:95
 #: templates/advertise/banner_detail.html:59
 #: templates/advertise/dash_detail.html:58
 msgid "Paid with"
@@ -4025,8 +4011,8 @@ msgstr ""
 
 #: core/forms_ads.py:181
 msgid ""
-"This place is fully booked right now. Please choose another one or try again"
-" later."
+"This place is fully booked right now. Please choose another one or try again "
+"later."
 msgstr ""
 
 #: core/forms_ads.py:189
@@ -4159,7 +4145,7 @@ msgstr "Message not sent. Check your connection."
 msgid "Ondoa picha"
 msgstr "Remove photo"
 
-#: core/js_strings.py:28 core/views.py:304
+#: core/js_strings.py:28 core/views.py:310
 msgid "Ujumbe haukutumwa."
 msgstr "Message not sent."
 
@@ -4499,8 +4485,8 @@ msgstr ""
 
 #: core/legal.py:51
 msgid ""
-"Members have the right to report suspicious profiles, inappropriate messages"
-" and misconduct."
+"Members have the right to report suspicious profiles, inappropriate messages "
+"and misconduct."
 msgstr ""
 
 #: core/legal.py:52
@@ -4605,9 +4591,9 @@ msgstr ""
 
 #: core/legal.py:69
 msgid ""
-"Members will be notified of significant changes where appropriate. Continued"
-" use of the platform after changes take effect constitutes acceptance of the"
-" revised terms, subject to applicable law."
+"Members will be notified of significant changes where appropriate. Continued "
+"use of the platform after changes take effect constitutes acceptance of the "
+"revised terms, subject to applicable law."
 msgstr ""
 
 #: core/legal.py:70
@@ -4930,8 +4916,8 @@ msgstr ""
 
 #: core/legal.py:121
 msgid ""
-"We take reasonable technical and organisational measures to protect members'"
-" information against:"
+"We take reasonable technical and organisational measures to protect members' "
+"information against:"
 msgstr ""
 
 #: core/legal.py:122
@@ -4957,8 +4943,7 @@ msgstr ""
 #: core/legal.py:123
 msgid ""
 "Security measures may include password protection, access restrictions, "
-"secure connections, system monitoring and authorised administrative "
-"controls."
+"secure connections, system monitoring and authorised administrative controls."
 msgstr ""
 
 #: core/legal.py:124
@@ -5029,8 +5014,8 @@ msgstr ""
 
 #: core/legal.py:133
 msgid ""
-"Members may manage cookies through their browser settings. Disabling certain"
-" cookies may affect some website functions."
+"Members may manage cookies through their browser settings. Disabling certain "
+"cookies may affect some website functions."
 msgstr ""
 
 #: core/legal.py:134
@@ -5073,8 +5058,8 @@ msgstr ""
 
 #: core/legal.py:138
 msgid ""
-"Sakinah is not responsible for the independent privacy practices of external"
-" websites or services. Members should review their respective privacy "
+"Sakinah is not responsible for the independent privacy practices of external "
+"websites or services. Members should review their respective privacy "
 "policies."
 msgstr ""
 
@@ -5973,8 +5958,7 @@ msgstr ""
 msgid "All Members"
 msgstr ""
 
-#: core/models.py:131 core/models.py:132
-#: members/templates/members/find.html:20
+#: core/models.py:131 core/models.py:132 members/templates/members/find.html:20
 msgid "Verified Members Only"
 msgstr ""
 
@@ -6144,8 +6128,7 @@ msgstr "Single"
 
 #: core/models.py:220
 msgid "Ndoa yenye utulivu, upendo, heshima na misingi ya Kiislamu."
-msgstr ""
-"A peaceful marriage of love and respect, built on Islamic foundations."
+msgstr "A peaceful marriage of love and respect, built on Islamic foundations."
 
 #: core/models.py:221
 msgid "Ndoa yenye utulivu, upendo, heshima na misingi ya Kikristo."
@@ -6474,8 +6457,7 @@ msgstr ""
 
 #: core/models_ads.py:51
 msgid ""
-"One per line. Start a line with - for something the package does not "
-"include."
+"One per line. Start a line with - for something the package does not include."
 msgstr ""
 
 #: core/models_ads.py:52
@@ -6610,8 +6592,7 @@ msgstr ""
 
 #: core/models_banners.py:63
 msgid ""
-"Where people go when they tap the banner: your website, or a WhatsApp "
-"number."
+"Where people go when they tap the banner: your website, or a WhatsApp number."
 msgstr ""
 
 #: core/models_banners.py:64
@@ -6850,8 +6831,8 @@ msgstr ""
 
 #: core/models_honeymoon.py:66
 msgid ""
-"Icon for the extra: car, plane, map, dive, heart, villa, safari, wave, hike,"
-" gift."
+"Icon for the extra: car, plane, map, dive, heart, villa, safari, wave, hike, "
+"gift."
 msgstr ""
 
 #: core/models_honeymoon.py:67
@@ -6966,63 +6947,63 @@ msgstr ""
 msgid "Support answered %(number)s"
 msgstr ""
 
-#: core/views.py:93
+#: core/views.py:94
 #, python-format
 msgid "%(name)s added to your shortlist."
 msgstr ""
 
-#: core/views.py:93
+#: core/views.py:94
 #, python-format
 msgid "%(name)s removed from your shortlist."
 msgstr ""
 
-#: core/views.py:103
+#: core/views.py:104
 msgid "Thank you. Our team will review this profile."
 msgstr ""
 
-#: core/views.py:122
+#: core/views.py:123
 msgid "You cannot like your own profile."
 msgstr ""
 
-#: core/views.py:128
+#: core/views.py:129
 #, python-format
 msgid "You liked %(name)s."
 msgstr ""
 
-#: core/views.py:128
+#: core/views.py:129
 #, python-format
 msgid "Like removed for %(name)s."
 msgstr ""
 
-#: core/views.py:161
+#: core/views.py:167
 msgid "Karibu Sakinah! Complete your profile so others can get to know you."
 msgstr ""
 
-#: core/views.py:172 members/views.py:266
+#: core/views.py:178 members/views.py:266
 msgid "Profile saved."
 msgstr ""
 
-#: core/views.py:205 core/views.py:219
+#: core/views.py:211 core/views.py:225
 msgid "Kamilisha wasifu wako ili uweze kupiga simu."
 msgstr "Complete your profile to be able to make calls."
 
-#: core/views.py:206
+#: core/views.py:212
 msgid ""
 "Umetumia muda wako wote wa simu leo. Utapata mwingine baada ya masaa 24, au "
 "ongeza kifurushi."
 msgstr ""
-"You have used all of today's call time. You will get more after 24 hours, or"
-" upgrade your plan."
+"You have used all of today's call time. You will get more after 24 hours, or "
+"upgrade your plan."
 
-#: core/views.py:208
+#: core/views.py:214
 msgid "Huwezi kumpigia simu mwanachama huyu."
 msgstr "You can't call this member."
 
-#: core/views.py:209
+#: core/views.py:215
 msgid "Simu haipatikani kwa akaunti hii kwa sasa."
 msgstr "Calls are not available for this account right now."
 
-#: core/views.py:222
+#: core/views.py:228
 msgid ""
 "Umetumia dakika zote za simu za kifurushi chako. Rudia au ongeza kifurushi "
 "ili upige tena."
@@ -7030,11 +7011,11 @@ msgstr ""
 "You have used all the call minutes on your plan. Renew or upgrade to call "
 "again."
 
-#: core/views.py:231
+#: core/views.py:237
 msgid "Kamilisha wasifu wako ili uweze kutuma ujumbe."
 msgstr "Complete your profile to be able to send messages."
 
-#: core/views.py:238
+#: core/views.py:244
 msgid ""
 "Kifurushi chako hakikuruhusu kuanzisha mazungumzo. Jiunge na kifurushi ili "
 "uanze; kujibu aliyekuandikia ni bure."
@@ -7042,19 +7023,19 @@ msgstr ""
 "Your plan does not allow starting a conversation. Join a plan to start; "
 "replying to someone who wrote to you is free."
 
-#: core/views.py:240
+#: core/views.py:246
 msgid ""
-"Umefikia kikomo cha mazungumzo mapya ya leo. Utaweza kuanzisha mengine baada"
-" ya masaa 24, au ongeza kifurushi."
+"Umefikia kikomo cha mazungumzo mapya ya leo. Utaweza kuanzisha mengine baada "
+"ya masaa 24, au ongeza kifurushi."
 msgstr ""
 "You have reached today's limit of new conversations. You can start more "
 "after 24 hours, or upgrade your plan."
 
-#: core/views.py:286 templates/messages.html:92
+#: core/views.py:292 templates/messages.html:92
 msgid "Huwezi kumtumia ujumbe mwanachama huyu."
 msgstr "You can't message this member."
 
-#: core/views.py:288
+#: core/views.py:294
 #, python-format
 msgid "%(first_name)s anapokea ujumbe kutoka kwa %(lower)s pekee."
 msgstr "%(first_name)s only accepts messages from %(lower)s."
@@ -7112,26 +7093,26 @@ msgid ""
 "and check your banner."
 msgstr ""
 
-#: core/views_content.py:43
+#: core/views_content.py:44
 msgid "Comment posted."
 msgstr ""
 
-#: core/views_content.py:81
+#: core/views_content.py:82
 #, python-format
 msgid "%(title)s has already taken place."
 msgstr ""
 
-#: core/views_content.py:83
+#: core/views_content.py:84
 #, python-format
 msgid "Sorry, %(title)s is fully booked."
 msgstr ""
 
-#: core/views_content.py:86
+#: core/views_content.py:87
 #, python-format
 msgid "You are registered for %(title)s. See you there!"
 msgstr ""
 
-#: core/views_content.py:86
+#: core/views_content.py:87
 #, python-format
 msgid "Your registration for %(title)s was cancelled."
 msgstr ""
@@ -7160,7 +7141,7 @@ msgstr ""
 msgid "Free Add-ons"
 msgstr ""
 
-#: core/views_honeymoon.py:21 members/templates/members/membership.html:41
+#: core/views_honeymoon.py:21 members/templates/members/membership.html:47
 #: templates/premium.html:18
 msgid "Most Popular"
 msgstr ""
@@ -7214,10 +7195,10 @@ msgid "Special Couple Offers"
 msgstr ""
 
 #: core/views_honeymoon.py:129 core/views_honeymoon.py:156
-#: members/templates/members/base.html:25 templates/advert.html:5
-#: templates/advertise/dash_base.html:6
-#: templates/honeymoon/destinations.html:5 templates/partials/crumbs.html:2
-#: templates/partials/navbar.html:5 templates/partials/tabbar.html:2
+#: members/templates/members/base.html:21 templates/advert.html:5
+#: templates/advertise/dash_base.html:6 templates/honeymoon/destinations.html:5
+#: templates/partials/crumbs.html:2 templates/partials/navbar.html:5
+#: templates/partials/tabbar.html:2
 msgid "Home"
 msgstr ""
 
@@ -7272,8 +7253,8 @@ msgstr ""
 
 #: core/views_legal.py:12
 msgid ""
-"By registering, signing in or using Sakinah you agree to these terms. Please"
-" read them carefully."
+"By registering, signing in or using Sakinah you agree to these terms. Please "
+"read them carefully."
 msgstr ""
 
 #: core/views_legal.py:13
@@ -7394,8 +7375,8 @@ msgstr ""
 #: core/views_support.py:34
 #, python-format
 msgid ""
-"Thank you! Your ticket number is %(number)s. Keep this page's link to follow"
-" it."
+"Thank you! Your ticket number is %(number)s. Keep this page's link to follow "
+"it."
 msgstr ""
 
 #: core/views_support.py:46
@@ -7517,8 +7498,8 @@ msgstr ""
 #: dashboard/resources.py:146 dashboard/resources.py:166
 #: dashboard/templates/dashboard/base.html:25
 #: dashboard/templates/dashboard/base.html:46 dashboard/views.py:491
-#: members/templates/members/base.html:30
-#: members/templates/members/base.html:51
+#: members/templates/members/base.html:26
+#: members/templates/members/base.html:47
 #: members/templates/members/events.html:1
 #: members/templates/members/events.html:3
 #: members/templates/members/notifications.html:13 templates/events.html:6
@@ -7609,7 +7590,7 @@ msgid "Registered"
 msgstr ""
 
 #: dashboard/resources.py:183 dashboard/templates/dashboard/base.html:51
-#: members/templates/members/membership.html:7
+#: members/templates/members/membership.html:13
 msgid "Membership Plans"
 msgstr ""
 
@@ -7858,7 +7839,7 @@ msgstr ""
 #: dashboard/resources.py:374 dashboard/resources.py:434
 #: dashboard/resources.py:602 dashboard/templates/dashboard/overview.html:44
 #: dashboard/templates/dashboard/receipt.html:9 dashboard/views.py:684
-#: members/templates/members/membership.html:89
+#: members/templates/members/membership.html:95
 msgid "Amount"
 msgstr ""
 
@@ -7964,8 +7945,8 @@ msgstr ""
 
 #: dashboard/resources.py:477
 msgid ""
-"Hongera! Your honeymoon booking is confirmed. Our team will share the travel"
-" details with you."
+"Hongera! Your honeymoon booking is confirmed. Our team will share the travel "
+"details with you."
 msgstr ""
 
 #: dashboard/resources.py:478
@@ -8051,7 +8032,7 @@ msgid "All gateways"
 msgstr ""
 
 #: dashboard/resources.py:600 dashboard/templates/dashboard/payments.html:16
-#: dashboard/views.py:684 members/templates/members/membership.html:89
+#: dashboard/views.py:684 members/templates/members/membership.html:95
 #: templates/payments/checkout.html:21
 msgid "Invoice"
 msgstr ""
@@ -8154,8 +8135,7 @@ msgstr ""
 
 #: dashboard/templates/dashboard/base.html:3
 #: dashboard/templates/dashboard/base.html:36
-#: members/templates/members/base.html:4
-#: members/templates/members/base.html:43
+#: members/templates/members/base.html:4 members/templates/members/base.html:39
 #: members/templates/members/dashboard.html:1
 #: templates/advertise/dash_base.html:19 templates/partials/auth_links.html:6
 msgid "Dashboard"
@@ -8171,12 +8151,6 @@ msgstr ""
 msgid "Menu"
 msgstr ""
 
-#: dashboard/templates/dashboard/base.html:19
-#: members/templates/members/base.html:19 templates/about.html:8
-#: templates/legal/page.html:38
-msgid "Pata Mwenza, Pata Utulivu"
-msgstr "Find a Partner, Find Peace"
-
 #: dashboard/templates/dashboard/base.html:20
 msgid "Search members, matches, messages, events, payments..."
 msgstr ""
@@ -8186,7 +8160,7 @@ msgstr ""
 #: dashboard/templates/dashboard/matches_messages.html:6
 #: dashboard/templates/dashboard/search.html:1
 #: dashboard/templates/dashboard/search.html:2
-#: members/templates/members/base.html:20
+#: members/templates/members/base.html:16
 #: members/templates/members/events.html:13
 #: members/templates/members/find.html:32
 #: members/templates/members/matches.html:12 templates/articles.html:20
@@ -8227,9 +8201,8 @@ msgid "Change password"
 msgstr ""
 
 #: dashboard/templates/dashboard/base.html:31
-#: members/templates/members/base.html:37
-#: templates/advertise/dash_base.html:16 templates/partials/auth_links.html:4
-#: templates/partials/auth_links.html:11
+#: members/templates/members/base.html:33 templates/advertise/dash_base.html:16
+#: templates/partials/auth_links.html:4 templates/partials/auth_links.html:11
 msgid "Logout"
 msgstr ""
 
@@ -8589,7 +8562,7 @@ msgstr ""
 #: members/templates/members/dashboard.html:22
 #: members/templates/members/dashboard.html:26
 #: members/templates/members/dashboard.html:39
-#: members/templates/members/events.html:30 templates/home.html:88
+#: members/templates/members/events.html:30 templates/home.html:89
 msgid "View All"
 msgstr ""
 
@@ -8679,8 +8652,7 @@ msgstr ""
 
 #: dashboard/templates/dashboard/matches.html:3
 msgid ""
-"Manage member matches, activities and events to build meaningful "
-"connections."
+"Manage member matches, activities and events to build meaningful connections."
 msgstr ""
 
 #: dashboard/templates/dashboard/matches.html:7
@@ -8745,8 +8717,7 @@ msgstr ""
 #: dashboard/templates/dashboard/members.html:20
 #: dashboard/templates/dashboard/res_list.html:10
 #: members/templates/members/find.html:5
-#: templates/honeymoon/destinations.html:10
-#: templates/honeymoon/packages.html:8
+#: templates/honeymoon/destinations.html:10 templates/honeymoon/packages.html:8
 msgid "Reset"
 msgstr ""
 
@@ -8802,7 +8773,7 @@ msgstr ""
 
 #: dashboard/templates/dashboard/matches.html:34 dashboard/views.py:207
 #: dashboard/views.py:439 members/templates/members/events.html:8
-#: templates/events.html:20 templates/events.html:23 templates/home.html:88
+#: templates/events.html:20 templates/events.html:23 templates/home.html:89
 msgid "Upcoming Events"
 msgstr ""
 
@@ -8862,8 +8833,8 @@ msgid "Matched On"
 msgstr ""
 
 #: dashboard/templates/dashboard/matches_all.html:5 dashboard/views.py:475
-#: members/templates/members/base.html:28
-#: members/templates/members/base.html:46
+#: members/templates/members/base.html:24
+#: members/templates/members/base.html:42
 #: members/templates/members/dashboard.html:17
 #: members/templates/members/messages.html:1
 #: members/templates/members/messages.html:3
@@ -9105,8 +9076,7 @@ msgstr ""
 
 #: dashboard/templates/dashboard/members.html:73
 msgid ""
-"Exports the selected members, or everyone in this list when none are "
-"selected"
+"Exports the selected members, or everyone in this list when none are selected"
 msgstr ""
 
 #: dashboard/templates/dashboard/members.html:80
@@ -9122,8 +9092,8 @@ msgstr ""
 #: dashboard/templates/dashboard/members.html:84
 #, python-brace-format
 msgid ""
-"It arrives as a notification in their member dashboard. Use "
-"<code>{name}</code> for the member's first name."
+"It arrives as a notification in their member dashboard. Use <code>{name}</"
+"code> for the member's first name."
 msgstr ""
 
 #: dashboard/templates/dashboard/members.html:85
@@ -9173,8 +9143,7 @@ msgid "Welcome, Super Admin"
 msgstr ""
 
 #: dashboard/templates/dashboard/overview.html:4
-msgid ""
-"Manage Sakinah platform, members, content, payments and all activities."
+msgid "Manage Sakinah platform, members, content, payments and all activities."
 msgstr ""
 
 #: dashboard/templates/dashboard/overview.html:6
@@ -9235,7 +9204,7 @@ msgid "Paid"
 msgstr ""
 
 #: dashboard/templates/dashboard/overview.html:48
-#: members/templates/members/membership.html:92
+#: members/templates/members/membership.html:98
 msgid "No payments yet."
 msgstr ""
 
@@ -9390,7 +9359,7 @@ msgstr ""
 
 #: dashboard/templates/dashboard/payments.html:16
 #: dashboard/templates/dashboard/payments.html:20
-#: members/templates/members/membership.html:91
+#: members/templates/members/membership.html:97
 msgid "Receipt"
 msgstr ""
 
@@ -9442,8 +9411,8 @@ msgstr ""
 #: dashboard/templates/dashboard/payments.html:34
 msgid ""
 "Online gateways (Selcom, Pesapal, AzamPay) are not connected yet, so record "
-"mobile money, bank and cash payments here. A completed Premium payment for a"
-" member activates their plan immediately."
+"mobile money, bank and cash payments here. A completed Premium payment for a "
+"member activates their plan immediately."
 msgstr ""
 
 #: dashboard/templates/dashboard/payments.html:35
@@ -9491,8 +9460,8 @@ msgstr ""
 #: templates/advertise/banner_detail.html:51
 #: templates/advertise/banner_new.html:17
 #: templates/advertise/banner_new.html:20
-#: templates/advertise/dash_detail.html:50
-#: templates/advertise/dash_new.html:21 templates/advertise/dash_new.html:25
+#: templates/advertise/dash_detail.html:50 templates/advertise/dash_new.html:21
+#: templates/advertise/dash_new.html:25
 #, python-format
 msgid "%(days)s day"
 msgid_plural "%(days)s days"
@@ -10030,7 +9999,7 @@ msgstr ""
 msgid "New Member"
 msgstr ""
 
-#: dashboard/views.py:474 members/templates/members/base.html:29
+#: dashboard/views.py:474 members/templates/members/base.html:25
 #: members/templates/members/dashboard.html:15 members/views.py:470
 #: members/views.py:487 templates/partials/tabbar.html:3
 msgid "Matches"
@@ -10093,14 +10062,14 @@ msgid "In-App Messages"
 msgstr ""
 
 #: dashboard/views.py:559 dashboard/views.py:572
-#: members/templates/members/base.html:23
+#: members/templates/members/base.html:19
 #: members/templates/members/notifications.html:1
 #: members/templates/members/notifications.html:3
 #: templates/advertise/dash_base.html:10 templates/advertise/dash_base.html:22
 #: templates/advertise/dash_notifications.html:1
-#: templates/advertise/dash_notifications.html:3
-#: templates/notifications.html:3 templates/notifications.html:5
-#: templates/partials/auth_links.html:3 templates/partials/auth_links.html:8
+#: templates/advertise/dash_notifications.html:3 templates/notifications.html:3
+#: templates/notifications.html:5 templates/partials/auth_links.html:3
+#: templates/partials/auth_links.html:8
 msgid "Notifications"
 msgstr ""
 
@@ -10353,8 +10322,8 @@ msgstr ""
 #: members/calls.py:57
 #, python-format
 msgid ""
-"All the voice and video call minutes on your %(plan)s are used. Messages and"
-" everything else on your plan keep working. Renew or upgrade to call again."
+"All the voice and video call minutes on your %(plan)s are used. Messages and "
+"everything else on your plan keep working. Renew or upgrade to call again."
 msgstr ""
 
 #: members/calls.py:75
@@ -10630,7 +10599,7 @@ msgstr ""
 
 #: members/templates/members/activity.html:1
 #: members/templates/members/activity.html:3
-#: members/templates/members/base.html:50
+#: members/templates/members/base.html:46
 #: members/templates/members/dashboard.html:39
 msgid "My Activities"
 msgstr ""
@@ -10693,7 +10662,7 @@ msgid "You saved <b>%(name)s</b>&rsquo;s profile"
 msgstr ""
 
 #: members/templates/members/activity.html:23
-#: members/templates/members/base.html:31
+#: members/templates/members/base.html:27
 #: members/templates/members/dashboard.html:24
 #: members/templates/members/messages.html:43 templates/member.html:40
 msgid "More"
@@ -10779,19 +10748,19 @@ msgstr ""
 msgid "Search and like profiles that match your preferences"
 msgstr ""
 
-#: members/templates/members/base.html:20
+#: members/templates/members/base.html:16
 msgid "Search members by name, location, age..."
 msgstr ""
 
-#: members/templates/members/base.html:35
-#: members/templates/members/membership.html:101
+#: members/templates/members/base.html:31
+#: members/templates/members/membership.html:107
 #: members/templates/members/profile.html:10
 #: members/templates/members/profile.html:67
 msgid "Premium Member"
 msgstr ""
 
-#: members/templates/members/base.html:36
-#: members/templates/members/base.html:47
+#: members/templates/members/base.html:32
+#: members/templates/members/base.html:43
 #: members/templates/members/dashboard.html:18
 #: members/templates/members/photos.html:3
 #: members/templates/members/preferences.html:3
@@ -10803,63 +10772,62 @@ msgstr ""
 msgid "My Profile"
 msgstr ""
 
-#: members/templates/members/base.html:36
-#: members/templates/members/base.html:54
+#: members/templates/members/base.html:32
+#: members/templates/members/base.html:50
 #: members/templates/members/password.html:3
 #: members/templates/members/settings.html:1
 #: members/templates/members/settings.html:3
 msgid "Settings"
 msgstr ""
 
-#: members/templates/members/base.html:36
-#: templates/advertise/dash_base.html:15
+#: members/templates/members/base.html:32 templates/advertise/dash_base.html:15
 msgid "Main website"
 msgstr ""
 
-#: members/templates/members/base.html:36
-#: templates/advertise/dash_base.html:15 templates/partials/auth_links.html:6
+#: members/templates/members/base.html:32 templates/advertise/dash_base.html:15
+#: templates/partials/auth_links.html:6
 msgid "Admin dashboard"
 msgstr ""
 
-#: members/templates/members/base.html:45
+#: members/templates/members/base.html:41
 #: members/templates/members/matches.html:1
 #: members/templates/members/matches.html:3
 #: members/templates/members/notifications.html:13
 msgid "My Matches"
 msgstr ""
 
-#: members/templates/members/base.html:48
+#: members/templates/members/base.html:44
 #: members/templates/members/views.html:1
 #: members/templates/members/views.html:3 members/views.py:466
 #: members/views.py:469 members/views.py:487 templates/about.html:47
 msgid "Profile Views"
 msgstr ""
 
-#: members/templates/members/base.html:49
+#: members/templates/members/base.html:45
 #: members/templates/members/liked.html:1
 #: members/templates/members/liked.html:3
 #: members/templates/members/notifications.html:12
 msgid "Who Liked Me"
 msgstr ""
 
-#: members/templates/members/base.html:52
+#: members/templates/members/base.html:48
 #: members/templates/members/membership.html:1
 #: members/templates/members/membership.html:3
 msgid "Membership"
 msgstr ""
 
-#: members/templates/members/base.html:53
+#: members/templates/members/base.html:49
 #: members/templates/members/dashboard.html:29
 #: members/templates/members/safety.html:1
 msgid "Safety &amp; Privacy"
 msgstr ""
 
-#: members/templates/members/base.html:55
-#: members/templates/members/help.html:1 templates/advertise/dash_base.html:27
+#: members/templates/members/base.html:51 members/templates/members/help.html:1
+#: templates/advertise/dash_base.html:27
 msgid "Help &amp; Support"
 msgstr ""
 
-#: members/templates/members/base.html:58
+#: members/templates/members/base.html:54
 msgid ""
 "&ldquo;Na katika Ishara Zake ni kuwa Amekuumbieni wake zenu kutokana na "
 "nafsi zenu ili mpate utulivu kwao...&rdquo;"
@@ -10867,16 +10835,16 @@ msgstr ""
 "&ldquo;And among His signs is that He created for you spouses from among "
 "yourselves so that you may find tranquillity in them...&rdquo;"
 
-#: members/templates/members/base.html:58
+#: members/templates/members/base.html:54
 msgid "(Qur'an 30:21)"
 msgstr ""
 
-#: members/templates/members/base.html:59
+#: members/templates/members/base.html:55
 #: members/templates/members/find.html:29
 msgid "&ldquo;Na katika kila kitu tumeumba kwa jozi.&rdquo;"
 msgstr "&ldquo;And of everything We created pairs.&rdquo;"
 
-#: members/templates/members/base.html:59
+#: members/templates/members/base.html:55
 #: members/templates/members/find.html:29
 msgid "(Qur'an 51:49)"
 msgstr ""
@@ -11038,7 +11006,7 @@ msgid "%(name)s Member"
 msgstr ""
 
 #: members/templates/members/dashboard.html:42
-#: members/templates/members/membership.html:101
+#: members/templates/members/membership.html:107
 #: members/templates/members/profile.html:67
 msgid "Free Member"
 msgstr ""
@@ -11062,8 +11030,8 @@ msgid ""
 "Pata Mwenza, Pata Utulivu. Tunakuunganisha na watu waaminifu kwa ajili ya "
 "ndoa yenye baraka."
 msgstr ""
-"Find a Partner, Find Peace. We connect you with sincere people for a blessed"
-" marriage."
+"Find a Partner, Find Peace. We connect you with sincere people for a blessed "
+"marriage."
 
 #: members/templates/members/event_detail.html:3
 msgid "Back to Events"
@@ -11313,8 +11281,7 @@ msgstr ""
 
 #: members/templates/members/find.html:28
 msgid ""
-"Search and connect with genuine members for a serious and halal "
-"relationship."
+"Search and connect with genuine members for a serious and halal relationship."
 msgstr ""
 
 #: members/templates/members/find.html:32
@@ -11363,8 +11330,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: members/templates/members/find.html:43
-msgid ""
-"No members match these filters. Try widening the age range or location."
+msgid "No members match these filters. Try widening the age range or location."
 msgstr ""
 
 #: members/templates/members/help.html:3 templates/advertise/dash_base.html:25
@@ -11393,18 +11359,15 @@ msgstr ""
 msgid "Get help from our support team."
 msgstr ""
 
-#: members/templates/members/help.html:6
-#: members/templates/members/help.html:36
+#: members/templates/members/help.html:6 members/templates/members/help.html:36
 msgid "Send a Message"
 msgstr ""
 
-#: members/templates/members/help.html:7
-#: members/templates/members/help.html:37
+#: members/templates/members/help.html:7 members/templates/members/help.html:37
 msgid "Live Chat"
 msgstr ""
 
-#: members/templates/members/help.html:7
-#: members/templates/members/help.html:37
+#: members/templates/members/help.html:7 members/templates/members/help.html:37
 msgid "Chat with our support agent (when online)."
 msgstr ""
 
@@ -11420,8 +11383,7 @@ msgstr ""
 msgid "Report problems or suspicious behaviour."
 msgstr ""
 
-#: members/templates/members/help.html:8
-#: members/templates/members/help.html:45
+#: members/templates/members/help.html:8 members/templates/members/help.html:45
 msgid "Report Now"
 msgstr ""
 
@@ -11430,7 +11392,7 @@ msgid "Send a message to our team"
 msgstr ""
 
 #: members/templates/members/help.html:13
-#: members/templates/members/membership.html:17 templates/advert.html:86
+#: members/templates/members/membership.html:23 templates/advert.html:86
 #: templates/honeymoon/package.html:101 templates/member.html:136
 msgid "Close"
 msgstr ""
@@ -11620,8 +11582,8 @@ msgstr ""
 
 #: members/templates/members/liked.html:17
 #: members/templates/members/liked.html:27
-#: members/templates/members/membership.html:48
-#: members/templates/members/membership.html:50 templates/home.html:82
+#: members/templates/members/membership.html:54
+#: members/templates/members/membership.html:56 templates/home.html:82
 #: templates/premium.html:22
 msgid "Upgrade Now"
 msgstr ""
@@ -11675,7 +11637,7 @@ msgid "Upgrade to Premium"
 msgstr ""
 
 #: members/templates/members/liked.html:27
-#: members/templates/members/membership.html:106
+#: members/templates/members/membership.html:112
 msgid "Manage Membership"
 msgstr ""
 
@@ -11792,269 +11754,285 @@ msgid ""
 "easily."
 msgstr ""
 
+#: members/templates/members/membership.html:6
+msgid "Last step: choose your package"
+msgstr "Last step: choose your package"
+
+#: members/templates/members/membership.html:7
+msgid ""
+"Pick a package to get more matches and features, or continue for free and "
+"upgrade any time."
+msgstr ""
+"Pick a package to get more matches and features, or continue for free and "
+"upgrade any time."
+
 #: members/templates/members/membership.html:8
+msgid "Continue for free for now"
+msgstr "Continue for free for now"
+
+#: members/templates/members/membership.html:14
 msgid "Compare Plans"
 msgstr ""
 
-#: members/templates/members/membership.html:9
-#: members/templates/members/membership.html:74
+#: members/templates/members/membership.html:15
+#: members/templates/members/membership.html:80
 msgid "My Membership"
 msgstr ""
 
-#: members/templates/members/membership.html:10
-#: members/templates/members/membership.html:108
+#: members/templates/members/membership.html:16
+#: members/templates/members/membership.html:114
 msgid "Payment History"
 msgstr ""
 
-#: members/templates/members/membership.html:11
+#: members/templates/members/membership.html:17
 msgid "Benefits"
 msgstr ""
 
-#: members/templates/members/membership.html:12
+#: members/templates/members/membership.html:18
 msgid "FAQ"
 msgstr ""
 
-#: members/templates/members/membership.html:17
+#: members/templates/members/membership.html:23
 msgid "Upgrade your plan"
 msgstr ""
 
-#: members/templates/members/membership.html:20
+#: members/templates/members/membership.html:26
 msgid "Pay for several months"
 msgstr ""
 
-#: members/templates/members/membership.html:21
+#: members/templates/members/membership.html:27
 msgid "Choose your plan and how many months."
 msgstr ""
 
-#: members/templates/members/membership.html:21
+#: members/templates/members/membership.html:27
 msgid ""
 "Pay on Pesapal's secure page with M-Pesa, Airtel Money, Mixx by Yas, "
 "HaloPesa or card."
 msgstr ""
 
-#: members/templates/members/membership.html:21
+#: members/templates/members/membership.html:27
 msgid ""
 "Your plan is activated automatically as soon as the payment is complete."
 msgstr ""
 
-#: members/templates/members/membership.html:23
+#: members/templates/members/membership.html:29
 msgid "How to pay"
 msgstr ""
 
-#: members/templates/members/membership.html:24
+#: members/templates/members/membership.html:30
 msgid "Pay the amount for your plan by mobile money or bank."
 msgstr ""
 
-#: members/templates/members/membership.html:24
+#: members/templates/members/membership.html:30
 msgid "Enter the phone number and the transaction reference below."
 msgstr ""
 
-#: members/templates/members/membership.html:24
+#: members/templates/members/membership.html:30
 msgid "Our team confirms the payment and activates your plan."
 msgstr ""
 
-#: members/templates/members/membership.html:29
+#: members/templates/members/membership.html:35
 msgid "Total:"
 msgstr ""
 
-#: members/templates/members/membership.html:30
+#: members/templates/members/membership.html:36
 msgid "Pay with Pesapal"
 msgstr ""
 
-#: members/templates/members/membership.html:31
+#: members/templates/members/membership.html:37
 msgid "Submit Payment Details"
 msgstr ""
 
-#: members/templates/members/membership.html:44
-#: members/templates/members/membership.html:67
-#: members/templates/members/membership.html:76
+#: members/templates/members/membership.html:50
+#: members/templates/members/membership.html:73
+#: members/templates/members/membership.html:82
 #, python-format
 msgid "TSh %(price)s"
 msgstr ""
 
-#: members/templates/members/membership.html:46
-#: members/templates/members/membership.html:49
+#: members/templates/members/membership.html:52
+#: members/templates/members/membership.html:55
 msgid "Current Plan"
 msgstr ""
 
-#: members/templates/members/membership.html:46
+#: members/templates/members/membership.html:52
 msgid "Free Plan"
 msgstr ""
 
-#: members/templates/members/membership.html:48
+#: members/templates/members/membership.html:54
 msgid "Renew Plan"
 msgstr ""
 
-#: members/templates/members/membership.html:48
-#: members/templates/members/membership.html:50
+#: members/templates/members/membership.html:54
+#: members/templates/members/membership.html:56
 msgid "Switch Plan"
 msgstr ""
 
-#: members/templates/members/membership.html:58
+#: members/templates/members/membership.html:64
 msgid "Membership Benefits"
 msgstr ""
 
-#: members/templates/members/membership.html:60
+#: members/templates/members/membership.html:66
 msgid "Why Upgrade?"
 msgstr ""
 
-#: members/templates/members/membership.html:61 members/views.py:411
+#: members/templates/members/membership.html:67 members/views.py:411
 msgid "Get more profile views"
 msgstr ""
 
-#: members/templates/members/membership.html:61
+#: members/templates/members/membership.html:67
 msgid "Find better matches faster"
 msgstr ""
 
-#: members/templates/members/membership.html:61
+#: members/templates/members/membership.html:67
 msgid "Access advanced search filters"
 msgstr ""
 
-#: members/templates/members/membership.html:62 members/views.py:584
+#: members/templates/members/membership.html:68 members/views.py:584
 msgid "Join exclusive events"
 msgstr ""
 
-#: members/templates/members/membership.html:62
+#: members/templates/members/membership.html:68
 msgid "Build trust with verified profile"
 msgstr ""
 
-#: members/templates/members/membership.html:62
+#: members/templates/members/membership.html:68
 msgid "Increase your chances of marriage"
 msgstr ""
 
-#: members/templates/members/membership.html:67
+#: members/templates/members/membership.html:73
 msgid "Feature"
 msgstr ""
 
-#: members/templates/members/membership.html:69
+#: members/templates/members/membership.html:75
 msgid "Current"
 msgstr ""
 
-#: members/templates/members/membership.html:69
+#: members/templates/members/membership.html:75
 msgid "Choose"
 msgstr ""
 
-#: members/templates/members/membership.html:77
+#: members/templates/members/membership.html:83
 msgid "Free member"
 msgstr ""
 
-#: members/templates/members/membership.html:78
+#: members/templates/members/membership.html:84
 msgid "Valid until"
 msgstr ""
 
-#: members/templates/members/membership.html:78
+#: members/templates/members/membership.html:84
 #, python-format
 msgid "(%(premium_until)s left)"
 msgstr ""
 
-#: members/templates/members/membership.html:78
+#: members/templates/members/membership.html:84
 msgid "(expired)"
 msgstr ""
 
-#: members/templates/members/membership.html:79
+#: members/templates/members/membership.html:85
 msgid "Call minutes left"
 msgstr ""
 
-#: members/templates/members/membership.html:79
-#: members/templates/members/membership.html:104
+#: members/templates/members/membership.html:85
+#: members/templates/members/membership.html:110
 msgid "Unlimited"
 msgstr ""
 
-#: members/templates/members/membership.html:79
+#: members/templates/members/membership.html:85
 msgid "All used - renew or upgrade to call again"
 msgstr ""
 
-#: members/templates/members/membership.html:79
+#: members/templates/members/membership.html:85
 #, python-format
 msgid "%(n)s minute"
 msgid_plural "%(n)s minutes"
 msgstr[0] ""
 msgstr[1] ""
 
-#: members/templates/members/membership.html:80
+#: members/templates/members/membership.html:86
 msgid "Auto-renewal"
 msgstr ""
 
-#: members/templates/members/membership.html:80
+#: members/templates/members/membership.html:86
 msgid "Off &ndash; you renew manually"
 msgstr ""
 
-#: members/templates/members/membership.html:80
+#: members/templates/members/membership.html:86
 msgid "Pending payment"
 msgstr ""
 
-#: members/templates/members/membership.html:80
+#: members/templates/members/membership.html:86
 #, python-format
 msgid "%(name)s &middot; TSh %(amount)s (waiting for confirmation)"
 msgstr ""
 
-#: members/templates/members/membership.html:81
+#: members/templates/members/membership.html:87
 msgid "Your plan includes:"
 msgstr ""
 
-#: members/templates/members/membership.html:83
+#: members/templates/members/membership.html:89
 msgid "Renew or change plan"
 msgstr ""
 
-#: members/templates/members/membership.html:83
+#: members/templates/members/membership.html:89
 msgid "Upgrade now"
 msgstr ""
 
-#: members/templates/members/membership.html:90
+#: members/templates/members/membership.html:96
 #, python-format
 msgid "&middot; %(months)s mo"
 msgstr ""
 
-#: members/templates/members/membership.html:90
+#: members/templates/members/membership.html:96
 #, python-format
 msgid "TSh %(amount)s"
 msgstr ""
 
-#: members/templates/members/membership.html:100
+#: members/templates/members/membership.html:106
 msgid "My Membership Status"
 msgstr ""
 
-#: members/templates/members/membership.html:102
+#: members/templates/members/membership.html:108
 msgid "Plan:"
 msgstr ""
 
-#: members/templates/members/membership.html:103
+#: members/templates/members/membership.html:109
 msgid "Valid Until:"
 msgstr ""
 
-#: members/templates/members/membership.html:104
+#: members/templates/members/membership.html:110
 msgid "Call minutes:"
 msgstr ""
 
-#: members/templates/members/membership.html:104
+#: members/templates/members/membership.html:110
 #, python-format
 msgid "%(n)s left"
 msgid_plural "%(n)s left"
 msgstr[0] ""
 msgstr[1] ""
 
-#: members/templates/members/membership.html:105
+#: members/templates/members/membership.html:111
 msgid "Status:"
 msgstr ""
 
-#: members/templates/members/membership.html:107
+#: members/templates/members/membership.html:113
 #: members/templates/members/profile.html:30
 msgid "Quick Actions"
 msgstr ""
 
-#: members/templates/members/membership.html:108
+#: members/templates/members/membership.html:114
 msgid "Upgrade Plan"
 msgstr ""
 
-#: members/templates/members/membership.html:109
+#: members/templates/members/membership.html:115
 msgid "Manage Auto-Renewal"
 msgstr ""
 
-#: members/templates/members/membership.html:109
+#: members/templates/members/membership.html:115
 msgid "View Benefits"
 msgstr ""
 
-#: members/templates/members/membership.html:110
+#: members/templates/members/membership.html:116
 msgid "Apply Discount Code"
 msgstr ""
 
@@ -12285,25 +12263,25 @@ msgstr ""
 
 #: members/templates/members/photos.html:8
 msgid ""
-"Turn this on before adding a photo: your face is covered with a soft blur so"
-" you cannot be recognised. You decide."
+"Turn this on before adding a photo: your eyes are covered with a mask so you "
+"are harder to recognise. You decide."
 msgstr ""
 
 #: members/templates/members/photos.html:12
 #: members/templates/members/photos.html:17
 msgid ""
-"Hide your face on this photo? This cannot be undone; upload the photo again "
-"to show your face."
+"Cover your eyes on this photo? This cannot be undone; upload the photo again "
+"to show your eyes."
 msgstr ""
 
 #: members/templates/members/photos.html:12
 #: members/templates/members/photos.html:17
-msgid "Hide my face on this photo"
+msgid "Cover my eyes on this photo"
 msgstr ""
 
 #: members/templates/members/photos.html:12
 #: members/templates/members/photos.html:17
-msgid "Hide face"
+msgid "Hide eyes"
 msgstr ""
 
 #: members/templates/members/photos.html:13
@@ -12354,7 +12332,7 @@ msgid "Up to 6 photos"
 msgstr ""
 
 #: members/templates/members/photos.html:27
-msgid "Prefer privacy? Switch on <b>Hide my face</b> before uploading"
+msgid "Prefer privacy? Switch on <b>Hide my eyes</b> before uploading"
 msgstr ""
 
 #: members/templates/members/photos.html:28
@@ -12372,8 +12350,8 @@ msgstr ""
 
 #: members/templates/members/preferences.html:8
 msgid ""
-"These settings decide who appears in your suggested matches on the dashboard"
-" and the default filters in Find a Match."
+"These settings decide who appears in your suggested matches on the dashboard "
+"and the default filters in Find a Match."
 msgstr ""
 
 #: members/templates/members/preferences.html:10
@@ -12755,8 +12733,8 @@ msgstr ""
 
 #: members/templates/members/safety.html:73
 msgid ""
-"Blocked members cannot see your profile or message you, and you will not see"
-" them."
+"Blocked members cannot see your profile or message you, and you will not see "
+"them."
 msgstr ""
 
 #: members/templates/members/safety.html:74
@@ -12844,8 +12822,7 @@ msgstr ""
 msgid "Any illegal activities"
 msgstr ""
 
-#: members/templates/members/safety.html:93
-#: templates/honeymoon/package.html:90
+#: members/templates/members/safety.html:93 templates/honeymoon/package.html:90
 msgid "Need Help?"
 msgstr ""
 
@@ -12882,7 +12859,9 @@ msgid "Email Address"
 msgstr ""
 
 #: members/templates/members/settings.html:26
-msgid "Blur your face on the photo you choose here and on future uploads."
+msgid ""
+"Cover your eyes with a mask on the photo you choose here and on future "
+"uploads."
 msgstr ""
 
 #: members/templates/members/settings.html:28
@@ -13033,8 +13012,7 @@ msgstr ""
 
 #: members/templates/members/settings.html:88
 msgid ""
-"Deactivate your account? Your profile will be hidden until you reactivate "
-"it."
+"Deactivate your account? Your profile will be hidden until you reactivate it."
 msgstr ""
 
 #: members/templates/members/settings.html:88
@@ -13063,8 +13041,7 @@ msgstr ""
 
 #: members/templates/members/settings.html:90
 msgid ""
-"This permanently deletes your account, profile, messages and likes. "
-"Continue?"
+"This permanently deletes your account, profile, messages and likes. Continue?"
 msgstr ""
 
 #: members/templates/members/settings.html:90
@@ -13100,8 +13077,8 @@ msgstr ""
 #: members/templates/members/verification.html:13
 msgid ""
 "Verified members get more trust and more responses. Upload a clear photo of "
-"your National ID (NIDA), passport or driving licence. It is only seen by our"
-" admin team."
+"your National ID (NIDA), passport or driving licence. It is only seen by our "
+"admin team."
 msgstr ""
 
 #: members/templates/members/verification.html:16
@@ -13540,8 +13517,8 @@ msgstr ""
 
 #: members/views.py:711
 msgid ""
-"Yes. Creating a profile, searching and sending likes are free. Premium plans"
-" add more features."
+"Yes. Creating a profile, searching and sending likes are free. Premium plans "
+"add more features."
 msgstr ""
 
 #: members/views.py:712
@@ -13633,8 +13610,8 @@ msgstr ""
 
 #: members/views.py:722
 msgid ""
-"You decide in Safety & Privacy: everyone, verified members, premium members,"
-" or hidden."
+"You decide in Safety & Privacy: everyone, verified members, premium members, "
+"or hidden."
 msgstr ""
 
 #: members/views.py:723
@@ -13643,8 +13620,8 @@ msgstr ""
 
 #: members/views.py:723
 msgid ""
-"Open their profile or conversation and choose Block. Manage blocked users in"
-" Safety & Privacy."
+"Open their profile or conversation and choose Block. Manage blocked users in "
+"Safety & Privacy."
 msgstr ""
 
 #: members/views.py:724
@@ -13719,7 +13696,7 @@ msgid ""
 "relationships with the intention of marriage."
 msgstr ""
 
-#: templates/about.html:10 templates/about.html:64
+#: templates/about.html:10 templates/about.html:64 templates/home.html:83
 #: templates/partials/auth_links.html:12 templates/partials/footer.html:5
 #: templates/premium.html:24 templates/registration/login.html:18
 #: templates/registration/login.html:26
@@ -13736,8 +13713,8 @@ msgstr ""
 #: templates/about.html:18
 msgid ""
 "Our platform provides a welcoming and secure environment where individuals "
-"can discover potential partners, connect, communicate and explore meaningful"
-" relationships with marriage as the ultimate goal."
+"can discover potential partners, connect, communicate and explore meaningful "
+"relationships with marriage as the ultimate goal."
 msgstr ""
 
 #: templates/about.html:22
@@ -13870,8 +13847,7 @@ msgid "Our Commitment"
 msgstr ""
 
 #: templates/about.html:56
-msgid ""
-"Choosing a life partner is one of the most important decisions in life."
+msgid "Choosing a life partner is one of the most important decisions in life."
 msgstr ""
 
 #: templates/about.html:57
@@ -14137,8 +14113,8 @@ msgstr ""
 
 #: templates/advertise/banner_detail.html:30
 msgid ""
-"It goes live as soon as it is approved, usually within a few hours. You will"
-" get a notification."
+"It goes live as soon as it is approved, usually within a few hours. You will "
+"get a notification."
 msgstr ""
 
 #: templates/advertise/banner_detail.html:32
@@ -14224,8 +14200,7 @@ msgid "I have paid - submit"
 msgstr ""
 
 #: templates/advertise/banner_detail.html:76
-#: templates/advertise/banner_new.html:8
-#: templates/advertise/banner_new.html:25
+#: templates/advertise/banner_new.html:8 templates/advertise/banner_new.html:25
 msgid "Your banner"
 msgstr ""
 
@@ -14390,8 +14365,8 @@ msgstr[1] ""
 
 #: templates/advertise/dash_detail.html:26
 msgid ""
-"Your advert goes live as soon as the payment is confirmed. This page updates"
-" on its own."
+"Your advert goes live as soon as the payment is confirmed. This page updates "
+"on its own."
 msgstr ""
 
 #: templates/advertise/dash_detail.html:28
@@ -14550,8 +14525,8 @@ msgstr ""
 #, python-format
 msgid ""
 "%(brand)s is visited every day by serious, active people from all over "
-"Tanzania. Advertise your shop, service, property, vehicle, job or event, and"
-" let customers reach you directly."
+"Tanzania. Advertise your shop, service, property, vehicle, job or event, and "
+"let customers reach you directly."
 msgstr ""
 
 #: templates/advertise/landing.html:11 templates/advertise/landing.html:139
@@ -14680,8 +14655,7 @@ msgstr ""
 
 #: templates/advertise/landing.html:62
 msgid ""
-"Your advert page shows how many people viewed it and how many sent "
-"inquiries."
+"Your advert page shows how many people viewed it and how many sent inquiries."
 msgstr ""
 
 #: templates/advertise/landing.html:63
@@ -14741,8 +14715,8 @@ msgstr ""
 
 #: templates/advertise/landing.html:81
 msgid ""
-"Your advert with photos, price and contacts, at the top of its category. Pay"
-" once for the whole period and renew any time."
+"Your advert with photos, price and contacts, at the top of its category. Pay "
+"once for the whole period and renew any time."
 msgstr ""
 
 #: templates/advertise/landing.html:96
@@ -14785,8 +14759,8 @@ msgstr ""
 
 #: templates/advertise/landing.html:127
 msgid ""
-"Straight after you pay. Pesapal confirms the payment within moments and your"
-" advert is published automatically. You can follow it under My Adverts in "
+"Straight after you pay. Pesapal confirms the payment within moments and your "
+"advert is published automatically. You can follow it under My Adverts in "
 "your account."
 msgstr ""
 
@@ -14917,8 +14891,8 @@ msgstr ""
 
 #: templates/advertise/register.html:21
 msgid ""
-"Our team reviews every advert and may refuse or remove one that breaks these"
-" rules."
+"Our team reviews every advert and may refuse or remove one that breaks these "
+"rules."
 msgstr ""
 
 #: templates/advertise/register.html:22
@@ -15095,8 +15069,8 @@ msgstr ""
 
 #: templates/events.html:7
 msgid ""
-"Join our events, workshops and seminars designed to guide, support and bring"
-" people together for meaningful relationships and successful marriages."
+"Join our events, workshops and seminars designed to guide, support and bring "
+"people together for meaningful relationships and successful marriages."
 msgstr ""
 
 #: templates/events.html:8
@@ -15117,8 +15091,8 @@ msgstr ""
 
 #: templates/events.html:10
 msgid ""
-"&ldquo;Good events create better opportunities for righteous "
-"connections.&rdquo;"
+"&ldquo;Good events create better opportunities for righteous connections."
+"&rdquo;"
 msgstr ""
 
 #: templates/events.html:17
@@ -15157,7 +15131,7 @@ msgstr ""
 msgid "Registered &#10003;"
 msgstr ""
 
-#: templates/events.html:36 templates/events.html:37 templates/home.html:92
+#: templates/events.html:36 templates/events.html:37 templates/home.html:93
 msgid "Register"
 msgstr ""
 
@@ -15172,8 +15146,8 @@ msgstr ""
 #: templates/events.html:52
 #, python-format
 msgid ""
-"Are you a vendor, expert or organization? You can host your marriage-related"
-" event on %(brand)s."
+"Are you a vendor, expert or organization? You can host your marriage-related "
+"event on %(brand)s."
 msgstr ""
 
 #: templates/events.html:53
@@ -15275,8 +15249,7 @@ msgid "Everything you need for your Nikah"
 msgstr ""
 
 #: templates/home.html:52
-msgid ""
-"Discover trusted vendors and services to make your special day perfect."
+msgid "Discover trusted vendors and services to make your special day perfect."
 msgstr ""
 
 #: templates/home.html:52
@@ -15316,41 +15289,41 @@ msgstr ""
 msgid "From <b>%(currency)s %(from_price)s</b>/month"
 msgstr ""
 
-#: templates/home.html:93
+#: templates/home.html:94
 msgid "New events coming soon."
 msgstr ""
 
-#: templates/home.html:95
+#: templates/home.html:96
 msgid "Advertise Your Marriage Service"
 msgstr ""
 
-#: templates/home.html:95
+#: templates/home.html:96
 msgid "Reach thousands of members looking for trusted wedding services."
 msgstr ""
 
-#: templates/home.html:96
+#: templates/home.html:97
 msgid "Advertise Now"
 msgstr ""
 
-#: templates/home.html:106
+#: templates/home.html:107
 msgid "Have a problem, a question or an idea?"
 msgstr ""
 
-#: templates/home.html:107
+#: templates/home.html:108
 msgid ""
 "Send us a ticket. You don't need an account: you get a ticket number, and "
 "our team answers you by email or phone."
 msgstr ""
 
-#: templates/home.html:109
+#: templates/home.html:110
 msgid "Report a problem"
 msgstr ""
 
-#: templates/home.html:110
+#: templates/home.html:111
 msgid "Ask a question"
 msgstr ""
 
-#: templates/home.html:111
+#: templates/home.html:112
 msgid "Share an idea"
 msgstr ""
 
@@ -15365,9 +15338,8 @@ msgstr ""
 msgid "From %(currency)s %(from_price)s"
 msgstr ""
 
-#: templates/honeymoon/_dest_card.html:10
-#: templates/honeymoon/_pkg_card.html:10 templates/honeymoon/package.html:72
-#: templates/honeymoon/package.html:98
+#: templates/honeymoon/_dest_card.html:10 templates/honeymoon/_pkg_card.html:10
+#: templates/honeymoon/package.html:72 templates/honeymoon/package.html:98
 msgid "per couple"
 msgstr ""
 
@@ -16115,8 +16087,7 @@ msgstr "Nice to meet you"
 #: templates/messages.html:78
 #, python-format
 msgid "Unaweza kuanzisha mazungumzo %(msgs_left)s mapya leo. Kujibu ni bure."
-msgstr ""
-"You can start %(msgs_left)s new conversations today. Replying is free."
+msgstr "You can start %(msgs_left)s new conversations today. Replying is free."
 
 #: templates/messages.html:78
 msgid "Ongeza kifurushi"
@@ -16249,8 +16220,7 @@ msgid ""
 "Ili kutazama profaili au kuwasiliana na mwanachama, jisajili bure au ingia "
 "kwenye akaunti yako."
 msgstr ""
-"To view profiles or contact a member, sign up free or log in to your "
-"account."
+"To view profiles or contact a member, sign up free or log in to your account."
 
 #: templates/partials/auth_modal.html:6
 msgid "Jisajili"
@@ -16299,8 +16269,7 @@ msgstr "Start your marriage journey today"
 #: templates/partials/footer.html:4
 #, python-format
 msgid ""
-"Join %(brand)s free and meet verified people who share your faith and "
-"values."
+"Join %(brand)s free and meet verified people who share your faith and values."
 msgstr ""
 
 #: templates/partials/footer.html:5
@@ -16622,8 +16591,7 @@ msgid "Priority Support"
 msgstr ""
 
 #: templates/premium.html:11
-msgid ""
-"&ldquo;Invest in your future. Find a partner with shared values.&rdquo;"
+msgid "&ldquo;Invest in your future. Find a partner with shared values.&rdquo;"
 msgstr ""
 
 #: templates/premium.html:23
@@ -16743,8 +16711,8 @@ msgstr ""
 #: templates/registration/login.html:21
 #, python-format
 msgid ""
-"Login to your %(brand)s account and continue your journey towards a brighter"
-" future."
+"Login to your %(brand)s account and continue your journey towards a brighter "
+"future."
 msgstr ""
 
 #: templates/registration/login.html:26
@@ -16794,15 +16762,15 @@ msgstr ""
 
 #: templates/registration/password_reset_done.html:3
 msgid ""
-"If we found an account, a link to choose a new password is on its way to the"
-" email on that account. It can take a few minutes, so check your <b>spam</b>"
-" or <b>promotions</b> folder too. The link works for 3 days."
+"If we found an account, a link to choose a new password is on its way to the "
+"email on that account. It can take a few minutes, so check your <b>spam</b> "
+"or <b>promotions</b> folder too. The link works for 3 days."
 msgstr ""
 
 #: templates/registration/password_reset_done.html:4
 msgid ""
-"No email after 10 minutes, or no email on your account? Our support team can"
-" send you a reset link directly"
+"No email after 10 minutes, or no email on your account? Our support team can "
+"send you a reset link directly"
 msgstr ""
 
 #: templates/registration/password_reset_done.html:4
@@ -16838,8 +16806,8 @@ msgstr ""
 
 #: templates/registration/password_reset_email.html:12
 msgid ""
-"The link works for 3 days and only once. If you did not ask for this, ignore"
-" this email; your password stays the same."
+"The link works for 3 days and only once. If you did not ask for this, ignore "
+"this email; your password stays the same."
 msgstr ""
 
 #: templates/registration/password_reset_form.html:1
@@ -17173,19 +17141,13 @@ msgstr ""
 
 #: templates/support/ticket.html:59
 msgid ""
-"Keep this page's link private: anyone with it can read this ticket. Bookmark"
-" it to come back."
+"Keep this page's link private: anyone with it can read this ticket. Bookmark "
+"it to come back."
 msgstr ""
 
 #: templates/support/ticket.html:60
 msgid "Copy link"
 msgstr ""
 
-msgid "Last step: choose your package"
-msgstr "Last step: choose your package"
-
-msgid "Pick a package to get more matches and features, or continue for free and upgrade any time."
-msgstr "Pick a package to get more matches and features, or continue for free and upgrade any time."
-
-msgid "Continue for free for now"
-msgstr "Continue for free for now"
+#~ msgid "Imani • Mapenzi • Ndoa"
+#~ msgstr "Faith • Love • Marriage"

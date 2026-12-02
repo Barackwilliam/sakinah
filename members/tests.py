@@ -216,14 +216,19 @@ class HideFaceTests(TestCase):
         from django.test import override_settings
         import numpy as np
         from PIL import Image
-        from core.faces import find_faces
+        from core.faces import detect, find_faces
+        def masked(path):                                                      # both eyes now sit under the magenta mask
+            img = Image.open(path).convert("RGB"); px = np.array(img).astype(int)
+            f = detect(np.array(Image.open(face_src).convert("RGB")))[0]
+            return all(abs(px[int(y), int(x)] - (190, 20, 100)).max() < 60 for x, y in (f[4:6], f[6:8]))
+        face_src = Path(settings.BASE_DIR) / "seed_images" / "amina.jpg"
         face = (Path(settings.BASE_DIR) / "seed_images" / "amina.jpg").read_bytes()
         plain = BytesIO(); Image.new("RGB", (600, 600), (30, 120, 200)).save(plain, "JPEG")
         with tempfile.TemporaryDirectory() as tmp, override_settings(MEDIA_ROOT=tmp):
             self.assertRedirects(self.upload(face, hide=True), reverse("m_photos"))
             self.me.refresh_from_db()
             self.assertTrue(self.me.hide_face)                                     # the switch is remembered
-            self.assertEqual(find_faces(np.array(Image.open(self.me.photo.path).convert("RGB"))), [])   # no face can be found any more
+            self.assertTrue(masked(self.me.photo.path))                            # the eyes are covered
             r = self.upload(plain.getvalue(), hide=True)                           # no face: refuse instead of showing it
             self.assertContains(r, "could not find a face"); self.assertEqual(self.me.photos.count(), 0)
             self.upload(face, hide=False)
@@ -231,7 +236,7 @@ class HideFaceTests(TestCase):
             old = Path(p.image.path)
             self.client.post(reverse("m_photo_action", args=[p.pk]), {"act": "hide"})
             p.refresh_from_db()
-            self.assertEqual(find_faces(np.array(Image.open(p.image.path).convert("RGB"))), [])
+            self.assertTrue(masked(p.image.path))
             self.assertFalse(old.exists())                                          # the original with the face is gone
 
     def test_settings_switch_saves_both_the_email_and_the_face_choice(self):
