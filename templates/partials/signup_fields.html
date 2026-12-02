@@ -15,4 +15,4 @@
   {% include "partials/field.html" with f=form.password1 icon="lock" %}
   {% include "partials/field.html" with f=form.password2 icon="lock" %}
 </div>
-<label class="agree"><input type="checkbox" required><span>{% translate "I agree to the" %} <a href="#">{% translate "Terms" %}</a> {% translate "and" %} <a href="#">{% translate "Privacy Policy" %}</a>{% translate ", and I am 18 or older." %}</span></label>
+<label class="agree"><input type="checkbox" required><span>{% translate "I agree to the" %} <a href="{% url 'terms' %}" target="_blank" rel="noopener">{% translate "Terms" %}</a> {% translate "and" %} <a href="{% url 'privacy' %}" target="_blank" rel="noopener">{% translate "Privacy Policy" %}</a>{% translate ", and I am 18 or older." %}</span></label>

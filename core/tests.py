@@ -1435,3 +1435,8 @@ class InfoPagesTests(TestCase):
         self.assertContains(self.client.get(reverse("privacy")), "المعلومات التي نجمعها")
         self.client.cookies["django_language"] = "fr"
         self.assertContains(self.client.get(reverse("about")), "Notre mission")
+
+    def test_signup_agreement_links_open_terms_and_privacy(self):
+        r = self.client.get(reverse("signup"))
+        self.assertContains(r, f'<a href="{reverse("terms")}" target="_blank" rel="noopener">')
+        self.assertContains(r, f'<a href="{reverse("privacy")}" target="_blank" rel="noopener">')
