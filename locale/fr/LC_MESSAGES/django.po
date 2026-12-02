@@ -18361,3 +18361,12 @@ msgstr "Copier le lien"
 #, python-format
 #~ msgid "Replied %(replied_at)s"
 #~ msgstr "Répondu le %(replied_at)s"
+
+msgid "Last step: choose your package"
+msgstr "Dernière étape : choisissez votre formule"
+
+msgid "Pick a package to get more matches and features, or continue for free and upgrade any time."
+msgstr "Choisissez une formule pour obtenir plus de correspondances et de fonctionnalités, ou continuez gratuitement et passez à une formule supérieure à tout moment."
+
+msgid "Continue for free for now"
+msgstr "Continuer gratuitement pour l'instant"

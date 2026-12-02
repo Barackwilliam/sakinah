@@ -106,6 +106,7 @@ python manage.py makemessages -l sw -l ar -l fr -l en && msgfmt --check (compile
 - **Tickets are followed through a private link (token), not a login.** Visitors without an account can still read and reply; anyone with the link can read the ticket.
 - **The logo is the image `static/img/logo.png` (transparent background), shown by `partials/logo.html`; the green menu and the footer use `logo-outline.png` (white + gold outline that follows the logo shape, no white box).** A logo uploaded in Site Settings still overrides it.
 - **Service categories no longer include Property & Land, Food & Restaurants, Vehicles, Electronics, Jobs or Health** (migration 0034 moves any adverts in them to Other Services).
+- **Packages and prices are shown only to signed-in people.** Prices seen too early scare visitors away. `/premium/` sends visitors to signup; the menu, footer and home Premium card hide the link and the price. Signup goes: form → verify email → choose a package (`/account/membership/?welcome=1`, with "Continue for free for now") → profile.
 - **The admin dashboard is on its own subdomain (`ADMIN_HOST`, `AdminHostMiddleware`).** This keeps it away from the public site.
 
 ## 📐 Conventions

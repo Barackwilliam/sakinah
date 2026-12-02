@@ -2,6 +2,7 @@ from django.utils.translation import gettext as _, ngettext
 import calendar
 from collections import Counter
 from datetime import date
+from urllib.parse import urlencode
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.paginator import Paginator
@@ -88,4 +89,7 @@ def event_register(request, pk):
 
 # ----- premium -----
 def premium(request):
+    if not request.user.is_authenticated:   # prices are shown only after signing up, so they don't scare visitors away
+        from .views import plan_step_url
+        return redirect(f"{reverse('signup')}?{urlencode({'next': plan_step_url()})}")
     return render(request, "premium.html", {"plans": Plan.objects.all(), "perks": PremiumPerk.objects.all()})

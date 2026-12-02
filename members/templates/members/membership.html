@@ -1,6 +1,12 @@
 {% extends "members/base.html" %}{% load i18n lang %}{% load static humanize %}{% block title %}{% translate "Membership" %}{% endblock %}
 {% block content %}
 {% include "members/_banner.html" with icon="crown" title=_("Membership") sub=_("Choose a membership plan to unlock more features and find your life partner easily.") quote=_("Na Mwenyezi Mungu aliwaumba kwa jozi.") ref=_("Qur'an 78:8") art="mosque" %}
+{% if request.GET.welcome %}<div class="wstep">
+  <span class="wstep-ic"><svg><use href="{{ micons }}#m-crown"/></svg></span>
+  <div class="wstep-t"><b>{% translate "Last step: choose your package" %}</b>
+    <p>{% translate "Pick a package to get more matches and features, or continue for free and upgrade any time." %}</p></div>
+  <a class="btn" href="{% url 'm_profile_edit' %}">{% translate "Continue for free for now" %}</a>
+</div>{% endif %}
 <div class="page-g msg-g">
   <div>
     <nav class="ptabs">

@@ -1,6 +1,7 @@
 from django.utils.translation import gettext_lazy as _l
 from django.utils.translation import gettext as _, ngettext
 from datetime import date, timedelta
+from urllib.parse import urlencode
 from django.contrib import messages
 from django.contrib.auth import login, views as auth_views
 from django.contrib.auth.decorators import login_required
@@ -148,6 +149,10 @@ class LoginView(auth_views.LoginView):
         # members land on their own dashboard, staff on the admin dashboard
         return reverse("dashboard" if self.request.user.is_staff else "ad_dashboard" if is_advertiser(self.request.user) else "m_dashboard")
 
+def plan_step_url():
+    """The signup step where a new member picks a package (or carries on for free)."""
+    return reverse("m_membership") + "?welcome=1"
+
 def signup(request):
     if request.user.is_authenticated:
         return redirect("dashboard" if request.user.is_staff else "ad_dashboard" if is_advertiser(request.user) else "m_dashboard")
@@ -155,11 +160,12 @@ def signup(request):
     if form.is_valid():
         user = form.save(); login(request, user)
         from .verify import start
+        nxt = safe_next(request) or plan_step_url()   # signup -> verify email -> choose a package -> profile
         if start(request, user):   # a code and a link are on their way; the account continues once one is used
-            nxt = safe_next(request)
-            return redirect(reverse("verify_email") + (f"?next={nxt}" if nxt else ""))
-        messages.success(request, _("Karibu Sakinah! Complete your profile so others can get to know you."))
-        return redirect(safe_next(request) or "m_profile_edit")
+            return redirect(reverse("verify_email") + "?" + urlencode({"next": nxt}))
+        if nxt != plan_step_url():   # the package step greets them itself
+            messages.success(request, _("Karibu Sakinah! Complete your profile so others can get to know you."))
+        return redirect(nxt)
     return render(request, "registration/signup.html", {"form": form, "next": safe_next(request) or "", "faces": faces()})
 
 @login_required

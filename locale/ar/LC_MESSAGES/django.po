@@ -17859,3 +17859,12 @@ msgstr "انسخ الرابط"
 #, python-format
 #~ msgid "Replied %(replied_at)s"
 #~ msgstr "تم الرد %(replied_at)s"
+
+msgid "Last step: choose your package"
+msgstr "الخطوة الأخيرة: اختر باقتك"
+
+msgid "Pick a package to get more matches and features, or continue for free and upgrade any time."
+msgstr "اختر باقة لتحصل على مزيد من التوافقات والميزات، أو تابع مجانًا وقم بالترقية في أي وقت."
+
+msgid "Continue for free for now"
+msgstr "تابع مجانًا الآن"

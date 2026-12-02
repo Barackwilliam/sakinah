@@ -537,3 +537,10 @@ html[lang=ar] *{letter-spacing:0!important}
 :is(.btn,.btn-filter,.hbtn):hover{background:linear-gradient(135deg,#d0186b,#a3104f)!important;color:#fff!important}
 :is(.btn,.btn-filter,.hbtn) svg{color:#fff!important}
 :is(.btn,.btn-filter,.hbtn):disabled{opacity:.6}
+
+/* signup step: choose a package (membership?welcome=1) */
+.wstep{display:flex;align-items:center;gap:14px;margin:0 0 16px;padding:14px 16px;border:1.5px solid #d4a62a;border-radius:12px;background:linear-gradient(90deg,#f0fdf3,#fff)}
+.wstep-ic{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:12px;background:#00831e;color:#d4a62a}
+.wstep-ic svg{width:22px;height:22px}
+.wstep-t{flex:1}.wstep-t b{display:block;font-size:16px;color:#00831e}.wstep-t p{margin:2px 0 0;font-size:13.5px;color:#555b6b}
+@media(max-width:700px){.wstep{flex-wrap:wrap}.wstep .btn{width:100%}}
