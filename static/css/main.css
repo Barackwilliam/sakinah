@@ -934,7 +934,9 @@ html[lang=ar] *{letter-spacing:0!important}
 .foot .f-col h4{color:#f3cc6b!important}
 .foot .f-col a:hover{color:#fff!important}
 .foot .foot-bot{border-top-color:rgba(255,255,255,.15)!important}
-.foot .soc a{background:#d4a62a!important;color:#6e0b38!important}
+.foot .soc a{color:#fff!important;box-shadow:0 4px 12px rgba(0,0,0,.18)}.foot .soc a svg{color:#fff!important}
+.foot .soc .soc-fb{background:#1877f2!important}.foot .soc .soc-yt{background:#ff0000!important}.foot .soc .soc-wa{background:#25d366!important}
+.foot .soc .soc-ig{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285aeb 90%)!important}
 .hm-hero h1 span{color:#00821e!important}.hm-hero h1 em{color:#004610!important}
 /* --- accents: magenta (second colour) and gold --- */
 .eyebrow{color:#d0186b!important}
