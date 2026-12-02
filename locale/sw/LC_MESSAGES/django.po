@@ -18157,3 +18157,12 @@ msgstr "Nakili kiungo"
 #, python-format
 #~ msgid "Replied %(replied_at)s"
 #~ msgstr "Imejibiwa %(replied_at)s"
+
+msgid "Last step: choose your package"
+msgstr "Hatua ya mwisho: chagua kifurushi chako"
+
+msgid "Pick a package to get more matches and features, or continue for free and upgrade any time."
+msgstr "Chagua kifurushi upate wenza zaidi na vipengele vingi, au endelea bure na upandishe wakati wowote."
+
+msgid "Continue for free for now"
+msgstr "Endelea bure kwa sasa"

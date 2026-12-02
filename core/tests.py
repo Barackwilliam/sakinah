@@ -1,3 +1,4 @@
+from urllib.parse import urlencode
 from django.contrib.auth.models import User
 from django.test import TestCase, override_settings
 from django.urls import reverse
@@ -15,14 +16,14 @@ class FlowTests(TestCase):
         return self.client.post(reverse("signup"), data)
 
     def test_pages_load(self):
-        for name in ["home", "matches", "events", "services", "premium", "login", "signup"]:
+        for name in ["home", "matches", "events", "services", "login", "signup"]:
             self.assertEqual(self.client.get(reverse(name)).status_code, 200, name)
         url = reverse("member", args=[self.amina.pk])
         self.assertRedirects(self.client.get(url), f"{reverse('login')}?next={url}")
 
     def test_signup_creates_member_and_logs_in(self):
         r = self.signup()
-        self.assertRedirects(r, reverse("m_profile_edit"))
+        self.assertRedirects(r, reverse("m_membership") + "?welcome=1")   # next step: choose a package
         self.assertEqual(self.client.get(reverse("signup")).status_code, 302)
         m = Member.objects.get(user__username="juma")
         self.assertEqual((m.name, m.gender, m.city), ("Juma Ali", "M", "Arusha"))
@@ -93,7 +94,7 @@ class FlowTests(TestCase):
     def test_signup_returns_to_next(self):
         url = reverse("thread", args=[self.amina.pk])
         self.assertRedirects(self.signup(next=url), url)
-        self.assertRedirects(self.signup_external(), reverse("m_profile_edit"))
+        self.assertRedirects(self.signup_external(), reverse("m_membership") + "?welcome=1")
 
     def signup_external(self):
         self.client.logout()
@@ -164,7 +165,7 @@ class SiteSectionTests(TestCase):
 
     def test_public_pages(self):
         for url in [reverse("services"), reverse("advert", args=["al-noor-hall"]), reverse("articles"), self.article.get_absolute_url(),
-                    reverse("events"), reverse("premium")]:
+                    reverse("events")]:
             self.assertEqual(self.client.get(url).status_code, 200, url)
 
     def test_advert_page_and_views(self):
@@ -226,8 +227,23 @@ class SiteSectionTests(TestCase):
                                 daily_messages=-1, call_minutes=5)
         self.assertEqual(p.feature_list, [(True, "Start as many chats as you like"), (True, "5 minutes of voice and video calls"),
                                           (True, "Priority support"), (False, "Incognito mode")])
+        self.client.force_login(self.user)
         r = self.client.get(reverse("premium"))
         self.assertContains(r, "Most Popular"); self.assertContains(r, "Incognito mode")
+
+    def test_packages_are_shown_only_to_people_who_signed_up(self):
+        Plan.objects.create(name="Gold", price=50000)
+        step = reverse("m_membership") + "?welcome=1"
+        self.assertRedirects(self.client.get(reverse("premium")), reverse("signup") + "?" + urlencode({"next": step}), fetch_redirect_response=False)
+        home = self.client.get(reverse("home"))
+        self.assertNotContains(home, f'href="{reverse("premium")}"')   # not in the menu, footer or Premium card
+        self.assertNotContains(home, "/month")
+        self.client.force_login(self.user)
+        self.assertContains(self.client.get(reverse("home")), f'href="{reverse("premium")}"')
+        self.assertEqual(self.client.get(reverse("premium")).status_code, 200)
+        r = self.client.get(step)
+        self.assertContains(r, "Continue for free for now"); self.assertContains(r, reverse("m_profile_edit"))
+        self.assertNotContains(self.client.get(reverse("m_membership")), "Continue for free for now")
 
 
 class SeedTests(TestCase):
@@ -822,8 +838,10 @@ class LanguageTests(TestCase):
         self.assertContains(r, "Paramètres enregistrés.")
 
     def test_starter_content_is_translated_until_the_admin_rewrites_it(self):
-        SiteSetting.objects.update_or_create(pk=1, defaults={"tagline": "Imani • Mapenzi • Ndoa"})
-        self.assertContains(self.home("fr"), "Foi • Amour • Mariage")
+        SiteSetting.objects.update_or_create(pk=1, defaults={"tagline": "Pata Mwenza, Pata Utulivu"})
+        self.assertContains(self.home("fr"), "Trouvez un partenaire, trouvez la sérénité")
+        self.assertContains(self.home("en"), "Find a Partner, Find Peace")
+        self.assertContains(self.home("ar"), "اعثر على شريك، اعثر على السكينة")
         SiteSetting.objects.filter(pk=1).update(tagline="Our own words")
         from django.core.cache import cache; cache.clear()
         self.assertContains(self.home("fr"), "Our own words")
@@ -1304,7 +1322,7 @@ class EmailVerificationTests(TestCase):
     def test_signing_up_sends_a_code_and_a_link_and_holds_the_account_until_it_is_used(self):
         from django.core import mail
         r = self.signup()
-        self.assertRedirects(r, reverse("verify_email"), fetch_redirect_response=False)
+        self.assertRedirects(r, reverse("verify_email") + "?" + urlencode({"next": reverse("m_membership") + "?welcome=1"}), fetch_redirect_response=False)
         self.assertEqual(len(mail.outbox), 1)
         self.assertEqual(mail.outbox[0].to, ["juma@example.com"])
         self.assertIn("/account/verify-email/", mail.outbox[0].body)
@@ -1358,7 +1376,7 @@ class EmailVerificationTests(TestCase):
         self.assertEqual(self.client.get(reverse("m_dashboard")).status_code, 200)
         with override_settings(EMAIL_LIVE=False):
             self.client.logout()
-            self.assertRedirects(self.signup(), reverse("m_profile_edit"), fetch_redirect_response=False)
+            self.assertRedirects(self.signup(), reverse("m_membership") + "?welcome=1", fetch_redirect_response=False)
 
 
 @override_settings(EMAIL_BACKEND="django.core.mail.backends.locmem.EmailBackend")
@@ -1433,3 +1451,8 @@ class InfoPagesTests(TestCase):
         self.assertContains(self.client.get(reverse("privacy")), "المعلومات التي نجمعها")
         self.client.cookies["django_language"] = "fr"
         self.assertContains(self.client.get(reverse("about")), "Notre mission")
+
+    def test_signup_agreement_links_open_terms_and_privacy(self):
+        r = self.client.get(reverse("signup"))
+        self.assertContains(r, f'<a href="{reverse("terms")}" target="_blank" rel="noopener">')
+        self.assertContains(r, f'<a href="{reverse("privacy")}" target="_blank" rel="noopener">')

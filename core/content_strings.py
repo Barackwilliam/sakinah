@@ -5,7 +5,7 @@ once the admin writes their own text, that text is shown exactly as written."""
 from django.utils.translation import gettext_noop as N
 
 CONTENT = [
-    N('Imani • Mapenzi • Ndoa'),
+    N('Pata Mwenza, Pata Utulivu'),
     N('Find Someone Special.'),
     N('Build a Marriage.'),
     N('Connect with verified people who are looking for meaningful relationships and marriage.'),

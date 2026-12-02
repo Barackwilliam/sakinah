@@ -78,8 +78,9 @@
     <div class="prem-txt">
       <h2><svg><use href="{{ icons }}#i-crown"/></svg>{% translate "GO PREMIUM" %}</h2><p>{% translate "Get more matches and powerful features." %}</p>
       <ul>{% for p in perks %}<li><svg><use href="{{ icons }}#i-check-sq"/></svg>{{ p.text|tr }}</li>{% endfor %}</ul>
-      <div class="price">{% blocktranslate with currency=site.currency from_price=from_price|floatformat:"0g" %}From <b>{{ currency }} {{ from_price }}</b>/month{% endblocktranslate %}</div>
+      {% if user.is_authenticated %}<div class="price">{% blocktranslate with currency=site.currency from_price=from_price|floatformat:"0g" %}From <b>{{ currency }} {{ from_price }}</b>/month{% endblocktranslate %}</div>
       <a class="btn btn-s btn-lg" href="{% url 'premium' %}">{% translate "Upgrade Now" %} <svg><use href="{{ icons }}#i-arrow"/></svg></a>
+      {% else %}<a class="btn btn-s btn-lg" href="{% url 'signup' %}">{% translate "Join Free" %} <svg><use href="{{ icons }}#i-arrow"/></svg></a>{% endif %}
     </div>
     {% if site.premium_image %}<img class="prem-img" src="{{ site.premium_image.url }}" alt="" loading="lazy">{% endif %}
   </div>

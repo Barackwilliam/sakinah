@@ -12,7 +12,7 @@ from django.utils import timezone
 class SiteSetting(models.Model):
     """Everything editable in header/footer/hero lives here (no hardcoded text)."""
     brand = models.CharField(max_length=50, default="Sakinah")
-    tagline = models.CharField(max_length=100, default="Imani • Mapenzi • Ndoa")
+    tagline = models.CharField(max_length=100, default="Pata Mwenza, Pata Utulivu")
     hero_title_1 = models.CharField(max_length=100, default="Find Someone Special.")
     hero_title_2 = models.CharField(max_length=100, default="Build a Marriage.")
     hero_text = models.CharField(max_length=250, default="Connect with verified people who are looking for meaningful relationships and marriage.")

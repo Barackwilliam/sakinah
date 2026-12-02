@@ -106,6 +106,7 @@ python manage.py makemessages -l sw -l ar -l fr -l en && msgfmt --check (compile
 - **Tickets are followed through a private link (token), not a login.** Visitors without an account can still read and reply; anyone with the link can read the ticket.
 - **The logo is the image `static/img/logo.png` (transparent background), shown by `partials/logo.html`; the green menu and the footer use `logo-outline.png` (white + gold outline that follows the logo shape, no white box).** A logo uploaded in Site Settings still overrides it.
 - **Service categories no longer include Property & Land, Food & Restaurants, Vehicles, Electronics, Jobs or Health** (migration 0034 moves any adverts in them to Other Services).
+- **Packages and prices are shown only to signed-in people.** Prices seen too early scare visitors away. `/premium/` sends visitors to signup; the menu, footer and home Premium card hide the link and the price. Signup goes: form → verify email → choose a package (`/account/membership/?welcome=1`, with "Continue for free for now") → profile.
 - **The admin dashboard is on its own subdomain (`ADMIN_HOST`, `AdminHostMiddleware`).** This keeps it away from the public site.
 
 ## 📐 Conventions
@@ -131,7 +132,7 @@ python manage.py makemessages -l sw -l ar -l fr -l en && msgfmt --check (compile
 - Advertisers: own accounts, adverts by days (Standard/Platinum/Premium Featured), banners (Home, Sidebar, Member Dashboard).
 - Honeymoon destinations/packages, Services with a dropdown, Post Ad in the menu.
 - Email verification (code and link), Communication Center with a "Send test email" button.
-- Four languages, including all starter content.
+- Four languages, including all starter content. The site tagline is "Pata Mwenza, Pata Utulivu" (migration 0035), translated through `|tr`.
 - Colours: green leads, magenta supports, gold framing; new image logo on the public site and in the member area.
 - Help Centre `/support/` (`core/views_support.py`, `core/support.py`, `templates/support/`):
   - Anyone can open a ticket, with or without an account. A visitor gives an email or a phone number; members and advertisers are recognised automatically.
