@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Sakinah\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-01 04:31+0300\n"
+"POT-Creation-Date: 2026-12-03 01:44+0300\n"
 "PO-Revision-Date: 2026-11-20 00:00+0300\n"
 "Last-Translator: Sakinah\n"
 "Language-Team: Sakinah\n"
@@ -18,9 +18,10 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
-#: core/content_strings.py:8
-msgid "Imani • Mapenzi • Ndoa"
-msgstr "Foi • Amour • Mariage"
+#: core/content_strings.py:8 dashboard/templates/dashboard/base.html:19
+#: templates/about.html:8 templates/legal/page.html:38
+msgid "Pata Mwenza, Pata Utulivu"
+msgstr "Trouvez un partenaire, trouvez la sérénité"
 
 #: core/content_strings.py:9
 msgid "Find Someone Special."
@@ -128,7 +129,7 @@ msgstr "Voir l’annonce"
 
 #: core/content_strings.py:32 dashboard/templates/dashboard/members.html:18
 #: dashboard/templates/dashboard/members.html:38 dashboard/views.py:374
-#: members/templates/members/membership.html:105
+#: members/templates/members/membership.html:111
 msgid "Free"
 msgstr "Gratuit"
 
@@ -401,8 +402,8 @@ msgid "Women's Programs"
 msgstr "Programmes pour femmes"
 
 #: core/content_strings.py:100 members/templates/members/activity.html:32
-#: members/templates/members/base.html:26
-#: members/templates/members/base.html:44
+#: members/templates/members/base.html:22
+#: members/templates/members/base.html:40
 #: members/templates/members/dashboard.html:16
 #: members/templates/members/find.html:1
 #: members/templates/members/find.html:28
@@ -3231,27 +3232,23 @@ msgid_plural "%(num)d minutes"
 msgstr[0] ""
 msgstr[1] ""
 
-#: core/faces.py:67
+#: core/faces.py:78
 msgid ""
 "We could not find a face in this photo, so it was not saved. Use a clear "
-"photo of your face, or switch off \"Hide my face\"."
+"photo of your face, or switch off \"Hide my eyes\"."
 msgstr ""
 "Nous n’avons pas trouvé de visage sur cette photo, elle n’a donc pas été "
-"enregistrée. Utilisez une photo nette de votre visage ou désactivez « "
-"Masquer mon visage »."
+"enregistrée. Utilisez une photo nette de votre visage, ou désactivez « "
+"Masquer mes yeux »."
 
-#: core/faces.py:74 members/templates/members/photos.html:8
+#: core/faces.py:85 members/templates/members/photos.html:8
 #: members/templates/members/settings.html:26
-msgid "Hide my face"
-msgstr "Masquer mon visage"
+msgid "Hide my eyes"
+msgstr "Masquer mes yeux"
 
-#: core/faces.py:75
-msgid ""
-"Cover your face with a soft blur so only people you choose can recognise "
-"you."
-msgstr ""
-"Couvrez votre visage d’un flou doux pour que seules les personnes de votre "
-"choix puissent vous reconnaître."
+#: core/faces.py:86
+msgid "Cover your eyes with a mask, so you are harder to recognise."
+msgstr "Couvrez vos yeux d’un masque pour être plus difficile à reconnaître."
 
 #: core/form_labels.py:7
 msgid "About family"
@@ -3269,8 +3266,8 @@ msgstr "Hébergement"
 #: dashboard/resources.py:521 dashboard/resources.py:537
 #: dashboard/templates/dashboard/overview.html:35
 #: dashboard/templates/dashboard/staff_list.html:6
-#: members/templates/members/membership.html:77
-#: members/templates/members/membership.html:105
+#: members/templates/members/membership.html:83
+#: members/templates/members/membership.html:111
 #: members/templates/members/profile.html:68
 msgid "Active"
 msgstr "Actif"
@@ -3422,7 +3419,7 @@ msgstr "Devise"
 #: dashboard/templates/dashboard/overview.html:44
 #: dashboard/templates/dashboard/receipt.html:7 dashboard/views.py:684
 #: members/templates/members/event_detail.html:11
-#: members/templates/members/membership.html:89
+#: members/templates/members/membership.html:95
 msgid "Date"
 msgstr "Date"
 
@@ -3662,7 +3659,7 @@ msgstr "Détail des repas"
 #: dashboard/templates/dashboard/matches_all.html:5
 #: dashboard/templates/dashboard/overview.html:38
 #: dashboard/templates/dashboard/overview.html:44
-#: members/templates/members/base.html:35
+#: members/templates/members/base.html:31
 msgid "Member"
 msgstr "Membre"
 
@@ -3818,8 +3815,8 @@ msgstr "Photo 4"
 #: dashboard/templates/dashboard/overview.html:44
 #: dashboard/templates/dashboard/payments.html:24 dashboard/views.py:371
 #: dashboard/views.py:684 members/forms.py:105
-#: members/templates/members/membership.html:77
-#: members/templates/members/membership.html:89
+#: members/templates/members/membership.html:83
+#: members/templates/members/membership.html:95
 msgid "Plan"
 msgstr "Offre"
 
@@ -3928,8 +3925,8 @@ msgstr "Heure de début"
 #: dashboard/templates/dashboard/res_detail_ad-orders.html:7
 #: dashboard/templates/dashboard/res_detail_banners.html:8
 #: dashboard/templates/dashboard/staff_list.html:4 dashboard/views.py:371
-#: dashboard/views.py:684 members/templates/members/membership.html:77
-#: members/templates/members/membership.html:89
+#: dashboard/views.py:684 members/templates/members/membership.html:83
+#: members/templates/members/membership.html:95
 #: templates/advertise/banner_detail.html:79
 #: templates/advertise/dash_detail.html:84 templates/support/ticket.html:55
 msgid "Status"
@@ -4288,7 +4285,7 @@ msgid "Photos can be up to 8 MB each."
 msgstr "Chaque photo peut faire jusqu’à 8 Mo."
 
 #: core/forms_ads.py:63 members/forms.py:112
-#: members/templates/members/membership.html:89
+#: members/templates/members/membership.html:95
 #: templates/advertise/banner_detail.html:59
 #: templates/advertise/dash_detail.html:58
 msgid "Paid with"
@@ -4505,7 +4502,7 @@ msgstr "Message non envoyé. Vérifiez votre connexion."
 msgid "Ondoa picha"
 msgstr "Retirer la photo"
 
-#: core/js_strings.py:28 core/views.py:304
+#: core/js_strings.py:28 core/views.py:310
 msgid "Ujumbe haukutumwa."
 msgstr "Message non envoyé."
 
@@ -7573,49 +7570,49 @@ msgstr ""
 msgid "Support answered %(number)s"
 msgstr "Le support a répondu à %(number)s"
 
-#: core/views.py:93
+#: core/views.py:94
 #, python-format
 msgid "%(name)s added to your shortlist."
 msgstr "%(name)s a été ajouté(e) à votre sélection."
 
-#: core/views.py:93
+#: core/views.py:94
 #, python-format
 msgid "%(name)s removed from your shortlist."
 msgstr "%(name)s a été retiré(e) de votre sélection."
 
-#: core/views.py:103
+#: core/views.py:104
 msgid "Thank you. Our team will review this profile."
 msgstr "Merci. Notre équipe va examiner ce profil."
 
-#: core/views.py:122
+#: core/views.py:123
 msgid "You cannot like your own profile."
 msgstr "Vous ne pouvez pas aimer votre propre profil."
 
-#: core/views.py:128
+#: core/views.py:129
 #, python-format
 msgid "You liked %(name)s."
 msgstr "Vous avez aimé %(name)s."
 
-#: core/views.py:128
+#: core/views.py:129
 #, python-format
 msgid "Like removed for %(name)s."
 msgstr "J’aime retiré pour %(name)s."
 
-#: core/views.py:161
+#: core/views.py:167
 msgid "Karibu Sakinah! Complete your profile so others can get to know you."
 msgstr ""
 "Bienvenue sur Sakinah ! Complétez votre profil pour que les autres puissent "
 "vous connaître."
 
-#: core/views.py:172 members/views.py:266
+#: core/views.py:178 members/views.py:266
 msgid "Profile saved."
 msgstr "Profil enregistré."
 
-#: core/views.py:205 core/views.py:219
+#: core/views.py:211 core/views.py:225
 msgid "Kamilisha wasifu wako ili uweze kupiga simu."
 msgstr "Complétez votre profil pour pouvoir passer des appels."
 
-#: core/views.py:206
+#: core/views.py:212
 msgid ""
 "Umetumia muda wako wote wa simu leo. Utapata mwingine baada ya masaa 24, au "
 "ongeza kifurushi."
@@ -7623,15 +7620,15 @@ msgstr ""
 "Vous avez utilisé tout votre temps d’appel aujourd’hui. Il revient dans 24 "
 "heures, ou passez à une offre supérieure."
 
-#: core/views.py:208
+#: core/views.py:214
 msgid "Huwezi kumpigia simu mwanachama huyu."
 msgstr "Vous ne pouvez pas appeler ce membre."
 
-#: core/views.py:209
+#: core/views.py:215
 msgid "Simu haipatikani kwa akaunti hii kwa sasa."
 msgstr "Les appels ne sont pas disponibles pour ce compte pour le moment."
 
-#: core/views.py:222
+#: core/views.py:228
 msgid ""
 "Umetumia dakika zote za simu za kifurushi chako. Rudia au ongeza kifurushi "
 "ili upige tena."
@@ -7639,11 +7636,11 @@ msgstr ""
 "Vous avez utilisé toutes les minutes d'appel de votre formule. Renouvelez ou"
 " passez à une formule supérieure pour appeler à nouveau."
 
-#: core/views.py:231
+#: core/views.py:237
 msgid "Kamilisha wasifu wako ili uweze kutuma ujumbe."
 msgstr "Complétez votre profil pour pouvoir envoyer des messages."
 
-#: core/views.py:238
+#: core/views.py:244
 msgid ""
 "Kifurushi chako hakikuruhusu kuanzisha mazungumzo. Jiunge na kifurushi ili "
 "uanze; kujibu aliyekuandikia ni bure."
@@ -7651,7 +7648,7 @@ msgstr ""
 "Votre offre ne permet pas de démarrer une conversation. Souscrivez une offre"
 " pour commencer ; répondre à qui vous écrit est gratuit."
 
-#: core/views.py:240
+#: core/views.py:246
 msgid ""
 "Umefikia kikomo cha mazungumzo mapya ya leo. Utaweza kuanzisha mengine baada"
 " ya masaa 24, au ongeza kifurushi."
@@ -7659,11 +7656,11 @@ msgstr ""
 "Vous avez atteint la limite de nouvelles conversations du jour. Vous pourrez"
 " en démarrer d’autres dans 24 heures, ou passez à une offre supérieure."
 
-#: core/views.py:286 templates/messages.html:92
+#: core/views.py:292 templates/messages.html:92
 msgid "Huwezi kumtumia ujumbe mwanachama huyu."
 msgstr "Vous ne pouvez pas écrire à ce membre."
 
-#: core/views.py:288
+#: core/views.py:294
 #, python-format
 msgid "%(first_name)s anapokea ujumbe kutoka kwa %(lower)s pekee."
 msgstr "%(first_name)s n’accepte que les messages de %(lower)s."
@@ -7730,26 +7727,26 @@ msgstr ""
 "Asante ! Nous avons reçu vos informations de paiement. Notre équipe "
 "confirmera le paiement et vérifiera votre bannière."
 
-#: core/views_content.py:43
+#: core/views_content.py:44
 msgid "Comment posted."
 msgstr "Commentaire publié."
 
-#: core/views_content.py:81
+#: core/views_content.py:82
 #, python-format
 msgid "%(title)s has already taken place."
 msgstr "%(title)s a déjà eu lieu."
 
-#: core/views_content.py:83
+#: core/views_content.py:84
 #, python-format
 msgid "Sorry, %(title)s is fully booked."
 msgstr "Désolé, %(title)s est complet."
 
-#: core/views_content.py:86
+#: core/views_content.py:87
 #, python-format
 msgid "You are registered for %(title)s. See you there!"
 msgstr "Vous êtes inscrit(e) à %(title)s. À bientôt !"
 
-#: core/views_content.py:86
+#: core/views_content.py:87
 #, python-format
 msgid "Your registration for %(title)s was cancelled."
 msgstr "Votre inscription à %(title)s a été annulée."
@@ -7778,7 +7775,7 @@ msgstr "Réduction lune de miel"
 msgid "Free Add-ons"
 msgstr "Extras gratuits"
 
-#: core/views_honeymoon.py:21 members/templates/members/membership.html:41
+#: core/views_honeymoon.py:21 members/templates/members/membership.html:47
 #: templates/premium.html:18
 msgid "Most Popular"
 msgstr "Le plus populaire"
@@ -7832,7 +7829,7 @@ msgid "Special Couple Offers"
 msgstr "Offres spéciales couples"
 
 #: core/views_honeymoon.py:129 core/views_honeymoon.py:156
-#: members/templates/members/base.html:25 templates/advert.html:5
+#: members/templates/members/base.html:21 templates/advert.html:5
 #: templates/advertise/dash_base.html:6
 #: templates/honeymoon/destinations.html:5 templates/partials/crumbs.html:2
 #: templates/partials/navbar.html:5 templates/partials/tabbar.html:2
@@ -8169,8 +8166,8 @@ msgstr "Les membres rejetés et suspendus sont masqués pour tous."
 #: dashboard/resources.py:146 dashboard/resources.py:166
 #: dashboard/templates/dashboard/base.html:25
 #: dashboard/templates/dashboard/base.html:46 dashboard/views.py:491
-#: members/templates/members/base.html:30
-#: members/templates/members/base.html:51
+#: members/templates/members/base.html:26
+#: members/templates/members/base.html:47
 #: members/templates/members/events.html:1
 #: members/templates/members/events.html:3
 #: members/templates/members/notifications.html:13 templates/events.html:6
@@ -8261,7 +8258,7 @@ msgid "Registered"
 msgstr "Inscrit"
 
 #: dashboard/resources.py:183 dashboard/templates/dashboard/base.html:51
-#: members/templates/members/membership.html:7
+#: members/templates/members/membership.html:13
 msgid "Membership Plans"
 msgstr "Offres d’abonnement"
 
@@ -8525,7 +8522,7 @@ msgstr ""
 #: dashboard/resources.py:374 dashboard/resources.py:434
 #: dashboard/resources.py:602 dashboard/templates/dashboard/overview.html:44
 #: dashboard/templates/dashboard/receipt.html:9 dashboard/views.py:684
-#: members/templates/members/membership.html:89
+#: members/templates/members/membership.html:95
 msgid "Amount"
 msgstr "Montant"
 
@@ -8728,7 +8725,7 @@ msgid "All gateways"
 msgstr "Toutes les passerelles"
 
 #: dashboard/resources.py:600 dashboard/templates/dashboard/payments.html:16
-#: dashboard/views.py:684 members/templates/members/membership.html:89
+#: dashboard/views.py:684 members/templates/members/membership.html:95
 #: templates/payments/checkout.html:21
 msgid "Invoice"
 msgstr "Facture"
@@ -8832,7 +8829,7 @@ msgstr "Premium :"
 #: dashboard/templates/dashboard/base.html:3
 #: dashboard/templates/dashboard/base.html:36
 #: members/templates/members/base.html:4
-#: members/templates/members/base.html:43
+#: members/templates/members/base.html:39
 #: members/templates/members/dashboard.html:1
 #: templates/advertise/dash_base.html:19 templates/partials/auth_links.html:6
 msgid "Dashboard"
@@ -8848,12 +8845,6 @@ msgstr "- Administration %(brand)s"
 msgid "Menu"
 msgstr "Menu"
 
-#: dashboard/templates/dashboard/base.html:19
-#: members/templates/members/base.html:19 templates/about.html:8
-#: templates/legal/page.html:38
-msgid "Pata Mwenza, Pata Utulivu"
-msgstr "Trouvez un partenaire, trouvez la sérénité"
-
 #: dashboard/templates/dashboard/base.html:20
 msgid "Search members, matches, messages, events, payments..."
 msgstr ""
@@ -8864,7 +8855,7 @@ msgstr ""
 #: dashboard/templates/dashboard/matches_messages.html:6
 #: dashboard/templates/dashboard/search.html:1
 #: dashboard/templates/dashboard/search.html:2
-#: members/templates/members/base.html:20
+#: members/templates/members/base.html:16
 #: members/templates/members/events.html:13
 #: members/templates/members/find.html:32
 #: members/templates/members/matches.html:12 templates/articles.html:20
@@ -8905,7 +8896,7 @@ msgid "Change password"
 msgstr "Changer le mot de passe"
 
 #: dashboard/templates/dashboard/base.html:31
-#: members/templates/members/base.html:37
+#: members/templates/members/base.html:33
 #: templates/advertise/dash_base.html:16 templates/partials/auth_links.html:4
 #: templates/partials/auth_links.html:11
 msgid "Logout"
@@ -9274,7 +9265,7 @@ msgstr "Communications récentes"
 #: members/templates/members/dashboard.html:22
 #: members/templates/members/dashboard.html:26
 #: members/templates/members/dashboard.html:39
-#: members/templates/members/events.html:30 templates/home.html:88
+#: members/templates/members/events.html:30 templates/home.html:89
 msgid "View All"
 msgstr "Tout voir"
 
@@ -9493,7 +9484,7 @@ msgstr "Suivant"
 
 #: dashboard/templates/dashboard/matches.html:34 dashboard/views.py:207
 #: dashboard/views.py:439 members/templates/members/events.html:8
-#: templates/events.html:20 templates/events.html:23 templates/home.html:88
+#: templates/events.html:20 templates/events.html:23 templates/home.html:89
 msgid "Upcoming Events"
 msgstr "Événements à venir"
 
@@ -9555,8 +9546,8 @@ msgid "Matched On"
 msgstr "Date de correspondance"
 
 #: dashboard/templates/dashboard/matches_all.html:5 dashboard/views.py:475
-#: members/templates/members/base.html:28
-#: members/templates/members/base.html:46
+#: members/templates/members/base.html:24
+#: members/templates/members/base.html:42
 #: members/templates/members/dashboard.html:17
 #: members/templates/members/messages.html:1
 #: members/templates/members/messages.html:3
@@ -9942,7 +9933,7 @@ msgid "Paid"
 msgstr "Payé"
 
 #: dashboard/templates/dashboard/overview.html:48
-#: members/templates/members/membership.html:92
+#: members/templates/members/membership.html:98
 msgid "No payments yet."
 msgstr "Aucun paiement pour l’instant."
 
@@ -10100,7 +10091,7 @@ msgstr "Montant (%(currency)s)"
 
 #: dashboard/templates/dashboard/payments.html:16
 #: dashboard/templates/dashboard/payments.html:20
-#: members/templates/members/membership.html:91
+#: members/templates/members/membership.html:97
 msgid "Receipt"
 msgstr "Reçu"
 
@@ -10766,7 +10757,7 @@ msgstr "a rejoint Sakinah"
 msgid "New Member"
 msgstr "Nouveau membre"
 
-#: dashboard/views.py:474 members/templates/members/base.html:29
+#: dashboard/views.py:474 members/templates/members/base.html:25
 #: members/templates/members/dashboard.html:15 members/views.py:470
 #: members/views.py:487 templates/partials/tabbar.html:3
 msgid "Matches"
@@ -10829,7 +10820,7 @@ msgid "In-App Messages"
 msgstr "Messages dans l’application"
 
 #: dashboard/views.py:559 dashboard/views.py:572
-#: members/templates/members/base.html:23
+#: members/templates/members/base.html:19
 #: members/templates/members/notifications.html:1
 #: members/templates/members/notifications.html:3
 #: templates/advertise/dash_base.html:10 templates/advertise/dash_base.html:22
@@ -11398,7 +11389,7 @@ msgstr "Écouter le message vocal"
 
 #: members/templates/members/activity.html:1
 #: members/templates/members/activity.html:3
-#: members/templates/members/base.html:50
+#: members/templates/members/base.html:46
 #: members/templates/members/dashboard.html:39
 msgid "My Activities"
 msgstr "Mes activités"
@@ -11461,7 +11452,7 @@ msgid "You saved <b>%(name)s</b>&rsquo;s profile"
 msgstr "Vous avez enregistré le profil de <b>%(name)s</b>"
 
 #: members/templates/members/activity.html:23
-#: members/templates/members/base.html:31
+#: members/templates/members/base.html:27
 #: members/templates/members/dashboard.html:24
 #: members/templates/members/messages.html:43 templates/member.html:40
 msgid "More"
@@ -11547,19 +11538,19 @@ msgstr "Soyez actif et répondez aux messages"
 msgid "Search and like profiles that match your preferences"
 msgstr "Recherchez et aimez les profils qui correspondent à vos préférences"
 
-#: members/templates/members/base.html:20
+#: members/templates/members/base.html:16
 msgid "Search members by name, location, age..."
 msgstr "Rechercher des membres par nom, lieu, âge..."
 
-#: members/templates/members/base.html:35
-#: members/templates/members/membership.html:101
+#: members/templates/members/base.html:31
+#: members/templates/members/membership.html:107
 #: members/templates/members/profile.html:10
 #: members/templates/members/profile.html:67
 msgid "Premium Member"
 msgstr "Membre Premium"
 
-#: members/templates/members/base.html:36
-#: members/templates/members/base.html:47
+#: members/templates/members/base.html:32
+#: members/templates/members/base.html:43
 #: members/templates/members/dashboard.html:18
 #: members/templates/members/photos.html:3
 #: members/templates/members/preferences.html:3
@@ -11571,63 +11562,63 @@ msgstr "Membre Premium"
 msgid "My Profile"
 msgstr "Mon profil"
 
-#: members/templates/members/base.html:36
-#: members/templates/members/base.html:54
+#: members/templates/members/base.html:32
+#: members/templates/members/base.html:50
 #: members/templates/members/password.html:3
 #: members/templates/members/settings.html:1
 #: members/templates/members/settings.html:3
 msgid "Settings"
 msgstr "Paramètres"
 
-#: members/templates/members/base.html:36
+#: members/templates/members/base.html:32
 #: templates/advertise/dash_base.html:15
 msgid "Main website"
 msgstr "Site principal"
 
-#: members/templates/members/base.html:36
+#: members/templates/members/base.html:32
 #: templates/advertise/dash_base.html:15 templates/partials/auth_links.html:6
 msgid "Admin dashboard"
 msgstr "Tableau de bord admin"
 
-#: members/templates/members/base.html:45
+#: members/templates/members/base.html:41
 #: members/templates/members/matches.html:1
 #: members/templates/members/matches.html:3
 #: members/templates/members/notifications.html:13
 msgid "My Matches"
 msgstr "Mes correspondances"
 
-#: members/templates/members/base.html:48
+#: members/templates/members/base.html:44
 #: members/templates/members/views.html:1
 #: members/templates/members/views.html:3 members/views.py:466
 #: members/views.py:469 members/views.py:487 templates/about.html:47
 msgid "Profile Views"
 msgstr "Vues du profil"
 
-#: members/templates/members/base.html:49
+#: members/templates/members/base.html:45
 #: members/templates/members/liked.html:1
 #: members/templates/members/liked.html:3
 #: members/templates/members/notifications.html:12
 msgid "Who Liked Me"
 msgstr "Qui m’a aimé"
 
-#: members/templates/members/base.html:52
+#: members/templates/members/base.html:48
 #: members/templates/members/membership.html:1
 #: members/templates/members/membership.html:3
 msgid "Membership"
 msgstr "Abonnement"
 
-#: members/templates/members/base.html:53
+#: members/templates/members/base.html:49
 #: members/templates/members/dashboard.html:29
 #: members/templates/members/safety.html:1
 msgid "Safety &amp; Privacy"
 msgstr "Sécurité et confidentialité"
 
-#: members/templates/members/base.html:55
+#: members/templates/members/base.html:51
 #: members/templates/members/help.html:1 templates/advertise/dash_base.html:27
 msgid "Help &amp; Support"
 msgstr "Aide et support"
 
-#: members/templates/members/base.html:58
+#: members/templates/members/base.html:54
 msgid ""
 "&ldquo;Na katika Ishara Zake ni kuwa Amekuumbieni wake zenu kutokana na "
 "nafsi zenu ili mpate utulivu kwao...&rdquo;"
@@ -11635,16 +11626,16 @@ msgstr ""
 "&ldquo;Et parmi Ses signes, Il a créé de vous, pour vous, des épouses pour "
 "que vous viviez en tranquillité avec elles...&rdquo;"
 
-#: members/templates/members/base.html:58
+#: members/templates/members/base.html:54
 msgid "(Qur'an 30:21)"
 msgstr "(Coran 30:21)"
 
-#: members/templates/members/base.html:59
+#: members/templates/members/base.html:55
 #: members/templates/members/find.html:29
 msgid "&ldquo;Na katika kila kitu tumeumba kwa jozi.&rdquo;"
 msgstr "&ldquo;Et de toute chose Nous avons créé un couple.&rdquo;"
 
-#: members/templates/members/base.html:59
+#: members/templates/members/base.html:55
 #: members/templates/members/find.html:29
 msgid "(Qur'an 51:49)"
 msgstr "(Coran 51:49)"
@@ -11814,7 +11805,7 @@ msgid "%(name)s Member"
 msgstr "Membre %(name)s"
 
 #: members/templates/members/dashboard.html:42
-#: members/templates/members/membership.html:101
+#: members/templates/members/membership.html:107
 #: members/templates/members/profile.html:67
 msgid "Free Member"
 msgstr "Membre gratuit"
@@ -12214,7 +12205,7 @@ msgid "Send a message to our team"
 msgstr "Envoyer un message à notre équipe"
 
 #: members/templates/members/help.html:13
-#: members/templates/members/membership.html:17 templates/advert.html:86
+#: members/templates/members/membership.html:23 templates/advert.html:86
 #: templates/honeymoon/package.html:101 templates/member.html:136
 msgid "Close"
 msgstr "Fermer"
@@ -12410,8 +12401,8 @@ msgstr "Passez à Premium pour voir qui ils sont et les aimer en retour."
 
 #: members/templates/members/liked.html:17
 #: members/templates/members/liked.html:27
-#: members/templates/members/membership.html:48
-#: members/templates/members/membership.html:50 templates/home.html:82
+#: members/templates/members/membership.html:54
+#: members/templates/members/membership.html:56 templates/home.html:82
 #: templates/premium.html:22
 msgid "Upgrade Now"
 msgstr "Passer à Premium"
@@ -12465,7 +12456,7 @@ msgid "Upgrade to Premium"
 msgstr "Passer à Premium"
 
 #: members/templates/members/liked.html:27
-#: members/templates/members/membership.html:106
+#: members/templates/members/membership.html:112
 msgid "Manage Membership"
 msgstr "Gérer l’abonnement"
 
@@ -12586,41 +12577,58 @@ msgstr ""
 "Choisissez une offre d’abonnement pour débloquer plus de fonctionnalités et "
 "trouver facilement votre partenaire de vie."
 
+#: members/templates/members/membership.html:6
+msgid "Last step: choose your package"
+msgstr "Dernière étape : choisissez votre formule"
+
+#: members/templates/members/membership.html:7
+msgid ""
+"Pick a package to get more matches and features, or continue for free and "
+"upgrade any time."
+msgstr ""
+"Choisissez une formule pour obtenir plus de correspondances et de "
+"fonctionnalités, ou continuez gratuitement et passez à une formule "
+"supérieure à tout moment."
+
 #: members/templates/members/membership.html:8
+msgid "Continue for free for now"
+msgstr "Continuer gratuitement pour l'instant"
+
+#: members/templates/members/membership.html:14
 msgid "Compare Plans"
 msgstr "Comparer les offres"
 
-#: members/templates/members/membership.html:9
-#: members/templates/members/membership.html:74
+#: members/templates/members/membership.html:15
+#: members/templates/members/membership.html:80
 msgid "My Membership"
 msgstr "Mon abonnement"
 
-#: members/templates/members/membership.html:10
-#: members/templates/members/membership.html:108
+#: members/templates/members/membership.html:16
+#: members/templates/members/membership.html:114
 msgid "Payment History"
 msgstr "Historique des paiements"
 
-#: members/templates/members/membership.html:11
+#: members/templates/members/membership.html:17
 msgid "Benefits"
 msgstr "Avantages"
 
-#: members/templates/members/membership.html:12
+#: members/templates/members/membership.html:18
 msgid "FAQ"
 msgstr "FAQ"
 
-#: members/templates/members/membership.html:17
+#: members/templates/members/membership.html:23
 msgid "Upgrade your plan"
 msgstr "Améliorer votre offre"
 
-#: members/templates/members/membership.html:20
+#: members/templates/members/membership.html:26
 msgid "Pay for several months"
 msgstr "Payer plusieurs mois"
 
-#: members/templates/members/membership.html:21
+#: members/templates/members/membership.html:27
 msgid "Choose your plan and how many months."
 msgstr "Choisissez votre formule et le nombre de mois."
 
-#: members/templates/members/membership.html:21
+#: members/templates/members/membership.html:27
 msgid ""
 "Pay on Pesapal's secure page with M-Pesa, Airtel Money, Mixx by Yas, "
 "HaloPesa or card."
@@ -12628,233 +12636,233 @@ msgstr ""
 "Payez sur la page sécurisée de Pesapal avec M-Pesa, Airtel Money, Mixx by "
 "Yas, HaloPesa ou carte."
 
-#: members/templates/members/membership.html:21
+#: members/templates/members/membership.html:27
 msgid ""
 "Your plan is activated automatically as soon as the payment is complete."
 msgstr ""
 "Votre formule est activée automatiquement dès que le paiement est effectué."
 
-#: members/templates/members/membership.html:23
+#: members/templates/members/membership.html:29
 msgid "How to pay"
 msgstr "Comment payer"
 
-#: members/templates/members/membership.html:24
+#: members/templates/members/membership.html:30
 msgid "Pay the amount for your plan by mobile money or bank."
 msgstr ""
 "Payez le montant de votre offre par mobile money ou virement bancaire."
 
-#: members/templates/members/membership.html:24
+#: members/templates/members/membership.html:30
 msgid "Enter the phone number and the transaction reference below."
 msgstr ""
 "Saisissez ci-dessous le numéro de téléphone et la référence de la "
 "transaction."
 
-#: members/templates/members/membership.html:24
+#: members/templates/members/membership.html:30
 msgid "Our team confirms the payment and activates your plan."
 msgstr "Notre équipe confirme le paiement et active votre offre."
 
-#: members/templates/members/membership.html:29
+#: members/templates/members/membership.html:35
 msgid "Total:"
 msgstr "Total :"
 
-#: members/templates/members/membership.html:30
+#: members/templates/members/membership.html:36
 msgid "Pay with Pesapal"
 msgstr "Payer avec Pesapal"
 
-#: members/templates/members/membership.html:31
+#: members/templates/members/membership.html:37
 msgid "Submit Payment Details"
 msgstr "Envoyer les détails du paiement"
 
-#: members/templates/members/membership.html:44
-#: members/templates/members/membership.html:67
-#: members/templates/members/membership.html:76
+#: members/templates/members/membership.html:50
+#: members/templates/members/membership.html:73
+#: members/templates/members/membership.html:82
 #, python-format
 msgid "TSh %(price)s"
 msgstr "%(price)s TSh"
 
-#: members/templates/members/membership.html:46
-#: members/templates/members/membership.html:49
+#: members/templates/members/membership.html:52
+#: members/templates/members/membership.html:55
 msgid "Current Plan"
 msgstr "Offre actuelle"
 
-#: members/templates/members/membership.html:46
+#: members/templates/members/membership.html:52
 msgid "Free Plan"
 msgstr "Offre gratuite"
 
-#: members/templates/members/membership.html:48
+#: members/templates/members/membership.html:54
 msgid "Renew Plan"
 msgstr "Renouveler"
 
-#: members/templates/members/membership.html:48
-#: members/templates/members/membership.html:50
+#: members/templates/members/membership.html:54
+#: members/templates/members/membership.html:56
 msgid "Switch Plan"
 msgstr "Changer d’offre"
 
-#: members/templates/members/membership.html:58
+#: members/templates/members/membership.html:64
 msgid "Membership Benefits"
 msgstr "Avantages de l’abonnement"
 
-#: members/templates/members/membership.html:60
+#: members/templates/members/membership.html:66
 msgid "Why Upgrade?"
 msgstr "Pourquoi passer à l’offre supérieure ?"
 
-#: members/templates/members/membership.html:61 members/views.py:411
+#: members/templates/members/membership.html:67 members/views.py:411
 msgid "Get more profile views"
 msgstr "Obtenez plus de vues sur votre profil"
 
-#: members/templates/members/membership.html:61
+#: members/templates/members/membership.html:67
 msgid "Find better matches faster"
 msgstr "Trouvez de meilleures correspondances plus vite"
 
-#: members/templates/members/membership.html:61
+#: members/templates/members/membership.html:67
 msgid "Access advanced search filters"
 msgstr "Accédez aux filtres de recherche avancés"
 
-#: members/templates/members/membership.html:62 members/views.py:584
+#: members/templates/members/membership.html:68 members/views.py:584
 msgid "Join exclusive events"
 msgstr "Participez à des événements exclusifs"
 
-#: members/templates/members/membership.html:62
+#: members/templates/members/membership.html:68
 msgid "Build trust with verified profile"
 msgstr "Inspirez confiance avec un profil vérifié"
 
-#: members/templates/members/membership.html:62
+#: members/templates/members/membership.html:68
 msgid "Increase your chances of marriage"
 msgstr "Augmentez vos chances de mariage"
 
-#: members/templates/members/membership.html:67
+#: members/templates/members/membership.html:73
 msgid "Feature"
 msgstr "Fonctionnalité"
 
-#: members/templates/members/membership.html:69
+#: members/templates/members/membership.html:75
 msgid "Current"
 msgstr "Actuelle"
 
-#: members/templates/members/membership.html:69
+#: members/templates/members/membership.html:75
 msgid "Choose"
 msgstr "Choisir"
 
-#: members/templates/members/membership.html:77
+#: members/templates/members/membership.html:83
 msgid "Free member"
 msgstr "Membre gratuit"
 
-#: members/templates/members/membership.html:78
+#: members/templates/members/membership.html:84
 msgid "Valid until"
 msgstr "Valable jusqu’au"
 
-#: members/templates/members/membership.html:78
+#: members/templates/members/membership.html:84
 #, python-format
 msgid "(%(premium_until)s left)"
 msgstr "(il reste %(premium_until)s)"
 
-#: members/templates/members/membership.html:78
+#: members/templates/members/membership.html:84
 msgid "(expired)"
 msgstr "(expirée)"
 
-#: members/templates/members/membership.html:79
+#: members/templates/members/membership.html:85
 msgid "Call minutes left"
 msgstr "Minutes d'appel restantes"
 
-#: members/templates/members/membership.html:79
-#: members/templates/members/membership.html:104
+#: members/templates/members/membership.html:85
+#: members/templates/members/membership.html:110
 msgid "Unlimited"
 msgstr "Illimité"
 
-#: members/templates/members/membership.html:79
+#: members/templates/members/membership.html:85
 msgid "All used - renew or upgrade to call again"
 msgstr "Épuisées - renouvelez ou changez de formule pour appeler"
 
-#: members/templates/members/membership.html:79
+#: members/templates/members/membership.html:85
 #, python-format
 msgid "%(n)s minute"
 msgid_plural "%(n)s minutes"
 msgstr[0] "%(n)s minute"
 msgstr[1] "%(n)s minutes"
 
-#: members/templates/members/membership.html:80
+#: members/templates/members/membership.html:86
 msgid "Auto-renewal"
 msgstr "Renouvellement automatique"
 
-#: members/templates/members/membership.html:80
+#: members/templates/members/membership.html:86
 msgid "Off &ndash; you renew manually"
 msgstr "Désactivé &ndash; vous renouvelez manuellement"
 
-#: members/templates/members/membership.html:80
+#: members/templates/members/membership.html:86
 msgid "Pending payment"
 msgstr "Paiement en attente"
 
-#: members/templates/members/membership.html:80
+#: members/templates/members/membership.html:86
 #, python-format
 msgid "%(name)s &middot; TSh %(amount)s (waiting for confirmation)"
 msgstr "%(name)s &middot; %(amount)s TSh (en attente de confirmation)"
 
-#: members/templates/members/membership.html:81
+#: members/templates/members/membership.html:87
 msgid "Your plan includes:"
 msgstr "Votre offre comprend :"
 
-#: members/templates/members/membership.html:83
+#: members/templates/members/membership.html:89
 msgid "Renew or change plan"
 msgstr "Renouveler ou changer d’offre"
 
-#: members/templates/members/membership.html:83
+#: members/templates/members/membership.html:89
 msgid "Upgrade now"
 msgstr "Passer à l’offre supérieure"
 
-#: members/templates/members/membership.html:90
+#: members/templates/members/membership.html:96
 #, python-format
 msgid "&middot; %(months)s mo"
 msgstr "&middot; %(months)s mois"
 
-#: members/templates/members/membership.html:90
+#: members/templates/members/membership.html:96
 #, python-format
 msgid "TSh %(amount)s"
 msgstr "%(amount)s TSh"
 
-#: members/templates/members/membership.html:100
+#: members/templates/members/membership.html:106
 msgid "My Membership Status"
 msgstr "Statut de mon abonnement"
 
-#: members/templates/members/membership.html:102
+#: members/templates/members/membership.html:108
 msgid "Plan:"
 msgstr "Offre :"
 
-#: members/templates/members/membership.html:103
+#: members/templates/members/membership.html:109
 msgid "Valid Until:"
 msgstr "Valable jusqu’au :"
 
-#: members/templates/members/membership.html:104
+#: members/templates/members/membership.html:110
 msgid "Call minutes:"
 msgstr "Minutes d'appel :"
 
-#: members/templates/members/membership.html:104
+#: members/templates/members/membership.html:110
 #, python-format
 msgid "%(n)s left"
 msgid_plural "%(n)s left"
 msgstr[0] "%(n)s restante"
 msgstr[1] "%(n)s restantes"
 
-#: members/templates/members/membership.html:105
+#: members/templates/members/membership.html:111
 msgid "Status:"
 msgstr "Statut :"
 
-#: members/templates/members/membership.html:107
+#: members/templates/members/membership.html:113
 #: members/templates/members/profile.html:30
 msgid "Quick Actions"
 msgstr "Actions rapides"
 
-#: members/templates/members/membership.html:108
+#: members/templates/members/membership.html:114
 msgid "Upgrade Plan"
 msgstr "Améliorer l’offre"
 
-#: members/templates/members/membership.html:109
+#: members/templates/members/membership.html:115
 msgid "Manage Auto-Renewal"
 msgstr "Gérer le renouvellement automatique"
 
-#: members/templates/members/membership.html:109
+#: members/templates/members/membership.html:115
 msgid "View Benefits"
 msgstr "Voir les avantages"
 
-#: members/templates/members/membership.html:110
+#: members/templates/members/membership.html:116
 msgid "Apply Discount Code"
 msgstr "Appliquer un code de réduction"
 
@@ -13102,30 +13110,30 @@ msgstr "Mes photos (%(n_photos)s/6)"
 
 #: members/templates/members/photos.html:8
 msgid ""
-"Turn this on before adding a photo: your face is covered with a soft blur so"
-" you cannot be recognised. You decide."
+"Turn this on before adding a photo: your eyes are covered with a mask so you"
+" are harder to recognise. You decide."
 msgstr ""
-"Activez ceci avant d’ajouter une photo : votre visage est couvert d’un flou "
-"doux pour qu’on ne puisse pas vous reconnaître. C’est vous qui décidez."
+"Activez ceci avant d’ajouter une photo : vos yeux sont couverts d’un masque "
+"pour que l’on vous reconnaisse moins facilement. C’est vous qui décidez."
 
 #: members/templates/members/photos.html:12
 #: members/templates/members/photos.html:17
 msgid ""
-"Hide your face on this photo? This cannot be undone; upload the photo again "
-"to show your face."
+"Cover your eyes on this photo? This cannot be undone; upload the photo again"
+" to show your eyes."
 msgstr ""
-"Masquer votre visage sur cette photo ? Cette action est irréversible ; "
-"renvoyez la photo pour montrer votre visage."
+"Couvrir vos yeux sur cette photo ? Cette action est irréversible ; envoyez à"
+" nouveau la photo pour montrer vos yeux."
 
 #: members/templates/members/photos.html:12
 #: members/templates/members/photos.html:17
-msgid "Hide my face on this photo"
-msgstr "Masquer mon visage sur cette photo"
+msgid "Cover my eyes on this photo"
+msgstr "Couvrir mes yeux sur cette photo"
 
 #: members/templates/members/photos.html:12
 #: members/templates/members/photos.html:17
-msgid "Hide face"
-msgstr "Masquer le visage"
+msgid "Hide eyes"
+msgstr "Masquer les yeux"
 
 #: members/templates/members/photos.html:13
 #: members/templates/members/profile.html:57
@@ -13175,10 +13183,9 @@ msgid "Up to 6 photos"
 msgstr "Jusqu’à 6 photos"
 
 #: members/templates/members/photos.html:27
-msgid "Prefer privacy? Switch on <b>Hide my face</b> before uploading"
+msgid "Prefer privacy? Switch on <b>Hide my eyes</b> before uploading"
 msgstr ""
-"Vous préférez la discrétion ? Activez <b>Masquer mon visage</b> avant "
-"l’envoi"
+"Vous préférez la discrétion ? Activez <b>Masquer mes yeux</b> avant l’envoi"
 
 #: members/templates/members/photos.html:28
 msgid "Who can see my photos?"
@@ -13730,9 +13737,12 @@ msgid "Email Address"
 msgstr "Adresse e-mail"
 
 #: members/templates/members/settings.html:26
-msgid "Blur your face on the photo you choose here and on future uploads."
+msgid ""
+"Cover your eyes with a mask on the photo you choose here and on future "
+"uploads."
 msgstr ""
-"Floutez votre visage sur la photo choisie ici et sur les prochains envois."
+"Couvrez vos yeux d’un masque sur la photo choisie ici et sur vos prochains "
+"envois."
 
 #: members/templates/members/settings.html:28
 #: members/templates/members/settings.html:36
@@ -14645,7 +14655,7 @@ msgstr ""
 "aide chacun à trouver un partenaire de vie compatible et à construire une "
 "relation sincère avec l'intention de se marier."
 
-#: templates/about.html:10 templates/about.html:64
+#: templates/about.html:10 templates/about.html:64 templates/home.html:83
 #: templates/partials/auth_links.html:12 templates/partials/footer.html:5
 #: templates/premium.html:24 templates/registration/login.html:18
 #: templates/registration/login.html:26
@@ -16226,7 +16236,7 @@ msgstr "Soyez le premier à vous inscrire"
 msgid "Registered &#10003;"
 msgstr "Inscrit &#10003;"
 
-#: templates/events.html:36 templates/events.html:37 templates/home.html:92
+#: templates/events.html:36 templates/events.html:37 templates/home.html:93
 msgid "Register"
 msgstr "S’inscrire"
 
@@ -16391,29 +16401,29 @@ msgstr "Obtenez plus de correspondances et des fonctionnalités puissantes."
 msgid "From <b>%(currency)s %(from_price)s</b>/month"
 msgstr "À partir de <b>%(from_price)s %(currency)s</b>/mois"
 
-#: templates/home.html:93
+#: templates/home.html:94
 msgid "New events coming soon."
 msgstr "De nouveaux événements arrivent bientôt."
 
-#: templates/home.html:95
+#: templates/home.html:96
 msgid "Advertise Your Marriage Service"
 msgstr "Annoncez votre service de mariage"
 
-#: templates/home.html:95
+#: templates/home.html:96
 msgid "Reach thousands of members looking for trusted wedding services."
 msgstr ""
 "Touchez des milliers de membres à la recherche de services de mariage de "
 "confiance."
 
-#: templates/home.html:96
+#: templates/home.html:97
 msgid "Advertise Now"
 msgstr "Publier une annonce"
 
-#: templates/home.html:106
+#: templates/home.html:107
 msgid "Have a problem, a question or an idea?"
 msgstr "Un problème, une question ou une idée ?"
 
-#: templates/home.html:107
+#: templates/home.html:108
 msgid ""
 "Send us a ticket. You don't need an account: you get a ticket number, and "
 "our team answers you by email or phone."
@@ -16421,15 +16431,15 @@ msgstr ""
 "Envoyez-nous un ticket. Pas besoin de compte : vous recevez un numéro de "
 "ticket et notre équipe vous répond par e-mail ou téléphone."
 
-#: templates/home.html:109
+#: templates/home.html:110
 msgid "Report a problem"
 msgstr "Signaler un problème"
 
-#: templates/home.html:110
+#: templates/home.html:111
 msgid "Ask a question"
 msgstr "Poser une question"
 
-#: templates/home.html:111
+#: templates/home.html:112
 msgid "Share an idea"
 msgstr "Partager une idée"
 
@@ -18346,6 +18356,12 @@ msgstr ""
 msgid "Copy link"
 msgstr "Copier le lien"
 
+#~ msgid "Imani • Mapenzi • Ndoa"
+#~ msgstr "Foi • Amour • Mariage"
+
+#~ msgid "Hide face"
+#~ msgstr "Masquer le visage"
+
 #~ msgid "The member gets this answer as a notification in their dashboard."
 #~ msgstr ""
 #~ "Le membre reçoit cette réponse comme notification dans son tableau de bord."
@@ -18361,12 +18377,3 @@ msgstr "Copier le lien"
 #, python-format
 #~ msgid "Replied %(replied_at)s"
 #~ msgstr "Répondu le %(replied_at)s"
-
-msgid "Last step: choose your package"
-msgstr "Dernière étape : choisissez votre formule"
-
-msgid "Pick a package to get more matches and features, or continue for free and upgrade any time."
-msgstr "Choisissez une formule pour obtenir plus de correspondances et de fonctionnalités, ou continuez gratuitement et passez à une formule supérieure à tout moment."
-
-msgid "Continue for free for now"
-msgstr "Continuer gratuitement pour l'instant"
