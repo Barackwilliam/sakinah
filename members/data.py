@@ -54,27 +54,27 @@ def period_counts(qs, field="created"):
     since = {"7": now - timedelta(days=7), "month": now.replace(day=1, hour=0, minute=0, second=0, microsecond=0), "90": now - timedelta(days=90)}
     return qs.aggregate(n_all=Count("pk"), **{f"n_{k}": Count("pk", filter=Q(**{f"{field}__gte": v})) for k, v in since.items()})
 
-COMPLETION = [  # (section, label, test)
-    (_l("Basic Information"), _l("name, age, city and occupation"), lambda m: all([m.name, m.age, m.city, m.occupation])),
-    (_l("Basic Information"), _l("education"), lambda m: bool(m.education)),
-    (_l("Basic Information"), _l("height"), lambda m: bool(m.height_cm)),
-    (_l("Basic Information"), _l("languages"), lambda m: bool(m.languages)),
-    (_l("Photos"), _l("profile photo"), lambda m: bool(m.photo)),
-    (_l("Photos"), _l("at least 3 more photos"), lambda m: photo_count(m) >= 3),
-    (_l("About Me"), _l("about me"), lambda m: len(m.bio) >= 40),
-    (_l("About Me"), _l("interests"), lambda m: bool(m.interests)),
-    (_l("About Me"), _l("religion & values"), lambda m: bool(m.prayer or m.values)),
-    (_l("About Me"), _l("family background"), lambda m: bool(m.father_status or m.family_type)),
-    (_l("Partner Preferences"), _l("preferred age"), lambda m: bool(m.pref_age_min and m.pref_age_max)),
-    (_l("Partner Preferences"), _l("preferred location"), lambda m: bool(m.pref_location)),
-    (_l("Verification"), _l("verified profile"), lambda m: m.verified),
+COMPLETION = [  # (section, label, test, required before messaging, calling or searching)
+    (_l("Basic Information"), _l("name, age, city and occupation"), lambda m: all([m.name, m.age, m.city, m.occupation]), True),
+    (_l("Basic Information"), _l("education"), lambda m: bool(m.education), True),
+    (_l("Basic Information"), _l("height"), lambda m: bool(m.height_cm), True),
+    (_l("Basic Information"), _l("languages"), lambda m: bool(m.languages), True),
+    (_l("Photos"), _l("profile photo"), lambda m: bool(m.photo), True),
+    (_l("Photos"), _l("at least 3 more photos"), lambda m: photo_count(m) >= 3, False),
+    (_l("About Me"), _l("about me"), lambda m: len(m.bio) >= 40, True),
+    (_l("About Me"), _l("interests"), lambda m: bool(m.interests), True),
+    (_l("About Me"), _l("religion & values"), lambda m: bool(m.prayer or m.values), True),
+    (_l("About Me"), _l("family background"), lambda m: bool(m.father_status or m.family_type), True),
+    (_l("Partner Preferences"), _l("preferred age"), lambda m: bool(m.pref_age_min and m.pref_age_max), True),
+    (_l("Partner Preferences"), _l("preferred location"), lambda m: bool(m.pref_location), True),
+    (_l("Verification"), _l("verified profile"), lambda m: m.verified, False),
 ]
 
 def completion(member):
     if member is None: return {"pct": 0, "sections": [], "missing": []}
-    done = [(sec, label, bool(test(member))) for sec, label, test in COMPLETION]
+    done = [(sec, label, bool(test(member))) for sec, label, test, _ in COMPLETION]
     sections = []
-    for sec in dict.fromkeys(s for s, _, _ in COMPLETION):
+    for sec in dict.fromkeys(s for s, *_ in COMPLETION):
         items = [ok for s, _, ok in done if s == sec]
         sections.append({"name": sec, "done": all(items)})
     photos = (1 if member.photo else 0) + photo_count(member)
@@ -82,6 +82,19 @@ def completion(member):
         if s["name"] == "Photos": s["name"] = f"Photos ({min(photos, 6)}/6)"
     return {"pct": round(100 * sum(ok for *_, ok in done) / len(done)), "sections": sections,
             "missing": [label for _, label, ok in done if not ok]}
+
+def missing_required(member):
+    """The parts of the profile still needed before the member may message, call or search (empty when ready)."""
+    if member is None: return [label for _, label, _, required in COMPLETION if required]
+    return [label for _, label, test, required in COMPLETION if required and not test(member)]
+
+def check_complete(member):
+    """Record the moment the profile first has every required part; True if that happened just now."""
+    if member is None or member.profile_completed_at or missing_required(member): return False
+    from django.utils import timezone
+    member.profile_completed_at = timezone.now()
+    type(member).objects.filter(pk=member.pk).update(profile_completed_at=member.profile_completed_at)
+    return True
 
 def suggestions(user, member, limit=8):
     qs = Member.objects.exclude(pk=getattr(member, "pk", None)).exclude(pk__in=blocked_ids(user)).exclude(profile_visibility="hidden")

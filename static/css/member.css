@@ -572,3 +572,4 @@ html[lang=ar] *{letter-spacing:0!important}
 .cam-shoot{width:68px;height:68px;border-radius:50%;border:4px solid #d4a62a;background:#d0186b;box-shadow:inset 0 0 0 4px #fff;cursor:pointer}
 .cam-flip{width:46px;height:46px;border-radius:50%;border:1.5px solid #d4a62a;background:#222;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}
 .cam-flip svg{width:24px;height:24px}.cam-bar [hidden]{display:none}
+.trialbar.todo{background:linear-gradient(90deg,#fff7e0,#fff)}.trialbar.todo b{color:#8a6a10}.trialbar.todo>svg{color:#d4a62a}

@@ -48,7 +48,8 @@ def page(request, template, ctx, nav, **opts):
     if me.status != "active" and nav not in ("help", "settings"):   # suspended / rejected accounts only reach support and settings
         template, ctx, nav = "members/blocked_account.html", {"me": me}, "blocked"
     base = {"site": SiteSetting.load(), "me": me, "nav": nav, "header_nav": opts.get("header", "main"), **data.counts(request.user, me),
-            "msg_why": message_block_en(me), "call_why": call_block_en(me)}        # what the member cards may offer today
+            "msg_why": message_block_en(me), "call_why": call_block_en(me),       # what the member cards may offer today
+            "profile_missing": [] if me.profile_complete else data.missing_required(me)}
     base.update({k: v for k, v in opts.items() if k != "header"})
     return render(request, template, {**base, **ctx})
 
@@ -163,7 +164,7 @@ def message_block_en(me, other=None):
     A plan buys the right to start a conversation and to keep writing in it. Without one you may
     still answer whoever wrote to you, one answer for each message they send.
     """
-    if me is None: return _l("Complete your profile before sending messages.")
+    if me is None or not me.profile_complete: return _l("Complete your profile before sending messages.")
     has_plan = me.allowance("daily_messages") != 0
     sent, got = Message.thread_counts(me.user, other) if other is not None else (0, 0)
     if other is not None and (sent or got):                       # the conversation is already going
@@ -181,7 +182,7 @@ def message_block_en(me, other=None):
 
 def call_block_en(me):
     """Why this member may not place a call right now, or "" when they may."""
-    if me is None: return _l("Complete your profile before calling.")
+    if me is None or not me.profile_complete: return _l("Complete your profile before calling.")
     if me.call_allowance == 0:
         if me.trial_over: return _l("Your 7-day free trial has ended. Choose a package to keep calling.")
         return _l("Your plan does not include calls. Upgrade to call other members.")

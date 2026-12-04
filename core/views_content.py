@@ -90,6 +90,5 @@ def event_register(request, pk):
 # ----- premium -----
 def premium(request):
     if not request.user.is_authenticated:   # prices are shown only after signing up, so they don't scare visitors away
-        from .views import plan_step_url
-        return redirect(f"{reverse('signup')}?{urlencode({'next': plan_step_url()})}")
+        return redirect("signup")   # packages come after signing up and completing the profile
     return render(request, "premium.html", {"plans": Plan.objects.all(), "perks": PremiumPerk.objects.all()})

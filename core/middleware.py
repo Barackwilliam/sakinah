@@ -152,3 +152,50 @@ def reverse_login(request):
     from django.conf import settings
     from django.shortcuts import resolve_url
     return resolve_url("dash_login" if request.path.startswith("/dashboard/") else settings.LOGIN_URL)
+
+
+class ProfileGateMiddleware:
+    """Members fill in their whole profile before they may search, message or call (members/data.py missing_required).
+
+    The first page they open after the last required part is filled in thanks them and shows the packages: that is
+    where choosing a package comes in, after signing up and completing the profile."""
+    SEARCH = {"m_find", "m_matches", "matches"}                       # browsing for a partner (GET)
+    CONTACT = {"m_messages_with", "thread", "m_call_start", "m_messages", "inbox"}   # writing or calling (POST)
+
+    def __init__(self, get_response): self.get_response = get_response
+
+    def __call__(self, request):
+        user = request.user
+        if user.is_authenticated and not user.is_staff and not request.session.get("profile_ok"):
+            member = Member.objects.filter(user=user).only(*self.FIELDS).first()
+            if member is not None and not member.profile_completed_at:
+                blocked = self.check(request, member)
+                if blocked is not None: return blocked
+            elif member is not None:
+                request.session["profile_ok"] = True   # complete once, complete for good: no query on later requests
+        return self.get_response(request)
+
+    FIELDS = ("pk", "user", "profile_completed_at", "name", "age", "city", "occupation", "education", "height_cm", "languages", "photo",
+              "bio", "interests", "prayer", "values", "father_status", "family_type", "pref_age_min", "pref_age_max", "pref_location")
+
+    def check(self, request, member):
+        from django.contrib import messages
+        from django.http import JsonResponse
+        from django.shortcuts import redirect
+        from django.urls import Resolver404, resolve, reverse
+        from django.utils.translation import gettext as _
+        from members.data import check_complete
+        page = request.method == "GET" and "text/html" in request.headers.get("accept", "")
+        if check_complete(member):
+            if page:
+                messages.success(request, _("Your profile is complete - welcome to Sakinah! Choose a package now, or start with your 7-day free trial."))
+                return redirect(reverse("m_membership") + "?welcome=1")
+            return None
+        try: name = resolve(request.path_info).url_name
+        except Resolver404: return None
+        if not ((request.method == "GET" and name in self.SEARCH) or (request.method == "POST" and name in self.CONTACT)): return None
+        why = _("Complete your profile first: then you can search, send messages and call.")
+        if request.headers.get("x-requested-with"):   # sent by a script (chat, voice notes, calls): answer in JSON
+            return JsonResponse({"ok": False, "error": why, "url": reverse("m_profile_edit")}, status=403)
+        messages.info(request, why)
+        return redirect("m_profile_edit")

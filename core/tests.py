@@ -10,6 +10,7 @@ class FlowTests(TestCase):
     def setUp(self):
         self.amina = Member.objects.create(name="Amina", age=28, gender="F", city="Arusha", occupation="Accountant", verified=True)
         self.omar = Member.objects.create(name="Omar", age=40, gender="M", city="Dar es Salaam", occupation="Engineer")
+        from core.testing import ready_all; ready_all(self)
 
     def signup(self, **kw):
         data = dict(username="juma", name="Juma Ali", email="juma@example.com", gender="M", age=30, city="Arusha", religion="Islam",
@@ -24,7 +25,7 @@ class FlowTests(TestCase):
 
     def test_signup_creates_member_and_logs_in(self):
         r = self.signup()
-        self.assertRedirects(r, reverse("m_membership") + "?welcome=1")   # next step: choose a package
+        self.assertRedirects(r, reverse("m_profile_edit"))   # next step: complete the profile (packages come after it)
         self.assertEqual(self.client.get(reverse("signup")).status_code, 302)
         m = Member.objects.get(user__username="juma")
         self.assertEqual((m.name, m.gender, m.city), ("Juma Ali", "M", "Arusha"))
@@ -44,6 +45,8 @@ class FlowTests(TestCase):
 
     def test_logged_in_man_sees_women_and_not_himself(self):
         self.signup()
+        self.assertRedirects(self.client.get(reverse("matches")), reverse("m_profile_edit"))   # not before the profile is complete
+        from core.testing import ready_all; ready_all()
         r = self.client.get(reverse("matches"))
         self.assertContains(r, "Amina"); self.assertNotContains(r, "Omar"); self.assertNotContains(r, "Juma Ali")
 
@@ -89,13 +92,14 @@ class FlowTests(TestCase):
         self.assertContains(r, f'data-auth="{reverse("thread", args=[self.amina.pk])}"')
         self.assertContains(r, "Imethibitishwa")
         self.signup()
+        from core.testing import ready_all; ready_all()
         r = self.client.get(reverse("matches"), {"seek": "F"})
         self.assertNotContains(r, 'id="amodal"'); self.assertNotContains(r, "data-auth=")
 
     def test_signup_returns_to_next(self):
         url = reverse("thread", args=[self.amina.pk])
         self.assertRedirects(self.signup(next=url), url)
-        self.assertRedirects(self.signup_external(), reverse("m_membership") + "?welcome=1")
+        self.assertRedirects(self.signup_external(), reverse("m_profile_edit"))
 
     def signup_external(self):
         self.client.logout()
@@ -105,6 +109,7 @@ class FlowTests(TestCase):
 
     def test_messaging_between_members(self):
         self.signup()
+        from core.testing import ready_all; ready_all()
         juma = Member.objects.get(user__username="juma")
         amina_user = User.objects.create_user("amina", "a@example.com", "S3cure-pass-123")
         self.amina.user = amina_user; self.amina.save()
@@ -163,6 +168,7 @@ class SiteSectionTests(TestCase):
         self.article = Article.objects.create(title="Talk Kindly", slug="talk-kindly", category=cat, excerpt="Short", body="Long text", tags="Trust, Nikah")
         self.event = Event.objects.create(title="Nikah Workshop", date=date.today() + timedelta(days=5), city="Arusha")
         Event.objects.create(title="Old Seminar", date=date.today() - timedelta(days=5), city="Arusha")
+        from core.testing import ready_all; ready_all(self)
 
     def test_public_pages(self):
         for url in [reverse("services"), reverse("advert", args=["al-noor-hall"]), reverse("articles"), self.article.get_absolute_url(),
@@ -234,17 +240,16 @@ class SiteSectionTests(TestCase):
 
     def test_packages_are_shown_only_to_people_who_signed_up(self):
         Plan.objects.create(name="Gold", price=50000)
-        step = reverse("m_membership") + "?welcome=1"
-        self.assertRedirects(self.client.get(reverse("premium")), reverse("signup") + "?" + urlencode({"next": step}), fetch_redirect_response=False)
+        self.assertRedirects(self.client.get(reverse("premium")), reverse("signup"), fetch_redirect_response=False)
         home = self.client.get(reverse("home"))
         self.assertNotContains(home, f'href="{reverse("premium")}"')   # not in the menu, footer or Premium card
         self.assertNotContains(home, "/month")
         self.client.force_login(self.user)
         self.assertContains(self.client.get(reverse("home")), f'href="{reverse("premium")}"')
         self.assertEqual(self.client.get(reverse("premium")).status_code, 200)
-        r = self.client.get(step)
-        self.assertContains(r, "Continue for free for now"); self.assertContains(r, reverse("m_profile_edit"))
-        self.assertNotContains(self.client.get(reverse("m_membership")), "Continue for free for now")
+        r = self.client.get(reverse("m_membership") + "?welcome=1")
+        self.assertContains(r, "Start my free trial"); self.assertContains(r, reverse("m_find"))
+        self.assertNotContains(self.client.get(reverse("m_membership")), "Start my free trial")
 
 
 class SeedTests(TestCase):
@@ -463,6 +468,7 @@ class PublicChatTests(TestCase):
         Member.objects.filter(pk=self.mine.pk).update(plan=self.plan, premium_until=timezone.localdate() + timedelta(days=30))
         self.mine.refresh_from_db()
         self.client.force_login(self.me)
+        from core.testing import ready_all; ready_all(self)
 
     def url(self, m=None):
         return reverse("thread", args=[m.pk]) if m else reverse("inbox")
@@ -587,6 +593,7 @@ class PlanAllowanceTests(TestCase):
         self.her_user = User.objects.create_user("amina3")
         self.her = Member.objects.create(user=self.her_user, name="Amina Hassan", age=27, gender="F", city="Arusha")
         self.client.force_login(self.me)
+        from core.testing import ready_all; ready_all(self)
 
     def on(self, messages_a_day, call_minutes):
         plan = Plan.objects.create(name="Test", price=1000, daily_messages=messages_a_day, call_minutes=call_minutes)
@@ -697,6 +704,7 @@ class ReplyRuleTests(TestCase):
         self.her = Member.objects.create(user=self.her_user, name="Rehema Ally", age=28, gender="F", city="Mbeya")
         self.plan = Plan.objects.create(name="Gold", price=50000, daily_messages=2, call_minutes=5)
         self.client.force_login(self.me)                      # Hamisi has no plan
+        from core.testing import ready_all; ready_all(self)
 
     def url(self, m): return reverse("thread", args=[m.pk])
     def paid(self, member):
@@ -1325,7 +1333,7 @@ class EmailVerificationTests(TestCase):
     def test_signing_up_sends_a_code_and_a_link_and_holds_the_account_until_it_is_used(self):
         from django.core import mail
         r = self.signup()
-        self.assertRedirects(r, reverse("verify_email") + "?" + urlencode({"next": reverse("m_membership") + "?welcome=1"}), fetch_redirect_response=False)
+        self.assertRedirects(r, reverse("verify_email") + "?" + urlencode({"next": reverse("m_profile_edit")}), fetch_redirect_response=False)
         self.assertEqual(len(mail.outbox), 1)
         self.assertEqual(mail.outbox[0].to, ["juma@example.com"])
         self.assertIn("/account/verify-email/", mail.outbox[0].body)
@@ -1379,7 +1387,7 @@ class EmailVerificationTests(TestCase):
         self.assertEqual(self.client.get(reverse("m_dashboard")).status_code, 200)
         with override_settings(EMAIL_LIVE=False):
             self.client.logout()
-            self.assertRedirects(self.signup(), reverse("m_membership") + "?welcome=1", fetch_redirect_response=False)
+            self.assertRedirects(self.signup(), reverse("m_profile_edit"), fetch_redirect_response=False)
 
 
 @override_settings(EMAIL_BACKEND="django.core.mail.backends.locmem.EmailBackend")
@@ -1469,6 +1477,7 @@ class FreeTrialTests(TestCase):
         self.others = [Member.objects.create(user=User.objects.create_user(f"w{i}"), name=f"Woman {i}", age=25, gender="F", city="Tanga")
                        for i in range(6)]
         self.client.force_login(self.me)
+        from core.testing import ready_all; ready_all(self)
 
     def write(self, other, body="Assalamu Alaikum"):
         return self.client.post(reverse("thread", args=[other.pk]), {"body": body})
@@ -1496,7 +1505,7 @@ class FreeTrialTests(TestCase):
 
     def test_after_seven_days_the_member_is_asked_to_choose_a_package(self):
         self.write(self.others[0])
-        Member.objects.filter(pk=self.mine.pk).update(joined=timezone.now() - timedelta(days=8))
+        Member.objects.filter(pk=self.mine.pk).update(profile_completed_at=timezone.now() - timedelta(days=8))   # the trial counts from here
         self.mine.refresh_from_db()
         self.assertTrue(self.mine.trial_over); self.assertEqual(self.mine.call_allowance, 0)
         self.write(self.others[0], "bado nipo")
@@ -1569,3 +1578,33 @@ class LiveUpdateTests(TestCase):
             with self.captureOnCommitCallbacks(execute=True):
                 self.client.post(reverse("m_call_signal", args=[call.pk]), '[{"kind": "answer", "data": {"sdp": "x"}}]', content_type="application/json")
             self.assertIn((f"u{a.pk}", {"t": "sig", "id": call.pk}), sent)
+
+
+class ProfileFirstTests(TestCase):
+    """Sign up -> complete the whole profile -> then search, message, call -> and the packages are offered at that moment."""
+    def test_nothing_opens_until_the_profile_is_complete(self):
+        from django.core.files.uploadedfile import SimpleUploadedFile
+        u = User.objects.create_user("newbie")
+        me = Member.objects.create(user=u, name="Rashid Musa", age=31, gender="M", city="Dodoma", occupation="Engineer")
+        her = Member.objects.create(user=User.objects.create_user("her"), name="Halima Ally", age=26, gender="F", city="Dodoma",
+                                    profile_completed_at=timezone.now())
+        self.client.force_login(u)
+        edit = reverse("m_profile_edit")
+        self.assertRedirects(self.client.get(reverse("m_find"), HTTP_ACCEPT="text/html"), edit)
+        self.assertRedirects(self.client.get(reverse("matches"), HTTP_ACCEPT="text/html"), edit)
+        self.client.post(reverse("m_messages_with", args=[her.pk]), {"body": "Salaam"})
+        r = self.client.post(reverse("m_call_start", args=[her.pk]), {"kind": "voice"}, HTTP_X_REQUESTED_WITH="fetch")
+        self.assertEqual(r.status_code, 403)
+        self.assertFalse(Message.objects.exists())
+        self.assertContains(self.client.get(reverse("m_dashboard")), "trialbar todo")
+        me.refresh_from_db(); self.assertIsNone(me.profile_completed_at); self.assertFalse(me.on_trial)
+        # fill in every required part
+        Member.objects.filter(pk=me.pk).update(education="Degree", height_cm=175, languages="Swahili", photo="members/x.jpg",
+            bio="A calm and honest man who loves his family and his faith.", interests="Reading", prayer="Always",
+            family_type="Nuclear", pref_age_min=22, pref_age_max=32, pref_location="Dodoma")
+        r = self.client.get(reverse("m_dashboard"), HTTP_ACCEPT="text/html")
+        self.assertRedirects(r, reverse("m_membership") + "?welcome=1", fetch_redirect_response=False)   # now the packages
+        me.refresh_from_db(); self.assertIsNotNone(me.profile_completed_at); self.assertTrue(me.on_trial)
+        self.assertEqual(self.client.get(reverse("m_find"), HTTP_ACCEPT="text/html").status_code, 200)
+        self.client.post(reverse("m_messages_with", args=[her.pk]), {"body": "Salaam"})
+        self.assertTrue(Message.objects.filter(sender=u, to=her).exists())
