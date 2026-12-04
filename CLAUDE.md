@@ -117,6 +117,7 @@ python manage.py makemessages -l sw -l ar -l fr -l en && msgfmt --check (compile
 - **Messages, read ticks, incoming calls and call set-up arrive live over one WebSocket per page (`static/js/live.js`).** The server sends a small nudge (`core/live_signals.py`, plus `members/calls.py` for `bulk_create`d call steps) and the page fetches through the normal views, so permissions and rendering stay in one place; polling stays as a slow backup. Measured locally: messages ~0.2 s, ringing ~0.15 s, call connected ~0.85 s after answering.
 - **ASGI means no kept-open DB connections (`CONN_MAX_AGE=0`) and a psycopg 3 pool instead.** One uvicorn process on the free plan; the in-memory channel layer only works inside one process, so add Redis (`REDIS_URL`) before scaling out.
 - **Members must be 18 or older (`core/forms.py` MIN_AGE):** signup and the profile refuse a lower age, and Settings refuses a date of birth under 18 or in the future.
+- **The built-in Django admin (`DJANGO_ADMIN_URL`) is for Django superusers only; the client's Super Admin is staff + Owner group, so it gets a 404 there.** Anything the client needs is built into the dashboard instead.
 - **The admin dashboard is on its own subdomain (`ADMIN_HOST`, `AdminHostMiddleware`).** This keeps it away from the public site.
 
 ## 📐 Conventions
@@ -153,6 +154,7 @@ python manage.py makemessages -l sw -l ar -l fr -l en && msgfmt --check (compile
   - Spam: a hidden honeypot field and a limit of 5 tickets per IP per hour.
 - Live chat on both message pages (`/messages/` and `/account/messages/`): sent bubbles show at once, new messages and read ticks arrive by themselves, no duplicates (bubbles carry `data-id`).
 - Form errors are red and obvious: a red summary box at the top of signup ("Your account was not created yet"), red fields with an icon and message under each, and the page scrolls to the first mistake (`partials/field.html`, end of `main.css`/`main.js`). Django's password/required messages are translated (`core/django_strings.py` FORM_ERRORS).
+- Accounts without a profile (a broken half-way sign-up) show in a yellow box when staff search Members Management, with a Delete button that frees the email (`dashboard/views.py` `orphan_accounts`). Member and advertiser sign-ups save the account and profile in one transaction, so new ones cannot appear.
 - Photos: members can choose a file or take one with the camera (`static/js/camera.js`: front camera first, can switch to the back one), on the Photos page and in Settings.
 - Info pages, all in four languages and linked from the footer: About (`/about/`), Terms (`/terms/`), Privacy Policy (`/privacy/`) and Safety Center (`/safety/`). Their text lives in `core/legal.py`; Terms, Privacy and Safety share `templates/legal/page.html`, and their styles are in `static/css/legal.css`.
 

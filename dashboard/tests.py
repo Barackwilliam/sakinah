@@ -386,3 +386,22 @@ class PaymentApprovalTests(TestCase):
         self.assertEqual(p.user, self.user)
         self.client.post(reverse("dash_payment_action", args=[p.pk]), {"act": "complete"})
         self.me.refresh_from_db(); self.assertTrue(self.me.is_premium)
+
+
+class OrphanAccountTests(TestCase):
+    """A sign-in with no profile holds on to its email; staff find it in the member search and free the email."""
+    def test_find_and_delete_an_account_without_a_profile(self):
+        from django.contrib.auth.models import User
+        from core.models import Member
+        boss = User.objects.create_user("boss", is_staff=True); self.client.force_login(boss)
+        lost = User.objects.create_user("lost", email="lost@example.com")
+        kept = User.objects.create_user("kept", email="kept@example.com"); Member.objects.create(user=kept, name="Kept", age=30)
+        r = self.client.get(reverse("dash_members"), {"q": "example.com"})
+        self.assertEqual([u.pk for u in r.context["orphans"]], [lost.pk])
+        self.assertEqual(self.client.get(reverse("dash_members")).context["orphans"], [])   # only when searching
+        self.client.post(reverse("dash_orphan_delete", args=[kept.pk]), {"q": "example.com"})
+        self.assertTrue(User.objects.filter(pk=kept.pk).exists())                          # members are never deleted here
+        self.client.post(reverse("dash_orphan_delete", args=[boss.pk]), {"q": "boss"})
+        self.assertTrue(User.objects.filter(pk=boss.pk).exists())                          # nor staff
+        self.client.post(reverse("dash_orphan_delete", args=[lost.pk]), {"q": "example.com"})
+        self.assertFalse(User.objects.filter(pk=lost.pk).exists())
