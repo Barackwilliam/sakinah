@@ -1,5 +1,5 @@
 Django>=5.0
-psycopg2-binary
+psycopg[binary,pool]>=3.2   # Postgres driver with a connection pool (the site runs on ASGI)
 dj-database-url
 python-dotenv
 django-storages[s3]
@@ -7,5 +7,8 @@ boto3
 Pillow
 whitenoise
 gunicorn
+uvicorn[standard]>=0.30     # ASGI server: pages and live updates (WebSockets)
+channels>=4.2
+channels-redis>=4.2        # only used when REDIS_URL is set
 opencv-python-headless>=4.8,<5   # face detection for "Hide my face" (OpenCV 5 dropped some APIs)
 numpy

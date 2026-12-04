@@ -1549,3 +1549,23 @@ class IdleLogoutTests(TestCase):
             r = self.client.get(reverse("m_dashboard"))
         self.assertTrue(r.url.startswith(reverse("login")))
         self.assertNotIn("_auth_user_id", self.client.session)
+
+
+class LiveUpdateTests(TestCase):
+    """Saving a message or a call step nudges the other person's open pages over the live socket (core/live.py)."""
+    def test_nudges_reach_the_right_people(self):
+        from unittest import mock
+        a, b = User.objects.create_user("live_a"), User.objects.create_user("live_b")
+        ma = Member.objects.create(user=a, name="Ali One", age=30, gender="M", city="Tanga")
+        mb = Member.objects.create(user=b, name="Bibi Two", age=27, gender="F", city="Tanga")
+        sent = []
+        with mock.patch("core.live.async_to_sync", side_effect=lambda f: (lambda g, ev: sent.append((g, ev["data"])))):
+            with self.captureOnCommitCallbacks(execute=True):
+                Message.objects.create(sender=a, to=mb, body="Salaam")
+            self.assertIn((f"u{b.pk}", {"t": "msg", "member": ma.pk, "id": Message.objects.get().pk}), sent)
+            sent.clear()
+            call = Call.objects.create(caller=a, callee=b.member.user, kind="voice")
+            self.client.force_login(b)
+            with self.captureOnCommitCallbacks(execute=True):
+                self.client.post(reverse("m_call_signal", args=[call.pk]), '[{"kind": "answer", "data": {"sdp": "x"}}]', content_type="application/json")
+            self.assertIn((f"u{a.pk}", {"t": "sig", "id": call.pk}), sent)

@@ -105,8 +105,10 @@
         for (const s of j.signals) { lastSignal = Math.max(lastSignal, s.id); if (pc) await handle(s); }
       }
     } catch (_) { if (!connected) status(gettext('Waiting for the network…')); }
-    pollTimer = setTimeout(poll, connected ? 2500 : 700);
+    pollTimer = setTimeout(poll, window.live?.on ? (connected ? 8000 : 2500) : (connected ? 2500 : 700));
   }
+  // the other side answered, sent a connection step or hung up: act on it at once
+  addEventListener('live', (e) => { const d = e.detail; if (d.t === 'open' || ((d.t === 'sig' || d.t === 'call') && d.id === +D.id)) { clearTimeout(pollTimer); poll(); } });
 
   // controls
   $('hangup').addEventListener('click', hangup);

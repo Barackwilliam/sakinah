@@ -65,7 +65,9 @@
   }
   const esc = (t) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
+  const shown = (id) => id && body.querySelector(`[data-id="${id}"]`);
   function swap(pending, html, id) {
+    if (shown(id)) { pending.remove(); last = Math.max(last, id); return; }   // the live update already brought it
     const hold = document.createElement('div'); hold.innerHTML = html;
     const fresh = $$('[data-voice]', hold);
     pending.replaceWith(...hold.childNodes);
@@ -95,10 +97,12 @@
 
   // new messages while the chat is open
   if (body && body.dataset.feed) {
-    let busy = false;
-    const presence = $('#ch-presence');
+    let busy = false, again = false, timer;
+    const presence = $('#ch-presence'), otherPk = +(body.dataset.feed.match(/(\d+)\/feed/) || [])[1];
     const poll = async () => {
-      if (!busy && !document.hidden) {
+      clearTimeout(timer);
+      if (busy) { again = true; return; }                          // a nudge during a fetch: fetch once more after it
+      if (!document.hidden) {
         busy = true;
         try {
           const r = await fetch(`${body.dataset.feed}?after=${last}`, { credentials: 'same-origin', headers: { 'X-Requested-With': 'fetch' } });
@@ -108,8 +112,8 @@
               const hold = document.createElement('div'); hold.innerHTML = j.html;
               const fresh = $$('[data-voice]', hold);
               const hello = $('.ch-hello', body); if (hello) hello.remove();
-              while (hold.firstChild) body.appendChild(hold.firstChild);
-              last = j.last; if (stick) toEnd(true);
+              while (hold.firstChild) { const n = hold.firstChild; if (n.dataset && shown(n.dataset.id)) n.remove(); else body.appendChild(n); }
+              last = Math.max(last, j.last); if (stick) toEnd(true);
               fresh.forEach(wire);   // the ones already on the page were wired by calls.js
             }
             if (presence) { presence.classList.toggle('on', !!j.online); if (j.online) presence.textContent = gettext('Yupo mtandaoni'); }
@@ -117,10 +121,14 @@
           }
         } catch (_) {}
         busy = false;
+        if (again) { again = false; return poll(); }
       }
-      setTimeout(poll, document.hidden ? 20000 : 6000);
+      timer = setTimeout(poll, window.live?.on ? 30000 : (document.hidden ? 20000 : 6000));
     };
-    setTimeout(poll, 4000);
+    timer = setTimeout(poll, 4000);
+    // a message or a read receipt in this conversation: fetch it now
+    addEventListener('live', (e) => { const d = e.detail; if (d.t === 'open' || ((d.t === 'msg' || d.t === 'seen') && d.member === otherPk)) poll(); });
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) poll(); });
   }
 
   // voice notes that arrive after the page was built need their player wired up (calls.js does the ones already there)

@@ -63,11 +63,21 @@ TEMPLATES = [{
     ]},
 }]
 WSGI_APPLICATION = "config.wsgi.application"
+ASGI_APPLICATION = "config.asgi.application"   # production runs ASGI (uvicorn) so live updates can use WebSockets
+# Live updates (core/live.py): Redis carries them between server processes; without REDIS_URL they stay in one process.
+REDIS_URL = os.getenv("REDIS_URL", "").strip()
+CHANNEL_LAYERS = {"default": {"BACKEND": "channels_redis.core.RedisChannelLayer", "CONFIG": {"hosts": [REDIS_URL]}} if REDIS_URL
+                  else {"BACKEND": "channels.layers.InMemoryChannelLayer"}}
 
 # --- Supabase Postgres ---
 DB_URL = os.getenv("DATABASE_URL", "").strip()
-DATABASES = {"default": dj_database_url.parse(DB_URL or f"sqlite:///{BASE_DIR/'db.sqlite3'}", conn_max_age=600, conn_health_checks=True,
+DATABASES = {"default": dj_database_url.parse(DB_URL or f"sqlite:///{BASE_DIR/'db.sqlite3'}",
                                               ssl_require=bool(DB_URL) and os.getenv("DB_SSL", "True") == "True")}
+if DATABASES["default"]["ENGINE"].endswith("postgresql"):
+    # The site runs on ASGI, where each request may use a new thread: kept-open connections would pile up one per thread.
+    # A small shared pool (psycopg 3) keeps connections warm instead; Supabase's session pooler allows only a few clients.
+    DATABASES["default"]["CONN_MAX_AGE"] = 0
+    DATABASES["default"].setdefault("OPTIONS", {})["pool"] = {"min_size": 1, "max_size": int(os.getenv("DB_POOL_MAX", "8")), "timeout": 20}
 
 # Voice and video calls: a TURN relay lets calls connect on mobile networks. Cloudflare (1,000 GB free a month) or any TURN
 # service with fixed credentials (e.g. metered.ca). Without one, calls still work on most Wi-Fi but often fail on mobile data.

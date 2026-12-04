@@ -195,7 +195,8 @@ def messages_page(request, pk=None):
     me, g = me_or_create(request), request.GET
     blocked = data.blocked_ids(request.user)
     if pk and request.method == "GET":       # opening a chat marks it read before the list counts are built
-        Message.objects.filter(sender__member__pk=pk, to=me, read=False).update(read=True)
+        if Message.objects.filter(sender__member__pk=pk, to=me, read=False).update(read=True):
+            from core.live_signals import seen; seen(me, Member.objects.filter(pk=pk).values_list("user_id", flat=True).first())
     allc = [c for c in conversations(request.user, me) if c["member"].pk not in blocked]
     tab = g.get("tab", "all")
     shown = {"all": [c for c in allc if not c["archived"]], "unread": [c for c in allc if c["unread"] and not c["archived"]],
@@ -757,3 +758,19 @@ def notifications(request):
     notes = list(request.user.notifications.all()[:60])
     request.user.notifications.filter(read=False).update(read=True)
     return page(request, "members/notifications.html", {"me": me, "notes": notes}, "notifications", header="notify")
+
+
+@login_required
+def messages_feed(request, pk):
+    """New messages in an open chat since ?after=, as bubbles for the member messages page (live.js asks the moment one arrives)."""
+    me, other = me_or_create(request), get_object_or_404(Member, pk=pk)
+    after = int(request.GET.get("after") or 0) if (request.GET.get("after") or "0").isdigit() else 0
+    mine = Q(sender=request.user, to=other) | (Q(sender=other.user, to=me) if other.user_id else Q(pk__in=[]))
+    msgs = list(Message.objects.filter(mine, pk__gt=after).order_by("pk")[:50])
+    if other.user_id and Message.objects.filter(sender=other.user, to=me, read=False).update(read=True):
+        from core.live_signals import seen; seen(me, other.user_id)
+    today = timezone.localdate()
+    html = "".join(render_to_string("members/_msg.html", {"msg": m, "other": other, "me": me, "user": request.user, "today": today,
+                                                          "yesterday": today - timedelta(days=1)}, request=request) for m in msgs)
+    seen_all = not Message.objects.filter(sender=request.user, to=other, read=False).exists()
+    return JsonResponse({"html": html, "last": msgs[-1].pk if msgs else after, "seen": seen_all, "online": other.is_online})

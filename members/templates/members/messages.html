@@ -50,15 +50,15 @@
           </div></details>
       </div>
     </header>
-    <div class="cbody" id="cbody">
+    <div class="cbody" id="cbody" data-feed="{% url 'm_messages_feed' other.pk %}" data-other="{{ other.pk }}" data-last="{% if thread %}{{ thread.last.pk }}{% else %}0{% endif %}">
       {% for msg in thread %}
       {% ifchanged msg.created|date:"Ymd" %}<div class="cday"><span>{% if msg.created|date:"Ymd" == today|date:"Ymd" %}{% translate "Today," %} {% elif msg.created|date:"Ymd" == yesterday|date:"Ymd" %}{% translate "Yesterday," %} {% endif %}{{ msg.created|date:"j M Y" }}</span></div>{% endifchanged %}
       {% if msg.kind == "call" %}
-      <div class="clog{% if 'Missed' in msg.body or 'declined' in msg.body %} miss{% endif %}"><span><svg><use href="{{ micons }}#m-{% if 'Video' in msg.body or 'video' in msg.body %}video{% else %}phone{% endif %}"/></svg>{% if msg.sender_id == user.id and 'Missed' in msg.body %}{% if 'video' in msg.body %}{% translate "Video call" %}{% else %}{% translate "Voice call" %}{% endif %} {% translate "&middot; no answer" %}{% else %}{{ msg.body }}{% endif %}<time>{{ msg.created|time:"H:i" }}</time></span></div>
+      <div data-id="{{ msg.pk }}" class="clog{% if 'Missed' in msg.body or 'declined' in msg.body %} miss{% endif %}"><span><svg><use href="{{ micons }}#m-{% if 'Video' in msg.body or 'video' in msg.body %}video{% else %}phone{% endif %}"/></svg>{% if msg.sender_id == user.id and 'Missed' in msg.body %}{% if 'video' in msg.body %}{% translate "Video call" %}{% else %}{% translate "Voice call" %}{% endif %} {% translate "&middot; no answer" %}{% else %}{{ msg.body }}{% endif %}<time>{{ msg.created|time:"H:i" }}</time></span></div>
       {% elif msg.sender_id == user.id %}
-      <div class="bub me"><div><p>{% if msg.image %}<img loading="lazy" decoding="async" src="{{ msg.image.url }}" alt="">{% endif %}{% if msg.audio %}{% include "members/_voice.html" %}{% endif %}{{ msg.body|linebreaksbr }}<time>{{ msg.created|time:"H:i" }}<svg class="{% if msg.read %}seen{% endif %}"><use href="{{ micons }}#m-tick2"/></svg></time></p></div></div>
+      <div data-id="{{ msg.pk }}" class="bub me"><div><p>{% if msg.image %}<img loading="lazy" decoding="async" src="{{ msg.image.url }}" alt="">{% endif %}{% if msg.audio %}{% include "members/_voice.html" %}{% endif %}{{ msg.body|linebreaksbr }}<time>{{ msg.created|time:"H:i" }}<svg class="{% if msg.read %}seen{% endif %}"><use href="{{ micons }}#m-tick2"/></svg></time></p></div></div>
       {% else %}
-      <div class="bub them">{% ifchanged msg.sender_id %}<span class="cav sm">{% if other.photo %}<img src="{{ other.card_photo.url }}" alt="">{% endif %}</span>{% else %}<span class="cav sm ghost"></span>{% endifchanged %}
+      <div data-id="{{ msg.pk }}" class="bub them">{% ifchanged msg.sender_id %}<span class="cav sm">{% if other.photo %}<img src="{{ other.card_photo.url }}" alt="">{% endif %}</span>{% else %}<span class="cav sm ghost"></span>{% endifchanged %}
         <div><p>{% if msg.image %}<img loading="lazy" decoding="async" src="{{ msg.image.url }}" alt="">{% endif %}{% if msg.audio %}{% include "members/_voice.html" %}{% endif %}{{ msg.body|linebreaksbr }}</p><time>{{ msg.created|time:"H:i" }}</time></div></div>
       {% endif %}
       {% empty %}
@@ -89,6 +89,7 @@
 </div>
 {% endblock %}
 {% block scripts %}<script>
+window.last=0;
 (function(){var b=document.getElementById('cbody');function end(){if(b)b.scrollTop=b.scrollHeight}end();window.addEventListener('load',end);
 var t=document.getElementById('cbox');if(!t)return;
 function fit(){t.style.height='auto';t.style.height=Math.min(t.scrollHeight,120)+'px'}t.addEventListener('input',fit);
@@ -110,8 +111,27 @@ t.form.addEventListener('submit',function(e){
   t.form.querySelectorAll('.cfile input').forEach(function(i){i.value='';i.parentNode.classList.remove('has')});
   fetch(location.pathname,{method:'POST',body:fd,credentials:'same-origin',headers:{'X-Requested-With':'fetch'}})
     .then(function(r){return r.json()})
-    .then(function(j){if(j.ok&&j.html){var h=document.createElement('div');h.innerHTML=j.html;wait.replaceWith.apply(wait,h.childNodes);end()}
+    .then(function(j){if(j.ok&&j.html){if(j.id&&b.querySelector('[data-id="'+j.id+'"]')){wait.remove();return}
+      var h=document.createElement('div');h.innerHTML=j.html;wait.replaceWith.apply(wait,h.childNodes);if(j.id)last=Math.max(last,j.id);end()}
       else{wait.classList.add('failed');wait.querySelector('time').textContent=j.error||gettext('not sent')}})
     .catch(function(){wait.classList.add('failed');wait.querySelector('time').textContent='no connection'});
 });
+})();
+// New messages and read ticks arrive by themselves: at once over the live socket (live.js), else every few seconds.
+(function(){var b=document.getElementById('cbody');if(!b||!b.dataset.feed)return;
+window.last=Math.max(window.last,+b.dataset.last||0);var busy=false,again=false,timer,other=+b.dataset.other;
+function atEnd(){return b.scrollHeight-b.scrollTop-b.clientHeight<140}
+function poll(){clearTimeout(timer);if(busy){again=true;return}busy=true;
+  fetch(b.dataset.feed+'?after='+last,{credentials:'same-origin',headers:{'X-Requested-With':'fetch'}}).then(function(r){return r.ok?r.json():null}).then(function(j){
+    if(!j)return;var stick=atEnd();
+    if(j.html){var h=document.createElement('div');h.innerHTML=j.html;var s=b.querySelector('.cstart');if(s)s.remove();
+      while(h.firstChild){var n=h.firstChild;if(n.dataset&&n.dataset.id&&b.querySelector('[data-id="'+n.dataset.id+'"]'))n.remove();else b.appendChild(n)}
+      if(stick)b.scrollTop=b.scrollHeight}
+    last=Math.max(last,j.last||0);
+    if(j.seen)b.querySelectorAll('.bub.me time svg').forEach(function(x){x.classList.add('seen')});
+  }).catch(function(){}).then(function(){busy=false;if(again){again=false;return poll()}
+    timer=setTimeout(poll,window.live&&window.live.on?30000:(document.hidden?20000:5000))})}
+timer=setTimeout(poll,3000);
+addEventListener('live',function(e){var d=e.detail;if(d.t==='open'||((d.t==='msg'||d.t==='seen')&&d.member===other))poll()});
+document.addEventListener('visibilitychange',function(){if(!document.hidden)poll()});
 })();</script>{% endblock %}

@@ -44,8 +44,8 @@ Sakinah (sakinah.co.tz) is a Tanzanian marriage-matchmaking site built on Islami
 ## 🛠️ Tech stack
 - **Language:** Python 3.12, with plain HTML/CSS/JS (no build step).
 - **Frontend:** Django templates, hand-written CSS (`static/css/*.css`), small vanilla JS.
-- **Backend:** Django 5.
-- **Database:** Postgres on Supabase in production (`DATABASE_URL`), SQLite locally.
+- **Backend:** Django 5+, served as ASGI by uvicorn; Django Channels carries live updates over WebSockets (`core/live.py`).
+- **Database:** Postgres on Supabase in production (`DATABASE_URL`, psycopg 3 with a small connection pool), SQLite locally.
 - **Auth:** Django auth (members, advertisers, staff), with email verification by code or link.
 - **Hosting:** Render (`render.yaml`, `build.sh`). Media is stored in Supabase Storage (S3), static files are served by WhiteNoise.
 - **External services:**
@@ -70,10 +70,11 @@ seed_images/ # starter pictures used by `manage.py seed`
 ```
 pip install -r requirements.txt
 python manage.py migrate && python manage.py seed && python manage.py runserver
+uvicorn config.asgi:application --port 8000   # like production: live updates (WebSockets) work; runserver falls back to polling
 python manage.py test
 python manage.py makemessages -l sw -l ar -l fr -l en && msgfmt --check (compile each .po)
 ```
-- **Deploy:** Render runs `./build.sh`, which does `migrate`, `ensure_admin`, `seed`, `restore_media` and `make_thumbs`.
+- **Deploy:** Render runs `./build.sh`, which does `migrate`, `ensure_admin`, `seed`, `restore_media` and `make_thumbs`. The start command is in `render.yaml` (uvicorn, one process).
 
 ## 🔑 Environment variables
 - **Django:**
@@ -90,6 +91,7 @@ python manage.py makemessages -l sw -l ar -l fr -l en && msgfmt --check (compile
   - or `EMAIL_HOST`, `EMAIL_PORT`, `EMAIL_HOST_USER`, `EMAIL_HOST_PASSWORD`, `EMAIL_USE_TLS`
   - `DEFAULT_FROM_EMAIL`
 - **Calls:** `CLOUDFLARE_TURN_KEY_ID`, `CLOUDFLARE_TURN_API_TOKEN` (or `TURN_URLS`, `TURN_USERNAME`, `TURN_CREDENTIAL`)
+- **Live updates and database pool:** `REDIS_URL` (optional; needed before running more than one server process), `DB_POOL_MAX` (default 8)
 - **Other:** `SITE_LANGUAGE`, `SEED_ON_DEPLOY`, `WATERMARK_EXISTING`
 
 ## 🧭 Key decisions
@@ -111,6 +113,8 @@ python manage.py makemessages -l sw -l ar -l fr -l en && msgfmt --check (compile
 - **Service categories no longer include Property & Land, Food & Restaurants, Vehicles, Electronics, Jobs or Health** (migration 0034 moves any adverts in them to Other Services).
 - **Packages and prices are shown only to signed-in people.** Prices seen too early scare visitors away. `/premium/` sends visitors to signup; the menu, footer and home Premium card hide the link and the price. Signup goes: form → verify email → choose a package (`/account/membership/?welcome=1`, with "Continue for free for now") → profile.
 - **"Hide my eyes" covers only the eyes with a magenta masquerade mask edged in gold (`core/faces.py`), not the whole face.** Members stay recognisable as people but harder to identify; YuNet gives the eye positions. Photos hidden earlier keep their old blur.
+- **Messages, read ticks, incoming calls and call set-up arrive live over one WebSocket per page (`static/js/live.js`).** The server sends a small nudge (`core/live_signals.py`, plus `members/calls.py` for `bulk_create`d call steps) and the page fetches through the normal views, so permissions and rendering stay in one place; polling stays as a slow backup. Measured locally: messages ~0.2 s, ringing ~0.15 s, call connected ~0.85 s after answering.
+- **ASGI means no kept-open DB connections (`CONN_MAX_AGE=0`) and a psycopg 3 pool instead.** One uvicorn process on the free plan; the in-memory channel layer only works inside one process, so add Redis (`REDIS_URL`) before scaling out.
 - **The admin dashboard is on its own subdomain (`ADMIN_HOST`, `AdminHostMiddleware`).** This keeps it away from the public site.
 
 ## 📐 Conventions
@@ -145,6 +149,7 @@ python manage.py makemessages -l sw -l ar -l fr -l en && msgfmt --check (compile
   - The admin answers in Support Tickets, and the person gets an email and/or a notification.
   - A floating "Need help?" button shows on every public page, and the home page has a help section.
   - Spam: a hidden honeypot field and a limit of 5 tickets per IP per hour.
+- Live chat on both message pages (`/messages/` and `/account/messages/`): sent bubbles show at once, new messages and read ticks arrive by themselves, no duplicates (bubbles carry `data-id`).
 - Photos: members can choose a file or take one with the camera (`static/js/camera.js`: front camera first, can switch to the back one), on the Photos page and in Settings.
 - Info pages, all in four languages and linked from the footer: About (`/about/`), Terms (`/terms/`), Privacy Policy (`/privacy/`) and Safety Center (`/safety/`). Their text lives in `core/legal.py`; Terms, Privacy and Safety share `templates/legal/page.html`, and their styles are in `static/css/legal.css`.
 
@@ -155,8 +160,9 @@ python manage.py makemessages -l sw -l ar -l fr -l en && msgfmt --check (compile
 - No known bugs right now. Live Pesapal and Brevo have not been tested here, because the network blocks those sites.
 
 ## 🎯 Next steps (by priority)
-1. Confirm live payments and Brevo email (the "Send test email" button) after deploy; verification and password-reset emails need `BREVO_API_KEY` and a sender verified in Brevo.
-2. Refund Policy page for Pesapal approval (same template as Terms/Privacy).
-3. Social media links in the footer (Facebook, Instagram, YouTube, WhatsApp) still point to `#`.
+1. On Render, set the Start Command to the one in `render.yaml` (uvicorn) if the service is not managed by the Blueprint; with the old gunicorn command the site works but without live updates.
+2. Confirm live payments and Brevo email (the "Send test email" button) after deploy; verification and password-reset emails need `BREVO_API_KEY` and a sender verified in Brevo.
+3. Refund Policy page for Pesapal approval (same template as Terms/Privacy).
+4. Social media links in the footer (Facebook, Instagram, YouTube, WhatsApp) still point to `#`.
 
 Last updated: 2026-12-04.

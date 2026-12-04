@@ -6,7 +6,9 @@ services:
     runtime: python
     plan: free
     buildCommand: ./build.sh
-    startCommand: gunicorn config.wsgi:application --workers 2 --threads 4 --timeout 60
+    # ASGI (uvicorn): normal pages plus live updates over WebSockets. One process, because without REDIS_URL the live
+    # updates travel inside one process; add a Redis (Render Key Value) and its REDIS_URL before running more.
+    startCommand: uvicorn config.asgi:application --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips "*" --ws-ping-interval 20 --timeout-keep-alive 30
     healthCheckPath: /
     envVars:
       - key: PYTHON_VERSION
