@@ -4,6 +4,13 @@ Add a string here when a script in static/js shows new text, and wrap it there i
 from django.utils.translation import gettext_noop as N
 
 JS_STRINGS = [
+    N('Take a photo'),
+    N('Close'),
+    N('Switch camera'),
+    N('Take photo'),
+    N('Retake'),
+    N('Use this photo'),
+    N('Allow camera access in your browser to take a photo.'),
     N('Call ended'),
     N("Your plan's call minutes are used up"),
     N('Allow microphone access to make calls'),

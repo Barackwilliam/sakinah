@@ -66,7 +66,8 @@
       {% endfor %}
     </div>
     {% if can_send %}
-    {% if msgs_left > 0 and msgs_left <= 5 %}<p class="cnote warn"><svg><use href="{{ micons }}#m-info"/></svg>{% blocktranslate count msgs_left=msgs_left %}{{ msgs_left }} new chat left today. Replying is always free.{% plural %}{{ msgs_left }} new chats left today. Replying is always free.{% endblocktranslate %} <a href="{% url 'm_membership' %}">{% translate "Upgrade" %}</a></p>{% endif %}
+    {% if me.on_trial and msgs_left > 0 %}<p class="cnote warn"><svg><use href="{{ micons }}#m-info"/></svg>{% blocktranslate count n=msgs_left %}Free trial: you can start a conversation with {{ n }} more person.{% plural %}Free trial: you can start conversations with {{ n }} more people.{% endblocktranslate %} <a href="{% url 'm_membership' %}">{% translate "See packages" %}</a></p>
+    {% elif msgs_left > 0 and msgs_left <= 5 %}<p class="cnote warn"><svg><use href="{{ micons }}#m-info"/></svg>{% blocktranslate count msgs_left=msgs_left %}{{ msgs_left }} new chat left today. Replying is always free.{% plural %}{{ msgs_left }} new chats left today. Replying is always free.{% endblocktranslate %} <a href="{% url 'm_membership' %}">{% translate "Upgrade" %}</a></p>{% endif %}
     <form class="cform" method="post" enctype="multipart/form-data">{% csrf_token %}
       <details class="cemo"><summary aria-label="{% translate 'Emoji' %}"><svg><use href="{{ micons }}#m-smile"/></svg></summary><div>{% for e in emoji %}<button type="button" data-emo="{{ e }}">{{ e }}</button>{% endfor %}</div></details>
       <textarea name="body" rows="1" placeholder="{% translate 'Andika ujumbe wako hapa...' %}" id="cbox"></textarea>

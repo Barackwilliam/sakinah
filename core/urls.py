@@ -25,6 +25,7 @@ urlpatterns = [
     path("account/verify-email/<str:token>/", views_verify.verify_email_link, name="verify_email_link"),
     path("login/", views.LoginView.as_view(), name="login"),
     path("logout/", auth.LogoutView.as_view(), name="logout"),
+    path("still-here/", views.still_here, name="still_here"),
     path("events/", views_content.events, name="events"),
     path("events/<int:pk>/register/", views_content.event_register, name="event_register"),
     path("payments/pesapal/return/", views_pay.callback, name="pesapal_callback"),

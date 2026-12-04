@@ -1,0 +1,40 @@
+{% load i18n %}{% if user.is_authenticated %}{# 5 minutes without a tap, a key or a scroll: ask "Are you still there?", then sign out after 60 seconds. Activity in any tab of the site counts. #}
+<div class="idle" id="idle" hidden role="alertdialog" aria-modal="true" aria-labelledby="idle-h">
+  <div class="idle-c"><div class="idle-n" id="idle-n">60</div>
+    <h3 id="idle-h">{% translate "Are you still there?" %}</h3>
+    <p>{% translate "You have been inactive for 5 minutes. For your safety you will be signed out when the countdown ends." %}</p>
+    <div class="idle-b"><button type="button" class="btn" id="idle-stay">{% translate "Yes, keep me signed in" %}</button>
+      <form method="post" action="{% url 'logout' %}" id="idle-out">{% csrf_token %}<input type="hidden" name="next" value="{% if request.path|slice:':11' == '/dashboard/' %}{% url 'dash_login' %}{% else %}{% url 'login' %}{% endif %}?idle=1"><button class="btn btn-o idle-o">{% translate "Sign out now" %}</button></form></div></div>
+</div>
+<style>
+.idle{position:fixed;inset:0;z-index:2000;background:rgba(10,20,14,.65);display:flex;align-items:center;justify-content:center;padding:16px}.idle[hidden]{display:none}
+.idle-c{width:min(400px,100%);background:#fff;border:2px solid #d4a62a;border-radius:18px;padding:26px 22px 22px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.3);font-family:inherit}
+.idle-n{width:74px;height:74px;margin:0 auto 12px;border-radius:50%;border:4px solid #d4a62a;background:#00831e;color:#fff;display:grid;place-items:center;font:700 28px/1 inherit}
+.idle-c h3{margin:0 0 6px;color:#00831e;font-size:20px}.idle-c p{margin:0 0 18px;color:#555;font-size:14px;line-height:1.5}
+.idle-b{display:flex;flex-direction:column;gap:8px}.idle-b form{margin:0}.idle-b .btn{width:100%;justify-content:center}
+.idle-o{background:#fff!important;color:#d0186b!important}
+</style>
+<script>
+(function(){
+  var LIMIT=5*60*1000, WAIT=60, KEY='sakinah-active', box=document.getElementById('idle'), n=document.getElementById('idle-n'), left, tick;
+  if(!box||document.querySelector('[data-no-idle]'))return;              // never during a call
+  function now(){return Date.now()}
+  function last(){try{return +localStorage.getItem(KEY)||0}catch(e){return 0}}
+  var mine=now();
+  var pinged=now();
+  function ping(){pinged=now();return fetch('{% url "still_here" %}',{credentials:'same-origin',cache:'no-store'})}
+  function touch(){if(!box.hidden)return;mine=now();try{localStorage.setItem(KEY,mine)}catch(e){}
+    if(mine-pinged>60000)ping()}                                          // reading a long page is activity too: tell the server once a minute
+  ['pointerdown','keydown','scroll','touchstart','mousemove','wheel'].forEach(function(ev){addEventListener(ev,throttle(touch),{passive:true})});
+  function throttle(f){var t=0;return function(){var x=now();if(x-t>5000){t=x;f()}}}
+  touch();
+  function out(){document.getElementById('idle-out').submit()}
+  function ask(){box.hidden=false;left=WAIT;n.textContent=left;document.getElementById('idle-stay').focus();
+    tick=setInterval(function(){if(Math.max(mine,last())>now()-LIMIT){stay(false);return}   // another tab was used
+      left--;n.textContent=Math.max(left,0);if(left<=0){clearInterval(tick);out()}},1000)}
+  function stay(again){clearInterval(tick);box.hidden=true;touch();
+    if(again)ping().then(function(r){if(r.status===401)location.reload()})}
+  document.getElementById('idle-stay').onclick=function(){stay(true)};
+  setInterval(function(){if(box.hidden&&now()-Math.max(mine,last())>=LIMIT)ask()},5000);
+})();
+</script>{% endif %}

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Sakinah\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 01:44+0300\n"
+"POT-Creation-Date: 2026-12-04 12:42+0300\n"
 "PO-Revision-Date: 2026-11-20 00:00+0300\n"
 "Last-Translator: Sakinah\n"
 "Language-Team: Sakinah\n"
@@ -217,7 +217,7 @@ msgstr "تواصل أكثر واحصل على تطابقات أفضل."
 msgid "All Basic features"
 msgstr "جميع ميزات الأساسي"
 
-#: core/content_strings.py:55 members/views.py:411
+#: core/content_strings.py:55 members/views.py:418
 msgid "Priority in search results"
 msgstr "أولوية في نتائج البحث"
 
@@ -406,7 +406,7 @@ msgstr "برامج النساء"
 #: members/templates/members/liked.html:19
 #: members/templates/members/matches.html:15
 #: members/templates/members/messages.html:23
-#: members/templates/members/messages.html:85
+#: members/templates/members/messages.html:86
 #: members/templates/members/preferences.html:16 templates/about.html:10
 #: templates/about.html:43 templates/likes.html:3 templates/matches.html:3
 #: templates/member.html:4 templates/partials/footer.html:11
@@ -592,7 +592,7 @@ msgstr "إبراز في الصفحة الرئيسية"
 #: dashboard/resources.py:391 dashboard/resources.py:521
 #: dashboard/templates/dashboard/members.html:39 templates/advert.html:11
 #: templates/advertise/dash_detail.html:79
-#: templates/advertise/dash_new.html:25 templates/advertise/dash_new.html:63
+#: templates/advertise/dash_new.html:27 templates/advertise/dash_new.html:65
 #: templates/advertise/landing.html:21
 msgid "Featured"
 msgstr "مميّز"
@@ -3078,7 +3078,7 @@ msgstr ""
 "لوجهك، أو أوقف \"أخفِ عينيّ\"."
 
 #: core/faces.py:85 members/templates/members/photos.html:8
-#: members/templates/members/settings.html:26
+#: members/templates/members/settings.html:27
 msgid "Hide my eyes"
 msgstr "أخفِ عينيّ"
 
@@ -3143,7 +3143,7 @@ msgstr "شامل كليًا"
 msgid "Allow messages from"
 msgstr "السماح بالرسائل من"
 
-#: core/form_labels.py:18 core/models.py:762 core/models.py:796
+#: core/form_labels.py:18 core/models.py:785 core/models.py:819
 #: templates/support/ticket.html:26 templates/support/ticket.html:33
 msgid "Attachment"
 msgstr "المرفق"
@@ -3289,7 +3289,7 @@ msgstr "يشرب"
 msgid "Duration"
 msgstr "المدة"
 
-#: core/form_labels.py:51 core/models.py:698 core/models.py:758
+#: core/form_labels.py:51 core/models.py:721 core/models.py:781
 #: dashboard/templates/dashboard/staff_list.html:4 dashboard/views.py:371
 #: templates/support/ticket.html:57
 msgid "Email"
@@ -3503,8 +3503,8 @@ msgstr "العضو"
 msgid "Member since"
 msgstr "عضو منذ"
 
-#: core/form_labels.py:99 core/models.py:436 core/models.py:761
-#: core/models.py:795 dashboard/forms.py:19 dashboard/resources.py:316
+#: core/form_labels.py:99 core/models.py:459 core/models.py:784
+#: core/models.py:818 dashboard/forms.py:19 dashboard/resources.py:316
 #: dashboard/templates/dashboard/communications.html:29
 #: dashboard/templates/dashboard/matches.html:19
 #: dashboard/templates/dashboard/matches_messages.html:7
@@ -3590,7 +3590,7 @@ msgstr "نظرة عامة"
 #: dashboard/resources.py:557
 #: dashboard/templates/dashboard/res_detail_ad-orders.html:8
 #: templates/advertise/dash_detail.html:85
-#: templates/advertise/dash_new.html:69
+#: templates/advertise/dash_new.html:71
 msgid "Package"
 msgstr "الباقة"
 
@@ -3768,7 +3768,7 @@ msgstr "وقت البدء"
 msgid "Status"
 msgstr "الحالة"
 
-#: core/form_labels.py:149 core/models.py:760 dashboard/resources.py:240
+#: core/form_labels.py:149 core/models.py:783 dashboard/resources.py:240
 #: dashboard/resources.py:251
 #: dashboard/templates/dashboard/communications.html:28
 #: dashboard/templates/dashboard/communications.html:43
@@ -3813,7 +3813,7 @@ msgstr "المزوّد"
 #: dashboard/templates/dashboard/matches.html:12
 #: dashboard/templates/dashboard/members.html:19 dashboard/views.py:170
 #: dashboard/views.py:289 dashboard/views.py:371
-#: members/templates/members/settings.html:47 templates/member.html:8
+#: members/templates/members/settings.html:48 templates/member.html:8
 #: templates/partials/member_card.html:5
 msgid "Verified"
 msgstr "موثّق"
@@ -3836,11 +3836,11 @@ msgstr "مكان العمل"
 
 #: core/form_labels.py:163
 #: dashboard/templates/dashboard/communications.html:36
-#: members/templates/members/settings.html:66
+#: members/templates/members/settings.html:67
 msgid "to"
 msgstr "إلى"
 
-#: core/forms.py:14 core/forms_ads.py:93 core/models.py:757
+#: core/forms.py:14 core/forms_ads.py:93 core/models.py:780
 #: core/models_ads.py:28
 msgid "Full name"
 msgstr "الاسم الكامل"
@@ -3943,8 +3943,8 @@ msgstr "أخبر الآخرين عن نفسك وعمّا تبحث عنه."
 msgid "Add your WhatsApp number or untick WhatsApp messages."
 msgstr "أضف رقم واتساب الخاص بك أو ألغِ تحديد رسائل واتساب."
 
-#: core/forms.py:83 core/js_strings.py:38
-#: members/templates/members/messages.html:72
+#: core/forms.py:83 core/js_strings.py:45
+#: members/templates/members/messages.html:73
 msgid "Andika ujumbe wako hapa..."
 msgstr "اكتب رسالتك هنا..."
 
@@ -4065,7 +4065,7 @@ msgstr "للساعة"
 msgid "Per package"
 msgstr "للباقة"
 
-#: core/forms_ads.py:15 templates/advertise/dash_new.html:16
+#: core/forms_ads.py:15 templates/advertise/dash_new.html:18
 msgid "Choose your package"
 msgstr "اختر باقتك"
 
@@ -4142,7 +4142,7 @@ msgstr "تم استخدام رقم المعاملة هذا بالفعل."
 msgid "Enter a valid phone number, e.g. 0712 345 678."
 msgstr "أدخل رقم هاتف صحيحًا، مثل 0712 345 678."
 
-#: core/forms_ads.py:95 core/models.py:759 core/models_ads.py:29
+#: core/forms_ads.py:95 core/models.py:782 core/models_ads.py:29
 msgid "Phone number"
 msgstr "رقم الهاتف"
 
@@ -4234,158 +4234,189 @@ msgstr "اكتب ردك..."
 msgid "Your reply"
 msgstr "ردك"
 
-#: core/js_strings.py:7
+#: core/js_strings.py:7 members/templates/members/photos.html:21
+#: members/templates/members/settings.html:20
+msgid "Take a photo"
+msgstr "التقط صورة"
+
+#: core/js_strings.py:8 members/templates/members/help.html:13
+#: members/templates/members/membership.html:23 templates/advert.html:86
+#: templates/honeymoon/package.html:101 templates/member.html:136
+msgid "Close"
+msgstr "إغلاق"
+
+#: core/js_strings.py:9 members/templates/members/call.html:26
+msgid "Switch camera"
+msgstr "تبديل الكاميرا"
+
+#: core/js_strings.py:10
+msgid "Take photo"
+msgstr "التقاط"
+
+#: core/js_strings.py:11
+msgid "Retake"
+msgstr "أعد الالتقاط"
+
+#: core/js_strings.py:12
+msgid "Use this photo"
+msgstr "استخدم هذه الصورة"
+
+#: core/js_strings.py:13
+msgid "Allow camera access in your browser to take a photo."
+msgstr "اسمح بالوصول إلى الكاميرا في متصفحك لالتقاط صورة."
+
+#: core/js_strings.py:14
 msgid "Call ended"
 msgstr "انتهت المكالمة"
 
-#: core/js_strings.py:8
+#: core/js_strings.py:15
 msgid "Your plan's call minutes are used up"
 msgstr "نفدت دقائق المكالمات في باقتك"
 
-#: core/js_strings.py:9
+#: core/js_strings.py:16
 msgid "Allow microphone access to make calls"
 msgstr "اسمح بالوصول إلى الميكروفون لإجراء المكالمات"
 
-#: core/js_strings.py:10
+#: core/js_strings.py:17
 msgid "The connection failed. Check your internet and try again."
 msgstr "فشل الاتصال. تحقق من الإنترنت وحاول مرة أخرى."
 
-#: core/js_strings.py:11
+#: core/js_strings.py:18
 msgid "Call declined"
 msgstr "تم رفض المكالمة"
 
-#: core/js_strings.py:12
+#: core/js_strings.py:19
 msgid "No answer"
 msgstr "لا يوجد رد"
 
-#: core/js_strings.py:13
+#: core/js_strings.py:20
 msgid "Call cancelled"
 msgstr "تم إلغاء المكالمة"
 
-#: core/js_strings.py:14
+#: core/js_strings.py:21
 msgid "Waiting for the network…"
 msgstr "بانتظار الشبكة…"
 
-#: core/js_strings.py:15
+#: core/js_strings.py:22
 msgid ""
 "This browser does not support calls. Please use Chrome, Safari or Firefox."
 msgstr ""
 "هذا المتصفح لا يدعم المكالمات. يرجى استخدام Chrome أو Safari أو Firefox."
 
-#: core/js_strings.py:16
+#: core/js_strings.py:23
 msgid "This call has ended"
 msgstr "انتهت هذه المكالمة"
 
-#: core/js_strings.py:17
+#: core/js_strings.py:24
 msgid "Starting video call…"
 msgstr "جارٍ بدء مكالمة الفيديو…"
 
-#: core/js_strings.py:18 members/templates/members/call.html:19
+#: core/js_strings.py:25 members/templates/members/call.html:19
 msgid "Calling…"
 msgstr "جارٍ الاتصال…"
 
-#: core/js_strings.py:19
+#: core/js_strings.py:26
 msgid "The call could not be started."
 msgstr "تعذّر بدء المكالمة."
 
-#: core/js_strings.py:20
+#: core/js_strings.py:27
 msgid "No connection. Check your internet and try again."
 msgstr "لا يوجد اتصال. تحقق من الإنترنت وحاول مرة أخرى."
 
-#: core/js_strings.py:21
+#: core/js_strings.py:28
 msgid "Incoming video call…"
 msgstr "مكالمة فيديو واردة…"
 
-#: core/js_strings.py:22
+#: core/js_strings.py:29
 msgid "Incoming voice call…"
 msgstr "مكالمة صوتية واردة…"
 
-#: core/js_strings.py:23
+#: core/js_strings.py:30
 msgid "This voice message could not be played on this device."
 msgstr "لا يمكن تشغيل هذه الرسالة الصوتية على هذا الجهاز."
 
-#: core/js_strings.py:24
+#: core/js_strings.py:31
 msgid "The voice note could not be sent. Check your internet."
 msgstr "تعذّر إرسال الرسالة الصوتية. تحقق من الإنترنت."
 
-#: core/js_strings.py:25
+#: core/js_strings.py:32
 msgid "Allow microphone access in your browser to record a voice note."
 msgstr "اسمح بالوصول إلى الميكروفون في متصفحك لتسجيل رسالة صوتية."
 
-#: core/js_strings.py:26
+#: core/js_strings.py:33
 msgid "Ujumbe haukutumwa. Angalia mtandao wako."
 msgstr "لم تُرسل الرسالة. تحقق من اتصالك بالشبكة."
 
-#: core/js_strings.py:27
+#: core/js_strings.py:34
 msgid "Ondoa picha"
 msgstr "إزالة الصورة"
 
-#: core/js_strings.py:28 core/views.py:310
+#: core/js_strings.py:35 core/views.py:310
 msgid "Ujumbe haukutumwa."
 msgstr "لم تُرسل الرسالة."
 
-#: core/js_strings.py:29 templates/messages.html:20 templates/messages.html:40
+#: core/js_strings.py:36 templates/messages.html:20 templates/messages.html:40
 msgid "Yupo mtandaoni"
 msgstr "متصل الآن"
 
-#: core/js_strings.py:30
+#: core/js_strings.py:37
 msgid "Hide password"
 msgstr "إخفاء كلمة المرور"
 
-#: core/js_strings.py:31 templates/partials/field.html:4
+#: core/js_strings.py:38 templates/partials/field.html:4
 msgid "Show password"
 msgstr "إظهار كلمة المرور"
 
-#: core/js_strings.py:32
+#: core/js_strings.py:39
 msgid "Link copied"
 msgstr "تم نسخ الرابط"
 
-#: core/js_strings.py:33 core/models.py:569
+#: core/js_strings.py:40 core/models.py:592
 msgid "Check availability"
 msgstr "تحقق من التوفّر"
 
-#: core/js_strings.py:34
+#: core/js_strings.py:41
 msgid "Send an inquiry"
 msgstr "أرسل استفسارًا"
 
-#: core/js_strings.py:35 dashboard/templates/dashboard/login.html:19
+#: core/js_strings.py:42 dashboard/templates/dashboard/login.html:19
 msgid "Admin Login"
 msgstr "دخول المدير"
 
-#: core/js_strings.py:36 templates/registration/login.html:20
+#: core/js_strings.py:43 templates/registration/login.html:20
 msgid "Welcome Back"
 msgstr "مرحبًا بعودتك"
 
-#: core/js_strings.py:37
+#: core/js_strings.py:44
 msgid " - add a caption or press send"
 msgstr " - أضف تعليقًا أو اضغط إرسال"
 
-#: core/js_strings.py:39
+#: core/js_strings.py:46
 msgid "not sent"
 msgstr "لم تُرسل"
 
-#: core/js_strings.py:40
+#: core/js_strings.py:47
 msgid "This package includes one photo. Choose a bigger package for up to 4."
 msgstr "تتضمن هذه الباقة صورة واحدة. اختر باقة أكبر لتحصل على 4 صور."
 
-#: core/js_strings.py:41
+#: core/js_strings.py:48
 #, python-format
 msgid "Best size: %s × %s pixels"
 msgstr "الحجم الأفضل: %s × %s بكسل"
 
-#: core/js_strings.py:42
+#: core/js_strings.py:49
 msgid "Payment received"
 msgstr "تم استلام الدفع"
 
-#: core/js_strings.py:43
+#: core/js_strings.py:50
 msgid "Payment failed"
 msgstr "فشل الدفع"
 
-#: core/js_strings.py:44
+#: core/js_strings.py:51
 msgid "Opening payment…"
 msgstr "جارٍ فتح صفحة الدفع…"
 
-#: core/js_strings.py:45
+#: core/js_strings.py:52
 msgid "Copied"
 msgstr "تم النسخ"
 
@@ -6046,6 +6077,11 @@ msgstr ""
 "للشكاوى الأمنية أو الملفات المريبة أو بلاغات الاحتيال أو طلب المساعدة، يرجى "
 "التواصل مع إدارة سكينة عبر مركز المساعدة: اختر \"شكوى\" للإبلاغ عن مشكلة."
 
+#: core/middleware.py:144 templates/partials/login_fields.html:1
+msgid ""
+"You were signed out after 5 minutes without activity. Please sign in again."
+msgstr "تم تسجيل خروجك بعد 5 دقائق دون نشاط. يرجى تسجيل الدخول مجددًا."
+
 #: core/models.py:22
 msgid "Couple photo on the Go Premium card"
 msgstr "صورة الزوجين على بطاقة «اشترك في بريميوم»"
@@ -6096,7 +6132,7 @@ msgid ""
 msgstr "ميزة واحدة في كل سطر. ابدأ السطر بـ - للميزة غير المتضمنة في الباقة."
 
 #: core/models.py:66 core/models_ads.py:55 dashboard/resources.py:194
-#: templates/advertise/dash_list.html:34 templates/advertise/dash_new.html:23
+#: templates/advertise/dash_list.html:34 templates/advertise/dash_new.html:25
 #: templates/advertise/landing.html:86
 msgid "Most popular"
 msgstr "الأكثر شيوعًا"
@@ -6291,12 +6327,12 @@ msgstr "الوضع الداكن"
 
 #: core/models.py:154 members/templates/members/profile.html:46
 #: members/templates/members/settings.html:11
-#: members/templates/members/settings.html:79
+#: members/templates/members/settings.html:80
 #: templates/partials/lang_menu.html:3
 msgid "Language"
 msgstr "اللغة"
 
-#: core/models.py:155 members/templates/members/settings.html:80
+#: core/models.py:155 members/templates/members/settings.html:81
 msgid "Theme"
 msgstr "المظهر"
 
@@ -6438,57 +6474,57 @@ msgstr "مسيحي ملتزم إلى حد ما"
 msgid "Learning Christian"
 msgstr "مسيحي يتعلّم"
 
-#: core/models.py:407
+#: core/models.py:430
 msgid "People already going before online registration (e.g. walk-ins)."
 msgstr "أشخاص سيحضرون قبل التسجيل الإلكتروني (مثل الحضور المباشر)."
 
-#: core/models.py:408
+#: core/models.py:431
 msgid "Number of seats. Leave blank for no limit."
 msgstr "عدد المقاعد. اتركه فارغًا لعدم التحديد."
 
-#: core/models.py:409
+#: core/models.py:432
 msgid "Comma separated, e.g. Seminar, Education"
 msgstr "مفصولة بفواصل، مثل ندوة، تعليم"
 
-#: core/models.py:434
+#: core/models.py:457
 msgid "Voice note"
 msgstr "رسالة صوتية"
 
-#: core/models.py:435
+#: core/models.py:458
 msgid "Voice note length in seconds"
 msgstr "مدة الرسالة الصوتية بالثواني"
 
-#: core/models.py:436
+#: core/models.py:459
 msgid "Call log"
 msgstr "سجل المكالمة"
 
-#: core/models.py:437
+#: core/models.py:460
 msgid ""
 "This message started the conversation, so it counts against the sender's "
 "daily allowance."
 msgstr "هذه الرسالة بدأت المحادثة، لذا تُحتسب من الحصة اليومية للمرسل."
 
-#: core/models.py:476
+#: core/models.py:499
 msgid "Fake profile"
 msgstr "ملف شخصي مزيّف"
 
-#: core/models.py:476
+#: core/models.py:499
 msgid "Rude or offensive"
 msgstr "وقح أو مسيء"
 
-#: core/models.py:476
+#: core/models.py:499
 msgid "Scam or asking for money"
 msgstr "احتيال أو طلب مال"
 
-#: core/models.py:476 core/models.py:620
+#: core/models.py:499 core/models.py:643
 msgid "Other"
 msgstr "أخرى"
 
-#: core/models.py:494
+#: core/models.py:517
 msgid "One reason per line."
 msgstr "سبب واحد في كل سطر."
 
-#: core/models.py:519
+#: core/models.py:542
 msgid ""
 "One per line as icon|text, e.g. people|Up to 300 Guests. Icons: people, "
 "parking, snow, food, camera, star."
@@ -6496,224 +6532,224 @@ msgstr ""
 "عنصر في كل سطر بالشكل أيقونة|نص، مثل people|حتى 300 ضيف. الأيقونات: people, "
 "parking, snow, food, camera, star."
 
-#: core/models.py:520
+#: core/models.py:543
 msgid "Package includes, one per line."
 msgstr "محتويات الباقة، عنصر في كل سطر."
 
-#: core/models.py:521
+#: core/models.py:544
 msgid "Optional additional services, one per line."
 msgstr "خدمات إضافية اختيارية، خدمة في كل سطر."
 
-#: core/models.py:523
+#: core/models.py:546
 msgid "Extra details, one per line as Label|Value."
 msgstr "تفاصيل إضافية، عنصر في كل سطر بالشكل عنوان|قيمة."
 
-#: core/models.py:524
+#: core/models.py:547
 msgid "Address used for the map, e.g. Kariakoo, Dar es Salaam"
 msgstr "العنوان المستخدم للخريطة، مثل كارياكو، دار السلام"
 
-#: core/models.py:527
+#: core/models.py:550
 msgid "Last day on the site. Leave empty for no end date."
 msgstr "آخر يوم على الموقع. اتركه فارغًا لعدم التحديد."
 
-#: core/models.py:569
+#: core/models.py:592
 msgid "Inquiry"
 msgstr "استفسار"
 
-#: core/models.py:600
+#: core/models.py:623
 msgid "Comma separated, e.g. Nikah, Communication"
 msgstr "مفصولة بفواصل، مثل النكاح، التواصل"
 
-#: core/models.py:620
+#: core/models.py:643
 msgid "Premium plan"
 msgstr "باقة بريميوم"
 
-#: core/models.py:620
+#: core/models.py:643
 msgid "Advert listing"
 msgstr "إعلان مُدرج"
 
-#: core/models.py:620
+#: core/models.py:643
 msgid "Banner advert"
 msgstr "إعلان بانر"
 
-#: core/models.py:620
+#: core/models.py:643
 msgid "Event registration"
 msgstr "التسجيل في فعالية"
 
-#: core/models.py:620
+#: core/models.py:643
 msgid "Membership fee"
 msgstr "رسوم العضوية"
 
-#: core/models.py:621
+#: core/models.py:644
 msgid "Pesapal"
 msgstr "Pesapal"
 
-#: core/models.py:621
+#: core/models.py:644
 msgid "M-Pesa"
 msgstr "M-Pesa"
 
-#: core/models.py:621
+#: core/models.py:644
 msgid "Mixx by Yas"
 msgstr "Mixx by Yas"
 
-#: core/models.py:621
+#: core/models.py:644
 msgid "Airtel Money"
 msgstr "Airtel Money"
 
-#: core/models.py:621
+#: core/models.py:644
 msgid "Selcom"
 msgstr "Selcom"
 
-#: core/models.py:622
+#: core/models.py:645
 msgid "DPO"
 msgstr "DPO"
 
-#: core/models.py:622
+#: core/models.py:645
 msgid "Visa / Mastercard"
 msgstr "فيزا / ماستركارد"
 
-#: core/models.py:622
+#: core/models.py:645
 msgid "PayPal"
 msgstr "باي بال"
 
-#: core/models.py:622 templates/advertise/landing.html:96
+#: core/models.py:645 templates/advertise/landing.html:96
 msgid "Bank transfer"
 msgstr "تحويل بنكي"
 
-#: core/models.py:622
+#: core/models.py:645
 msgid "Cash"
 msgstr "نقدًا"
 
-#: core/models.py:623 dashboard/templates/dashboard/members.html:19
+#: core/models.py:646 dashboard/templates/dashboard/members.html:19
 #: dashboard/views.py:170 dashboard/views.py:289
 msgid "Pending"
 msgstr "قيد الانتظار"
 
-#: core/models.py:623
+#: core/models.py:646
 msgid "Completed"
 msgstr "مكتمل"
 
-#: core/models.py:623
+#: core/models.py:646
 msgid "Failed"
 msgstr "فشل"
 
-#: core/models.py:623
+#: core/models.py:646
 msgid "Refunded"
 msgstr "مُسترد"
 
-#: core/models.py:634
+#: core/models.py:657
 msgid "Transaction / receipt number from the gateway"
 msgstr "رقم المعاملة / الإيصال من بوابة الدفع"
 
-#: core/models.py:640
+#: core/models.py:663
 msgid "Pesapal's order tracking id."
 msgstr "رقم تتبع الطلب في Pesapal."
 
-#: core/models.py:641
+#: core/models.py:664
 msgid "Pesapal's payment page, shown inside our own checkout page."
 msgstr "صفحة الدفع الخاصة بـ Pesapal، معروضة داخل صفحة الدفع لدينا."
 
-#: core/models.py:642
+#: core/models.py:665
 msgid "How the payer paid inside Pesapal, e.g. M-Pesa or Visa."
 msgstr "طريقة الدفع داخل Pesapal، مثل M-Pesa أو Visa."
 
-#: core/models.py:690
+#: core/models.py:713
 #, python-brace-format
 msgid "You can use {name} for the member's name."
 msgstr "يمكنك استخدام {name} لاسم العضو."
 
-#: core/models.py:698
+#: core/models.py:721
 msgid "In-App Message"
 msgstr "رسالة داخل التطبيق"
 
-#: core/models.py:698
+#: core/models.py:721
 msgid "Notification"
 msgstr "إشعار"
 
-#: core/models.py:699 dashboard/resources.py:249
+#: core/models.py:722 dashboard/resources.py:249
 msgid "Draft"
 msgstr "مسودة"
 
-#: core/models.py:699 dashboard/resources.py:249
+#: core/models.py:722 dashboard/resources.py:249
 #: dashboard/templates/dashboard/matches_messages.html:7
 msgid "Sent"
 msgstr "مُرسَل"
 
-#: core/models.py:750
+#: core/models.py:773
 msgid "Problem"
 msgstr "مشكلة"
 
-#: core/models.py:750
+#: core/models.py:773
 msgid "Question"
 msgstr "سؤال"
 
-#: core/models.py:750
+#: core/models.py:773
 msgid "Suggestion"
 msgstr "اقتراح"
 
-#: core/models.py:750
+#: core/models.py:773
 msgid "Complaint"
 msgstr "شكوى"
 
-#: core/models.py:751 dashboard/resources.py:375 dashboard/resources.py:435
+#: core/models.py:774 dashboard/resources.py:375 dashboard/resources.py:435
 #: dashboard/templates/dashboard/res_detail_ad-orders.html:10
 #: dashboard/templates/dashboard/res_detail_ad-orders.html:11
 #: dashboard/templates/dashboard/res_detail_banners.html:12
 #: dashboard/templates/dashboard/res_detail_banners.html:13
 #: templates/advertise/banner_detail.html:11
 #: templates/advertise/banner_new.html:8
-#: templates/advertise/dash_detail.html:11 templates/advertise/dash_new.html:8
-#: templates/payments/return.html:2
+#: templates/advertise/dash_detail.html:11
+#: templates/advertise/dash_new.html:10 templates/payments/return.html:2
 msgid "Payment"
 msgstr "الدفع"
 
-#: core/models.py:752
+#: core/models.py:775
 msgid "Message to support"
 msgstr "رسالة إلى الدعم"
 
-#: core/models.py:752
+#: core/models.py:775
 msgid "Technical ticket"
 msgstr "تذكرة تقنية"
 
-#: core/models.py:752
+#: core/models.py:775
 msgid "Report an issue"
 msgstr "الإبلاغ عن مشكلة"
 
-#: core/models.py:753
+#: core/models.py:776
 msgid "Verification request"
 msgstr "طلب توثيق"
 
-#: core/models.py:753
+#: core/models.py:776
 msgid "Feedback"
 msgstr "ملاحظات"
 
-#: core/models.py:753
+#: core/models.py:776
 msgid "Discount code"
 msgstr "رمز الخصم"
 
-#: core/models.py:753
+#: core/models.py:776
 msgid "Live chat request"
 msgstr "طلب دردشة مباشرة"
 
-#: core/models.py:754 core/models_honeymoon.py:116 dashboard/resources.py:311
+#: core/models.py:777 core/models_honeymoon.py:116 dashboard/resources.py:311
 #: dashboard/resources.py:316 dashboard/templates/dashboard/overview.html:40
 #: templates/partials/ad_card.html:8
 msgid "New"
 msgstr "جديد"
 
-#: core/models.py:754 core/models_calls.py:13
+#: core/models.py:777 core/models_calls.py:13
 msgid "In progress"
 msgstr "جارية"
 
-#: core/models.py:754
+#: core/models.py:777
 msgid "Answered"
 msgstr "تمت الإجابة"
 
-#: core/models.py:754
+#: core/models.py:777
 msgid "Closed"
 msgstr "مغلق"
 
-#: core/models.py:767
+#: core/models.py:790
 msgid "Answer from the support team; the member sees it as a notification."
 msgstr "رد من فريق الدعم؛ يراه العضو كإشعار."
 
@@ -6766,6 +6802,7 @@ msgstr "تم إرسال الدفع - قيد التأكيد"
 #: templates/advertise/banner_detail.html:13
 #: templates/advertise/banner_new.html:8
 #: templates/advertise/dash_detail.html:12 templates/advertise/dash_new.html:8
+#: templates/advertise/dash_new.html:10
 msgid "Live"
 msgstr "منشور"
 
@@ -6793,7 +6830,7 @@ msgstr "صف خدمتك"
 msgid "Starting price (TSh)"
 msgstr "السعر الابتدائي (شلن تنزاني)"
 
-#: core/models_ads.py:94 templates/advertise/dash_new.html:42
+#: core/models_ads.py:94 templates/advertise/dash_new.html:44
 msgid "Price is negotiable"
 msgstr "السعر قابل للتفاوض"
 
@@ -7291,7 +7328,7 @@ msgstr "تمت إزالة الإعجاب بـ %(name)s."
 msgid "Karibu Sakinah! Complete your profile so others can get to know you."
 msgstr "مرحبًا بك في سكينة! أكمل ملفك الشخصي ليتعرّف عليك الآخرون."
 
-#: core/views.py:178 members/views.py:266
+#: core/views.py:178 members/views.py:273
 msgid "Profile saved."
 msgstr "تم حفظ الملف الشخصي."
 
@@ -7341,7 +7378,7 @@ msgstr ""
 "لقد بلغت حد المحادثات الجديدة لهذا اليوم. يمكنك بدء المزيد بعد 24 ساعة، أو "
 "قم بترقية باقتك."
 
-#: core/views.py:292 templates/messages.html:92
+#: core/views.py:292 templates/messages.html:93
 msgid "Huwezi kumtumia ujumbe mwanachama huyu."
 msgstr "لا يمكنك مراسلة هذا العضو."
 
@@ -7362,7 +7399,7 @@ msgstr "تم حفظ بياناتك."
 msgid "Your password is changed."
 msgstr "تم تغيير كلمة المرور."
 
-#: core/views_ads.py:127 core/views_ads.py:164 core/views_banners.py:40
+#: core/views_ads.py:127 core/views_ads.py:169 core/views_banners.py:40
 msgid "Please check the highlighted fields."
 msgstr "يرجى مراجعة الحقول المميزة."
 
@@ -7370,22 +7407,26 @@ msgstr "يرجى مراجعة الحقول المميزة."
 msgid "Advert packages are being prepared. Please check back soon."
 msgstr "باقات الإعلانات قيد الإعداد. يرجى العودة قريبًا."
 
-#: core/views_ads.py:162
+#: core/views_ads.py:165
+msgid "Your advert is live! Your first advert is free for one month."
+msgstr "إعلانك منشور الآن! إعلانك الأول مجاني لمدة شهر."
+
+#: core/views_ads.py:167
 msgid "Your advert is ready. One last step: pay to publish it."
 msgstr "إعلانك جاهز. خطوة أخيرة: ادفع لنشره."
 
-#: core/views_ads.py:190 core/views_banners.py:68 members/views.py:569
+#: core/views_ads.py:195 core/views_banners.py:68 members/views.py:576
 msgid ""
 "We could not open the payment page right now. Please try again in a moment."
 msgstr "تعذّر فتح صفحة الدفع الآن. يرجى المحاولة بعد قليل."
 
-#: core/views_ads.py:203
+#: core/views_ads.py:208
 msgid ""
 "Asante! We received your payment details. Your advert goes live as soon as "
 "our team confirms the payment."
 msgstr "شكرًا! استلمنا تفاصيل الدفع. سيظهر إعلانك فور تأكيد فريقنا للدفع."
 
-#: core/views_ads.py:205 core/views_banners.py:81
+#: core/views_ads.py:210 core/views_banners.py:81
 msgid "Please check the payment details."
 msgstr "يرجى مراجعة تفاصيل الدفع."
 
@@ -8232,7 +8273,7 @@ msgstr "الباقات التي يختارها المزوّدون في صفحة 
 #: dashboard/resources.py:389 dashboard/resources.py:519 members/data.py:62
 #: members/data.py:63 members/templates/members/_ptabs.html:4
 #: templates/advert.html:52 templates/advert.html:63
-#: templates/advertise/dash_new.html:45 templates/member.html:66
+#: templates/advertise/dash_new.html:47 templates/member.html:66
 msgid "Photos"
 msgstr "الصور"
 
@@ -8403,7 +8444,7 @@ msgid "Refund"
 msgstr "استرداد"
 
 #: dashboard/resources.py:617 dashboard/resources.py:623
-#: members/templates/members/settings.html:46
+#: members/templates/members/settings.html:47
 msgid "Added"
 msgstr "مُضاف"
 
@@ -8625,7 +8666,7 @@ msgstr "إدارة التطابقات"
 
 #: dashboard/templates/dashboard/base.html:44
 #: dashboard/templates/dashboard/matches.html:27
-#: members/templates/members/settings.html:56
+#: members/templates/members/settings.html:57
 msgid "Match Suggestions"
 msgstr "اقتراحات التطابق"
 
@@ -9197,8 +9238,8 @@ msgstr "تاريخ التطابق"
 #: members/templates/members/dashboard.html:17
 #: members/templates/members/messages.html:1
 #: members/templates/members/messages.html:3
-#: members/templates/members/notifications.html:12 members/views.py:470
-#: members/views.py:487
+#: members/templates/members/notifications.html:12 members/views.py:477
+#: members/views.py:494
 msgid "Messages"
 msgstr "الرسائل"
 
@@ -9642,7 +9683,7 @@ msgstr "أجب عن أسئلة الأعضاء وبلاغاتهم"
 #: dashboard/templates/dashboard/password.html:3
 #: members/templates/members/password.html:1
 #: members/templates/members/password.html:7
-#: members/templates/members/settings.html:43
+#: members/templates/members/settings.html:44
 msgid "Change Password"
 msgstr "تغيير كلمة المرور"
 
@@ -9843,7 +9884,7 @@ msgstr "طباعة / حفظ كملف PDF"
 #: templates/advertise/banner_new.html:17
 #: templates/advertise/banner_new.html:20
 #: templates/advertise/dash_detail.html:50
-#: templates/advertise/dash_new.html:21 templates/advertise/dash_new.html:25
+#: templates/advertise/dash_new.html:23 templates/advertise/dash_new.html:27
 #, python-format
 msgid "%(days)s day"
 msgid_plural "%(days)s days"
@@ -9993,7 +10034,7 @@ msgstr "إرسال الرد والحفظ"
 #: dashboard/templates/dashboard/staff_form.html:7
 #: members/templates/members/event_detail.html:22
 #: members/templates/members/profile.html:97
-#: members/templates/members/settings.html:81
+#: members/templates/members/settings.html:82
 msgid "Save"
 msgstr "حفظ"
 
@@ -10434,8 +10475,8 @@ msgid "New Member"
 msgstr "عضو جديد"
 
 #: dashboard/views.py:474 members/templates/members/base.html:25
-#: members/templates/members/dashboard.html:15 members/views.py:470
-#: members/views.py:487 templates/partials/tabbar.html:3
+#: members/templates/members/dashboard.html:15 members/views.py:477
+#: members/views.py:494 templates/partials/tabbar.html:3
 msgid "Matches"
 msgstr "التطابقات"
 
@@ -10659,7 +10700,7 @@ msgstr "تمت إضافة %(item)s."
 msgid "%(item)s saved."
 msgstr "تم حفظ %(item)s."
 
-#: dashboard/views_manage.py:89 members/views.py:703
+#: dashboard/views_manage.py:89 members/views.py:710
 msgid "Staff accounts can't be deleted here."
 msgstr "لا يمكن حذف حسابات الموظفين هنا."
 
@@ -10744,11 +10785,11 @@ msgstr "بيانات النشاط"
 msgid "Images"
 msgstr "الصور"
 
-#: dashboard/views_manage.py:207 members/views.py:645 members/views.py:647
+#: dashboard/views_manage.py:207 members/views.py:652 members/views.py:654
 msgid "Settings saved."
 msgstr "تم حفظ الإعدادات."
 
-#: dashboard/views_manage.py:218 members/views.py:659
+#: dashboard/views_manage.py:218 members/views.py:666
 msgid "Password changed."
 msgstr "تم تغيير كلمة المرور."
 
@@ -10764,11 +10805,25 @@ msgstr "المكالمات غير متاحة لهذا الحساب."
 msgid "You can't call this member."
 msgstr "لا يمكنك الاتصال بهذا العضو."
 
-#: members/calls.py:56
+#: members/calls.py:23 members/views.py:189
+msgid ""
+"You have used today's free hour of calls. It starts again at midnight, or "
+"choose a package."
+msgstr ""
+"لقد استخدمت ساعة المكالمات المجانية لليوم. تبدأ من جديد عند منتصف الليل، أو "
+"اختر باقة."
+
+#: members/calls.py:25
+msgid ""
+"On the free trial, send a message first - you can call the people you are "
+"talking with."
+msgstr "في الفترة التجريبية، أرسل رسالة أولًا - يمكنك الاتصال بمن تتحدث معهم."
+
+#: members/calls.py:61
 msgid "You have used all your call minutes"
 msgstr "لقد استخدمت كل دقائق مكالماتك"
 
-#: members/calls.py:57
+#: members/calls.py:62
 #, python-format
 msgid ""
 "All the voice and video call minutes on your %(plan)s are used. Messages and"
@@ -10777,22 +10832,27 @@ msgstr ""
 "نفدت كل دقائق المكالمات الصوتية والمرئية في باقة %(plan)s. تبقى الرسائل "
 "وبقية خدمات باقتك تعمل. جدّد الباقة أو رقّها لتتصل مجددًا."
 
-#: members/calls.py:75
+#: members/calls.py:80
 msgid "Complete your profile first."
 msgstr "أكمل ملفك الشخصي أولًا."
 
-#: members/calls.py:80 members/views.py:182
+#: members/calls.py:85 members/views.py:186
+msgid "Your 7-day free trial has ended. Choose a package to keep calling."
+msgstr ""
+"انتهت فترتك التجريبية المجانية لمدة 7 أيام. اختر باقة لمواصلة الاتصال."
+
+#: members/calls.py:86 members/views.py:187
 msgid "Your plan does not include calls. Upgrade to call other members."
 msgstr "باقتك لا تشمل المكالمات. قم بالترقية للاتصال بالأعضاء الآخرين."
 
-#: members/calls.py:83 members/views.py:184
+#: members/calls.py:89 members/views.py:191
 msgid ""
 "You have used all the call minutes on your plan. Renew or upgrade to call "
 "again."
 msgstr ""
 "لقد استخدمت كل دقائق المكالمات في باقتك. جدّد الباقة أو رقّها لتتصل مجددًا."
 
-#: members/calls.py:87
+#: members/calls.py:93
 #, python-format
 msgid "%(first_name)s is on another call. Try again in a few minutes."
 msgstr "%(first_name)s في مكالمة أخرى. حاول مرة أخرى بعد بضع دقائق."
@@ -10877,19 +10937,19 @@ msgstr "ملف موثّق"
 msgid "Interests & lifestyle"
 msgstr "الاهتمامات ونمط الحياة"
 
-#: members/forms.py:35 members/templates/members/settings.html:67
+#: members/forms.py:35 members/templates/members/settings.html:68
 msgid "Preferred Location"
 msgstr "الموقع المفضل"
 
-#: members/forms.py:35 members/templates/members/settings.html:68
+#: members/forms.py:35 members/templates/members/settings.html:69
 msgid "Preferred Education Level"
 msgstr "المستوى التعليمي المفضل"
 
-#: members/forms.py:36 members/templates/members/settings.html:69
+#: members/forms.py:36 members/templates/members/settings.html:70
 msgid "Preferred Marital Status"
 msgstr "الحالة الاجتماعية المفضلة"
 
-#: members/forms.py:36 members/templates/members/settings.html:70
+#: members/forms.py:36 members/templates/members/settings.html:71
 msgid "Religious Practice"
 msgstr "الالتزام الديني"
 
@@ -11032,7 +11092,7 @@ msgstr "تعديل الملف الشخصي"
 
 #: members/templates/members/_ptabs.html:5
 #: members/templates/members/settings.html:9
-#: members/templates/members/settings.html:65 templates/member.html:69
+#: members/templates/members/settings.html:66 templates/member.html:69
 msgid "Preferences"
 msgstr "التفضيلات"
 
@@ -11255,8 +11315,8 @@ msgstr "تطابقاتي"
 
 #: members/templates/members/base.html:44
 #: members/templates/members/views.html:1
-#: members/templates/members/views.html:3 members/views.py:466
-#: members/views.py:469 members/views.py:487 templates/about.html:47
+#: members/templates/members/views.html:3 members/views.py:473
+#: members/views.py:476 members/views.py:494 templates/about.html:47
 msgid "Profile Views"
 msgstr "مشاهدات الملف الشخصي"
 
@@ -11305,6 +11365,45 @@ msgstr "&ldquo;وَمِن كُلِّ شَيْءٍ خَلَقْنَا زَوْج�
 #: members/templates/members/find.html:29
 msgid "(Qur'an 51:49)"
 msgstr "(الذاريات 51:49)"
+
+#: members/templates/members/base.html:60
+#, python-format
+msgid "Free trial: %(n)s day left"
+msgid_plural "Free trial: %(n)s days left"
+msgstr[0] "الفترة التجريبية: متبقٍ %(n)s يوم"
+msgstr[1] "الفترة التجريبية: متبقٍ %(n)s يوم"
+msgstr[2] "الفترة التجريبية: متبقٍ %(n)s يوم"
+msgstr[3] "الفترة التجريبية: متبقٍ %(n)s يوم"
+msgstr[4] "الفترة التجريبية: متبقٍ %(n)s يوم"
+msgstr[5] "الفترة التجريبية: متبقٍ %(n)s يوم"
+
+#: members/templates/members/base.html:61
+msgid ""
+"Unlimited messages with up to 5 people, and an hour of voice and video calls"
+" every day."
+msgstr ""
+"رسائل غير محدودة مع ما يصل إلى 5 أشخاص، وساعة من المكالمات الصوتية والمرئية "
+"كل يوم."
+
+#: members/templates/members/base.html:61
+#: members/templates/members/messages.html:69
+#: templates/advertise/landing.html:12 templates/messages.html:78
+msgid "See packages"
+msgstr "عرض الباقات"
+
+#: members/templates/members/base.html:62
+msgid "Your 7-day free trial has ended"
+msgstr "انتهت فترتك التجريبية المجانية لمدة 7 أيام"
+
+#: members/templates/members/base.html:63
+msgid ""
+"Choose a package to keep messaging and calling. Your profile and "
+"conversations are kept."
+msgstr "اختر باقة لمواصلة المراسلة والاتصال. ملفك ومحادثاتك محفوظة."
+
+#: members/templates/members/base.html:63 templates/advertise/landing.html:71
+msgid "Choose a package"
+msgstr "اختر باقة"
 
 #: members/templates/members/blocked_account.html:1
 #, python-format
@@ -11361,10 +11460,6 @@ msgstr "إيقاف الكاميرا"
 #: members/templates/members/call.html:25
 msgid "Camera"
 msgstr "الكاميرا"
-
-#: members/templates/members/call.html:26
-msgid "Switch camera"
-msgstr "تبديل الكاميرا"
 
 #: members/templates/members/call.html:26
 msgid "Flip"
@@ -11471,7 +11566,7 @@ msgid "Renew"
 msgstr "تجديد"
 
 #: members/templates/members/dashboard.html:42
-#: members/templates/members/messages.html:69
+#: members/templates/members/messages.html:70
 msgid "Upgrade"
 msgstr "ترقية"
 
@@ -11533,7 +11628,7 @@ msgstr "أنت مسجّل &middot; إلغاء"
 msgid "This event has ended"
 msgstr "انتهت هذه الفعالية"
 
-#: members/templates/members/event_detail.html:22 members/views.py:470
+#: members/templates/members/event_detail.html:22 members/views.py:477
 msgid "Saved"
 msgstr "محفوظ"
 
@@ -11860,14 +11955,8 @@ msgstr "أبلغ الآن"
 msgid "Send a message to our team"
 msgstr "أرسل رسالة إلى فريقنا"
 
-#: members/templates/members/help.html:13
-#: members/templates/members/membership.html:23 templates/advert.html:86
-#: templates/honeymoon/package.html:101 templates/member.html:136
-msgid "Close"
-msgstr "إغلاق"
-
 #: members/templates/members/help.html:17
-#: members/templates/members/messages.html:76
+#: members/templates/members/messages.html:77
 msgid "Send"
 msgstr "إرسال"
 
@@ -11981,7 +12070,7 @@ msgstr "أدلة ومقالات خطوة بخطوة."
 msgid "Read Guides"
 msgstr "اقرأ الأدلة"
 
-#: members/templates/members/help.html:52 members/views.py:727
+#: members/templates/members/help.html:52 members/views.py:734
 msgid "Community Guidelines"
 msgstr "إرشادات المجتمع"
 
@@ -12093,12 +12182,12 @@ msgstr "إجمالي الإعجابات"
 msgid "New Likes"
 msgstr "إعجابات جديدة"
 
-#: members/templates/members/liked.html:24 members/views.py:381
+#: members/templates/members/liked.html:24 members/views.py:388
 msgid "This Week"
 msgstr "هذا الأسبوع"
 
-#: members/templates/members/liked.html:24 members/views.py:381
-#: members/views.py:387
+#: members/templates/members/liked.html:24 members/views.py:388
+#: members/views.py:394
 msgid "This Month"
 msgstr "هذا الشهر"
 
@@ -12178,7 +12267,7 @@ msgid "Your Matches Summary"
 msgstr "ملخص تطابقاتك"
 
 #: members/templates/members/matches.html:19 members/views.py:124
-#: members/views.py:467
+#: members/views.py:474
 msgid "Mutual Matches"
 msgstr "التطابقات المتبادلة"
 
@@ -12353,7 +12442,7 @@ msgstr "مزايا العضوية"
 msgid "Why Upgrade?"
 msgstr "لماذا الترقية؟"
 
-#: members/templates/members/membership.html:67 members/views.py:411
+#: members/templates/members/membership.html:67 members/views.py:418
 msgid "Get more profile views"
 msgstr "احصل على مشاهدات أكثر لملفك"
 
@@ -12365,7 +12454,7 @@ msgstr "اعثر على تطابقات أفضل بشكل أسرع"
 msgid "Access advanced search filters"
 msgstr "استخدم فلاتر البحث المتقدمة"
 
-#: members/templates/members/membership.html:68 members/views.py:584
+#: members/templates/members/membership.html:68 members/views.py:591
 msgid "Join exclusive events"
 msgstr "انضم إلى فعاليات حصرية"
 
@@ -12613,7 +12702,18 @@ msgid ""
 "conversation."
 msgstr "قل <b>السلام عليكم</b> لـ %(first_name)s وابدأ محادثة محترمة."
 
-#: members/templates/members/messages.html:69
+#: members/templates/members/messages.html:69 templates/messages.html:78
+#, python-format
+msgid "Free trial: you can start a conversation with %(n)s more person."
+msgid_plural "Free trial: you can start conversations with %(n)s more people."
+msgstr[0] "الفترة التجريبية: يمكنك بدء محادثات مع %(n)s أشخاص آخرين."
+msgstr[1] "الفترة التجريبية: يمكنك بدء محادثات مع %(n)s أشخاص آخرين."
+msgstr[2] "الفترة التجريبية: يمكنك بدء محادثات مع %(n)s أشخاص آخرين."
+msgstr[3] "الفترة التجريبية: يمكنك بدء محادثات مع %(n)s أشخاص آخرين."
+msgstr[4] "الفترة التجريبية: يمكنك بدء محادثات مع %(n)s أشخاص آخرين."
+msgstr[5] "الفترة التجريبية: يمكنك بدء محادثات مع %(n)s أشخاص آخرين."
+
+#: members/templates/members/messages.html:70
 #, python-format
 msgid "%(msgs_left)s new chat left today. Replying is always free."
 msgid_plural "%(msgs_left)s new chats left today. Replying is always free."
@@ -12624,47 +12724,47 @@ msgstr[3] "تبقّت %(msgs_left)s محادثات جديدة اليوم. الر
 msgstr[4] "تبقّت %(msgs_left)s محادثة جديدة اليوم. الرد مجاني دائمًا."
 msgstr[5] "تبقّت %(msgs_left)s محادثة جديدة اليوم. الرد مجاني دائمًا."
 
-#: members/templates/members/messages.html:71 templates/messages.html:80
+#: members/templates/members/messages.html:72 templates/messages.html:81
 msgid "Emoji"
 msgstr "رموز تعبيرية"
 
-#: members/templates/members/messages.html:73
+#: members/templates/members/messages.html:74
 msgid "Attach a photo"
 msgstr "إرفاق صورة"
 
-#: members/templates/members/messages.html:74
+#: members/templates/members/messages.html:75
 msgid "Send an image"
 msgstr "إرسال صورة"
 
-#: members/templates/members/messages.html:75
+#: members/templates/members/messages.html:76
 msgid "Record a voice note"
 msgstr "تسجيل رسالة صوتية"
 
-#: members/templates/members/messages.html:75
+#: members/templates/members/messages.html:76
 msgid "Hold a voice note (up to 2 minutes)"
 msgstr "اضغط مطولًا لتسجيل رسالة صوتية (حتى دقيقتين)"
 
-#: members/templates/members/messages.html:77
+#: members/templates/members/messages.html:78
 msgid "Cancel recording"
 msgstr "إلغاء التسجيل"
 
-#: members/templates/members/messages.html:78
+#: members/templates/members/messages.html:79
 msgid "Recording&hellip; max 2:00"
 msgstr "جارٍ التسجيل&hellip; الحد الأقصى 2:00"
 
-#: members/templates/members/messages.html:79
+#: members/templates/members/messages.html:80
 msgid "Send voice note"
 msgstr "إرسال الرسالة الصوتية"
 
-#: members/templates/members/messages.html:82
+#: members/templates/members/messages.html:83
 msgid "You blocked this member."
 msgstr "لقد حظرت هذا العضو."
 
-#: members/templates/members/messages.html:82
+#: members/templates/members/messages.html:83
 msgid "See plans"
 msgstr "عرض الباقات"
 
-#: members/templates/members/messages.html:82
+#: members/templates/members/messages.html:83
 #, python-format
 msgid ""
 "%(first_name)s only accepts messages from "
@@ -12672,11 +12772,11 @@ msgid ""
 msgstr ""
 "%(first_name)s يقبل الرسائل من %(get_allow_messages_from_display)s فقط."
 
-#: members/templates/members/messages.html:85
+#: members/templates/members/messages.html:86
 msgid "Your conversations"
 msgstr "محادثاتك"
 
-#: members/templates/members/messages.html:85
+#: members/templates/members/messages.html:86
 msgid "Pick a conversation or find someone to talk to."
 msgstr "اختر محادثة أو ابحث عن شخص للتحدث معه."
 
@@ -12797,47 +12897,47 @@ msgid "Add Photo"
 msgstr "إضافة صورة"
 
 #: members/templates/members/photos.html:20
-msgid "JPG or PNG"
-msgstr "JPG أو PNG"
+msgid "From your gallery"
+msgstr "من معرض الصور"
 
-#: members/templates/members/photos.html:26
+#: members/templates/members/photos.html:27
 msgid "Photo Guidelines"
 msgstr "إرشادات الصور"
 
-#: members/templates/members/photos.html:27
+#: members/templates/members/photos.html:28
 msgid "Use clear, recent photos of yourself"
 msgstr "استخدم صورًا واضحة وحديثة لك"
 
-#: members/templates/members/photos.html:27
+#: members/templates/members/photos.html:28
 msgid "Modest dress that reflects Islamic values"
 msgstr "ملابس محتشمة تعكس القيم الإسلامية"
 
-#: members/templates/members/photos.html:27
+#: members/templates/members/photos.html:28
 msgid "No group photos as your main photo"
 msgstr "لا صور جماعية كصورة رئيسية"
 
-#: members/templates/members/photos.html:27
+#: members/templates/members/photos.html:28
 msgid "No filters that change how you look"
 msgstr "لا فلاتر تغيّر مظهرك"
 
-#: members/templates/members/photos.html:27
+#: members/templates/members/photos.html:28
 msgid "Up to 6 photos"
 msgstr "حتى 6 صور"
 
-#: members/templates/members/photos.html:27
+#: members/templates/members/photos.html:28
 msgid "Prefer privacy? Switch on <b>Hide my eyes</b> before uploading"
 msgstr "تفضّل الخصوصية؟ فعّل <b>أخفِ عينيّ</b> قبل الرفع"
 
-#: members/templates/members/photos.html:28
+#: members/templates/members/photos.html:29
 msgid "Who can see my photos?"
 msgstr "من يمكنه رؤية صوري؟"
 
-#: members/templates/members/photos.html:29
+#: members/templates/members/photos.html:30
 #, python-format
 msgid "Currently: <b>%(get_photo_visibility_display)s</b>."
 msgstr "حاليًا: <b>%(get_photo_visibility_display)s</b>."
 
-#: members/templates/members/photos.html:29
+#: members/templates/members/photos.html:30
 msgid "Change in Privacy Settings"
 msgstr "غيّر ذلك في إعدادات الخصوصية"
 
@@ -13013,7 +13113,7 @@ msgstr "ظهور الملف الشخصي"
 msgid "Save Profile"
 msgstr "حفظ الملف الشخصي"
 
-#: members/templates/members/safety.html:3 members/views.py:721
+#: members/templates/members/safety.html:3 members/views.py:728
 msgid "Safety & Privacy"
 msgstr "الأمان والخصوصية"
 
@@ -13333,12 +13433,12 @@ msgid "Account Settings"
 msgstr "إعدادات الحساب"
 
 #: members/templates/members/settings.html:6
-#: members/templates/members/settings.html:34
+#: members/templates/members/settings.html:35
 msgid "Profile Settings"
 msgstr "إعدادات الملف الشخصي"
 
 #: members/templates/members/settings.html:8
-#: members/templates/members/settings.html:53
+#: members/templates/members/settings.html:54
 msgid "Notification Settings"
 msgstr "إعدادات الإشعارات"
 
@@ -13350,57 +13450,57 @@ msgstr "معلومات الحساب"
 msgid "Update your basic account details."
 msgstr "حدّث بيانات حسابك الأساسية."
 
-#: members/templates/members/settings.html:22
+#: members/templates/members/settings.html:23
 msgid "Email Address"
 msgstr "عنوان البريد الإلكتروني"
 
-#: members/templates/members/settings.html:26
+#: members/templates/members/settings.html:27
 msgid ""
 "Cover your eyes with a mask on the photo you choose here and on future "
 "uploads."
 msgstr ""
 "غطِّ عينيك بقناع في الصورة التي تختارها هنا وفي الصور التي ترفعها لاحقًا."
 
-#: members/templates/members/settings.html:28
-#: members/templates/members/settings.html:36
-#: members/templates/members/settings.html:59
-#: members/templates/members/settings.html:71
+#: members/templates/members/settings.html:29
+#: members/templates/members/settings.html:37
+#: members/templates/members/settings.html:60
+#: members/templates/members/settings.html:72
 msgid "Save Changes"
 msgstr "حفظ التغييرات"
 
-#: members/templates/members/settings.html:34
+#: members/templates/members/settings.html:35
 msgid "Manage how your profile appears to others."
 msgstr "تحكّم في كيفية ظهور ملفك الشخصي للآخرين."
 
-#: members/templates/members/settings.html:41
+#: members/templates/members/settings.html:42
 msgid "Security Settings"
 msgstr "إعدادات الأمان"
 
-#: members/templates/members/settings.html:41
+#: members/templates/members/settings.html:42
 msgid "Keep your account safe and secure."
 msgstr "حافظ على أمان حسابك."
 
-#: members/templates/members/settings.html:43
+#: members/templates/members/settings.html:44
 msgid "Update your password regularly"
 msgstr "حدّث كلمة مرورك بانتظام"
 
-#: members/templates/members/settings.html:44
+#: members/templates/members/settings.html:45
 msgid "Coming soon"
 msgstr "قريبًا"
 
-#: members/templates/members/settings.html:44
+#: members/templates/members/settings.html:45
 msgid "Two-Factor Authentication"
 msgstr "المصادقة الثنائية"
 
-#: members/templates/members/settings.html:44
+#: members/templates/members/settings.html:45
 msgid "Coming soon &ndash; extra layer of security"
 msgstr "قريبًا &ndash; طبقة أمان إضافية"
 
-#: members/templates/members/settings.html:45
+#: members/templates/members/settings.html:46
 msgid "Login Sessions"
 msgstr "جلسات تسجيل الدخول"
 
-#: members/templates/members/settings.html:45
+#: members/templates/members/settings.html:46
 #, python-format
 msgid "%(other_sessions)s other active session &middot; log out"
 msgid_plural "%(other_sessions)s other active sessions &middot; log out"
@@ -13411,152 +13511,152 @@ msgstr[3] "%(other_sessions)s جلسات أخرى نشطة &middot; تسجيل �
 msgstr[4] "%(other_sessions)s جلسة أخرى نشطة &middot; تسجيل الخروج"
 msgstr[5] "%(other_sessions)s جلسة أخرى نشطة &middot; تسجيل الخروج"
 
-#: members/templates/members/settings.html:45
+#: members/templates/members/settings.html:46
 msgid "Only this device is logged in"
 msgstr "هذا الجهاز فقط مسجّل الدخول"
 
-#: members/templates/members/settings.html:46
+#: members/templates/members/settings.html:47
 msgid "Email Verification"
 msgstr "توثيق البريد الإلكتروني"
 
-#: members/templates/members/settings.html:46
+#: members/templates/members/settings.html:47
 msgid "Add your email address"
 msgstr "أضف عنوان بريدك الإلكتروني"
 
-#: members/templates/members/settings.html:47
+#: members/templates/members/settings.html:48
 msgid "Identity Verification"
 msgstr "التحقق من الهوية"
 
-#: members/templates/members/settings.html:47
+#: members/templates/members/settings.html:48
 msgid "Verify your identity for more trust"
 msgstr "وثّق هويتك لثقة أكبر"
 
-#: members/templates/members/settings.html:53
+#: members/templates/members/settings.html:54
 msgid "Choose what notifications you want to receive."
 msgstr "اختر الإشعارات التي تريد تلقيها."
 
-#: members/templates/members/settings.html:54 members/views.py:467
+#: members/templates/members/settings.html:55 members/views.py:474
 msgid "New Messages"
 msgstr "رسائل جديدة"
 
-#: members/templates/members/settings.html:54
+#: members/templates/members/settings.html:55
 msgid "Get notified when you receive a message"
 msgstr "تلقَّ إشعارًا عند وصول رسالة"
 
-#: members/templates/members/settings.html:55
+#: members/templates/members/settings.html:56
 msgid "Likes and Profile Views"
 msgstr "الإعجابات ومشاهدات الملف"
 
-#: members/templates/members/settings.html:55
+#: members/templates/members/settings.html:56
 msgid "Get notified when someone likes your profile"
 msgstr "تلقَّ إشعارًا عندما يُعجب أحد بملفك"
 
-#: members/templates/members/settings.html:56
+#: members/templates/members/settings.html:57
 msgid "New mutual matches"
 msgstr "تطابقات متبادلة جديدة"
 
-#: members/templates/members/settings.html:57
+#: members/templates/members/settings.html:58
 msgid "Events and Activities"
 msgstr "الفعاليات والأنشطة"
 
-#: members/templates/members/settings.html:57
+#: members/templates/members/settings.html:58
 msgid "Updates about events and activities"
 msgstr "تحديثات عن الفعاليات والأنشطة"
 
-#: members/templates/members/settings.html:58
+#: members/templates/members/settings.html:59
 msgid "System Updates"
 msgstr "تحديثات النظام"
 
-#: members/templates/members/settings.html:58
+#: members/templates/members/settings.html:59
 msgid "Important announcements"
 msgstr "إعلانات مهمة"
 
-#: members/templates/members/settings.html:65
+#: members/templates/members/settings.html:66
 msgid "Customize your matching preferences."
 msgstr "خصّص تفضيلات التطابق."
 
-#: members/templates/members/settings.html:66
+#: members/templates/members/settings.html:67
 msgid "Preferred Age Range"
 msgstr "الفئة العمرية المفضلة"
 
-#: members/templates/members/settings.html:66
+#: members/templates/members/settings.html:67
 msgid "yrs"
 msgstr "سنة"
 
-#: members/templates/members/settings.html:71
+#: members/templates/members/settings.html:72
 msgid "All preferences"
 msgstr "جميع التفضيلات"
 
-#: members/templates/members/settings.html:78
+#: members/templates/members/settings.html:79
 msgid "Language &amp; Appearance"
 msgstr "اللغة والمظهر"
 
-#: members/templates/members/settings.html:78
+#: members/templates/members/settings.html:79
 msgid "Set your language and theme preference."
 msgstr "حدد اللغة والمظهر المفضلين."
 
-#: members/templates/members/settings.html:85
+#: members/templates/members/settings.html:86
 msgid "Account Actions"
 msgstr "إجراءات الحساب"
 
-#: members/templates/members/settings.html:87
+#: members/templates/members/settings.html:88
 msgid "Download My Data"
 msgstr "تنزيل بياناتي"
 
-#: members/templates/members/settings.html:87
+#: members/templates/members/settings.html:88
 msgid "Get a copy of your data"
 msgstr "احصل على نسخة من بياناتك"
 
-#: members/templates/members/settings.html:88
+#: members/templates/members/settings.html:89
 msgid "Reactivate your account and show your profile again?"
 msgstr "إعادة تفعيل حسابك وإظهار ملفك الشخصي مجددًا؟"
 
-#: members/templates/members/settings.html:88
+#: members/templates/members/settings.html:89
 msgid ""
 "Deactivate your account? Your profile will be hidden until you reactivate "
 "it."
 msgstr "إلغاء تفعيل حسابك؟ سيُخفى ملفك الشخصي حتى تعيد تفعيله."
 
-#: members/templates/members/settings.html:88
+#: members/templates/members/settings.html:89
 msgid "Reactivate Account"
 msgstr "إعادة تفعيل الحساب"
 
-#: members/templates/members/settings.html:88
+#: members/templates/members/settings.html:89
 msgid "Deactivate Account"
 msgstr "إلغاء تفعيل الحساب"
 
-#: members/templates/members/settings.html:88
+#: members/templates/members/settings.html:89
 msgid "Your profile is hidden now"
 msgstr "ملفك الشخصي مخفي الآن"
 
-#: members/templates/members/settings.html:88
+#: members/templates/members/settings.html:89
 msgid "Temporarily hide your account"
 msgstr "أخفِ حسابك مؤقتًا"
 
-#: members/templates/members/settings.html:89
+#: members/templates/members/settings.html:90
 msgid "Delete Account"
 msgstr "حذف الحساب"
 
-#: members/templates/members/settings.html:89
+#: members/templates/members/settings.html:90
 msgid "Permanently delete your account"
 msgstr "احذف حسابك نهائيًا"
 
-#: members/templates/members/settings.html:90
+#: members/templates/members/settings.html:91
 msgid ""
 "This permanently deletes your account, profile, messages and likes. "
 "Continue?"
 msgstr ""
 "سيؤدي هذا إلى حذف حسابك وملفك ورسائلك وإعجاباتك نهائيًا. هل تريد المتابعة؟"
 
-#: members/templates/members/settings.html:90
+#: members/templates/members/settings.html:91
 msgid "Enter your password to confirm. This cannot be undone."
 msgstr "أدخل كلمة المرور للتأكيد. لا يمكن التراجع عن ذلك."
 
-#: members/templates/members/settings.html:90
+#: members/templates/members/settings.html:91
 msgid "Your password"
 msgstr "كلمة المرور"
 
-#: members/templates/members/settings.html:90
+#: members/templates/members/settings.html:91
 msgid "Delete my account"
 msgstr "احذف حسابي"
 
@@ -13702,7 +13802,15 @@ msgstr "إشعارات جديدة"
 msgid "Complete your profile before sending messages."
 msgstr "أكمل ملفك الشخصي قبل إرسال الرسائل."
 
-#: members/views.py:173
+#: members/views.py:174
+msgid ""
+"Your 7-day free trial has ended. Choose a package to keep starting "
+"conversations - answering someone is always free."
+msgstr ""
+"انتهت فترتك التجريبية المجانية لمدة 7 أيام. اختر باقة لمواصلة بدء المحادثات "
+"- الرد على أي شخص مجاني دائمًا."
+
+#: members/views.py:175
 msgid ""
 "Your plan cannot start a conversation. Upgrade to write first - answering "
 "someone is always free."
@@ -13710,184 +13818,192 @@ msgstr ""
 "باقتك لا تسمح ببدء محادثة. قم بالترقية لتكتب أولًا - الرد على أي شخص مجاني "
 "دائمًا."
 
-#: members/views.py:175
+#: members/views.py:177
+msgid ""
+"Your free trial lets you start conversations with 5 people, and you have "
+"reached them. Choose a package to write to more."
+msgstr ""
+"تتيح لك الفترة التجريبية بدء محادثات مع 5 أشخاص، وقد بلغت هذا العدد. اختر "
+"باقة لمراسلة المزيد."
+
+#: members/views.py:179
 msgid ""
 "You have started all of today's conversations. More in 24 hours, or upgrade "
 "for a bigger plan."
 msgstr ""
 "لقد بدأت كل محادثات اليوم. المزيد بعد 24 ساعة، أو قم بالترقية لباقة أكبر."
 
-#: members/views.py:180
+#: members/views.py:184
 msgid "Complete your profile before calling."
 msgstr "أكمل ملفك الشخصي قبل الاتصال."
 
-#: members/views.py:200
+#: members/views.py:207
 msgid "This member is no longer on Sakinah."
 msgstr "هذا العضو لم يعد على سكينة."
 
-#: members/views.py:205
+#: members/views.py:212
 msgid "You can't message this member."
 msgstr "لا يمكنك مراسلة هذا العضو."
 
-#: members/views.py:207
+#: members/views.py:214
 #, python-format
 msgid "%(name)s only accepts messages from %(lower)s."
 msgstr "%(name)s يقبل الرسائل من %(lower)s فقط."
 
-#: members/views.py:225
+#: members/views.py:232
 msgid "The voice note could not be sent."
 msgstr "تعذّر إرسال الرسالة الصوتية."
 
-#: members/views.py:258
+#: members/views.py:265
 msgid "Show my profile to all members"
 msgstr "إظهار ملفي لجميع الأعضاء"
 
-#: members/views.py:258
+#: members/views.py:265
 msgid "Show only to verified members"
 msgstr "الإظهار للأعضاء الموثّقين فقط"
 
-#: members/views.py:259
+#: members/views.py:266
 msgid "Show only to premium members"
 msgstr "الإظهار لأعضاء بريميوم فقط"
 
-#: members/views.py:259
+#: members/views.py:266
 msgid "Hide my profile"
 msgstr "إخفاء ملفي"
 
-#: members/views.py:276
+#: members/views.py:283
 msgid "You can have up to 6 photos. Remove one first."
 msgstr "يمكنك إضافة 6 صور كحد أقصى. أزل واحدة أولًا."
 
-#: members/views.py:282
+#: members/views.py:289
 msgid "Photo added with your face hidden."
 msgstr "تمت إضافة الصورة مع إخفاء وجهك."
 
-#: members/views.py:282
+#: members/views.py:289
 msgid "Photo added."
 msgstr "تمت إضافة الصورة."
 
-#: members/views.py:297
+#: members/views.py:304
 msgid "We could not find a face in this photo, so it was left as it is."
 msgstr "لم نتمكن من العثور على وجه في هذه الصورة، لذا تُركت كما هي."
 
-#: members/views.py:301
+#: members/views.py:308
 msgid "Your face is now hidden on this photo."
 msgstr "وجهك مخفي الآن في هذه الصورة."
 
-#: members/views.py:330
+#: members/views.py:337
 msgid "Partner preferences saved."
 msgstr "تم حفظ تفضيلات الشريك."
 
-#: members/views.py:336
+#: members/views.py:343
 msgid "Please verify my profile"
 msgstr "يرجى توثيق ملفي الشخصي"
 
-#: members/views.py:339
+#: members/views.py:346
 msgid "Attach a photo of your ID so we can verify you."
 msgstr "أرفق صورة لهويتك لنتمكن من توثيقك."
 
-#: members/views.py:342
+#: members/views.py:349
 msgid "Verification request sent. Our team will review it soon."
 msgstr "تم إرسال طلب التوثيق. سيراجعه فريقنا قريبًا."
 
-#: members/views.py:352
+#: members/views.py:359
 msgid "Profile visibility updated."
 msgstr "تم تحديث ظهور الملف الشخصي."
 
-#: members/views.py:381
+#: members/views.py:388
 msgid "Total Profile Views"
 msgstr "إجمالي مشاهدات الملف"
 
-#: members/views.py:382 members/views.py:387
+#: members/views.py:389 members/views.py:394
 msgid "Last 3 Months"
 msgstr "آخر 3 أشهر"
 
-#: members/views.py:382
+#: members/views.py:389
 msgid "Unique Visitors"
 msgstr "زوار فريدون"
 
-#: members/views.py:386
+#: members/views.py:393
 msgid "All Views"
 msgstr "كل المشاهدات"
 
-#: members/views.py:386
+#: members/views.py:393
 msgid "Recent (7 days)"
 msgstr "حديثة (7 أيام)"
 
-#: members/views.py:411
+#: members/views.py:418
 msgid "See who liked you"
 msgstr "اعرف من أُعجب بك"
 
-#: members/views.py:411
+#: members/views.py:418
 msgid "Advanced filters"
 msgstr "فلاتر متقدمة"
 
-#: members/views.py:422
+#: members/views.py:429
 msgid "viewed your profile"
 msgstr "شاهد ملفك الشخصي"
 
-#: members/views.py:426
+#: members/views.py:433
 msgid "liked your profile"
 msgstr "أُعجب بملفك الشخصي"
 
-#: members/views.py:437
+#: members/views.py:444
 msgid "sent you a message"
 msgstr "أرسل إليك رسالة"
 
-#: members/views.py:443
+#: members/views.py:450
 msgid "All members"
 msgstr "جميع الأعضاء"
 
-#: members/views.py:466
+#: members/views.py:473
 msgid "People Who Liked Me"
 msgstr "من أُعجبوا بي"
 
-#: members/views.py:468 members/views.py:487
+#: members/views.py:475 members/views.py:494
 msgid "Saved Profiles"
 msgstr "الملفات المحفوظة"
 
-#: members/views.py:469 members/views.py:487
+#: members/views.py:476 members/views.py:494
 msgid "Likes"
 msgstr "الإعجابات"
 
-#: members/views.py:487
+#: members/views.py:494
 msgid "All Activities"
 msgstr "كل الأنشطة"
 
-#: members/views.py:487
+#: members/views.py:494
 msgid "Search Activity"
 msgstr "نشاط البحث"
 
-#: members/views.py:521
+#: members/views.py:528
 msgid "Search events, topics, locations..."
 msgstr "ابحث عن الفعاليات والمواضيع والمواقع..."
 
-#: members/views.py:576
+#: members/views.py:583
 msgid ""
 "Asante! We received your payment details. Your plan will be activated once "
 "our team confirms the payment."
 msgstr ""
 "شكرًا! استلمنا تفاصيل الدفع. سيتم تفعيل باقتك بمجرد أن يؤكد فريقنا الدفع."
 
-#: members/views.py:578 templates/advertise/landing.html:128
+#: members/views.py:585 templates/advertise/landing.html:128
 msgid "How do I pay?"
 msgstr "كيف أدفع؟"
 
-#: members/views.py:579
+#: members/views.py:586
 msgid "When is my plan activated?"
 msgstr "متى تُفعَّل باقتي؟"
 
-#: members/views.py:579
+#: members/views.py:586
 msgid ""
 "As soon as our team confirms your payment, usually within a few hours. You "
 "will get a notification."
 msgstr "بمجرد أن يؤكد فريقنا دفعتك، عادة خلال ساعات قليلة. ستصلك رسالة إشعار."
 
-#: members/views.py:580
+#: members/views.py:587
 msgid "Does my plan renew automatically?"
 msgstr "هل تتجدد باقتي تلقائيًا؟"
 
-#: members/views.py:580
+#: members/views.py:587
 msgid ""
 "No. Plans do not renew automatically, so you are never charged without "
 "asking. Renew any time from this page."
@@ -13895,11 +14011,11 @@ msgstr ""
 "لا. لا تتجدد الباقات تلقائيًا، لذا لن تُخصم منك أي مبالغ دون طلبك. جدّد في "
 "أي وقت من هذه الصفحة."
 
-#: members/views.py:581
+#: members/views.py:588
 msgid "Can I change my plan?"
 msgstr "هل يمكنني تغيير باقتي؟"
 
-#: members/views.py:581
+#: members/views.py:588
 msgid ""
 "Yes. Pay for the new plan and it starts after confirmation. Remaining time "
 "on a paid plan is kept."
@@ -13907,90 +14023,90 @@ msgstr ""
 "نعم. ادفع للباقة الجديدة وتبدأ بعد التأكيد. يُحتفظ بالمدة المتبقية من الباقة"
 " المدفوعة."
 
-#: members/views.py:582 templates/premium.html:8
+#: members/views.py:589 templates/premium.html:8
 msgid "Advanced Search"
 msgstr "بحث متقدم"
 
-#: members/views.py:582
+#: members/views.py:589
 msgid "Find matches with detailed preferences"
 msgstr "اعثر على تطابقات بتفضيلات مفصلة"
 
-#: members/views.py:582
+#: members/views.py:589
 msgid "See Who Liked You"
 msgstr "اعرف من أُعجب بك"
 
-#: members/views.py:582
+#: members/views.py:589
 msgid "Know who is interested in you"
 msgstr "اعرف من المهتم بك"
 
-#: members/views.py:583
+#: members/views.py:590
 msgid "Unlimited Messages"
 msgstr "رسائل غير محدودة"
 
-#: members/views.py:583
+#: members/views.py:590
 msgid "Chat without limits"
 msgstr "تحدّث بلا حدود"
 
-#: members/views.py:583
+#: members/views.py:590
 msgid "Featured Profile"
 msgstr "ملف مميّز"
 
-#: members/views.py:583
+#: members/views.py:590
 msgid "Get more visibility"
 msgstr "احصل على ظهور أكبر"
 
-#: members/views.py:584
+#: members/views.py:591
 msgid "Priority in Search"
 msgstr "أولوية في البحث"
 
-#: members/views.py:584
+#: members/views.py:591
 msgid "Appear at the top"
 msgstr "اظهر في المقدمة"
 
-#: members/views.py:584
+#: members/views.py:591
 msgid "Access to Premium Events"
 msgstr "الوصول إلى فعاليات بريميوم"
 
-#: members/views.py:585
+#: members/views.py:592
 msgid "Verified Badge"
 msgstr "شارة التوثيق"
 
-#: members/views.py:585
+#: members/views.py:592
 msgid "Build trust and credibility"
 msgstr "ابنِ الثقة والمصداقية"
 
-#: members/views.py:585
+#: members/views.py:592
 msgid "Dedicated Support"
 msgstr "دعم مخصص"
 
-#: members/views.py:585
+#: members/views.py:592
 msgid "Get priority assistance"
 msgstr "احصل على مساعدة ذات أولوية"
 
-#: members/views.py:595
+#: members/views.py:602
 msgid "Search members, events, topics..."
 msgstr "ابحث عن الأعضاء والفعاليات والمواضيع..."
 
-#: members/views.py:607
+#: members/views.py:614
 msgid "Privacy settings saved."
 msgstr "تم حفظ إعدادات الخصوصية."
 
-#: members/views.py:621
+#: members/views.py:628
 #, python-format
 msgid "%(name)s blocked. They can no longer see or message you."
 msgstr "تم حظر %(name)s. لن يتمكن من رؤيتك أو مراسلتك بعد الآن."
 
-#: members/views.py:621
+#: members/views.py:628
 #, python-format
 msgid "%(name)s unblocked."
 msgstr "تم إلغاء حظر %(name)s."
 
-#: members/views.py:639
+#: members/views.py:646
 msgid ""
 "We sent a code to your new email address. Enter it to confirm the change."
 msgstr "أرسلنا رمزًا إلى بريدك الجديد. أدخله لتأكيد التغيير."
 
-#: members/views.py:669
+#: members/views.py:676
 #, python-format
 msgid "Logged out of %(n)d other session."
 msgid_plural "Logged out of %(n)d other sessions."
@@ -14001,37 +14117,37 @@ msgstr[3] "تم تسجيل الخروج من %(n)d جلسات أخرى."
 msgstr[4] "تم تسجيل الخروج من %(n)d جلسة أخرى."
 msgstr[5] "تم تسجيل الخروج من %(n)d جلسة أخرى."
 
-#: members/views.py:691
+#: members/views.py:698
 msgid "Welcome back! Your profile is visible again."
 msgstr "مرحبًا بعودتك! ملفك الشخصي ظاهر مجددًا."
 
-#: members/views.py:693
+#: members/views.py:700
 msgid ""
 "Your account is deactivated. Your profile is hidden until you reactivate it."
 msgstr "تم إلغاء تفعيل حسابك. ملفك الشخصي مخفي حتى تعيد تفعيله."
 
-#: members/views.py:701
+#: members/views.py:708
 msgid "Password is incorrect. Your account was not deleted."
 msgstr "كلمة المرور غير صحيحة. لم يتم حذف حسابك."
 
-#: members/views.py:705
+#: members/views.py:712
 msgid "Your account and profile were deleted. Kwaheri."
 msgstr "تم حذف حسابك وملفك الشخصي. مع السلامة."
 
-#: members/views.py:709
+#: members/views.py:716
 msgid "Getting Started"
 msgstr "البدء"
 
-#: members/views.py:709
+#: members/views.py:716
 msgid ""
 "Learn how to create an account, complete your profile and start searching."
 msgstr "تعلّم كيف تنشئ حسابًا وتكمل ملفك وتبدأ البحث."
 
-#: members/views.py:710
+#: members/views.py:717
 msgid "How do I start?"
 msgstr "كيف أبدأ؟"
 
-#: members/views.py:710
+#: members/views.py:717
 msgid ""
 "Join free, complete your profile with a clear photo, set your partner "
 "preferences, then use Find a Match."
@@ -14039,11 +14155,11 @@ msgstr ""
 "انضم مجانًا، وأكمل ملفك بصورة واضحة، وحدد تفضيلات الشريك، ثم استخدم «ابحث عن"
 " شريك»."
 
-#: members/views.py:711
+#: members/views.py:718
 msgid "Is Sakinah free?"
 msgstr "هل سكينة مجانية؟"
 
-#: members/views.py:711
+#: members/views.py:718
 msgid ""
 "Yes. Creating a profile, searching and sending likes are free. Premium plans"
 " add more features."
@@ -14051,151 +14167,151 @@ msgstr ""
 "نعم. إنشاء الملف والبحث وإرسال الإعجابات مجانية. باقات بريميوم تضيف ميزات "
 "أكثر."
 
-#: members/views.py:712
+#: members/views.py:719
 msgid "Profile & Verification"
 msgstr "الملف الشخصي والتوثيق"
 
-#: members/views.py:712
+#: members/views.py:719
 msgid "How to verify your profile, upload photos and keep your account safe."
 msgstr "كيف توثّق ملفك وترفع الصور وتحافظ على أمان حسابك."
 
-#: members/views.py:713
+#: members/views.py:720
 msgid "How do I get verified?"
 msgstr "كيف أحصل على التوثيق؟"
 
-#: members/views.py:713
+#: members/views.py:720
 msgid ""
 "Go to My Profile > Verification and send a request with a photo of your ID. "
 "Our team reviews it."
 msgstr ""
 "اذهب إلى ملفي الشخصي > التوثيق وأرسل طلبًا مع صورة هويتك. سيراجعه فريقنا."
 
-#: members/views.py:714
+#: members/views.py:721
 msgid "How many photos can I add?"
 msgstr "كم صورة يمكنني إضافتها؟"
 
-#: members/views.py:714
+#: members/views.py:721
 msgid "Up to 6 photos. Use clear, recent and modest photos."
 msgstr "حتى 6 صور. استخدم صورًا واضحة وحديثة ومحتشمة."
 
-#: members/views.py:715
+#: members/views.py:722
 msgid "Finding a Match"
 msgstr "العثور على شريك"
 
-#: members/views.py:715
+#: members/views.py:722
 msgid "Tips on using search filters, likes, messages and matches."
 msgstr "نصائح لاستخدام فلاتر البحث والإعجابات والرسائل والتطابقات."
 
-#: members/views.py:716
+#: members/views.py:723
 msgid "What is a mutual match?"
 msgstr "ما هو التطابق المتبادل؟"
 
-#: members/views.py:716
+#: members/views.py:723
 msgid ""
 "When you like someone and they like you back, it becomes a mutual match."
 msgstr "عندما تُعجب بشخص ويبادلك الإعجاب يصبح ذلك تطابقًا متبادلًا."
 
-#: members/views.py:717
+#: members/views.py:724
 msgid "Why can't I message someone?"
 msgstr "لماذا لا أستطيع مراسلة شخص ما؟"
 
-#: members/views.py:717
+#: members/views.py:724
 msgid ""
 "Some members only accept messages from verified or matched members. Check "
 "their profile."
 msgstr ""
 "بعض الأعضاء يقبلون الرسائل من الموثّقين أو المتطابقين فقط. راجع ملفهم."
 
-#: members/views.py:718
+#: members/views.py:725
 msgid "Membership & Payments"
 msgstr "العضوية والمدفوعات"
 
-#: members/views.py:718
+#: members/views.py:725
 msgid "Information about membership plans, payments and benefits."
 msgstr "معلومات عن باقات العضوية والمدفوعات والمزايا."
 
-#: members/views.py:719
+#: members/views.py:726
 msgid "How do I upgrade?"
 msgstr "كيف أقوم بالترقية؟"
 
-#: members/views.py:719
+#: members/views.py:726
 msgid ""
 "Open Membership, choose a plan, pay by mobile money and enter the "
 "transaction reference."
 msgstr ""
 "افتح العضوية واختر باقة وادفع عبر المحفظة الهاتفية ثم أدخل مرجع المعاملة."
 
-#: members/views.py:720
+#: members/views.py:727
 msgid "Do plans renew automatically?"
 msgstr "هل تتجدد الباقات تلقائيًا؟"
 
-#: members/views.py:720
+#: members/views.py:727
 msgid "No. You choose when to renew."
 msgstr "لا. أنت من يقرر موعد التجديد."
 
-#: members/views.py:721
+#: members/views.py:728
 msgid "How we protect your information and keep the community safe."
 msgstr "كيف نحمي معلوماتك ونحافظ على أمان المجتمع."
 
-#: members/views.py:722
+#: members/views.py:729
 msgid "Who can see my profile?"
 msgstr "من يمكنه رؤية ملفي الشخصي؟"
 
-#: members/views.py:722
+#: members/views.py:729
 msgid ""
 "You decide in Safety & Privacy: everyone, verified members, premium members,"
 " or hidden."
 msgstr ""
 "أنت تقرر في الأمان والخصوصية: الجميع أو الموثّقون أو أعضاء بريميوم أو مخفي."
 
-#: members/views.py:723
+#: members/views.py:730
 msgid "How do I block someone?"
 msgstr "كيف أحظر شخصًا؟"
 
-#: members/views.py:723
+#: members/views.py:730
 msgid ""
 "Open their profile or conversation and choose Block. Manage blocked users in"
 " Safety & Privacy."
 msgstr "افتح ملفه أو محادثته واختر حظر. أدر المحظورين في الأمان والخصوصية."
 
-#: members/views.py:724
+#: members/views.py:731
 msgid "Technical Support"
 msgstr "الدعم الفني"
 
-#: members/views.py:724
+#: members/views.py:731
 msgid "Help with login, password, errors and other technical issues."
 msgstr ""
 "المساعدة في تسجيل الدخول وكلمة المرور والأخطاء والمشكلات التقنية الأخرى."
 
-#: members/views.py:725
+#: members/views.py:732
 msgid "I forgot my password"
 msgstr "نسيت كلمة المرور"
 
-#: members/views.py:725
+#: members/views.py:732
 msgid "Use 'Forgot password?' on the login page to get a reset link by email."
 msgstr ""
 "استخدم «نسيت كلمة المرور؟» في صفحة الدخول للحصول على رابط إعادة التعيين "
 "بالبريد."
 
-#: members/views.py:726
+#: members/views.py:733
 msgid "The site is not working"
 msgstr "الموقع لا يعمل"
 
-#: members/views.py:726
+#: members/views.py:733
 msgid ""
 "Refresh the page or try another browser. If it continues, submit a ticket "
 "below."
 msgstr "حدّث الصفحة أو جرّب متصفحًا آخر. إن استمرت المشكلة، أرسل تذكرة أدناه."
 
-#: members/views.py:727
+#: members/views.py:734
 msgid "Our rules for a respectful and Islamic community."
 msgstr "قواعدنا لمجتمع محترم وإسلامي."
 
-#: members/views.py:728
+#: members/views.py:735
 msgid "What is not allowed?"
 msgstr "ما الممنوع؟"
 
-#: members/views.py:728
+#: members/views.py:735
 msgid ""
 "Fake profiles, inappropriate photos, harassment, asking for money and "
 "sharing contact details too early."
@@ -14203,23 +14319,23 @@ msgstr ""
 "الملفات المزيفة والصور غير اللائقة والتحرش وطلب المال ومشاركة بيانات الاتصال"
 " مبكرًا."
 
-#: members/views.py:729
+#: members/views.py:736
 msgid "What happens when I report someone?"
 msgstr "ماذا يحدث عندما أبلغ عن شخص؟"
 
-#: members/views.py:729
+#: members/views.py:736
 msgid ""
 "Our team reviews every report privately and may warn or remove the member."
 msgstr "يراجع فريقنا كل بلاغ بسرية وقد يحذّر العضو أو يزيله."
 
-#: members/views.py:739
+#: members/views.py:746
 msgid ""
 "Asante! Our support team received your message and will reply by email or "
 "notification."
 msgstr ""
 "شكرًا! تلقى فريق الدعم رسالتك وسيرد عبر البريد الإلكتروني أو الإشعارات."
 
-#: members/views.py:744
+#: members/views.py:751
 msgid "Search members, topics, or help articles..."
 msgstr "ابحث عن الأعضاء أو المواضيع أو مقالات المساعدة..."
 
@@ -14818,7 +14934,7 @@ msgstr "ارفع صورة البانر"
 msgid "We review every banner. Pictures must suit a family, halal platform."
 msgstr "نراجع كل بانر. يجب أن تناسب الصور منصة عائلية حلال."
 
-#: templates/advertise/banner_new.html:35 templates/advertise/dash_new.html:61
+#: templates/advertise/banner_new.html:35 templates/advertise/dash_new.html:63
 msgid "Live preview"
 msgstr "معاينة مباشرة"
 
@@ -14826,19 +14942,19 @@ msgstr "معاينة مباشرة"
 msgid "Your picture shows here"
 msgstr "تظهر صورتك هنا"
 
-#: templates/advertise/banner_new.html:39 templates/advertise/dash_new.html:70
+#: templates/advertise/banner_new.html:39 templates/advertise/dash_new.html:72
 msgid "Runs for"
 msgstr "المدة"
 
-#: templates/advertise/banner_new.html:40 templates/advertise/dash_new.html:71
+#: templates/advertise/banner_new.html:40 templates/advertise/dash_new.html:73
 msgid "Total to pay"
 msgstr "الإجمالي المطلوب"
 
-#: templates/advertise/banner_new.html:42 templates/advertise/dash_new.html:73
+#: templates/advertise/banner_new.html:42 templates/advertise/dash_new.html:75
 msgid "Continue to payment"
 msgstr "المتابعة إلى الدفع"
 
-#: templates/advertise/banner_new.html:43 templates/advertise/dash_new.html:74
+#: templates/advertise/banner_new.html:43 templates/advertise/dash_new.html:76
 msgid "Nothing is charged yet. You pay on the next step."
 msgstr "لن يُخصم شيء الآن. تدفع في الخطوة التالية."
 
@@ -15032,7 +15148,7 @@ msgid ""
 msgstr "يتحقق فريقنا من كل دفعة برقم المعاملة قبل النشر."
 
 #: templates/advertise/dash_detail.html:77 templates/advertise/dash_new.html:8
-#: templates/advertise/dash_new.html:38
+#: templates/advertise/dash_new.html:10 templates/advertise/dash_new.html:40
 msgid "Your advert"
 msgstr "إعلانك"
 
@@ -15083,11 +15199,19 @@ msgstr "اختر %(name)s"
 msgid "Create your advert"
 msgstr "أنشئ إعلانك"
 
-#: templates/advertise/dash_new.html:16
+#: templates/advertise/dash_new.html:9 templates/advertise/landing.html:15
+msgid "Your first advert is free for one month"
+msgstr "إعلانك الأول مجاني لمدة شهر"
+
+#: templates/advertise/dash_new.html:9
+msgid "No payment needed: it goes live as soon as you publish it."
+msgstr "لا حاجة للدفع: يُنشر فور نشرك له."
+
+#: templates/advertise/dash_new.html:18
 msgid "You can renew or upgrade later."
 msgstr "يمكنك التجديد أو الترقية لاحقًا."
 
-#: templates/advertise/dash_new.html:25
+#: templates/advertise/dash_new.html:27
 #, python-format
 msgid "%(n)s photo"
 msgid_plural "%(n)s photos"
@@ -15098,37 +15222,41 @@ msgstr[3] "%(n)s صور"
 msgstr[4] "%(n)s صورة"
 msgstr[5] "%(n)s صورة"
 
-#: templates/advertise/dash_new.html:33
+#: templates/advertise/dash_new.html:35
 msgid "Your business"
 msgstr "نشاطك التجاري"
 
-#: templates/advertise/dash_new.html:33
+#: templates/advertise/dash_new.html:35
 msgid "So customers and our team can reach you."
 msgstr "ليتمكن العملاء وفريقنا من التواصل معك."
 
-#: templates/advertise/dash_new.html:38
+#: templates/advertise/dash_new.html:40
 msgid "Clear, honest details get more inquiries."
 msgstr "التفاصيل الواضحة والصادقة تجلب استفسارات أكثر."
 
-#: templates/advertise/dash_new.html:45
+#: templates/advertise/dash_new.html:47
 msgid "Bright, real photos of your work. The first one is the cover."
 msgstr "صور واضحة وحقيقية لعملك. الأولى هي صورة الغلاف."
 
-#: templates/advertise/dash_new.html:50
+#: templates/advertise/dash_new.html:52
 msgid "Cover photo"
 msgstr "صورة الغلاف"
 
-#: templates/advertise/dash_new.html:50
+#: templates/advertise/dash_new.html:52
 msgid "Add photo"
 msgstr "أضف صورة"
 
-#: templates/advertise/dash_new.html:57
+#: templates/advertise/dash_new.html:59
 msgid "We review every advert. Services must suit a family, halal platform."
 msgstr "نراجع كل إعلان. يجب أن تناسب الخدمات منصة عائلية وحلال."
 
-#: templates/advertise/dash_new.html:64
+#: templates/advertise/dash_new.html:66
 msgid "Your advert title"
 msgstr "عنوان إعلانك"
+
+#: templates/advertise/dash_new.html:75
+msgid "Publish my advert free"
+msgstr "انشر إعلاني مجانًا"
 
 #: templates/advertise/dash_notifications.html:3
 msgid "Updates about your adverts and payments."
@@ -15157,10 +15285,6 @@ msgstr ""
 #: templates/advertise/landing.html:11 templates/advertise/landing.html:139
 msgid "Start my advert"
 msgstr "ابدأ إعلاني"
-
-#: templates/advertise/landing.html:12
-msgid "See packages"
-msgstr "عرض الباقات"
 
 #: templates/advertise/landing.html:13
 msgid "Already advertising with us?"
@@ -15301,10 +15425,6 @@ msgstr "اظهر بجانب خدمات تشاركك القيم الإسلامي�
 #: templates/advertise/landing.html:69
 msgid "Live in four simple steps"
 msgstr "منشور في أربع خطوات بسيطة"
-
-#: templates/advertise/landing.html:71
-msgid "Choose a package"
-msgstr "اختر باقة"
 
 #: templates/advertise/landing.html:71
 msgid "Pick how long and how prominently you want to appear."
@@ -15858,7 +15978,7 @@ msgid "Create your free profile in two minutes."
 msgstr "أنشئ ملفك الشخصي المجاني في دقيقتين."
 
 #: templates/home.html:37 templates/messages.html:27
-#: templates/messages.html:100
+#: templates/messages.html:101
 msgid "Tafuta mwenza"
 msgstr "ابحث عن شريك"
 
@@ -16748,56 +16868,56 @@ msgstr "كيف حالك اليوم؟"
 msgid "Nimefurahi kukutana nawe"
 msgstr "سعدت بالتعرّف عليك"
 
-#: templates/messages.html:78
+#: templates/messages.html:79
 #, python-format
 msgid "Unaweza kuanzisha mazungumzo %(msgs_left)s mapya leo. Kujibu ni bure."
 msgstr "يمكنك بدء %(msgs_left)s محادثة جديدة اليوم. الرد مجاني."
 
-#: templates/messages.html:78
+#: templates/messages.html:79
 msgid "Ongeza kifurushi"
 msgstr "ترقية الباقة"
 
-#: templates/messages.html:81
+#: templates/messages.html:82
 msgid "Andika ujumbe..."
 msgstr "اكتب رسالة..."
 
-#: templates/messages.html:82
+#: templates/messages.html:83
 msgid "Ambatisha picha"
 msgstr "إرفاق صورة"
 
-#: templates/messages.html:83
+#: templates/messages.html:84
 msgid "Rekodi ujumbe wa sauti (hadi dakika 2)"
 msgstr "تسجيل رسالة صوتية (حتى دقيقتين)"
 
-#: templates/messages.html:83
+#: templates/messages.html:84
 msgid "Rekodi sauti"
 msgstr "تسجيل صوت"
 
-#: templates/messages.html:84
+#: templates/messages.html:85
 msgid "Tuma"
 msgstr "إرسال"
 
-#: templates/messages.html:86
+#: templates/messages.html:87
 msgid "Futa"
 msgstr "حذف"
 
-#: templates/messages.html:87
+#: templates/messages.html:88
 msgid "Inarekodi&hellip; kiwango 2:00"
 msgstr "جارٍ التسجيل&hellip; الحد 2:00"
 
-#: templates/messages.html:88
+#: templates/messages.html:89
 msgid "Tuma sauti"
 msgstr "إرسال الصوت"
 
-#: templates/messages.html:92
+#: templates/messages.html:93
 msgid "Umemzuia mwanachama huyu."
 msgstr "لقد حظرت هذا العضو."
 
-#: templates/messages.html:92
+#: templates/messages.html:93
 msgid "Angalia vifurushi"
 msgstr "عرض الباقات"
 
-#: templates/messages.html:92
+#: templates/messages.html:93
 #, python-format
 msgid ""
 "%(first_name)s anapokea ujumbe kutoka kwa "
@@ -16805,11 +16925,11 @@ msgid ""
 msgstr ""
 "%(first_name)s يقبل الرسائل من %(get_allow_messages_from_display)s فقط."
 
-#: templates/messages.html:98
+#: templates/messages.html:99
 msgid "Mazungumzo yako"
 msgstr "محادثاتك"
 
-#: templates/messages.html:99
+#: templates/messages.html:100
 msgid ""
 "Chagua mazungumzo upande wa kushoto, au tafuta mtu mpya wa kuzungumza naye."
 msgstr "اختر محادثة من القائمة، أو ابحث عن شخص جديد للتحدث معه."
@@ -17011,6 +17131,26 @@ msgstr "تحتاج مساعدة؟"
 #: templates/partials/help_fab.html:4
 msgid "Send a ticket"
 msgstr "أرسل تذكرة"
+
+#: templates/partials/idle.html:4
+msgid "Are you still there?"
+msgstr "هل ما زلت هنا؟"
+
+#: templates/partials/idle.html:5
+msgid ""
+"You have been inactive for 5 minutes. For your safety you will be signed out"
+" when the countdown ends."
+msgstr ""
+"لم تقم بأي نشاط منذ 5 دقائق. حفاظًا على أمانك سيتم تسجيل خروجك عند انتهاء "
+"العد التنازلي."
+
+#: templates/partials/idle.html:6
+msgid "Yes, keep me signed in"
+msgstr "نعم، أبقني متصلًا"
+
+#: templates/partials/idle.html:7
+msgid "Sign out now"
+msgstr "تسجيل الخروج الآن"
 
 #: templates/partials/incoming_call.html:2
 msgid "Incoming call"
@@ -17855,6 +17995,9 @@ msgstr ""
 #: templates/support/ticket.html:60
 msgid "Copy link"
 msgstr "انسخ الرابط"
+
+#~ msgid "JPG or PNG"
+#~ msgstr "JPG أو PNG"
 
 #~ msgid "Imani • Mapenzi • Ndoa"
 #~ msgstr "إيمان • محبة • زواج"

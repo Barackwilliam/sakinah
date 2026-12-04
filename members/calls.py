@@ -19,6 +19,11 @@ def call_permission(me, other):
     if Block.objects.filter(Q(user=me.user, member=other) | Q(user=other.user, member=me)).exists():
         return False, _l("You can't call this member.")
     if me.call_allowance == 0: return False, "premium"
+    if me.on_trial:
+        if me.call_seconds_left == 0: return False, _l("You have used today's free hour of calls. It starts again at midnight, or choose a package.")
+        if Message.thread_counts(me.user, other) == (0, 0):
+            return False, _l("On the free trial, send a message first - you can call the people you are talking with.")
+        return True, ""
     if me.call_seconds_left == 0: return False, "spent"
     return True, ""
 
@@ -51,7 +56,7 @@ def finish(call, status):
 
 def minutes_used_up(me):
     """Tell the member once, when the call minutes of their plan are all used."""
-    if me is None or me.calls_out_noticed or me.call_allowance <= 0 or me.call_seconds_left != 0: return
+    if me is None or me.on_trial or me.calls_out_noticed or me.call_allowance <= 0 or me.call_seconds_left != 0: return
     me.calls_out_noticed = True; me.save(update_fields=["calls_out_noticed"])
     Notification.objects.create(user=me.user, link=reverse("m_membership"), title=_("You have used all your call minutes"),
         body=_("All the voice and video call minutes on your %(plan)s are used. Messages and everything else on your plan keep working. "
@@ -77,7 +82,8 @@ def start(request, pk):
     if not ok:
         if reason == "premium":
             return JsonResponse({"ok": False, "premium": True, "url": reverse("m_membership"),
-                                 "error": _("Your plan does not include calls. Upgrade to call other members.")}, status=403)
+                                 "error": _("Your 7-day free trial has ended. Choose a package to keep calling.") if me.trial_over
+                                          else _("Your plan does not include calls. Upgrade to call other members.")}, status=403)
         if reason == "spent":
             return JsonResponse({"ok": False, "premium": True, "url": reverse("m_membership"),
                                  "error": _("You have used all the call minutes on your plan. Renew or upgrade to call again.")}, status=403)

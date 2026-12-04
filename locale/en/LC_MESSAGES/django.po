@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Sakinah\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 01:44+0300\n"
+"POT-Creation-Date: 2026-12-04 12:42+0300\n"
 "PO-Revision-Date: 2026-11-20 00:00+0300\n"
 "Last-Translator: Sakinah\n"
 "Language-Team: Sakinah\n"
@@ -217,7 +217,7 @@ msgstr ""
 msgid "All Basic features"
 msgstr ""
 
-#: core/content_strings.py:55 members/views.py:411
+#: core/content_strings.py:55 members/views.py:418
 msgid "Priority in search results"
 msgstr ""
 
@@ -405,7 +405,7 @@ msgstr ""
 #: members/templates/members/liked.html:19
 #: members/templates/members/matches.html:15
 #: members/templates/members/messages.html:23
-#: members/templates/members/messages.html:85
+#: members/templates/members/messages.html:86
 #: members/templates/members/preferences.html:16 templates/about.html:10
 #: templates/about.html:43 templates/likes.html:3 templates/matches.html:3
 #: templates/member.html:4 templates/partials/footer.html:11
@@ -590,8 +590,8 @@ msgstr ""
 #: dashboard/resources.py:215 dashboard/resources.py:334
 #: dashboard/resources.py:391 dashboard/resources.py:521
 #: dashboard/templates/dashboard/members.html:39 templates/advert.html:11
-#: templates/advertise/dash_detail.html:79 templates/advertise/dash_new.html:25
-#: templates/advertise/dash_new.html:63 templates/advertise/landing.html:21
+#: templates/advertise/dash_detail.html:79 templates/advertise/dash_new.html:27
+#: templates/advertise/dash_new.html:65 templates/advertise/landing.html:21
 msgid "Featured"
 msgstr ""
 
@@ -2913,7 +2913,7 @@ msgid ""
 msgstr ""
 
 #: core/faces.py:85 members/templates/members/photos.html:8
-#: members/templates/members/settings.html:26
+#: members/templates/members/settings.html:27
 msgid "Hide my eyes"
 msgstr ""
 
@@ -2978,7 +2978,7 @@ msgstr ""
 msgid "Allow messages from"
 msgstr ""
 
-#: core/form_labels.py:18 core/models.py:762 core/models.py:796
+#: core/form_labels.py:18 core/models.py:785 core/models.py:819
 #: templates/support/ticket.html:26 templates/support/ticket.html:33
 msgid "Attachment"
 msgstr ""
@@ -3121,7 +3121,7 @@ msgstr ""
 msgid "Duration"
 msgstr ""
 
-#: core/form_labels.py:51 core/models.py:698 core/models.py:758
+#: core/form_labels.py:51 core/models.py:721 core/models.py:781
 #: dashboard/templates/dashboard/staff_list.html:4 dashboard/views.py:371
 #: templates/support/ticket.html:57
 msgid "Email"
@@ -3333,8 +3333,8 @@ msgstr ""
 msgid "Member since"
 msgstr ""
 
-#: core/form_labels.py:99 core/models.py:436 core/models.py:761
-#: core/models.py:795 dashboard/forms.py:19 dashboard/resources.py:316
+#: core/form_labels.py:99 core/models.py:459 core/models.py:784
+#: core/models.py:818 dashboard/forms.py:19 dashboard/resources.py:316
 #: dashboard/templates/dashboard/communications.html:29
 #: dashboard/templates/dashboard/matches.html:19
 #: dashboard/templates/dashboard/matches_messages.html:7
@@ -3419,7 +3419,7 @@ msgstr ""
 #: dashboard/resources.py:517 dashboard/resources.py:548
 #: dashboard/resources.py:557
 #: dashboard/templates/dashboard/res_detail_ad-orders.html:8
-#: templates/advertise/dash_detail.html:85 templates/advertise/dash_new.html:69
+#: templates/advertise/dash_detail.html:85 templates/advertise/dash_new.html:71
 msgid "Package"
 msgstr ""
 
@@ -3597,7 +3597,7 @@ msgstr ""
 msgid "Status"
 msgstr ""
 
-#: core/form_labels.py:149 core/models.py:760 dashboard/resources.py:240
+#: core/form_labels.py:149 core/models.py:783 dashboard/resources.py:240
 #: dashboard/resources.py:251
 #: dashboard/templates/dashboard/communications.html:28
 #: dashboard/templates/dashboard/communications.html:43
@@ -3642,7 +3642,7 @@ msgstr ""
 #: dashboard/templates/dashboard/matches.html:12
 #: dashboard/templates/dashboard/members.html:19 dashboard/views.py:170
 #: dashboard/views.py:289 dashboard/views.py:371
-#: members/templates/members/settings.html:47 templates/member.html:8
+#: members/templates/members/settings.html:48 templates/member.html:8
 #: templates/partials/member_card.html:5
 msgid "Verified"
 msgstr ""
@@ -3664,11 +3664,11 @@ msgid "Workplace"
 msgstr ""
 
 #: core/form_labels.py:163 dashboard/templates/dashboard/communications.html:36
-#: members/templates/members/settings.html:66
+#: members/templates/members/settings.html:67
 msgid "to"
 msgstr ""
 
-#: core/forms.py:14 core/forms_ads.py:93 core/models.py:757
+#: core/forms.py:14 core/forms_ads.py:93 core/models.py:780
 #: core/models_ads.py:28
 msgid "Full name"
 msgstr ""
@@ -3771,8 +3771,8 @@ msgstr ""
 msgid "Add your WhatsApp number or untick WhatsApp messages."
 msgstr ""
 
-#: core/forms.py:83 core/js_strings.py:38
-#: members/templates/members/messages.html:72
+#: core/forms.py:83 core/js_strings.py:45
+#: members/templates/members/messages.html:73
 msgid "Andika ujumbe wako hapa..."
 msgstr "Write your message here..."
 
@@ -3893,7 +3893,7 @@ msgstr ""
 msgid "Per package"
 msgstr ""
 
-#: core/forms_ads.py:15 templates/advertise/dash_new.html:16
+#: core/forms_ads.py:15 templates/advertise/dash_new.html:18
 msgid "Choose your package"
 msgstr ""
 
@@ -3969,7 +3969,7 @@ msgstr ""
 msgid "Enter a valid phone number, e.g. 0712 345 678."
 msgstr ""
 
-#: core/forms_ads.py:95 core/models.py:759 core/models_ads.py:29
+#: core/forms_ads.py:95 core/models.py:782 core/models_ads.py:29
 msgid "Phone number"
 msgstr ""
 
@@ -4060,157 +4060,188 @@ msgstr ""
 msgid "Your reply"
 msgstr ""
 
-#: core/js_strings.py:7
-msgid "Call ended"
+#: core/js_strings.py:7 members/templates/members/photos.html:21
+#: members/templates/members/settings.html:20
+msgid "Take a photo"
 msgstr ""
 
-#: core/js_strings.py:8
-msgid "Your plan's call minutes are used up"
+#: core/js_strings.py:8 members/templates/members/help.html:13
+#: members/templates/members/membership.html:23 templates/advert.html:86
+#: templates/honeymoon/package.html:101 templates/member.html:136
+msgid "Close"
 msgstr ""
 
-#: core/js_strings.py:9
-msgid "Allow microphone access to make calls"
+#: core/js_strings.py:9 members/templates/members/call.html:26
+msgid "Switch camera"
 msgstr ""
 
 #: core/js_strings.py:10
-msgid "The connection failed. Check your internet and try again."
+msgid "Take photo"
 msgstr ""
 
 #: core/js_strings.py:11
-msgid "Call declined"
+msgid "Retake"
 msgstr ""
 
 #: core/js_strings.py:12
-msgid "No answer"
+msgid "Use this photo"
 msgstr ""
 
 #: core/js_strings.py:13
-msgid "Call cancelled"
+msgid "Allow camera access in your browser to take a photo."
 msgstr ""
 
 #: core/js_strings.py:14
-msgid "Waiting for the network…"
+msgid "Call ended"
 msgstr ""
 
 #: core/js_strings.py:15
+msgid "Your plan's call minutes are used up"
+msgstr ""
+
+#: core/js_strings.py:16
+msgid "Allow microphone access to make calls"
+msgstr ""
+
+#: core/js_strings.py:17
+msgid "The connection failed. Check your internet and try again."
+msgstr ""
+
+#: core/js_strings.py:18
+msgid "Call declined"
+msgstr ""
+
+#: core/js_strings.py:19
+msgid "No answer"
+msgstr ""
+
+#: core/js_strings.py:20
+msgid "Call cancelled"
+msgstr ""
+
+#: core/js_strings.py:21
+msgid "Waiting for the network…"
+msgstr ""
+
+#: core/js_strings.py:22
 msgid ""
 "This browser does not support calls. Please use Chrome, Safari or Firefox."
 msgstr ""
 
-#: core/js_strings.py:16
+#: core/js_strings.py:23
 msgid "This call has ended"
 msgstr ""
 
-#: core/js_strings.py:17
+#: core/js_strings.py:24
 msgid "Starting video call…"
 msgstr ""
 
-#: core/js_strings.py:18 members/templates/members/call.html:19
+#: core/js_strings.py:25 members/templates/members/call.html:19
 msgid "Calling…"
 msgstr ""
 
-#: core/js_strings.py:19
+#: core/js_strings.py:26
 msgid "The call could not be started."
 msgstr ""
 
-#: core/js_strings.py:20
+#: core/js_strings.py:27
 msgid "No connection. Check your internet and try again."
 msgstr ""
 
-#: core/js_strings.py:21
+#: core/js_strings.py:28
 msgid "Incoming video call…"
 msgstr ""
 
-#: core/js_strings.py:22
+#: core/js_strings.py:29
 msgid "Incoming voice call…"
 msgstr ""
 
-#: core/js_strings.py:23
+#: core/js_strings.py:30
 msgid "This voice message could not be played on this device."
 msgstr ""
 
-#: core/js_strings.py:24
+#: core/js_strings.py:31
 msgid "The voice note could not be sent. Check your internet."
 msgstr ""
 
-#: core/js_strings.py:25
+#: core/js_strings.py:32
 msgid "Allow microphone access in your browser to record a voice note."
 msgstr ""
 
-#: core/js_strings.py:26
+#: core/js_strings.py:33
 msgid "Ujumbe haukutumwa. Angalia mtandao wako."
 msgstr "Message not sent. Check your connection."
 
-#: core/js_strings.py:27
+#: core/js_strings.py:34
 msgid "Ondoa picha"
 msgstr "Remove photo"
 
-#: core/js_strings.py:28 core/views.py:310
+#: core/js_strings.py:35 core/views.py:310
 msgid "Ujumbe haukutumwa."
 msgstr "Message not sent."
 
-#: core/js_strings.py:29 templates/messages.html:20 templates/messages.html:40
+#: core/js_strings.py:36 templates/messages.html:20 templates/messages.html:40
 msgid "Yupo mtandaoni"
 msgstr "Online now"
 
-#: core/js_strings.py:30
+#: core/js_strings.py:37
 msgid "Hide password"
 msgstr ""
 
-#: core/js_strings.py:31 templates/partials/field.html:4
+#: core/js_strings.py:38 templates/partials/field.html:4
 msgid "Show password"
 msgstr ""
 
-#: core/js_strings.py:32
+#: core/js_strings.py:39
 msgid "Link copied"
 msgstr ""
 
-#: core/js_strings.py:33 core/models.py:569
+#: core/js_strings.py:40 core/models.py:592
 msgid "Check availability"
 msgstr ""
 
-#: core/js_strings.py:34
+#: core/js_strings.py:41
 msgid "Send an inquiry"
 msgstr ""
 
-#: core/js_strings.py:35 dashboard/templates/dashboard/login.html:19
+#: core/js_strings.py:42 dashboard/templates/dashboard/login.html:19
 msgid "Admin Login"
 msgstr ""
 
-#: core/js_strings.py:36 templates/registration/login.html:20
+#: core/js_strings.py:43 templates/registration/login.html:20
 msgid "Welcome Back"
 msgstr ""
 
-#: core/js_strings.py:37
+#: core/js_strings.py:44
 msgid " - add a caption or press send"
 msgstr ""
 
-#: core/js_strings.py:39
+#: core/js_strings.py:46
 msgid "not sent"
 msgstr ""
 
-#: core/js_strings.py:40
+#: core/js_strings.py:47
 msgid "This package includes one photo. Choose a bigger package for up to 4."
 msgstr ""
 
-#: core/js_strings.py:41
+#: core/js_strings.py:48
 #, python-format
 msgid "Best size: %s × %s pixels"
 msgstr ""
 
-#: core/js_strings.py:42
+#: core/js_strings.py:49
 msgid "Payment received"
 msgstr ""
 
-#: core/js_strings.py:43
+#: core/js_strings.py:50
 msgid "Payment failed"
 msgstr ""
 
-#: core/js_strings.py:44
+#: core/js_strings.py:51
 msgid "Opening payment…"
 msgstr ""
 
-#: core/js_strings.py:45
+#: core/js_strings.py:52
 msgid "Copied"
 msgstr ""
 
@@ -5787,6 +5818,11 @@ msgid ""
 "\"Complaint\" to report a concern."
 msgstr ""
 
+#: core/middleware.py:144 templates/partials/login_fields.html:1
+msgid ""
+"You were signed out after 5 minutes without activity. Please sign in again."
+msgstr ""
+
 #: core/models.py:22
 msgid "Couple photo on the Go Premium card"
 msgstr ""
@@ -5832,7 +5868,7 @@ msgid ""
 msgstr ""
 
 #: core/models.py:66 core/models_ads.py:55 dashboard/resources.py:194
-#: templates/advertise/dash_list.html:34 templates/advertise/dash_new.html:23
+#: templates/advertise/dash_list.html:34 templates/advertise/dash_new.html:25
 #: templates/advertise/landing.html:86
 msgid "Most popular"
 msgstr ""
@@ -6013,12 +6049,12 @@ msgstr ""
 
 #: core/models.py:154 members/templates/members/profile.html:46
 #: members/templates/members/settings.html:11
-#: members/templates/members/settings.html:79
+#: members/templates/members/settings.html:80
 #: templates/partials/lang_menu.html:3
 msgid "Language"
 msgstr ""
 
-#: core/models.py:155 members/templates/members/settings.html:80
+#: core/models.py:155 members/templates/members/settings.html:81
 msgid "Theme"
 msgstr ""
 
@@ -6159,280 +6195,280 @@ msgstr ""
 msgid "Learning Christian"
 msgstr ""
 
-#: core/models.py:407
+#: core/models.py:430
 msgid "People already going before online registration (e.g. walk-ins)."
 msgstr ""
 
-#: core/models.py:408
+#: core/models.py:431
 msgid "Number of seats. Leave blank for no limit."
 msgstr ""
 
-#: core/models.py:409
+#: core/models.py:432
 msgid "Comma separated, e.g. Seminar, Education"
 msgstr ""
 
-#: core/models.py:434
+#: core/models.py:457
 msgid "Voice note"
 msgstr ""
 
-#: core/models.py:435
+#: core/models.py:458
 msgid "Voice note length in seconds"
 msgstr ""
 
-#: core/models.py:436
+#: core/models.py:459
 msgid "Call log"
 msgstr ""
 
-#: core/models.py:437
+#: core/models.py:460
 msgid ""
 "This message started the conversation, so it counts against the sender's "
 "daily allowance."
 msgstr ""
 
-#: core/models.py:476
+#: core/models.py:499
 msgid "Fake profile"
 msgstr ""
 
-#: core/models.py:476
+#: core/models.py:499
 msgid "Rude or offensive"
 msgstr ""
 
-#: core/models.py:476
+#: core/models.py:499
 msgid "Scam or asking for money"
 msgstr ""
 
-#: core/models.py:476 core/models.py:620
+#: core/models.py:499 core/models.py:643
 msgid "Other"
 msgstr ""
 
-#: core/models.py:494
+#: core/models.py:517
 msgid "One reason per line."
 msgstr ""
 
-#: core/models.py:519
+#: core/models.py:542
 msgid ""
 "One per line as icon|text, e.g. people|Up to 300 Guests. Icons: people, "
 "parking, snow, food, camera, star."
 msgstr ""
 
-#: core/models.py:520
+#: core/models.py:543
 msgid "Package includes, one per line."
 msgstr ""
 
-#: core/models.py:521
+#: core/models.py:544
 msgid "Optional additional services, one per line."
 msgstr ""
 
-#: core/models.py:523
+#: core/models.py:546
 msgid "Extra details, one per line as Label|Value."
 msgstr ""
 
-#: core/models.py:524
+#: core/models.py:547
 msgid "Address used for the map, e.g. Kariakoo, Dar es Salaam"
 msgstr ""
 
-#: core/models.py:527
+#: core/models.py:550
 msgid "Last day on the site. Leave empty for no end date."
 msgstr ""
 
-#: core/models.py:569
+#: core/models.py:592
 msgid "Inquiry"
 msgstr ""
 
-#: core/models.py:600
+#: core/models.py:623
 msgid "Comma separated, e.g. Nikah, Communication"
 msgstr ""
 
-#: core/models.py:620
+#: core/models.py:643
 msgid "Premium plan"
 msgstr ""
 
-#: core/models.py:620
+#: core/models.py:643
 msgid "Advert listing"
 msgstr ""
 
-#: core/models.py:620
+#: core/models.py:643
 msgid "Banner advert"
 msgstr ""
 
-#: core/models.py:620
+#: core/models.py:643
 msgid "Event registration"
 msgstr ""
 
-#: core/models.py:620
+#: core/models.py:643
 msgid "Membership fee"
 msgstr ""
 
-#: core/models.py:621
+#: core/models.py:644
 msgid "Pesapal"
 msgstr ""
 
-#: core/models.py:621
+#: core/models.py:644
 msgid "M-Pesa"
 msgstr ""
 
-#: core/models.py:621
+#: core/models.py:644
 msgid "Mixx by Yas"
 msgstr ""
 
-#: core/models.py:621
+#: core/models.py:644
 msgid "Airtel Money"
 msgstr ""
 
-#: core/models.py:621
+#: core/models.py:644
 msgid "Selcom"
 msgstr ""
 
-#: core/models.py:622
+#: core/models.py:645
 msgid "DPO"
 msgstr ""
 
-#: core/models.py:622
+#: core/models.py:645
 msgid "Visa / Mastercard"
 msgstr ""
 
-#: core/models.py:622
+#: core/models.py:645
 msgid "PayPal"
 msgstr ""
 
-#: core/models.py:622 templates/advertise/landing.html:96
+#: core/models.py:645 templates/advertise/landing.html:96
 msgid "Bank transfer"
 msgstr ""
 
-#: core/models.py:622
+#: core/models.py:645
 msgid "Cash"
 msgstr ""
 
-#: core/models.py:623 dashboard/templates/dashboard/members.html:19
+#: core/models.py:646 dashboard/templates/dashboard/members.html:19
 #: dashboard/views.py:170 dashboard/views.py:289
 msgid "Pending"
 msgstr ""
 
-#: core/models.py:623
+#: core/models.py:646
 msgid "Completed"
 msgstr ""
 
-#: core/models.py:623
+#: core/models.py:646
 msgid "Failed"
 msgstr ""
 
-#: core/models.py:623
+#: core/models.py:646
 msgid "Refunded"
 msgstr ""
 
-#: core/models.py:634
+#: core/models.py:657
 msgid "Transaction / receipt number from the gateway"
 msgstr ""
 
-#: core/models.py:640
+#: core/models.py:663
 msgid "Pesapal's order tracking id."
 msgstr ""
 
-#: core/models.py:641
+#: core/models.py:664
 msgid "Pesapal's payment page, shown inside our own checkout page."
 msgstr ""
 
-#: core/models.py:642
+#: core/models.py:665
 msgid "How the payer paid inside Pesapal, e.g. M-Pesa or Visa."
 msgstr ""
 
-#: core/models.py:690
+#: core/models.py:713
 #, python-brace-format
 msgid "You can use {name} for the member's name."
 msgstr ""
 
-#: core/models.py:698
+#: core/models.py:721
 msgid "In-App Message"
 msgstr ""
 
-#: core/models.py:698
+#: core/models.py:721
 msgid "Notification"
 msgstr ""
 
-#: core/models.py:699 dashboard/resources.py:249
+#: core/models.py:722 dashboard/resources.py:249
 msgid "Draft"
 msgstr ""
 
-#: core/models.py:699 dashboard/resources.py:249
+#: core/models.py:722 dashboard/resources.py:249
 #: dashboard/templates/dashboard/matches_messages.html:7
 msgid "Sent"
 msgstr ""
 
-#: core/models.py:750
+#: core/models.py:773
 msgid "Problem"
 msgstr ""
 
-#: core/models.py:750
+#: core/models.py:773
 msgid "Question"
 msgstr ""
 
-#: core/models.py:750
+#: core/models.py:773
 msgid "Suggestion"
 msgstr ""
 
-#: core/models.py:750
+#: core/models.py:773
 msgid "Complaint"
 msgstr ""
 
-#: core/models.py:751 dashboard/resources.py:375 dashboard/resources.py:435
+#: core/models.py:774 dashboard/resources.py:375 dashboard/resources.py:435
 #: dashboard/templates/dashboard/res_detail_ad-orders.html:10
 #: dashboard/templates/dashboard/res_detail_ad-orders.html:11
 #: dashboard/templates/dashboard/res_detail_banners.html:12
 #: dashboard/templates/dashboard/res_detail_banners.html:13
 #: templates/advertise/banner_detail.html:11
 #: templates/advertise/banner_new.html:8
-#: templates/advertise/dash_detail.html:11 templates/advertise/dash_new.html:8
+#: templates/advertise/dash_detail.html:11 templates/advertise/dash_new.html:10
 #: templates/payments/return.html:2
 msgid "Payment"
 msgstr ""
 
-#: core/models.py:752
+#: core/models.py:775
 msgid "Message to support"
 msgstr ""
 
-#: core/models.py:752
+#: core/models.py:775
 msgid "Technical ticket"
 msgstr ""
 
-#: core/models.py:752
+#: core/models.py:775
 msgid "Report an issue"
 msgstr ""
 
-#: core/models.py:753
+#: core/models.py:776
 msgid "Verification request"
 msgstr ""
 
-#: core/models.py:753
+#: core/models.py:776
 msgid "Feedback"
 msgstr ""
 
-#: core/models.py:753
+#: core/models.py:776
 msgid "Discount code"
 msgstr ""
 
-#: core/models.py:753
+#: core/models.py:776
 msgid "Live chat request"
 msgstr ""
 
-#: core/models.py:754 core/models_honeymoon.py:116 dashboard/resources.py:311
+#: core/models.py:777 core/models_honeymoon.py:116 dashboard/resources.py:311
 #: dashboard/resources.py:316 dashboard/templates/dashboard/overview.html:40
 #: templates/partials/ad_card.html:8
 msgid "New"
 msgstr ""
 
-#: core/models.py:754 core/models_calls.py:13
+#: core/models.py:777 core/models_calls.py:13
 msgid "In progress"
 msgstr ""
 
-#: core/models.py:754
+#: core/models.py:777
 msgid "Answered"
 msgstr ""
 
-#: core/models.py:754
+#: core/models.py:777
 msgid "Closed"
 msgstr ""
 
-#: core/models.py:767
+#: core/models.py:790
 msgid "Answer from the support team; the member sees it as a notification."
 msgstr ""
 
@@ -6484,6 +6520,7 @@ msgstr ""
 #: templates/advertise/banner_detail.html:13
 #: templates/advertise/banner_new.html:8
 #: templates/advertise/dash_detail.html:12 templates/advertise/dash_new.html:8
+#: templates/advertise/dash_new.html:10
 msgid "Live"
 msgstr ""
 
@@ -6511,7 +6548,7 @@ msgstr ""
 msgid "Starting price (TSh)"
 msgstr ""
 
-#: core/models_ads.py:94 templates/advertise/dash_new.html:42
+#: core/models_ads.py:94 templates/advertise/dash_new.html:44
 msgid "Price is negotiable"
 msgstr ""
 
@@ -6979,7 +7016,7 @@ msgstr ""
 msgid "Karibu Sakinah! Complete your profile so others can get to know you."
 msgstr ""
 
-#: core/views.py:178 members/views.py:266
+#: core/views.py:178 members/views.py:273
 msgid "Profile saved."
 msgstr ""
 
@@ -7031,7 +7068,7 @@ msgstr ""
 "You have reached today's limit of new conversations. You can start more "
 "after 24 hours, or upgrade your plan."
 
-#: core/views.py:292 templates/messages.html:92
+#: core/views.py:292 templates/messages.html:93
 msgid "Huwezi kumtumia ujumbe mwanachama huyu."
 msgstr "You can't message this member."
 
@@ -7052,7 +7089,7 @@ msgstr ""
 msgid "Your password is changed."
 msgstr ""
 
-#: core/views_ads.py:127 core/views_ads.py:164 core/views_banners.py:40
+#: core/views_ads.py:127 core/views_ads.py:169 core/views_banners.py:40
 msgid "Please check the highlighted fields."
 msgstr ""
 
@@ -7060,22 +7097,26 @@ msgstr ""
 msgid "Advert packages are being prepared. Please check back soon."
 msgstr ""
 
-#: core/views_ads.py:162
+#: core/views_ads.py:165
+msgid "Your advert is live! Your first advert is free for one month."
+msgstr ""
+
+#: core/views_ads.py:167
 msgid "Your advert is ready. One last step: pay to publish it."
 msgstr ""
 
-#: core/views_ads.py:190 core/views_banners.py:68 members/views.py:569
+#: core/views_ads.py:195 core/views_banners.py:68 members/views.py:576
 msgid ""
 "We could not open the payment page right now. Please try again in a moment."
 msgstr ""
 
-#: core/views_ads.py:203
+#: core/views_ads.py:208
 msgid ""
 "Asante! We received your payment details. Your advert goes live as soon as "
 "our team confirms the payment."
 msgstr ""
 
-#: core/views_ads.py:205 core/views_banners.py:81
+#: core/views_ads.py:210 core/views_banners.py:81
 msgid "Please check the payment details."
 msgstr ""
 
@@ -7886,7 +7927,7 @@ msgstr ""
 #: dashboard/resources.py:389 dashboard/resources.py:519 members/data.py:62
 #: members/data.py:63 members/templates/members/_ptabs.html:4
 #: templates/advert.html:52 templates/advert.html:63
-#: templates/advertise/dash_new.html:45 templates/member.html:66
+#: templates/advertise/dash_new.html:47 templates/member.html:66
 msgid "Photos"
 msgstr ""
 
@@ -8054,7 +8095,7 @@ msgid "Refund"
 msgstr ""
 
 #: dashboard/resources.py:617 dashboard/resources.py:623
-#: members/templates/members/settings.html:46
+#: members/templates/members/settings.html:47
 msgid "Added"
 msgstr ""
 
@@ -8274,7 +8315,7 @@ msgstr ""
 
 #: dashboard/templates/dashboard/base.html:44
 #: dashboard/templates/dashboard/matches.html:27
-#: members/templates/members/settings.html:56
+#: members/templates/members/settings.html:57
 msgid "Match Suggestions"
 msgstr ""
 
@@ -8838,8 +8879,8 @@ msgstr ""
 #: members/templates/members/dashboard.html:17
 #: members/templates/members/messages.html:1
 #: members/templates/members/messages.html:3
-#: members/templates/members/notifications.html:12 members/views.py:470
-#: members/views.py:487
+#: members/templates/members/notifications.html:12 members/views.py:477
+#: members/views.py:494
 msgid "Messages"
 msgstr ""
 
@@ -9269,7 +9310,7 @@ msgstr ""
 #: dashboard/templates/dashboard/password.html:3
 #: members/templates/members/password.html:1
 #: members/templates/members/password.html:7
-#: members/templates/members/settings.html:43
+#: members/templates/members/settings.html:44
 msgid "Change Password"
 msgstr ""
 
@@ -9460,8 +9501,8 @@ msgstr ""
 #: templates/advertise/banner_detail.html:51
 #: templates/advertise/banner_new.html:17
 #: templates/advertise/banner_new.html:20
-#: templates/advertise/dash_detail.html:50 templates/advertise/dash_new.html:21
-#: templates/advertise/dash_new.html:25
+#: templates/advertise/dash_detail.html:50 templates/advertise/dash_new.html:23
+#: templates/advertise/dash_new.html:27
 #, python-format
 msgid "%(days)s day"
 msgid_plural "%(days)s days"
@@ -9601,7 +9642,7 @@ msgstr ""
 #: dashboard/templates/dashboard/staff_form.html:7
 #: members/templates/members/event_detail.html:22
 #: members/templates/members/profile.html:97
-#: members/templates/members/settings.html:81
+#: members/templates/members/settings.html:82
 msgid "Save"
 msgstr ""
 
@@ -10000,8 +10041,8 @@ msgid "New Member"
 msgstr ""
 
 #: dashboard/views.py:474 members/templates/members/base.html:25
-#: members/templates/members/dashboard.html:15 members/views.py:470
-#: members/views.py:487 templates/partials/tabbar.html:3
+#: members/templates/members/dashboard.html:15 members/views.py:477
+#: members/views.py:494 templates/partials/tabbar.html:3
 msgid "Matches"
 msgstr ""
 
@@ -10211,7 +10252,7 @@ msgstr ""
 msgid "%(item)s saved."
 msgstr ""
 
-#: dashboard/views_manage.py:89 members/views.py:703
+#: dashboard/views_manage.py:89 members/views.py:710
 msgid "Staff accounts can't be deleted here."
 msgstr ""
 
@@ -10295,11 +10336,11 @@ msgstr ""
 msgid "Images"
 msgstr ""
 
-#: dashboard/views_manage.py:207 members/views.py:645 members/views.py:647
+#: dashboard/views_manage.py:207 members/views.py:652 members/views.py:654
 msgid "Settings saved."
 msgstr ""
 
-#: dashboard/views_manage.py:218 members/views.py:659
+#: dashboard/views_manage.py:218 members/views.py:666
 msgid "Password changed."
 msgstr ""
 
@@ -10315,32 +10356,48 @@ msgstr ""
 msgid "You can't call this member."
 msgstr ""
 
-#: members/calls.py:56
+#: members/calls.py:23 members/views.py:189
+msgid ""
+"You have used today's free hour of calls. It starts again at midnight, or "
+"choose a package."
+msgstr ""
+
+#: members/calls.py:25
+msgid ""
+"On the free trial, send a message first - you can call the people you are "
+"talking with."
+msgstr ""
+
+#: members/calls.py:61
 msgid "You have used all your call minutes"
 msgstr ""
 
-#: members/calls.py:57
+#: members/calls.py:62
 #, python-format
 msgid ""
 "All the voice and video call minutes on your %(plan)s are used. Messages and "
 "everything else on your plan keep working. Renew or upgrade to call again."
 msgstr ""
 
-#: members/calls.py:75
+#: members/calls.py:80
 msgid "Complete your profile first."
 msgstr ""
 
-#: members/calls.py:80 members/views.py:182
+#: members/calls.py:85 members/views.py:186
+msgid "Your 7-day free trial has ended. Choose a package to keep calling."
+msgstr ""
+
+#: members/calls.py:86 members/views.py:187
 msgid "Your plan does not include calls. Upgrade to call other members."
 msgstr ""
 
-#: members/calls.py:83 members/views.py:184
+#: members/calls.py:89 members/views.py:191
 msgid ""
 "You have used all the call minutes on your plan. Renew or upgrade to call "
 "again."
 msgstr ""
 
-#: members/calls.py:87
+#: members/calls.py:93
 #, python-format
 msgid "%(first_name)s is on another call. Try again in a few minutes."
 msgstr ""
@@ -10425,19 +10482,19 @@ msgstr ""
 msgid "Interests & lifestyle"
 msgstr ""
 
-#: members/forms.py:35 members/templates/members/settings.html:67
+#: members/forms.py:35 members/templates/members/settings.html:68
 msgid "Preferred Location"
 msgstr ""
 
-#: members/forms.py:35 members/templates/members/settings.html:68
+#: members/forms.py:35 members/templates/members/settings.html:69
 msgid "Preferred Education Level"
 msgstr ""
 
-#: members/forms.py:36 members/templates/members/settings.html:69
+#: members/forms.py:36 members/templates/members/settings.html:70
 msgid "Preferred Marital Status"
 msgstr ""
 
-#: members/forms.py:36 members/templates/members/settings.html:70
+#: members/forms.py:36 members/templates/members/settings.html:71
 msgid "Religious Practice"
 msgstr ""
 
@@ -10580,7 +10637,7 @@ msgstr ""
 
 #: members/templates/members/_ptabs.html:5
 #: members/templates/members/settings.html:9
-#: members/templates/members/settings.html:65 templates/member.html:69
+#: members/templates/members/settings.html:66 templates/member.html:69
 msgid "Preferences"
 msgstr ""
 
@@ -10798,8 +10855,8 @@ msgstr ""
 
 #: members/templates/members/base.html:44
 #: members/templates/members/views.html:1
-#: members/templates/members/views.html:3 members/views.py:466
-#: members/views.py:469 members/views.py:487 templates/about.html:47
+#: members/templates/members/views.html:3 members/views.py:473
+#: members/views.py:476 members/views.py:494 templates/about.html:47
 msgid "Profile Views"
 msgstr ""
 
@@ -10847,6 +10904,39 @@ msgstr "&ldquo;And of everything We created pairs.&rdquo;"
 #: members/templates/members/base.html:55
 #: members/templates/members/find.html:29
 msgid "(Qur'an 51:49)"
+msgstr ""
+
+#: members/templates/members/base.html:60
+#, python-format
+msgid "Free trial: %(n)s day left"
+msgid_plural "Free trial: %(n)s days left"
+msgstr[0] ""
+msgstr[1] ""
+
+#: members/templates/members/base.html:61
+msgid ""
+"Unlimited messages with up to 5 people, and an hour of voice and video calls "
+"every day."
+msgstr ""
+
+#: members/templates/members/base.html:61
+#: members/templates/members/messages.html:69
+#: templates/advertise/landing.html:12 templates/messages.html:78
+msgid "See packages"
+msgstr ""
+
+#: members/templates/members/base.html:62
+msgid "Your 7-day free trial has ended"
+msgstr ""
+
+#: members/templates/members/base.html:63
+msgid ""
+"Choose a package to keep messaging and calling. Your profile and "
+"conversations are kept."
+msgstr ""
+
+#: members/templates/members/base.html:63 templates/advertise/landing.html:71
+msgid "Choose a package"
 msgstr ""
 
 #: members/templates/members/blocked_account.html:1
@@ -10903,10 +10993,6 @@ msgstr ""
 
 #: members/templates/members/call.html:25
 msgid "Camera"
-msgstr ""
-
-#: members/templates/members/call.html:26
-msgid "Switch camera"
 msgstr ""
 
 #: members/templates/members/call.html:26
@@ -11016,7 +11102,7 @@ msgid "Renew"
 msgstr ""
 
 #: members/templates/members/dashboard.html:42
-#: members/templates/members/messages.html:69
+#: members/templates/members/messages.html:70
 msgid "Upgrade"
 msgstr ""
 
@@ -11079,7 +11165,7 @@ msgstr ""
 msgid "This event has ended"
 msgstr ""
 
-#: members/templates/members/event_detail.html:22 members/views.py:470
+#: members/templates/members/event_detail.html:22 members/views.py:477
 msgid "Saved"
 msgstr ""
 
@@ -11391,14 +11477,8 @@ msgstr ""
 msgid "Send a message to our team"
 msgstr ""
 
-#: members/templates/members/help.html:13
-#: members/templates/members/membership.html:23 templates/advert.html:86
-#: templates/honeymoon/package.html:101 templates/member.html:136
-msgid "Close"
-msgstr ""
-
 #: members/templates/members/help.html:17
-#: members/templates/members/messages.html:76
+#: members/templates/members/messages.html:77
 msgid "Send"
 msgstr ""
 
@@ -11510,7 +11590,7 @@ msgstr ""
 msgid "Read Guides"
 msgstr ""
 
-#: members/templates/members/help.html:52 members/views.py:727
+#: members/templates/members/help.html:52 members/views.py:734
 msgid "Community Guidelines"
 msgstr ""
 
@@ -11618,12 +11698,12 @@ msgstr ""
 msgid "New Likes"
 msgstr ""
 
-#: members/templates/members/liked.html:24 members/views.py:381
+#: members/templates/members/liked.html:24 members/views.py:388
 msgid "This Week"
 msgstr ""
 
-#: members/templates/members/liked.html:24 members/views.py:381
-#: members/views.py:387
+#: members/templates/members/liked.html:24 members/views.py:388
+#: members/views.py:394
 msgid "This Month"
 msgstr ""
 
@@ -11703,7 +11783,7 @@ msgid "Your Matches Summary"
 msgstr ""
 
 #: members/templates/members/matches.html:19 members/views.py:124
-#: members/views.py:467
+#: members/views.py:474
 msgid "Mutual Matches"
 msgstr ""
 
@@ -11876,7 +11956,7 @@ msgstr ""
 msgid "Why Upgrade?"
 msgstr ""
 
-#: members/templates/members/membership.html:67 members/views.py:411
+#: members/templates/members/membership.html:67 members/views.py:418
 msgid "Get more profile views"
 msgstr ""
 
@@ -11888,7 +11968,7 @@ msgstr ""
 msgid "Access advanced search filters"
 msgstr ""
 
-#: members/templates/members/membership.html:68 members/views.py:584
+#: members/templates/members/membership.html:68 members/views.py:591
 msgid "Join exclusive events"
 msgstr ""
 
@@ -12128,65 +12208,72 @@ msgid ""
 "conversation."
 msgstr ""
 
-#: members/templates/members/messages.html:69
+#: members/templates/members/messages.html:69 templates/messages.html:78
+#, python-format
+msgid "Free trial: you can start a conversation with %(n)s more person."
+msgid_plural "Free trial: you can start conversations with %(n)s more people."
+msgstr[0] ""
+msgstr[1] ""
+
+#: members/templates/members/messages.html:70
 #, python-format
 msgid "%(msgs_left)s new chat left today. Replying is always free."
 msgid_plural "%(msgs_left)s new chats left today. Replying is always free."
 msgstr[0] ""
 msgstr[1] ""
 
-#: members/templates/members/messages.html:71 templates/messages.html:80
+#: members/templates/members/messages.html:72 templates/messages.html:81
 msgid "Emoji"
 msgstr ""
 
-#: members/templates/members/messages.html:73
+#: members/templates/members/messages.html:74
 msgid "Attach a photo"
 msgstr ""
 
-#: members/templates/members/messages.html:74
+#: members/templates/members/messages.html:75
 msgid "Send an image"
 msgstr ""
 
-#: members/templates/members/messages.html:75
+#: members/templates/members/messages.html:76
 msgid "Record a voice note"
 msgstr ""
 
-#: members/templates/members/messages.html:75
+#: members/templates/members/messages.html:76
 msgid "Hold a voice note (up to 2 minutes)"
 msgstr ""
 
-#: members/templates/members/messages.html:77
+#: members/templates/members/messages.html:78
 msgid "Cancel recording"
 msgstr ""
 
-#: members/templates/members/messages.html:78
+#: members/templates/members/messages.html:79
 msgid "Recording&hellip; max 2:00"
 msgstr ""
 
-#: members/templates/members/messages.html:79
+#: members/templates/members/messages.html:80
 msgid "Send voice note"
 msgstr ""
 
-#: members/templates/members/messages.html:82
+#: members/templates/members/messages.html:83
 msgid "You blocked this member."
 msgstr ""
 
-#: members/templates/members/messages.html:82
+#: members/templates/members/messages.html:83
 msgid "See plans"
 msgstr ""
 
-#: members/templates/members/messages.html:82
+#: members/templates/members/messages.html:83
 #, python-format
 msgid ""
 "%(first_name)s only accepts messages from "
 "%(get_allow_messages_from_display)s."
 msgstr ""
 
-#: members/templates/members/messages.html:85
+#: members/templates/members/messages.html:86
 msgid "Your conversations"
 msgstr ""
 
-#: members/templates/members/messages.html:85
+#: members/templates/members/messages.html:86
 msgid "Pick a conversation or find someone to talk to."
 msgstr ""
 
@@ -12304,47 +12391,47 @@ msgid "Add Photo"
 msgstr ""
 
 #: members/templates/members/photos.html:20
-msgid "JPG or PNG"
+msgid "From your gallery"
 msgstr ""
 
-#: members/templates/members/photos.html:26
+#: members/templates/members/photos.html:27
 msgid "Photo Guidelines"
 msgstr ""
 
-#: members/templates/members/photos.html:27
+#: members/templates/members/photos.html:28
 msgid "Use clear, recent photos of yourself"
 msgstr ""
 
-#: members/templates/members/photos.html:27
+#: members/templates/members/photos.html:28
 msgid "Modest dress that reflects Islamic values"
 msgstr ""
 
-#: members/templates/members/photos.html:27
+#: members/templates/members/photos.html:28
 msgid "No group photos as your main photo"
 msgstr ""
 
-#: members/templates/members/photos.html:27
+#: members/templates/members/photos.html:28
 msgid "No filters that change how you look"
 msgstr ""
 
-#: members/templates/members/photos.html:27
+#: members/templates/members/photos.html:28
 msgid "Up to 6 photos"
 msgstr ""
 
-#: members/templates/members/photos.html:27
+#: members/templates/members/photos.html:28
 msgid "Prefer privacy? Switch on <b>Hide my eyes</b> before uploading"
 msgstr ""
 
-#: members/templates/members/photos.html:28
+#: members/templates/members/photos.html:29
 msgid "Who can see my photos?"
 msgstr ""
 
-#: members/templates/members/photos.html:29
+#: members/templates/members/photos.html:30
 #, python-format
 msgid "Currently: <b>%(get_photo_visibility_display)s</b>."
 msgstr ""
 
-#: members/templates/members/photos.html:29
+#: members/templates/members/photos.html:30
 msgid "Change in Privacy Settings"
 msgstr ""
 
@@ -12518,7 +12605,7 @@ msgstr ""
 msgid "Save Profile"
 msgstr ""
 
-#: members/templates/members/safety.html:3 members/views.py:721
+#: members/templates/members/safety.html:3 members/views.py:728
 msgid "Safety & Privacy"
 msgstr ""
 
@@ -12837,12 +12924,12 @@ msgid "Account Settings"
 msgstr ""
 
 #: members/templates/members/settings.html:6
-#: members/templates/members/settings.html:34
+#: members/templates/members/settings.html:35
 msgid "Profile Settings"
 msgstr ""
 
 #: members/templates/members/settings.html:8
-#: members/templates/members/settings.html:53
+#: members/templates/members/settings.html:54
 msgid "Notification Settings"
 msgstr ""
 
@@ -12854,205 +12941,205 @@ msgstr ""
 msgid "Update your basic account details."
 msgstr ""
 
-#: members/templates/members/settings.html:22
+#: members/templates/members/settings.html:23
 msgid "Email Address"
 msgstr ""
 
-#: members/templates/members/settings.html:26
+#: members/templates/members/settings.html:27
 msgid ""
 "Cover your eyes with a mask on the photo you choose here and on future "
 "uploads."
 msgstr ""
 
-#: members/templates/members/settings.html:28
-#: members/templates/members/settings.html:36
-#: members/templates/members/settings.html:59
-#: members/templates/members/settings.html:71
+#: members/templates/members/settings.html:29
+#: members/templates/members/settings.html:37
+#: members/templates/members/settings.html:60
+#: members/templates/members/settings.html:72
 msgid "Save Changes"
 msgstr ""
 
-#: members/templates/members/settings.html:34
+#: members/templates/members/settings.html:35
 msgid "Manage how your profile appears to others."
 msgstr ""
 
-#: members/templates/members/settings.html:41
+#: members/templates/members/settings.html:42
 msgid "Security Settings"
 msgstr ""
 
-#: members/templates/members/settings.html:41
+#: members/templates/members/settings.html:42
 msgid "Keep your account safe and secure."
 msgstr ""
 
-#: members/templates/members/settings.html:43
+#: members/templates/members/settings.html:44
 msgid "Update your password regularly"
 msgstr ""
 
-#: members/templates/members/settings.html:44
+#: members/templates/members/settings.html:45
 msgid "Coming soon"
 msgstr ""
 
-#: members/templates/members/settings.html:44
+#: members/templates/members/settings.html:45
 msgid "Two-Factor Authentication"
 msgstr ""
 
-#: members/templates/members/settings.html:44
+#: members/templates/members/settings.html:45
 msgid "Coming soon &ndash; extra layer of security"
 msgstr ""
 
-#: members/templates/members/settings.html:45
+#: members/templates/members/settings.html:46
 msgid "Login Sessions"
 msgstr ""
 
-#: members/templates/members/settings.html:45
+#: members/templates/members/settings.html:46
 #, python-format
 msgid "%(other_sessions)s other active session &middot; log out"
 msgid_plural "%(other_sessions)s other active sessions &middot; log out"
 msgstr[0] ""
 msgstr[1] ""
 
-#: members/templates/members/settings.html:45
+#: members/templates/members/settings.html:46
 msgid "Only this device is logged in"
 msgstr ""
 
-#: members/templates/members/settings.html:46
+#: members/templates/members/settings.html:47
 msgid "Email Verification"
 msgstr ""
 
-#: members/templates/members/settings.html:46
+#: members/templates/members/settings.html:47
 msgid "Add your email address"
 msgstr ""
 
-#: members/templates/members/settings.html:47
+#: members/templates/members/settings.html:48
 msgid "Identity Verification"
 msgstr ""
 
-#: members/templates/members/settings.html:47
+#: members/templates/members/settings.html:48
 msgid "Verify your identity for more trust"
 msgstr ""
 
-#: members/templates/members/settings.html:53
+#: members/templates/members/settings.html:54
 msgid "Choose what notifications you want to receive."
 msgstr ""
 
-#: members/templates/members/settings.html:54 members/views.py:467
+#: members/templates/members/settings.html:55 members/views.py:474
 msgid "New Messages"
 msgstr ""
 
-#: members/templates/members/settings.html:54
+#: members/templates/members/settings.html:55
 msgid "Get notified when you receive a message"
 msgstr ""
 
-#: members/templates/members/settings.html:55
+#: members/templates/members/settings.html:56
 msgid "Likes and Profile Views"
 msgstr ""
 
-#: members/templates/members/settings.html:55
+#: members/templates/members/settings.html:56
 msgid "Get notified when someone likes your profile"
 msgstr ""
 
-#: members/templates/members/settings.html:56
+#: members/templates/members/settings.html:57
 msgid "New mutual matches"
 msgstr ""
 
-#: members/templates/members/settings.html:57
+#: members/templates/members/settings.html:58
 msgid "Events and Activities"
 msgstr ""
 
-#: members/templates/members/settings.html:57
+#: members/templates/members/settings.html:58
 msgid "Updates about events and activities"
 msgstr ""
 
-#: members/templates/members/settings.html:58
+#: members/templates/members/settings.html:59
 msgid "System Updates"
 msgstr ""
 
-#: members/templates/members/settings.html:58
+#: members/templates/members/settings.html:59
 msgid "Important announcements"
 msgstr ""
 
-#: members/templates/members/settings.html:65
+#: members/templates/members/settings.html:66
 msgid "Customize your matching preferences."
 msgstr ""
 
-#: members/templates/members/settings.html:66
+#: members/templates/members/settings.html:67
 msgid "Preferred Age Range"
 msgstr ""
 
-#: members/templates/members/settings.html:66
+#: members/templates/members/settings.html:67
 msgid "yrs"
 msgstr ""
 
-#: members/templates/members/settings.html:71
+#: members/templates/members/settings.html:72
 msgid "All preferences"
 msgstr ""
 
-#: members/templates/members/settings.html:78
+#: members/templates/members/settings.html:79
 msgid "Language &amp; Appearance"
 msgstr ""
 
-#: members/templates/members/settings.html:78
+#: members/templates/members/settings.html:79
 msgid "Set your language and theme preference."
 msgstr ""
 
-#: members/templates/members/settings.html:85
+#: members/templates/members/settings.html:86
 msgid "Account Actions"
 msgstr ""
 
-#: members/templates/members/settings.html:87
+#: members/templates/members/settings.html:88
 msgid "Download My Data"
 msgstr ""
 
-#: members/templates/members/settings.html:87
+#: members/templates/members/settings.html:88
 msgid "Get a copy of your data"
 msgstr ""
 
-#: members/templates/members/settings.html:88
+#: members/templates/members/settings.html:89
 msgid "Reactivate your account and show your profile again?"
 msgstr ""
 
-#: members/templates/members/settings.html:88
+#: members/templates/members/settings.html:89
 msgid ""
 "Deactivate your account? Your profile will be hidden until you reactivate it."
 msgstr ""
 
-#: members/templates/members/settings.html:88
+#: members/templates/members/settings.html:89
 msgid "Reactivate Account"
 msgstr ""
 
-#: members/templates/members/settings.html:88
+#: members/templates/members/settings.html:89
 msgid "Deactivate Account"
 msgstr ""
 
-#: members/templates/members/settings.html:88
+#: members/templates/members/settings.html:89
 msgid "Your profile is hidden now"
 msgstr ""
 
-#: members/templates/members/settings.html:88
+#: members/templates/members/settings.html:89
 msgid "Temporarily hide your account"
 msgstr ""
 
-#: members/templates/members/settings.html:89
+#: members/templates/members/settings.html:90
 msgid "Delete Account"
 msgstr ""
 
-#: members/templates/members/settings.html:89
+#: members/templates/members/settings.html:90
 msgid "Permanently delete your account"
 msgstr ""
 
-#: members/templates/members/settings.html:90
+#: members/templates/members/settings.html:91
 msgid ""
 "This permanently deletes your account, profile, messages and likes. Continue?"
 msgstr ""
 
-#: members/templates/members/settings.html:90
+#: members/templates/members/settings.html:91
 msgid "Enter your password to confirm. This cannot be undone."
 msgstr ""
 
-#: members/templates/members/settings.html:90
+#: members/templates/members/settings.html:91
 msgid "Your password"
 msgstr ""
 
-#: members/templates/members/settings.html:90
+#: members/templates/members/settings.html:91
 msgid "Delete my account"
 msgstr ""
 
@@ -13188,498 +13275,510 @@ msgstr ""
 msgid "Complete your profile before sending messages."
 msgstr ""
 
-#: members/views.py:173
+#: members/views.py:174
+msgid ""
+"Your 7-day free trial has ended. Choose a package to keep starting "
+"conversations - answering someone is always free."
+msgstr ""
+
+#: members/views.py:175
 msgid ""
 "Your plan cannot start a conversation. Upgrade to write first - answering "
 "someone is always free."
 msgstr ""
 
-#: members/views.py:175
+#: members/views.py:177
+msgid ""
+"Your free trial lets you start conversations with 5 people, and you have "
+"reached them. Choose a package to write to more."
+msgstr ""
+
+#: members/views.py:179
 msgid ""
 "You have started all of today's conversations. More in 24 hours, or upgrade "
 "for a bigger plan."
 msgstr ""
 
-#: members/views.py:180
+#: members/views.py:184
 msgid "Complete your profile before calling."
 msgstr ""
 
-#: members/views.py:200
+#: members/views.py:207
 msgid "This member is no longer on Sakinah."
 msgstr ""
 
-#: members/views.py:205
+#: members/views.py:212
 msgid "You can't message this member."
 msgstr ""
 
-#: members/views.py:207
+#: members/views.py:214
 #, python-format
 msgid "%(name)s only accepts messages from %(lower)s."
 msgstr ""
 
-#: members/views.py:225
+#: members/views.py:232
 msgid "The voice note could not be sent."
 msgstr ""
 
-#: members/views.py:258
+#: members/views.py:265
 msgid "Show my profile to all members"
 msgstr ""
 
-#: members/views.py:258
+#: members/views.py:265
 msgid "Show only to verified members"
 msgstr ""
 
-#: members/views.py:259
+#: members/views.py:266
 msgid "Show only to premium members"
 msgstr ""
 
-#: members/views.py:259
+#: members/views.py:266
 msgid "Hide my profile"
 msgstr ""
 
-#: members/views.py:276
+#: members/views.py:283
 msgid "You can have up to 6 photos. Remove one first."
 msgstr ""
 
-#: members/views.py:282
+#: members/views.py:289
 msgid "Photo added with your face hidden."
 msgstr ""
 
-#: members/views.py:282
+#: members/views.py:289
 msgid "Photo added."
 msgstr ""
 
-#: members/views.py:297
+#: members/views.py:304
 msgid "We could not find a face in this photo, so it was left as it is."
 msgstr ""
 
-#: members/views.py:301
+#: members/views.py:308
 msgid "Your face is now hidden on this photo."
 msgstr ""
 
-#: members/views.py:330
+#: members/views.py:337
 msgid "Partner preferences saved."
 msgstr ""
 
-#: members/views.py:336
+#: members/views.py:343
 msgid "Please verify my profile"
 msgstr ""
 
-#: members/views.py:339
+#: members/views.py:346
 msgid "Attach a photo of your ID so we can verify you."
 msgstr ""
 
-#: members/views.py:342
+#: members/views.py:349
 msgid "Verification request sent. Our team will review it soon."
 msgstr ""
 
-#: members/views.py:352
+#: members/views.py:359
 msgid "Profile visibility updated."
 msgstr ""
 
-#: members/views.py:381
+#: members/views.py:388
 msgid "Total Profile Views"
 msgstr ""
 
-#: members/views.py:382 members/views.py:387
+#: members/views.py:389 members/views.py:394
 msgid "Last 3 Months"
 msgstr ""
 
-#: members/views.py:382
+#: members/views.py:389
 msgid "Unique Visitors"
 msgstr ""
 
-#: members/views.py:386
+#: members/views.py:393
 msgid "All Views"
 msgstr ""
 
-#: members/views.py:386
+#: members/views.py:393
 msgid "Recent (7 days)"
 msgstr ""
 
-#: members/views.py:411
+#: members/views.py:418
 msgid "See who liked you"
 msgstr ""
 
-#: members/views.py:411
+#: members/views.py:418
 msgid "Advanced filters"
 msgstr ""
 
-#: members/views.py:422
+#: members/views.py:429
 msgid "viewed your profile"
 msgstr ""
 
-#: members/views.py:426
+#: members/views.py:433
 msgid "liked your profile"
 msgstr ""
 
-#: members/views.py:437
+#: members/views.py:444
 msgid "sent you a message"
 msgstr ""
 
-#: members/views.py:443
+#: members/views.py:450
 msgid "All members"
 msgstr ""
 
-#: members/views.py:466
+#: members/views.py:473
 msgid "People Who Liked Me"
 msgstr ""
 
-#: members/views.py:468 members/views.py:487
+#: members/views.py:475 members/views.py:494
 msgid "Saved Profiles"
 msgstr ""
 
-#: members/views.py:469 members/views.py:487
+#: members/views.py:476 members/views.py:494
 msgid "Likes"
 msgstr ""
 
-#: members/views.py:487
+#: members/views.py:494
 msgid "All Activities"
 msgstr ""
 
-#: members/views.py:487
+#: members/views.py:494
 msgid "Search Activity"
 msgstr ""
 
-#: members/views.py:521
+#: members/views.py:528
 msgid "Search events, topics, locations..."
 msgstr ""
 
-#: members/views.py:576
+#: members/views.py:583
 msgid ""
 "Asante! We received your payment details. Your plan will be activated once "
 "our team confirms the payment."
 msgstr ""
 
-#: members/views.py:578 templates/advertise/landing.html:128
+#: members/views.py:585 templates/advertise/landing.html:128
 msgid "How do I pay?"
 msgstr ""
 
-#: members/views.py:579
+#: members/views.py:586
 msgid "When is my plan activated?"
 msgstr ""
 
-#: members/views.py:579
+#: members/views.py:586
 msgid ""
 "As soon as our team confirms your payment, usually within a few hours. You "
 "will get a notification."
 msgstr ""
 
-#: members/views.py:580
+#: members/views.py:587
 msgid "Does my plan renew automatically?"
 msgstr ""
 
-#: members/views.py:580
+#: members/views.py:587
 msgid ""
 "No. Plans do not renew automatically, so you are never charged without "
 "asking. Renew any time from this page."
 msgstr ""
 
-#: members/views.py:581
+#: members/views.py:588
 msgid "Can I change my plan?"
 msgstr ""
 
-#: members/views.py:581
+#: members/views.py:588
 msgid ""
 "Yes. Pay for the new plan and it starts after confirmation. Remaining time "
 "on a paid plan is kept."
 msgstr ""
 
-#: members/views.py:582 templates/premium.html:8
+#: members/views.py:589 templates/premium.html:8
 msgid "Advanced Search"
 msgstr ""
 
-#: members/views.py:582
+#: members/views.py:589
 msgid "Find matches with detailed preferences"
 msgstr ""
 
-#: members/views.py:582
+#: members/views.py:589
 msgid "See Who Liked You"
 msgstr ""
 
-#: members/views.py:582
+#: members/views.py:589
 msgid "Know who is interested in you"
 msgstr ""
 
-#: members/views.py:583
+#: members/views.py:590
 msgid "Unlimited Messages"
 msgstr ""
 
-#: members/views.py:583
+#: members/views.py:590
 msgid "Chat without limits"
 msgstr ""
 
-#: members/views.py:583
+#: members/views.py:590
 msgid "Featured Profile"
 msgstr ""
 
-#: members/views.py:583
+#: members/views.py:590
 msgid "Get more visibility"
 msgstr ""
 
-#: members/views.py:584
+#: members/views.py:591
 msgid "Priority in Search"
 msgstr ""
 
-#: members/views.py:584
+#: members/views.py:591
 msgid "Appear at the top"
 msgstr ""
 
-#: members/views.py:584
+#: members/views.py:591
 msgid "Access to Premium Events"
 msgstr ""
 
-#: members/views.py:585
+#: members/views.py:592
 msgid "Verified Badge"
 msgstr ""
 
-#: members/views.py:585
+#: members/views.py:592
 msgid "Build trust and credibility"
 msgstr ""
 
-#: members/views.py:585
+#: members/views.py:592
 msgid "Dedicated Support"
 msgstr ""
 
-#: members/views.py:585
+#: members/views.py:592
 msgid "Get priority assistance"
 msgstr ""
 
-#: members/views.py:595
+#: members/views.py:602
 msgid "Search members, events, topics..."
 msgstr ""
 
-#: members/views.py:607
+#: members/views.py:614
 msgid "Privacy settings saved."
 msgstr ""
 
-#: members/views.py:621
+#: members/views.py:628
 #, python-format
 msgid "%(name)s blocked. They can no longer see or message you."
 msgstr ""
 
-#: members/views.py:621
+#: members/views.py:628
 #, python-format
 msgid "%(name)s unblocked."
 msgstr ""
 
-#: members/views.py:639
+#: members/views.py:646
 msgid ""
 "We sent a code to your new email address. Enter it to confirm the change."
 msgstr ""
 
-#: members/views.py:669
+#: members/views.py:676
 #, python-format
 msgid "Logged out of %(n)d other session."
 msgid_plural "Logged out of %(n)d other sessions."
 msgstr[0] ""
 msgstr[1] ""
 
-#: members/views.py:691
+#: members/views.py:698
 msgid "Welcome back! Your profile is visible again."
 msgstr ""
 
-#: members/views.py:693
+#: members/views.py:700
 msgid ""
 "Your account is deactivated. Your profile is hidden until you reactivate it."
 msgstr ""
 
-#: members/views.py:701
+#: members/views.py:708
 msgid "Password is incorrect. Your account was not deleted."
 msgstr ""
 
-#: members/views.py:705
+#: members/views.py:712
 msgid "Your account and profile were deleted. Kwaheri."
 msgstr ""
 
-#: members/views.py:709
+#: members/views.py:716
 msgid "Getting Started"
 msgstr ""
 
-#: members/views.py:709
+#: members/views.py:716
 msgid ""
 "Learn how to create an account, complete your profile and start searching."
 msgstr ""
 
-#: members/views.py:710
+#: members/views.py:717
 msgid "How do I start?"
 msgstr ""
 
-#: members/views.py:710
+#: members/views.py:717
 msgid ""
 "Join free, complete your profile with a clear photo, set your partner "
 "preferences, then use Find a Match."
 msgstr ""
 
-#: members/views.py:711
+#: members/views.py:718
 msgid "Is Sakinah free?"
 msgstr ""
 
-#: members/views.py:711
+#: members/views.py:718
 msgid ""
 "Yes. Creating a profile, searching and sending likes are free. Premium plans "
 "add more features."
 msgstr ""
 
-#: members/views.py:712
+#: members/views.py:719
 msgid "Profile & Verification"
 msgstr ""
 
-#: members/views.py:712
+#: members/views.py:719
 msgid "How to verify your profile, upload photos and keep your account safe."
 msgstr ""
 
-#: members/views.py:713
+#: members/views.py:720
 msgid "How do I get verified?"
 msgstr ""
 
-#: members/views.py:713
+#: members/views.py:720
 msgid ""
 "Go to My Profile > Verification and send a request with a photo of your ID. "
 "Our team reviews it."
 msgstr ""
 
-#: members/views.py:714
+#: members/views.py:721
 msgid "How many photos can I add?"
 msgstr ""
 
-#: members/views.py:714
+#: members/views.py:721
 msgid "Up to 6 photos. Use clear, recent and modest photos."
 msgstr ""
 
-#: members/views.py:715
+#: members/views.py:722
 msgid "Finding a Match"
 msgstr ""
 
-#: members/views.py:715
+#: members/views.py:722
 msgid "Tips on using search filters, likes, messages and matches."
 msgstr ""
 
-#: members/views.py:716
+#: members/views.py:723
 msgid "What is a mutual match?"
 msgstr ""
 
-#: members/views.py:716
+#: members/views.py:723
 msgid ""
 "When you like someone and they like you back, it becomes a mutual match."
 msgstr ""
 
-#: members/views.py:717
+#: members/views.py:724
 msgid "Why can't I message someone?"
 msgstr ""
 
-#: members/views.py:717
+#: members/views.py:724
 msgid ""
 "Some members only accept messages from verified or matched members. Check "
 "their profile."
 msgstr ""
 
-#: members/views.py:718
+#: members/views.py:725
 msgid "Membership & Payments"
 msgstr ""
 
-#: members/views.py:718
+#: members/views.py:725
 msgid "Information about membership plans, payments and benefits."
 msgstr ""
 
-#: members/views.py:719
+#: members/views.py:726
 msgid "How do I upgrade?"
 msgstr ""
 
-#: members/views.py:719
+#: members/views.py:726
 msgid ""
 "Open Membership, choose a plan, pay by mobile money and enter the "
 "transaction reference."
 msgstr ""
 
-#: members/views.py:720
+#: members/views.py:727
 msgid "Do plans renew automatically?"
 msgstr ""
 
-#: members/views.py:720
+#: members/views.py:727
 msgid "No. You choose when to renew."
 msgstr ""
 
-#: members/views.py:721
+#: members/views.py:728
 msgid "How we protect your information and keep the community safe."
 msgstr ""
 
-#: members/views.py:722
+#: members/views.py:729
 msgid "Who can see my profile?"
 msgstr ""
 
-#: members/views.py:722
+#: members/views.py:729
 msgid ""
 "You decide in Safety & Privacy: everyone, verified members, premium members, "
 "or hidden."
 msgstr ""
 
-#: members/views.py:723
+#: members/views.py:730
 msgid "How do I block someone?"
 msgstr ""
 
-#: members/views.py:723
+#: members/views.py:730
 msgid ""
 "Open their profile or conversation and choose Block. Manage blocked users in "
 "Safety & Privacy."
 msgstr ""
 
-#: members/views.py:724
+#: members/views.py:731
 msgid "Technical Support"
 msgstr ""
 
-#: members/views.py:724
+#: members/views.py:731
 msgid "Help with login, password, errors and other technical issues."
 msgstr ""
 
-#: members/views.py:725
+#: members/views.py:732
 msgid "I forgot my password"
 msgstr ""
 
-#: members/views.py:725
+#: members/views.py:732
 msgid "Use 'Forgot password?' on the login page to get a reset link by email."
 msgstr ""
 
-#: members/views.py:726
+#: members/views.py:733
 msgid "The site is not working"
 msgstr ""
 
-#: members/views.py:726
+#: members/views.py:733
 msgid ""
 "Refresh the page or try another browser. If it continues, submit a ticket "
 "below."
 msgstr ""
 
-#: members/views.py:727
+#: members/views.py:734
 msgid "Our rules for a respectful and Islamic community."
 msgstr ""
 
-#: members/views.py:728
+#: members/views.py:735
 msgid "What is not allowed?"
 msgstr ""
 
-#: members/views.py:728
+#: members/views.py:735
 msgid ""
 "Fake profiles, inappropriate photos, harassment, asking for money and "
 "sharing contact details too early."
 msgstr ""
 
-#: members/views.py:729
+#: members/views.py:736
 msgid "What happens when I report someone?"
 msgstr ""
 
-#: members/views.py:729
+#: members/views.py:736
 msgid ""
 "Our team reviews every report privately and may warn or remove the member."
 msgstr ""
 
-#: members/views.py:739
+#: members/views.py:746
 msgid ""
 "Asante! Our support team received your message and will reply by email or "
 "notification."
 msgstr ""
 
-#: members/views.py:744
+#: members/views.py:751
 msgid "Search members, topics, or help articles..."
 msgstr ""
 
@@ -14230,7 +14329,7 @@ msgstr ""
 msgid "We review every banner. Pictures must suit a family, halal platform."
 msgstr ""
 
-#: templates/advertise/banner_new.html:35 templates/advertise/dash_new.html:61
+#: templates/advertise/banner_new.html:35 templates/advertise/dash_new.html:63
 msgid "Live preview"
 msgstr ""
 
@@ -14238,19 +14337,19 @@ msgstr ""
 msgid "Your picture shows here"
 msgstr ""
 
-#: templates/advertise/banner_new.html:39 templates/advertise/dash_new.html:70
+#: templates/advertise/banner_new.html:39 templates/advertise/dash_new.html:72
 msgid "Runs for"
 msgstr ""
 
-#: templates/advertise/banner_new.html:40 templates/advertise/dash_new.html:71
+#: templates/advertise/banner_new.html:40 templates/advertise/dash_new.html:73
 msgid "Total to pay"
 msgstr ""
 
-#: templates/advertise/banner_new.html:42 templates/advertise/dash_new.html:73
+#: templates/advertise/banner_new.html:42 templates/advertise/dash_new.html:75
 msgid "Continue to payment"
 msgstr ""
 
-#: templates/advertise/banner_new.html:43 templates/advertise/dash_new.html:74
+#: templates/advertise/banner_new.html:43 templates/advertise/dash_new.html:76
 msgid "Nothing is charged yet. You pay on the next step."
 msgstr ""
 
@@ -14416,7 +14515,7 @@ msgid ""
 msgstr ""
 
 #: templates/advertise/dash_detail.html:77 templates/advertise/dash_new.html:8
-#: templates/advertise/dash_new.html:38
+#: templates/advertise/dash_new.html:10 templates/advertise/dash_new.html:40
 msgid "Your advert"
 msgstr ""
 
@@ -14465,47 +14564,59 @@ msgstr ""
 msgid "Create your advert"
 msgstr ""
 
-#: templates/advertise/dash_new.html:16
+#: templates/advertise/dash_new.html:9 templates/advertise/landing.html:15
+msgid "Your first advert is free for one month"
+msgstr ""
+
+#: templates/advertise/dash_new.html:9
+msgid "No payment needed: it goes live as soon as you publish it."
+msgstr ""
+
+#: templates/advertise/dash_new.html:18
 msgid "You can renew or upgrade later."
 msgstr ""
 
-#: templates/advertise/dash_new.html:25
+#: templates/advertise/dash_new.html:27
 #, python-format
 msgid "%(n)s photo"
 msgid_plural "%(n)s photos"
 msgstr[0] ""
 msgstr[1] ""
 
-#: templates/advertise/dash_new.html:33
+#: templates/advertise/dash_new.html:35
 msgid "Your business"
 msgstr ""
 
-#: templates/advertise/dash_new.html:33
+#: templates/advertise/dash_new.html:35
 msgid "So customers and our team can reach you."
 msgstr ""
 
-#: templates/advertise/dash_new.html:38
+#: templates/advertise/dash_new.html:40
 msgid "Clear, honest details get more inquiries."
 msgstr ""
 
-#: templates/advertise/dash_new.html:45
+#: templates/advertise/dash_new.html:47
 msgid "Bright, real photos of your work. The first one is the cover."
 msgstr ""
 
-#: templates/advertise/dash_new.html:50
+#: templates/advertise/dash_new.html:52
 msgid "Cover photo"
 msgstr ""
 
-#: templates/advertise/dash_new.html:50
+#: templates/advertise/dash_new.html:52
 msgid "Add photo"
 msgstr ""
 
-#: templates/advertise/dash_new.html:57
+#: templates/advertise/dash_new.html:59
 msgid "We review every advert. Services must suit a family, halal platform."
 msgstr ""
 
-#: templates/advertise/dash_new.html:64
+#: templates/advertise/dash_new.html:66
 msgid "Your advert title"
+msgstr ""
+
+#: templates/advertise/dash_new.html:75
+msgid "Publish my advert free"
 msgstr ""
 
 #: templates/advertise/dash_notifications.html:3
@@ -14531,10 +14642,6 @@ msgstr ""
 
 #: templates/advertise/landing.html:11 templates/advertise/landing.html:139
 msgid "Start my advert"
-msgstr ""
-
-#: templates/advertise/landing.html:12
-msgid "See packages"
 msgstr ""
 
 #: templates/advertise/landing.html:13
@@ -14670,10 +14777,6 @@ msgstr ""
 
 #: templates/advertise/landing.html:69
 msgid "Live in four simple steps"
-msgstr ""
-
-#: templates/advertise/landing.html:71
-msgid "Choose a package"
 msgstr ""
 
 #: templates/advertise/landing.html:71
@@ -15203,7 +15306,7 @@ msgid "Create your free profile in two minutes."
 msgstr ""
 
 #: templates/home.html:37 templates/messages.html:27
-#: templates/messages.html:100
+#: templates/messages.html:101
 msgid "Tafuta mwenza"
 msgstr "Find a partner"
 
@@ -16084,56 +16187,56 @@ msgstr "How is your day?"
 msgid "Nimefurahi kukutana nawe"
 msgstr "Nice to meet you"
 
-#: templates/messages.html:78
+#: templates/messages.html:79
 #, python-format
 msgid "Unaweza kuanzisha mazungumzo %(msgs_left)s mapya leo. Kujibu ni bure."
 msgstr "You can start %(msgs_left)s new conversations today. Replying is free."
 
-#: templates/messages.html:78
+#: templates/messages.html:79
 msgid "Ongeza kifurushi"
 msgstr "Upgrade plan"
 
-#: templates/messages.html:81
+#: templates/messages.html:82
 msgid "Andika ujumbe..."
 msgstr "Write a message..."
 
-#: templates/messages.html:82
+#: templates/messages.html:83
 msgid "Ambatisha picha"
 msgstr "Attach a photo"
 
-#: templates/messages.html:83
+#: templates/messages.html:84
 msgid "Rekodi ujumbe wa sauti (hadi dakika 2)"
 msgstr "Record a voice note (up to 2 minutes)"
 
-#: templates/messages.html:83
+#: templates/messages.html:84
 msgid "Rekodi sauti"
 msgstr "Record voice"
 
-#: templates/messages.html:84
+#: templates/messages.html:85
 msgid "Tuma"
 msgstr "Send"
 
-#: templates/messages.html:86
+#: templates/messages.html:87
 msgid "Futa"
 msgstr "Delete"
 
-#: templates/messages.html:87
+#: templates/messages.html:88
 msgid "Inarekodi&hellip; kiwango 2:00"
 msgstr "Recording&hellip; max 2:00"
 
-#: templates/messages.html:88
+#: templates/messages.html:89
 msgid "Tuma sauti"
 msgstr "Send voice"
 
-#: templates/messages.html:92
+#: templates/messages.html:93
 msgid "Umemzuia mwanachama huyu."
 msgstr "You blocked this member."
 
-#: templates/messages.html:92
+#: templates/messages.html:93
 msgid "Angalia vifurushi"
 msgstr "See plans"
 
-#: templates/messages.html:92
+#: templates/messages.html:93
 #, python-format
 msgid ""
 "%(first_name)s anapokea ujumbe kutoka kwa "
@@ -16142,11 +16245,11 @@ msgstr ""
 "%(first_name)s only accepts messages from "
 "%(get_allow_messages_from_display)s."
 
-#: templates/messages.html:98
+#: templates/messages.html:99
 msgid "Mazungumzo yako"
 msgstr "Your conversations"
 
-#: templates/messages.html:99
+#: templates/messages.html:100
 msgid ""
 "Chagua mazungumzo upande wa kushoto, au tafuta mtu mpya wa kuzungumza naye."
 msgstr "Pick a conversation from the list, or find someone new to talk to."
@@ -16343,6 +16446,24 @@ msgstr ""
 
 #: templates/partials/help_fab.html:4
 msgid "Send a ticket"
+msgstr ""
+
+#: templates/partials/idle.html:4
+msgid "Are you still there?"
+msgstr ""
+
+#: templates/partials/idle.html:5
+msgid ""
+"You have been inactive for 5 minutes. For your safety you will be signed out "
+"when the countdown ends."
+msgstr ""
+
+#: templates/partials/idle.html:6
+msgid "Yes, keep me signed in"
+msgstr ""
+
+#: templates/partials/idle.html:7
+msgid "Sign out now"
 msgstr ""
 
 #: templates/partials/incoming_call.html:2

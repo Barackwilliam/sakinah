@@ -4,15 +4,18 @@ from datetime import date, time
 PLANS = [  # name, price, period, tagline, popular, features ("-" = not included)
     ("Free", 0, "Forever", "Get started and explore Sakinah.", False,
      "Create profile\nBrowse profiles (limited)\nSend likes (limited)\nView basic profiles\n-Messaging (limited)\n-Advanced search\n-See who likes you\n-Priority support"),
-    ("Basic", 1000, "per month", "More visibility and better connections.", False,
+    ("Basic", 30000, "per month", "More visibility and better connections.", False,
      "All Free features\nFull profile access\nSend and receive messages\nAdvanced search filters\n-See who likes you\n-Profile boost (limited)\n-Featured in search\n-Priority support"),
-    ("Silver", 1100, "per month", "Connect more and get better matches.", False,
+    ("Silver", 50000, "per month", "Connect more and get better matches.", False,
      "All Basic features\nSee who likes you\nPriority in search results\n5 Profile boosts per month\nRead receipts (message seen)\n-Featured profile\n-Incognito mode\n-Priority support"),
-    ("Gold", 1200, "per month", "Maximum visibility and serious connections.", True,
+    ("Gold", 70000, "per month", "Maximum visibility and serious connections.", True,
      "All Silver features\nUnlimited messages\nFeatured profile (top results)\n10 Profile boosts per month\nAdvanced matching filters\nIncognito mode (browse privately)\nSee who viewed your profile\nPriority support"),
-    ("Tanzanite", 1300, "per month", "Ultimate experience for serious marriage seekers.", False,
+    ("Tanzanite", 100000, "per month", "Ultimate experience for serious marriage seekers.", False,
      "All Gold features\nUnlimited profile boosts\nPersonal match recommendations\nDedicated account support\nEarly access to new features\nInvitation to premium events\nProfile verification badge\nVIP priority support"),
 ]
+
+# messages a day and call minutes a month for each plan (-1 = unlimited); every paid plan has unlimited messages
+PLAN_ALLOWANCES = {"Free": (0, 0), "Basic": (-1, 60), "Silver": (-1, 120), "Gold": (-1, 240), "Tanzanite": (-1, -1)}
 
 AD_PACKAGES = [  # slug, name, tagline, price, days, photos, featured, home page, popular, features (small test prices; edit them in the dashboard)
     ("standard-featured", "Standard Featured", "A week at the top of your category.", 50, 7, 2, True, False, False,

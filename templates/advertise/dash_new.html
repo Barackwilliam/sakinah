@@ -5,7 +5,9 @@
 <section class="av-acc-top">
   <a class="av-back" href="{% url 'ad_dashboard' %}"><svg><use href="{{ micons }}#m-chev-l"/></svg>{% translate "My Adverts" %}</a>
   <h1>{% translate "Create your advert" %}</h1>
-  <ol class="av-track"><li class="on"><i>1</i>{% translate "Your advert" %}</li><li><i>2</i>{% translate "Payment" %}</li><li><i>3</i>{% translate "Live" %}</li></ol>
+  {% if free %}<ol class="av-track"><li class="on"><i>1</i>{% translate "Your advert" %}</li><li><i>2</i>{% translate "Live" %}</li></ol>
+  <p class="av-free"><svg><use href="{{ micons }}#m-check-c"/></svg><span><b>{% translate "Your first advert is free for one month" %}</b> {% translate "No payment needed: it goes live as soon as you publish it." %}</span></p>
+  {% else %}<ol class="av-track"><li class="on"><i>1</i>{% translate "Your advert" %}</li><li><i>2</i>{% translate "Payment" %}</li><li><i>3</i>{% translate "Live" %}</li></ol>{% endif %}
 </section>
 
 <form class="av-form" method="post" enctype="multipart/form-data" novalidate id="adform">{% csrf_token %}
@@ -70,7 +72,7 @@
       <div><dt>{% translate "Runs for" %}</dt><dd id="sum-days">—</dd></div>
       <div class="tot"><dt>{% translate "Total to pay" %}</dt><dd>{{ site.currency }} <b id="sum-price">—</b></dd></div>
     </dl>
-    <button class="btn lg block" type="submit">{% translate "Continue to payment" %}<svg><use href="{{ micons }}#m-arrow"/></svg></button>
+    <button class="btn lg block" type="submit">{% if free %}{% translate "Publish my advert free" %}{% else %}{% translate "Continue to payment" %}{% endif %}<svg><use href="{{ micons }}#m-arrow"/></svg></button>
     <p class="av-side-note"><svg><use href="{{ micons }}#m-lock"/></svg>{% translate "Nothing is charged yet. You pay on the next step." %}</p>
   </div></aside>
 </form>

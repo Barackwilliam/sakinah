@@ -1,3 +1,4 @@
+{% load i18n %}{% if request.GET.idle %}<p class="idle-note" style="margin:0 0 14px;padding:10px 14px;border:1.5px solid #d4a62a;border-radius:10px;background:#e9f6ec;color:#14532d;font-size:14px">{% translate "You were signed out after 5 minutes without activity. Please sign in again." %}</p>{% endif %}
 {% if form.non_field_errors %}<div class="ferr">{{ form.non_field_errors }}</div>{% endif %}
 {% include "partials/field.html" with f=form.username icon="mail" %}
 {% include "partials/field.html" with f=form.password icon="lock" %}

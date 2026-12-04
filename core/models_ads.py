@@ -126,8 +126,8 @@ class AdOrder(models.Model):
         """1 sent, 2 paid, 3 being checked, 4 live (for the progress bar)."""
         return {"awaiting_payment": 1, "paid": 3, "live": 4}.get(self.status, 1)
 
-    def publish(self, request=None):
-        """Turn the request into a live advert (or extend it on a renewal) for the package's number of days."""
+    def publish(self, request=None, days=None):
+        """Turn the request into a live advert (or extend it on a renewal) for the package's number of days (or `days`)."""
         from .models import Advert, AdvertPhoto, Notification, Vendor
         today = timezone.localdate()
         vendor = (self.advert.vendor if self.advert_id else
@@ -141,7 +141,7 @@ class AdOrder(models.Model):
             for i, p in enumerate([self.photo2, self.photo3, self.photo4]):
                 if p: AdvertPhoto.objects.create(advert=ad, image=p.name, order=i)
         start = max(ad.expires or today, today) if self.advert_id else today
-        ad.expires, ad.active, ad.package = start + timedelta(days=self.package.run_days), True, self.package
+        ad.expires, ad.active, ad.package = start + timedelta(days=days or self.package.run_days), True, self.package
         ad.featured = ad.featured or self.package.featured
         ad.save(update_fields=["expires", "active", "package", "featured"])
         first = not self.advert_id
@@ -153,6 +153,11 @@ class AdOrder(models.Model):
                                         body=f"It runs until {ad.expires:%d %b %Y}.")
         self.email_vendor(first, request.build_absolute_uri(self.get_absolute_url()) if request else self.get_absolute_url())
         return ad
+
+    @classmethod
+    def first_is_free(cls, user):
+        """Every advertiser's first advert runs free for one month; later adverts and renewals are paid."""
+        return not cls.objects.filter(user=user, published__isnull=False).exists()
 
     def email_vendor(self, first, link):
         if not self.email or not getattr(settings, "EMAIL_LIVE", False): return

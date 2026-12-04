@@ -253,8 +253,8 @@ class CallTests(TestCase):
         self.a = User.objects.create_user("omar"); self.b = User.objects.create_user("aisha"); self.c = User.objects.create_user("stranger")
         plan = Plan.objects.create(name="Gold", price=50000, daily_messages=-1, call_minutes=5)
         self.ma = Member.objects.create(user=self.a, name="Omar Ali", age=30, gender="M", city="Arusha", plan=plan, premium_until=date.today() + timedelta(days=30))
-        self.mb = Member.objects.create(user=self.b, name="Aisha Salim", age=27, gender="F", city="Arusha")
-        self.mc = Member.objects.create(user=self.c, name="Other", age=28, gender="F", city="Arusha")
+        self.mb = Member.objects.create(user=self.b, name="Aisha Salim", age=27, gender="F", city="Arusha", joined=timezone.now() - timedelta(days=30))
+        self.mc = Member.objects.create(user=self.c, name="Other", age=28, gender="F", city="Arusha", joined=timezone.now() - timedelta(days=30))
         Like.objects.create(user=self.a, member=self.mb); Like.objects.create(user=self.b, member=self.ma)
         self.client.force_login(self.a)
 

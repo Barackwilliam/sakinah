@@ -57,6 +57,10 @@
   <div class="mscrim" id="sb-scrim" hidden></div>
   {% endif %}
   <main class="mmain">
+    {% if me.on_trial %}<div class="trialbar"><svg><use href="{{ micons }}#m-crown"/></svg><p><b>{% blocktranslate count n=me.trial_days_left %}Free trial: {{ n }} day left{% plural %}Free trial: {{ n }} days left{% endblocktranslate %}</b>
+      <small>{% translate "Unlimited messages with up to 5 people, and an hour of voice and video calls every day." %}</small></p><a class="btn sm" href="{% url 'm_membership' %}">{% translate "See packages" %}</a></div>
+    {% elif me.trial_over and nav != 'membership' %}<div class="trialbar over"><svg><use href="{{ micons }}#m-crown"/></svg><p><b>{% translate "Your 7-day free trial has ended" %}</b>
+      <small>{% translate "Choose a package to keep messaging and calling. Your profile and conversations are kept." %}</small></p><a class="btn sm" href="{% url 'm_membership' %}">{% translate "Choose a package" %}</a></div>{% endif %}
     {% if messages %}<div class="mflash">{% for m in messages %}<p class="{{ m.tags|tr }}">{{ m }}</p>{% endfor %}</div>{% endif %}
     {% block content %}{% endblock %}
   </main>
@@ -64,4 +68,5 @@
 <script src="{% asset 'js/member.js' %}"></script>
 {% block calls %}{% include "partials/incoming_call.html" %}{% endblock %}
 {% block scripts %}{% endblock %}
+{% include "partials/idle.html" %}
 </body></html>
