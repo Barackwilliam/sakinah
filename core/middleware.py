@@ -155,7 +155,7 @@ def reverse_login(request):
 
 
 class ProfileGateMiddleware:
-    """Members fill in their whole profile before they may search, message or call (members/data.py missing_required).
+    """Members fill in the essentials of their profile (80% of the meter) before they may search, message or call (members/data.py missing_required).
 
     The first page they open after the last required part is filled in thanks them and shows the packages: that is
     where choosing a package comes in, after signing up and completing the profile."""

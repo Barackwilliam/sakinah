@@ -1598,10 +1598,11 @@ class ProfileFirstTests(TestCase):
         self.assertFalse(Message.objects.exists())
         self.assertContains(self.client.get(reverse("m_dashboard")), "trialbar todo")
         me.refresh_from_db(); self.assertIsNone(me.profile_completed_at); self.assertFalse(me.on_trial)
-        # fill in every required part
-        Member.objects.filter(pk=me.pk).update(education="Degree", height_cm=175, languages="Swahili", photo="members/x.jpg",
-            bio="A calm and honest man who loves his family and his faith.", interests="Reading", prayer="Always",
-            family_type="Nuclear", pref_age_min=22, pref_age_max=32, pref_location="Dodoma")
+        # the essentials only: photo, faith, a line about himself and the age he is looking for = 80%
+        from members import data
+        Member.objects.filter(pk=me.pk).update(photo="members/x.jpg", prayer="Always",
+            bio="A calm and honest man who loves his family and his faith.", pref_age_min=22, pref_age_max=32)
+        me.refresh_from_db(); self.assertGreaterEqual(data.completion(me)["pct"], 80)   # 82: languages start as "Swahili, English"
         r = self.client.get(reverse("m_dashboard"), HTTP_ACCEPT="text/html")
         self.assertRedirects(r, reverse("m_membership") + "?welcome=1", fetch_redirect_response=False)   # now the packages
         me.refresh_from_db(); self.assertIsNotNone(me.profile_completed_at); self.assertTrue(me.on_trial)

@@ -54,25 +54,30 @@ def period_counts(qs, field="created"):
     since = {"7": now - timedelta(days=7), "month": now.replace(day=1, hour=0, minute=0, second=0, microsecond=0), "90": now - timedelta(days=90)}
     return qs.aggregate(n_all=Count("pk"), **{f"n_{k}": Count("pk", filter=Q(**{f"{field}__gte": v})) for k, v in since.items()})
 
-COMPLETION = [  # (section, label, test, required before messaging, calling or searching)
+# (section, label, test, essential). The essentials are what a member needs before messaging, calling or searching;
+# together they make up ESSENTIAL_PCT of the profile meter, so a member with only the essentials reads 80%.
+ESSENTIAL_PCT = 80
+COMPLETION = [
     (_l("Basic Information"), _l("name, age, city and occupation"), lambda m: all([m.name, m.age, m.city, m.occupation]), True),
-    (_l("Basic Information"), _l("education"), lambda m: bool(m.education), True),
-    (_l("Basic Information"), _l("height"), lambda m: bool(m.height_cm), True),
-    (_l("Basic Information"), _l("languages"), lambda m: bool(m.languages), True),
+    (_l("Basic Information"), _l("education"), lambda m: bool(m.education), False),
+    (_l("Basic Information"), _l("height"), lambda m: bool(m.height_cm), False),
+    (_l("Basic Information"), _l("languages"), lambda m: bool(m.languages), False),
     (_l("Photos"), _l("profile photo"), lambda m: bool(m.photo), True),
     (_l("Photos"), _l("at least 3 more photos"), lambda m: photo_count(m) >= 3, False),
     (_l("About Me"), _l("about me"), lambda m: len(m.bio) >= 40, True),
-    (_l("About Me"), _l("interests"), lambda m: bool(m.interests), True),
+    (_l("About Me"), _l("interests"), lambda m: bool(m.interests), False),
     (_l("About Me"), _l("religion & values"), lambda m: bool(m.prayer or m.values), True),
-    (_l("About Me"), _l("family background"), lambda m: bool(m.father_status or m.family_type), True),
+    (_l("About Me"), _l("family background"), lambda m: bool(m.father_status or m.family_type), False),
     (_l("Partner Preferences"), _l("preferred age"), lambda m: bool(m.pref_age_min and m.pref_age_max), True),
-    (_l("Partner Preferences"), _l("preferred location"), lambda m: bool(m.pref_location), True),
+    (_l("Partner Preferences"), _l("preferred location"), lambda m: bool(m.pref_location), False),
     (_l("Verification"), _l("verified profile"), lambda m: m.verified, False),
 ]
 
 def completion(member):
     if member is None: return {"pct": 0, "sections": [], "missing": []}
     done = [(sec, label, bool(test(member))) for sec, label, test, _ in COMPLETION]
+    need = [bool(test(member)) for _, _, test, req in COMPLETION if req]
+    extra = [bool(test(member)) for _, _, test, req in COMPLETION if not req]
     sections = []
     for sec in dict.fromkeys(s for s, *_ in COMPLETION):
         items = [ok for s, _, ok in done if s == sec]
@@ -80,7 +85,8 @@ def completion(member):
     photos = (1 if member.photo else 0) + photo_count(member)
     for s in sections:
         if s["name"] == "Photos": s["name"] = f"Photos ({min(photos, 6)}/6)"
-    return {"pct": round(100 * sum(ok for *_, ok in done) / len(done)), "sections": sections,
+    pct = ESSENTIAL_PCT * sum(need) / len(need) + (100 - ESSENTIAL_PCT) * sum(extra) / len(extra)
+    return {"pct": round(pct), "sections": sections,
             "missing": [label for _, label, ok in done if not ok]}
 
 def missing_required(member):
