@@ -2,7 +2,7 @@ from django.utils.translation import gettext_lazy as _l
 from django.utils.translation import gettext as _, ngettext
 from django import forms
 from core.faces import HideFaceMixin
-from core.forms import ProfileForm, CITY
+from core.forms import ProfileForm, CITY, check_birth_date
 from core.models import Member, Payment, Plan, SupportTicket
 
 class MemberProfileForm(ProfileForm):
@@ -54,6 +54,7 @@ class AccountForm(HideFaceMixin, forms.ModelForm):
         if self.instance.user_id: self.fields["email"].initial = self.instance.user.email
         self.fields["photo"].required = False
         self.add_hide_face(self.instance.hide_face)
+    def clean_birth_date(self): return check_birth_date(self.cleaned_data.get("birth_date"))
     def clean_email(self):
         from django.contrib.auth.models import User
         e = self.cleaned_data["email"].lower()

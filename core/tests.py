@@ -1608,3 +1608,21 @@ class ProfileFirstTests(TestCase):
         self.assertEqual(self.client.get(reverse("m_find"), HTTP_ACCEPT="text/html").status_code, 200)
         self.client.post(reverse("m_messages_with", args=[her.pk]), {"body": "Salaam"})
         self.assertTrue(Message.objects.filter(sender=u, to=her).exists())
+
+
+@override_settings(LANGUAGE_CODE="en")
+class MinimumAgeTests(TestCase):
+    """Nobody under 18 may sign up, nor make their age or date of birth say under 18 later."""
+    def test_under_18_is_refused_everywhere(self):
+        data = dict(username="kijana", name="Kijana Mdogo", email="k@example.com", gender="M", age=17, city="Arusha", religion="Islam",
+                    occupation="Student", password1="S3cure-pass-123", password2="S3cure-pass-123")
+        r = self.client.post(reverse("signup"), data)
+        self.assertContains(r, "at least 18 years old"); self.assertFalse(User.objects.filter(username="kijana").exists())
+        data["age"] = 18
+        self.client.post(reverse("signup"), data)
+        self.assertTrue(Member.objects.filter(user__username="kijana", age=18).exists())
+        from members.forms import AccountForm
+        me = Member.objects.get(user__username="kijana")
+        born = timezone.localdate().replace(year=timezone.localdate().year - 16)
+        f = AccountForm({"name": "Kijana", "birth_date": born, "gender": "M", "city": "Arusha", "email": "k@example.com"}, instance=me)
+        self.assertFalse(f.is_valid()); self.assertIn("birth_date", f.errors)
