@@ -7,6 +7,7 @@ urlpatterns = [
     path("matches/", views.matches, name="m_matches"),
     path("messages/", views.messages_page, name="m_messages"),
     path("messages/<int:pk>/", views.messages_page, name="m_messages_with"),
+    path("messages/<int:pk>/feed/", views.messages_feed, name="m_messages_feed"),
     path("messages/<int:pk>/action/", views.conversation_action, name="m_convo_action"),
     path("profile/", views.profile, name="m_profile"),
     path("profile/edit/", views.profile_edit, name="m_profile_edit"),

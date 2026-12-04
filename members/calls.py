@@ -163,4 +163,7 @@ def signal(request, pk):
     rows = [CallSignal(call=call, sender=request.user, kind=i.get("kind"), data=json.dumps(i.get("data"))[:20000])
             for i in items[:50] if isinstance(i, dict) and i.get("kind") in ("offer", "answer", "ice")]
     CallSignal.objects.bulk_create(rows)
+    if rows:   # bulk_create sends no post_save, so nudge the other browser here: it fetches the new steps at once
+        from core.live import push
+        push(call.callee_id if request.user.pk == call.caller_id else call.caller_id, t="sig", id=call.pk)
     return JsonResponse({"ok": True})

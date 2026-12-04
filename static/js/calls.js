@@ -73,13 +73,17 @@
       box.hidden = false; ring(true); document.title = '📞 ' + c.name + ' | ' + document.title;
     };
     $('.ic-decline', box).addEventListener('click', () => { post(box.dataset.decline, new FormData()); hide(); });
+    let timer;
     const poll = async () => {
+      clearTimeout(timer);
       try {
         const r = await fetch(box.dataset.poll, { credentials: 'same-origin', headers: { 'X-Requested-With': 'fetch' } });
         if (r.ok) { const j = await r.json(); if (j.call && j.call.id !== shown) show(j.call); else if (!j.call && shown) hide(); }
       } catch (_) {}
-      setTimeout(poll, document.hidden ? 8000 : 3500);
+      // with the live socket up, a new call arrives through it at once; polling is only the backup
+      timer = setTimeout(poll, window.live?.on ? 20000 : (document.hidden ? 8000 : 3500));
     };
+    addEventListener('live', (e) => { const d = e.detail; if (d.t === 'call' || d.t === 'open') poll(); });
     // browsers only allow sound after the person has touched the page once
     ['click', 'keydown', 'touchstart'].forEach((ev) => addEventListener(ev, () => { try { ctx = ctx || new (window.AudioContext || window.webkitAudioContext)(); ctx.resume(); } catch (_) {} }, { once: true }));
     setTimeout(poll, 1200);

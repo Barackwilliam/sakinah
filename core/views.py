@@ -308,7 +308,8 @@ def thread(request, pk):
         if request.headers.get("x-requested-with") == "fetch":
             errs = [str(m) for m in messages.get_messages(request)] + [e for v in form.errors.values() for e in v]
             return JsonResponse({"ok": False, "error": errs[0] if errs else _("Ujumbe haukutumwa.")}, status=400)
-    if mine and other.user_id: Message.objects.filter(sender=other.user, to=mine, read=False).update(read=True)
+    if mine and other.user_id and Message.objects.filter(sender=other.user, to=mine, read=False).update(read=True):
+        from .live_signals import seen; seen(mine, other.user_id)
     return chat_page(request, other, form)
 
 @login_required
@@ -318,7 +319,8 @@ def thread_feed(request, pk):
     after = int(request.GET.get("after") or 0) if (request.GET.get("after") or "0").isdigit() else 0
     before = thread_qs(request.user, mine, other).filter(pk__lte=after).last() if after else None
     msgs = mark_groups(list(thread_qs(request.user, mine, other).filter(pk__gt=after)[:50]), before)
-    if mine and other.user_id: Message.objects.filter(sender=other.user, to=mine, read=False).update(read=True)
+    if mine and other.user_id and Message.objects.filter(sender=other.user, to=mine, read=False).update(read=True):
+        from .live_signals import seen; seen(mine, other.user_id)
     today = timezone.localdate()
     html = "".join(render_to_string("partials/chat_msg.html", {"msg": m, "other": other, "user": request.user,
                                                                "today": today, "yesterday": today - timedelta(days=1)}, request) for m in msgs)
