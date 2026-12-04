@@ -1,4 +1,6 @@
-{% load i18n %}{% if form.non_field_errors %}<div class="ferr">{{ form.non_field_errors }}</div>{% endif %}
+{% load i18n %}{% if form.errors %}<div class="ferr-sum" role="alert" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M12 7v6m0 3.5v.5" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>
+  <div><b>{% translate "Your account was not created yet" %}</b><span>{% blocktranslate count n=form.errors|length %}Please fix the {{ n }} item marked in red below.{% plural %}Please fix the {{ n }} items marked in red below.{% endblocktranslate %}</span>
+  {% if form.non_field_errors %}<ul>{% for e in form.non_field_errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}</div></div>{% endif %}
 <p class="grp">{% translate "Kuhusu wewe &middot; About you" %}</p>
 <div class="fgrid">
   {% include "partials/field.html" with f=form.name icon="user" wide=1 %}

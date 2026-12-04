@@ -2,5 +2,5 @@
   <label for="{{ f.id_for_label }}">{{ f.label|tr }}</label>
   <div class="ctl{% if f.field.widget.input_type == 'password' %} pw{% endif %}">{% if icon %}<svg class="ctl-i"><use href="{{ icons }}#i-{{ icon }}"/></svg>{% endif %}{{ f }}
     {% if f.field.widget.input_type == 'password' %}<button type="button" class="eye" aria-label="{% translate 'Show password' %}" data-eye><svg><use href="{{ icons }}#i-eye"/></svg></button>{% endif %}</div>
-  {% if f.errors %}{{ f.errors }}{% elif f.help_text %}<small>{{ f.help_text|tr|safe }}</small>{% endif %}
+  {% if f.errors %}<ul class="ferrs" role="alert">{% for e in f.errors %}<li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M12 7v6m0 3.5v.5" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>{{ e }}</li>{% endfor %}</ul>{% elif f.help_text %}<small>{{ f.help_text|tr|safe }}</small>{% endif %}
 </div>

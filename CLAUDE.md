@@ -152,6 +152,7 @@ python manage.py makemessages -l sw -l ar -l fr -l en && msgfmt --check (compile
   - A floating "Need help?" button shows on every public page, and the home page has a help section.
   - Spam: a hidden honeypot field and a limit of 5 tickets per IP per hour.
 - Live chat on both message pages (`/messages/` and `/account/messages/`): sent bubbles show at once, new messages and read ticks arrive by themselves, no duplicates (bubbles carry `data-id`).
+- Form errors are red and obvious: a red summary box at the top of signup ("Your account was not created yet"), red fields with an icon and message under each, and the page scrolls to the first mistake (`partials/field.html`, end of `main.css`/`main.js`). Django's password/required messages are translated (`core/django_strings.py` FORM_ERRORS).
 - Photos: members can choose a file or take one with the camera (`static/js/camera.js`: front camera first, can switch to the back one), on the Photos page and in Settings.
 - Info pages, all in four languages and linked from the footer: About (`/about/`), Terms (`/terms/`), Privacy Policy (`/privacy/`) and Safety Center (`/safety/`). Their text lives in `core/legal.py`; Terms, Privacy and Safety share `templates/legal/page.html`, and their styles are in `static/css/legal.css`.
 
