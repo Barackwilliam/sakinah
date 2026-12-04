@@ -84,4 +84,5 @@ document.querySelectorAll('[data-chan]').forEach(function(b){b.addEventListener(
 document.querySelectorAll('[data-pick]').forEach(function(b){b.addEventListener('click',function(){var f=b.form;Object.entries(JSON.parse(b.dataset.pick)).forEach(function(kv){var i=f.querySelector('[name='+kv[0]+']');if(i)i.value=kv[1]});document.querySelectorAll('[data-pick]').forEach(function(x){x.classList.toggle('on',x===b)})})});
 })();</script>
 {% block scripts %}{% endblock %}
+{% include "partials/idle.html" %}
 </body></html>

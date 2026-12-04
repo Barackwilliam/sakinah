@@ -36,6 +36,7 @@ MIDDLEWARE = [
     "core.lang.MemberLanguageMiddleware",
     "core.verify.EmailVerifiedMiddleware",
     "core.middleware.AccountTypeMiddleware",   # advertisers stay in their own dashboard, members in theirs     # new accounts confirm their email (code or link) before going further       # a member's saved language follows them to new devices
+    "core.middleware.IdleLogoutMiddleware",    # 5 minutes without a tap or a key: asked, then signed out
     "core.middleware.LastSeenMiddleware",
     "core.middleware.HideDjangoAdminMiddleware",
     "core.middleware.AdminHostMiddleware",     # the dashboard lives on admin.sakinah.co.tz (when ADMIN_HOST is set)

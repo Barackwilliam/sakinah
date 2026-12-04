@@ -75,7 +75,8 @@
       </div>
 
       {% if can_send %}
-      {% if msgs_left > 0 and msgs_left <= 5 %}<p class="ch-left"><svg><use href="{{ icons }}#i-info"/></svg>{% blocktranslate %}Unaweza kuanzisha mazungumzo {{ msgs_left }} mapya leo. Kujibu ni bure.{% endblocktranslate %} <a href="{% url 'm_membership' %}">{% translate "Ongeza kifurushi" %}</a></p>{% endif %}
+      {% if on_trial and msgs_left > 0 %}<p class="ch-left"><svg><use href="{{ icons }}#i-info"/></svg>{% blocktranslate count n=msgs_left %}Free trial: you can start a conversation with {{ n }} more person.{% plural %}Free trial: you can start conversations with {{ n }} more people.{% endblocktranslate %} <a href="{% url 'm_membership' %}">{% translate "See packages" %}</a></p>
+      {% elif msgs_left > 0 and msgs_left <= 5 %}<p class="ch-left"><svg><use href="{{ icons }}#i-info"/></svg>{% blocktranslate %}Unaweza kuanzisha mazungumzo {{ msgs_left }} mapya leo. Kujibu ni bure.{% endblocktranslate %} <a href="{% url 'm_membership' %}">{% translate "Ongeza kifurushi" %}</a></p>{% endif %}
       <form class="ch-form" method="post" enctype="multipart/form-data" id="ch-form">{% csrf_token %}
         <details class="ch-emo"><summary aria-label="{% translate 'Emoji' %}"><svg><use href="{{ icons }}#i-smile"/></svg></summary><div>{% for e in emoji %}<button type="button" data-emo="{{ e }}">{{ e }}</button>{% endfor %}</div></details>
         <textarea name="body" rows="1" id="ch-box" placeholder="{% translate 'Andika ujumbe...' %}"></textarea>

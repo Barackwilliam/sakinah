@@ -273,7 +273,7 @@ def chat_page(request, other=None, form=None):
         msgs = mark_groups(list(thread_qs(request.user, mine, other)))
         ctx.update({"msgs": msgs, "form": form or ConversationForm(), "can_send": can_send, "call_ok": call_ok, "call_reason": call_reason, "call_why": call_why(mine, other, call_ok, call_reason),
                     "they_blocked_me": they_blocked_me, "last_id": msgs[-1].pk if msgs else 0, "no_send": no_send,
-                    "msgs_left": mine.messages_left if mine else 0})
+                    "msgs_left": mine.messages_left if mine else 0, "on_trial": bool(mine and mine.on_trial)})
     return render(request, "messages.html", ctx)
 
 def liked_blocked(user):
@@ -334,3 +334,9 @@ def notifications(request):
     notes = list(request.user.notifications.all()[:50])
     request.user.notifications.filter(read=False).update(read=True)
     return render(request, "notifications.html", {"notes": notes})
+
+
+def still_here(request):
+    """The "Are you still there?" answer: the request itself is the activity (IdleLogoutMiddleware), nothing else to do."""
+    from django.http import HttpResponse
+    return HttpResponse(status=204 if request.user.is_authenticated else 401)

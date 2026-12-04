@@ -158,11 +158,16 @@ def new_advert(request):
         if form.is_valid():
             order = form.save(commit=False)
             order.user = request.user
+            free = AdOrder.first_is_free(request.user)
             order.save()
+            if free:   # the first advert is on us for a month
+                order.publish(request, days=SiteSetting.load().days_per_month)
+                messages.success(request, _("Your advert is live! Your first advert is free for one month."))
+                return redirect("ad_detail", token=order.token)
             messages.success(request, _("Your advert is ready. One last step: pay to publish it."))
             return redirect("ad_detail", token=order.token)
         messages.error(request, _("Please check the highlighted fields."))
-    return _page(request, "advertise/dash_new.html", {"form": form, "packages": packages, "chosen": chosen}, "new")
+    return _page(request, "advertise/dash_new.html", {"form": form, "packages": packages, "chosen": chosen, "free": AdOrder.first_is_free(request.user)}, "new")
 
 
 @advertiser_required

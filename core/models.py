@@ -304,6 +304,24 @@ class Member(models.Model):
     @property
     def is_premium(self): return bool(self.plan_id and self.premium_until and self.premium_until >= timezone.localdate())
 
+    # every new account gets a free trial: unlimited messages with up to TRIAL_PARTNERS people it writes to first,
+    # and TRIAL_CALL_MINUTES of voice and video calls each day; when it ends the member is asked to choose a package
+    TRIAL_DAYS, TRIAL_PARTNERS, TRIAL_CALL_MINUTES = 7, 5, 60
+    @property
+    def trial_ends(self): return self.joined + timedelta(days=self.TRIAL_DAYS)
+    @property
+    def on_trial(self): return not self.is_premium and timezone.now() < self.trial_ends
+    @property
+    def trial_over(self): return not self.is_premium and timezone.now() >= self.trial_ends
+    @property
+    def trial_days_left(self): return max(0, -(-(self.trial_ends - timezone.now()) // timedelta(days=1))) if self.on_trial else 0
+    def partners_started(self):
+        """Ids of the members this member wrote to first (each costs one of the trial's partners)."""
+        if not self.user_id: return set()
+        return set(Message.objects.filter(sender_id=self.user_id, opens=True).values_list("to_id", flat=True))
+    @property
+    def trial_partners_left(self): return max(0, self.TRIAL_PARTNERS - len(self.partners_started()))
+
     @property
     def quota_plan(self):
         """The plan whose daily allowance applies right now - a lapsed plan counts as none."""
@@ -311,6 +329,7 @@ class Member(models.Model):
 
     def allowance(self, field):
         """How much of `field` this member's plan allows in 24 hours (-1 means unlimited)."""
+        if self.on_trial: return -1 if field == "daily_messages" else 0
         plan = self.quota_plan
         return getattr(plan, field) if plan else 0
 
@@ -322,11 +341,15 @@ class Member(models.Model):
 
     def left_today(self, field="daily_messages"):
         """What is left of the daily allowance: -1 for unlimited, never below 0."""
+        if self.on_trial and field == "daily_messages": return self.trial_partners_left
         allowed = self.allowance(field)
         return -1 if allowed < 0 else max(0, allowed - self.used_today(field))
 
     def call_period(self):
         """(since, seconds allowed) for calls on the current plan: (None, 0) for none, (None, -1) for unlimited."""
+        if self.on_trial:   # an hour a day, starting again each midnight
+            midnight = timezone.localtime().replace(hour=0, minute=0, second=0, microsecond=0)
+            return max(midnight, self.joined), self.TRIAL_CALL_MINUTES * 60
         plan = self.quota_plan
         if not plan or not plan.call_minutes: return None, 0
         if plan.call_minutes < 0: return None, -1

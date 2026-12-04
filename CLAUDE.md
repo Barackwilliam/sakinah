@@ -99,8 +99,11 @@ python manage.py makemessages -l sw -l ar -l fr -l en && msgfmt --check (compile
 - **Pesapal is embedded in an iframe on our own checkout page (`payments/pay/<invoice>/`).** Payment is one tap, and the page follows the status itself.
 - **Advertisers have separate accounts and login (`/advertise/`).** Members and advertisers must not mix.
 - **Email verification is skipped if email cannot be sent.** That way nobody gets locked out; the error is shown in Communication.
-- **"1 month" = 30 days (`days_per_month`).** Test prices are low: plans 1,000–1,300, banners 1,000–1,500, adverts 50–150.
-- **Call minutes per month: Basic 5, Silver 10, Gold 15, Tanzanite 20.** When they run out, only calls stop.
+- **"1 month" = 30 days (`days_per_month`).** Plans: Free, Basic 30,000, Silver 50,000, Gold 70,000, Tanzanite 100,000 (migration 0036). Banners 1,000–1,500 and advert packages 50–150 are still test prices.
+- **Paid plans: unlimited messages; call minutes per month Basic 60, Silver 120, Gold 240, Tanzanite unlimited.** When they run out, only calls stop.
+- **Every new account gets a 7-day free trial (counted from `Member.joined`, no extra column):** unlimited messages with up to 5 people it writes to first, 60 minutes of calls a day (only to people it is talking with). After it ends, a banner asks the member to choose a package; answering someone stays free.
+- **Each advertiser's first advert is free for one month (`AdOrder.first_is_free`)**: it goes live without payment; later adverts and renewals are paid.
+- **5 minutes without activity signs a person out**: `partials/idle.html` asks "Are you still there?" with a 60-second countdown; `IdleLogoutMiddleware` signs out after 7 quiet minutes (background polling does not count, a live call does).
 - **Colours: Green (#00831e) leads, Magenta (#d0186b) supports, gold (#d4a62a) on every border, card and icon, white background.** Every text button (`.btn` and similar) is magenta with white text and a gold edge. Green menu bar, green "Anza safari" band, magenta footer; the hero photo frames, hero quote, Premium card and the Advertise hero stay magenta. The theme layer is the last section of `main.css`. Applies to public pages and the member area; the admin dashboard is unchanged.
 - **Legal text is kept as translatable sections in `core/legal.py`, not in the database.** It changes rarely and must read the same in all four languages.
 - **Tickets are followed through a private link (token), not a login.** Visitors without an account can still read and reply; anyone with the link can read the ticket.
@@ -142,6 +145,7 @@ python manage.py makemessages -l sw -l ar -l fr -l en && msgfmt --check (compile
   - The admin answers in Support Tickets, and the person gets an email and/or a notification.
   - A floating "Need help?" button shows on every public page, and the home page has a help section.
   - Spam: a hidden honeypot field and a limit of 5 tickets per IP per hour.
+- Photos: members can choose a file or take one with the camera (`static/js/camera.js`: front camera first, can switch to the back one), on the Photos page and in Settings.
 - Info pages, all in four languages and linked from the footer: About (`/about/`), Terms (`/terms/`), Privacy Policy (`/privacy/`) and Safety Center (`/safety/`). Their text lives in `core/legal.py`; Terms, Privacy and Safety share `templates/legal/page.html`, and their styles are in `static/css/legal.css`.
 
 **In progress:**
@@ -151,8 +155,8 @@ python manage.py makemessages -l sw -l ar -l fr -l en && msgfmt --check (compile
 - No known bugs right now. Live Pesapal and Brevo have not been tested here, because the network blocks those sites.
 
 ## 🎯 Next steps (by priority)
-1. Confirm live payments (TSh 1,000) and Brevo email (the "Send test email" button) after deploy.
+1. Confirm live payments and Brevo email (the "Send test email" button) after deploy; verification and password-reset emails need `BREVO_API_KEY` and a sender verified in Brevo.
 2. Refund Policy page for Pesapal approval (same template as Terms/Privacy).
 3. Social media links in the footer (Facebook, Instagram, YouTube, WhatsApp) still point to `#`.
 
-Last updated: 2026-12-02.
+Last updated: 2026-12-04.

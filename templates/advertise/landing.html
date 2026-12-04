@@ -12,7 +12,7 @@
         <a class="btn btn-ghost btn-lg" href="#packages">{% translate "See packages" %}</a></div>
       {% if not user.is_authenticated %}<p class="av-have">{% translate "Already advertising with us?" %} <a href="{% url 'ad_login' %}">{% translate "Log in to your advertiser account" %}</a></p>
       {% elif user.advertiser %}<p class="av-have"><a href="{% url 'ad_dashboard' %}">{% translate "Open my advertiser dashboard" %} &rarr;</a></p>{% endif %}
-      <ul class="av-ticks"><li><svg><use href="{{ icons }}#i-check-c"/></svg>{% translate "Live straight after payment" %}</li><li><svg><use href="{{ icons }}#i-check-c"/></svg>{% translate "Secure payment with Pesapal" %}</li><li><svg><use href="{{ icons }}#i-check-c"/></svg>{% translate "No contract" %}</li></ul>
+      <ul class="av-ticks"><li><svg><use href="{{ icons }}#i-check-c"/></svg><b>{% translate "Your first advert is free for one month" %}</b></li><li><svg><use href="{{ icons }}#i-check-c"/></svg>{% translate "Live straight after payment" %}</li><li><svg><use href="{{ icons }}#i-check-c"/></svg>{% translate "Secure payment with Pesapal" %}</li><li><svg><use href="{{ icons }}#i-check-c"/></svg>{% translate "No contract" %}</li></ul>
     </div>
     <div class="av-hero-art" aria-hidden="true">
       <div class="av-phone"><div class="av-phone-bar"><i></i></div>

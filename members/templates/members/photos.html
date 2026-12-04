@@ -1,4 +1,4 @@
-{% extends "members/base.html" %}{% load i18n %}{% block title %}{% translate "My Photos" %}{% endblock %}
+{% extends "members/base.html" %}{% load i18n assets %}{% block head %}<script src="{% asset 'js/camera.js' %}" defer></script>{% endblock %}{% block title %}{% translate "My Photos" %}{% endblock %}
 {% block content %}
 {% include "members/_banner.html" with icon="user" title=_("My Profile") sub=_("Manage your profile information to get better matches.") quote=_("Na Mwenyezi Mungu aliwaumba kwa jozi.") ref=_("Qur'an 78:8") art="mosque" %}
 {% include "members/_ptabs.html" %}
@@ -17,7 +17,8 @@
         <form class="phhide" method="post" action="{% url 'm_photo_action' p.pk %}" data-confirm="{% translate 'Cover your eyes on this photo? This cannot be undone; upload the photo again to show your eyes.' %}">{% csrf_token %}<input type="hidden" name="act" value="hide"><button class="btn sm lt" title="{% translate 'Cover my eyes on this photo' %}"><svg><use href="{{ micons }}#m-eye-off"/></svg>{% translate "Hide eyes" %}</button></form></figure>{% endfor %}
       {% if n_photos < 6 %}
       <form class="phadd up" id="phadd" method="post" enctype="multipart/form-data">{% csrf_token %}
-        <label><svg><use href="{{ micons }}#m-camera"/></svg>{% translate "Add Photo" %}<small>{% translate "JPG or PNG" %}</small><input type="file" name="image" accept="image/*" onchange="this.form.submit()" hidden></label></form>
+        <label><svg><use href="{{ micons }}#m-image"/></svg>{% translate "Add Photo" %}<small>{% translate "From your gallery" %}</small><input type="file" name="image" id="phimg" accept="image/*" onchange="this.form.submit()" hidden></label>
+        <button type="button" class="phcam" data-camera="#phimg"><svg><use href="{{ micons }}#m-camera"/></svg>{% translate "Take a photo" %}</button></form>
       {% endif %}
     </div>
     {% for e in form.image.errors %}<p class="ferr">{{ e }}</p>{% endfor %}

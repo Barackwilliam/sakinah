@@ -1,4 +1,4 @@
-{% extends "members/base.html" %}{% load i18n lang %}{% block title %}{% translate "Settings" %}{% endblock %}
+{% extends "members/base.html" %}{% load i18n lang assets %}{% block head %}<script src="{% asset 'js/camera.js' %}" defer></script>{% endblock %}{% block title %}{% translate "Settings" %}{% endblock %}
 {% block content %}
 {% include "members/_banner.html" with icon="gear" title=_("Settings") sub=_("Manage your account, preferences and privacy to get the best experience on Sakinah.") quote=_("Na Mwenyezi Mungu aliwaumba kwa jozi.") ref=_("Qur'an 78:8") art="mosque" %}
 <nav class="ptabs st-tabs">
@@ -15,8 +15,9 @@
   <form class="box stc" id="account" method="post" enctype="multipart/form-data">{% csrf_token %}<input type="hidden" name="section" value="account">
     <header class="sth grn"><svg class="ok"><use href="{{ micons }}#m-user"/></svg><div><h3>{% translate "Account Information" %}</h3><p>{% translate "Update your basic account details." %}</p></div></header>
     <div class="acc">
-      <label class="acc-ph">{% if me.photo %}<img src="{{ me.card_photo.url }}" alt="" id="acc-img">{% else %}<b id="acc-img">{{ me.name|first }}</b>{% endif %}<span><svg><use href="{{ micons }}#m-camera"/></svg></span>
-        <input type="file" name="account-photo" accept="image/*" hidden onchange="var r=new FileReader(),i=document.getElementById('acc-img');r.onload=function(){if(i.tagName=='IMG')i.src=r.result};r.readAsDataURL(this.files[0])"></label>
+      <div class="acc-phw"><label class="acc-ph">{% if me.photo %}<img src="{{ me.card_photo.url }}" alt="" id="acc-img">{% else %}<b id="acc-img">{{ me.name|first }}</b>{% endif %}<span><svg><use href="{{ micons }}#m-camera"/></svg></span>
+        <input type="file" name="account-photo" id="acc-photo" accept="image/*" hidden onchange="var r=new FileReader(),i=document.getElementById('acc-img');r.onload=function(){if(i.tagName=='IMG')i.src=r.result};r.readAsDataURL(this.files[0])"></label>
+      <button type="button" class="btn sm btn-o acc-cam" data-camera="#acc-photo"><svg><use href="{{ micons }}#m-camera"/></svg>{% translate "Take a photo" %}</button></div>
       <div class="acc-f">
         <label class="ff"><span>{{ f.name.label|tr }}</span>{{ f.name|tr }}{% for e in f.name.errors %}<em>{{ e }}</em>{% endfor %}</label>
         <label class="ff"><span>{% translate "Email Address" %}</span>{{ f.email }}{% for e in f.email.errors %}<em>{{ e }}</em>{% endfor %}</label>

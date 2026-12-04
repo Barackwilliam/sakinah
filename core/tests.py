@@ -1,3 +1,4 @@
+from unittest import mock
 from urllib.parse import urlencode
 from django.contrib.auth.models import User
 from django.test import TestCase, override_settings
@@ -582,7 +583,7 @@ class PlanAllowanceTests(TestCase):
     """What each plan may send in 24 hours, and the call minutes it gives for each month."""
     def setUp(self):
         self.me = User.objects.create_user("juma3")
-        self.mine = Member.objects.create(user=self.me, name="Juma Ali", age=30, gender="M", city="Arusha")
+        self.mine = Member.objects.create(user=self.me, name="Juma Ali", age=30, gender="M", city="Arusha", joined=timezone.now() - timedelta(days=30))  # past the free trial
         self.her_user = User.objects.create_user("amina3")
         self.her = Member.objects.create(user=self.her_user, name="Amina Hassan", age=27, gender="F", city="Arusha")
         self.client.force_login(self.me)
@@ -691,7 +692,7 @@ class ReplyRuleTests(TestCase):
     """Starting a conversation needs a plan; answering one does not, but it is one answer per message."""
     def setUp(self):
         self.me = User.objects.create_user("hamisi")
-        self.mine = Member.objects.create(user=self.me, name="Hamisi Juma", age=32, gender="M", city="Mbeya")
+        self.mine = Member.objects.create(user=self.me, name="Hamisi Juma", age=32, gender="M", city="Mbeya", joined=timezone.now() - timedelta(days=30))  # past the free trial
         self.her_user = User.objects.create_user("rehema")
         self.her = Member.objects.create(user=self.her_user, name="Rehema Ally", age=28, gender="F", city="Mbeya")
         self.plan = Plan.objects.create(name="Gold", price=50000, daily_messages=2, call_minutes=5)
@@ -897,7 +898,8 @@ class AdvertiseTests(TestCase):
         for name in ["home", "services"]:
             self.assertContains(self.client.get(reverse(name)), reverse("advertise"))
 
-    def test_a_vendor_creates_an_advert_pays_and_goes_live_after_confirmation(self):
+    @mock.patch.object(AdOrder, "first_is_free", return_value=False)   # the paid path: not the free first advert
+    def test_a_vendor_creates_an_advert_pays_and_goes_live_after_confirmation(self, _free):
         r = self.submit()
         order = AdOrder.objects.get()
         self.assertRedirects(r, order.get_absolute_url())
@@ -1082,7 +1084,8 @@ class PesapalTests(TestCase):
         r = self.client.get(reverse("pesapal_ipn"), {"OrderTrackingId": "nope"})
         self.assertEqual(r.json()["status"], 500)
 
-    def test_an_advert_is_published_automatically_after_payment(self):
+    @mock.patch.object(AdOrder, "first_is_free", return_value=False)   # the paid path: not the free first advert
+    def test_an_advert_is_published_automatically_after_payment(self, _free):
         from io import BytesIO
         from PIL import Image
         from django.core.files.uploadedfile import SimpleUploadedFile
@@ -1456,3 +1459,93 @@ class InfoPagesTests(TestCase):
         r = self.client.get(reverse("signup"))
         self.assertContains(r, f'<a href="{reverse("terms")}" target="_blank" rel="noopener">')
         self.assertContains(r, f'<a href="{reverse("privacy")}" target="_blank" rel="noopener">')
+
+
+class FreeTrialTests(TestCase):
+    """A new account gets 7 days: unlimited messages with up to 5 people it writes to first, and an hour of calls a day."""
+    def setUp(self):
+        self.me = User.objects.create_user("trial")
+        self.mine = Member.objects.create(user=self.me, name="Salim Ally", age=29, gender="M", city="Tanga")
+        self.others = [Member.objects.create(user=User.objects.create_user(f"w{i}"), name=f"Woman {i}", age=25, gender="F", city="Tanga")
+                       for i in range(6)]
+        self.client.force_login(self.me)
+
+    def write(self, other, body="Assalamu Alaikum"):
+        return self.client.post(reverse("thread", args=[other.pk]), {"body": body})
+
+    def test_five_people_then_ask_for_a_package(self):
+        self.assertTrue(self.mine.on_trial); self.assertEqual(self.mine.trial_days_left, 7)
+        for o in self.others[:5]: self.write(o)
+        for _ in range(10): self.write(self.others[0], "tena")           # messages in a started chat are unlimited
+        self.assertEqual(Message.objects.filter(sender=self.me).count(), 15)
+        self.write(self.others[5])                                        # the sixth person is refused
+        self.assertFalse(Message.objects.filter(sender=self.me, to=self.others[5]).exists())
+        self.assertEqual(self.mine.trial_partners_left, 0)
+
+    def test_an_hour_of_calls_a_day(self):
+        from members.calls import call_permission
+        her = self.others[0]
+        self.assertFalse(call_permission(self.mine, her)[0])              # write first, then call
+        self.write(her)
+        self.assertEqual(call_permission(self.mine, her), (True, ""))
+        self.assertEqual(self.mine.call_allowance, 3600)
+        Call.objects.create(caller=self.me, callee=her.user, kind="video", status="ended", billed_seconds=3600)
+        self.assertFalse(call_permission(self.mine, her)[0])              # today's hour is used
+        Call.objects.filter(caller=self.me).update(created=timezone.now() - timedelta(days=1))
+        self.assertEqual(call_permission(self.mine, her), (True, ""))     # a new day, a new hour
+
+    def test_after_seven_days_the_member_is_asked_to_choose_a_package(self):
+        self.write(self.others[0])
+        Member.objects.filter(pk=self.mine.pk).update(joined=timezone.now() - timedelta(days=8))
+        self.mine.refresh_from_db()
+        self.assertTrue(self.mine.trial_over); self.assertEqual(self.mine.call_allowance, 0)
+        self.write(self.others[0], "bado nipo")
+        self.assertEqual(Message.objects.filter(sender=self.me).count(), 1)
+        r = self.client.get(reverse("m_dashboard"))
+        self.assertContains(r, reverse("m_membership")); self.assertContains(r, "trialbar over")
+
+
+class FreeFirstAdvertTests(TestCase):
+    def test_the_first_advert_is_free_for_a_month_and_the_next_is_paid(self):
+        from io import BytesIO
+        from PIL import Image
+        from django.core.files.uploadedfile import SimpleUploadedFile
+        import tempfile
+        user = User.objects.create_user("asha")
+        Advertiser.objects.create(user=user, name="Asha", phone="0713222333")
+        cat = ServiceCategory.objects.create(name="Catering", slug="catering", blurb="Food")
+        pkg = AdPackage.objects.create(name="Starter", slug="starter", price=50, days=7, max_photos=1)
+        self.client.force_login(user)
+        def post(title):
+            buf = BytesIO(); Image.new("RGB", (40, 30), (200, 80, 90)).save(buf, "JPEG")
+            self.client.post(reverse("ad_new"), {"package": pkg.pk, "business_name": "Baraka", "contact_name": "Asha", "phone": "0713222333",
+                "category": cat.pk, "city": "Arusha", "title": title, "description": "Pilau", "price": 1000, "price_unit": "Per Person",
+                "image": SimpleUploadedFile("p.jpg", buf.getvalue(), "image/jpeg")})
+            return AdOrder.objects.get(title=title)
+        with tempfile.TemporaryDirectory() as tmp, override_settings(MEDIA_ROOT=tmp, WATERMARK_TEXT=""):
+            self.assertContains(self.client.get(reverse("ad_new")), "av-free")
+            first = post("Halal catering")
+            self.assertEqual(first.status, "live")
+            self.assertEqual(first.advert.expires, timezone.localdate() + timedelta(days=SiteSetting.load().days_per_month))
+            self.assertFalse(Payment.objects.exists())
+            second = post("Wedding cakes")
+            self.assertEqual(second.status, "awaiting_payment")
+
+
+class IdleLogoutTests(TestCase):
+    def test_signed_out_after_long_quiet_but_polling_does_not_count(self):
+        import time
+        from unittest import mock
+        u = User.objects.create_user("idle"); Member.objects.create(user=u, name="Idle One", age=30, gender="M", city="Tanga")
+        self.client.force_login(u)
+        start = time.time()
+        with mock.patch("time.time", return_value=start):
+            self.assertEqual(self.client.get(reverse("m_dashboard")).status_code, 200)
+        with mock.patch("time.time", return_value=start + 6 * 60):        # polling in the background keeps nobody signed in
+            self.client.get(reverse("m_dashboard"), headers={"X-Requested-With": "fetch"})
+        with mock.patch("time.time", return_value=start + 6 * 60 + 30):   # but a real request inside the limit does
+            self.assertEqual(self.client.get(reverse("still_here")).status_code, 204)
+        with mock.patch("time.time", return_value=start + 14 * 60):       # then 7+ quiet minutes: signed out
+            r = self.client.get(reverse("m_dashboard"))
+        self.assertTrue(r.url.startswith(reverse("login")))
+        self.assertNotIn("_auth_user_id", self.client.session)

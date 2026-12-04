@@ -170,7 +170,11 @@ def message_block_en(me, other=None):
         if has_plan or sent < got: return ""
         return f"You have answered their message. Wait for {other.first_name} to write again, or upgrade to write whenever you like."
     if not has_plan:
+        if me.trial_over:
+            return _l("Your 7-day free trial has ended. Choose a package to keep starting conversations - answering someone is always free.")
         return _l("Your plan cannot start a conversation. Upgrade to write first - answering someone is always free.")
+    if me.on_trial and me.messages_left == 0:
+        return _l("Your free trial lets you start conversations with 5 people, and you have reached them. Choose a package to write to more.")
     if me.messages_left == 0:
         return _l("You have started all of today's conversations. More in 24 hours, or upgrade for a bigger plan.")
     return ""
@@ -179,7 +183,10 @@ def call_block_en(me):
     """Why this member may not place a call right now, or "" when they may."""
     if me is None: return _l("Complete your profile before calling.")
     if me.call_allowance == 0:
+        if me.trial_over: return _l("Your 7-day free trial has ended. Choose a package to keep calling.")
         return _l("Your plan does not include calls. Upgrade to call other members.")
+    if me.on_trial and me.call_seconds_left == 0:
+        return _l("You have used today's free hour of calls. It starts again at midnight, or choose a package.")
     if me.call_seconds_left == 0:
         return _l("You have used all the call minutes on your plan. Renew or upgrade to call again.")
     return ""

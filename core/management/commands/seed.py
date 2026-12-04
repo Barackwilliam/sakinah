@@ -64,7 +64,8 @@ class Command(BaseCommand):
             attach(m, "photo", IMG / f"{img}.jpg")
             give_login(m)
         for i, (n, price, period, tagline, popular, features) in enumerate(PLANS):
-            plan, _ = Plan.objects.get_or_create(name=n, defaults=dict(price=price, order=i))
+            msgs, mins = PLAN_ALLOWANCES.get(n, (0, 0))
+            plan, _ = Plan.objects.get_or_create(name=n, defaults=dict(price=price, order=i, daily_messages=msgs, call_minutes=mins))
             if not plan.features:
                 plan.period, plan.tagline, plan.popular, plan.features = period, tagline, popular, features; plan.save()
             attach(plan, "icon", IMG / "v3" / f"plan_icon{i + 1}.jpg")

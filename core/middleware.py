@@ -51,7 +51,7 @@ class AdminHostMiddleware:
     """With ADMIN_HOST set, the admin dashboard and its login answer only on that address (admin.sakinah.co.tz):
     its home page is the admin login, and the public site's pages send visitors back to the main address. The main
     address sends /dashboard/ links over to the admin address."""
-    ADMIN_PATHS = ("/dashboard/", "/static/", "/media/", "/i18n/", "/logout/", "/favicon", "/robots.txt")
+    ADMIN_PATHS = ("/dashboard/", "/static/", "/media/", "/i18n/", "/logout/", "/still-here/", "/favicon", "/robots.txt")
 
     def __init__(self, get_response):
         from django.conf import settings
@@ -115,3 +115,40 @@ class _Counter:
             return execute(sql, params, many, context)
         finally:
             self.ms += (time.perf_counter() - t) * 1000
+
+
+IDLE_SECONDS = 5 * 60            # the page asks "Are you still there?" after this long without a tap or a key
+IDLE_GRACE = 2 * 60              # ...and the server signs out anyone who has been quiet longer than both together
+
+class IdleLogoutMiddleware:
+    """Sign out a session that has done nothing for IDLE_SECONDS + IDLE_GRACE.
+
+    The page (partials/idle.html) asks first and signs out by itself; this is the backstop for a closed tab or a sleeping
+    phone. Background polling (GET with X-Requested-With: fetch - new messages, incoming calls) is not activity; a live
+    call's own requests are, so nobody is signed out in the middle of a call."""
+    def __init__(self, get_response): self.get_response = get_response
+    def __call__(self, request):
+        if request.user.is_authenticated:
+            import time
+            from django.contrib import messages
+            from django.contrib.auth import logout
+            from django.shortcuts import redirect
+            from django.utils.translation import gettext as _
+            now, seen = int(time.time()), request.session.get("seen")
+            polling = request.method == "GET" and request.headers.get("x-requested-with") == "fetch"
+            if seen and now - seen > IDLE_SECONDS + IDLE_GRACE:
+                logout(request)
+                if polling or request.headers.get("x-requested-with"):
+                    from django.http import JsonResponse
+                    return JsonResponse({"ok": False, "signed_out": True}, status=401)
+                messages.info(request, _("You were signed out after 5 minutes without activity. Please sign in again."))
+                return redirect(f"{reverse_login(request)}?next={request.get_full_path()}")
+            if not polling and (not seen or now - seen >= 20):   # at most one session write every 20 seconds
+                request.session["seen"] = now
+        return self.get_response(request)
+
+def reverse_login(request):
+    """The admin dashboard has its own login page; everyone else signs in on the public one."""
+    from django.conf import settings
+    from django.shortcuts import resolve_url
+    return resolve_url("dash_login" if request.path.startswith("/dashboard/") else settings.LOGIN_URL)
