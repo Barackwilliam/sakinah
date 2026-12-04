@@ -170,6 +170,7 @@ class AdminAreaTests(TestCase):
 
     def test_suspended_member_is_hidden_and_locked_out(self):
         self.juma.status = "suspended"; self.juma.save()
+        from core.testing import ready_all; ready_all(self)   # browsing members needs a complete profile
         self.client.force_login(self.u2)
         self.assertEqual(self.client.get(reverse("member", args=[self.juma.pk])).status_code, 404)
         self.assertNotContains(self.client.get(reverse("matches"), {"seek": "M"}), "Juma Ali")

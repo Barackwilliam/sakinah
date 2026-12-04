@@ -18,6 +18,7 @@ class MemberAreaTests(TestCase):
         self.amina = Member.objects.create(user=self.amina_user, name="Amina Hassan", age=27, gender="F", city="Arusha",
                                            occupation="Nurse", verified=True)
         self.client.login(username="juma", password="S3cure-pass-123")
+        from core.testing import ready_all; ready_all(self)
 
     def test_every_page_loads(self):
         for name in PAGES:
@@ -257,6 +258,7 @@ class CallTests(TestCase):
         self.mc = Member.objects.create(user=self.c, name="Other", age=28, gender="F", city="Arusha", joined=timezone.now() - timedelta(days=30))
         Like.objects.create(user=self.a, member=self.mb); Like.objects.create(user=self.b, member=self.ma)
         self.client.force_login(self.a)
+        from core.testing import ready_all; ready_all(self)
 
     def start(self, member, kind="video"):
         return self.client.post(reverse("m_call_start", args=[member.pk]), {"kind": kind})

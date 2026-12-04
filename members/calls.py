@@ -18,6 +18,7 @@ def call_permission(me, other):
     if not me.is_active_member or not other.is_active_member: return False, _l("Calls are not available for this account.")
     if Block.objects.filter(Q(user=me.user, member=other) | Q(user=other.user, member=me)).exists():
         return False, _l("You can't call this member.")
+    if not me.profile_complete: return False, _l("Complete your profile before calling.")
     if me.call_allowance == 0: return False, "premium"
     if me.on_trial:
         if me.call_seconds_left == 0: return False, _l("You have used today's free hour of calls. It starts again at midnight, or choose a package.")

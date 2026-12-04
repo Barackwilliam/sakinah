@@ -119,6 +119,8 @@ class Member(models.Model):
     featured = models.BooleanField(default=False)
     compatibility = models.PositiveSmallIntegerField(default=80)
     joined = models.DateTimeField(default=timezone.now)
+    profile_completed_at = models.DateTimeField(null=True, blank=True, editable=False,
+        help_text=_("When the member first filled in every required part of the profile. Until then they cannot message, call or search."))
     last_seen = models.DateTimeField(null=True, blank=True)
     plan = models.ForeignKey("Plan", on_delete=models.SET_NULL, null=True, blank=True, related_name="members")
     PRACTICE = [("practising", _("Practising")), ("moderate", _("Moderately practising")), ("learning", _("Learning / revert"))]
@@ -304,15 +306,19 @@ class Member(models.Model):
     @property
     def is_premium(self): return bool(self.plan_id and self.premium_until and self.premium_until >= timezone.localdate())
 
-    # every new account gets a free trial: unlimited messages with up to TRIAL_PARTNERS people it writes to first,
+    # every new account gets a free trial (from the day its profile is complete): unlimited messages with up to TRIAL_PARTNERS people it writes to first,
     # and TRIAL_CALL_MINUTES of voice and video calls each day; when it ends the member is asked to choose a package
     TRIAL_DAYS, TRIAL_PARTNERS, TRIAL_CALL_MINUTES = 7, 5, 60
     @property
-    def trial_ends(self): return self.joined + timedelta(days=self.TRIAL_DAYS)
+    def profile_complete(self): return self.profile_completed_at is not None
     @property
-    def on_trial(self): return not self.is_premium and timezone.now() < self.trial_ends
+    def trial_ends(self):
+        """The trial starts once the profile is complete, so the days aren't spent filling it in."""
+        return self.profile_completed_at + timedelta(days=self.TRIAL_DAYS) if self.profile_completed_at else None
     @property
-    def trial_over(self): return not self.is_premium and timezone.now() >= self.trial_ends
+    def on_trial(self): return bool(self.trial_ends) and not self.is_premium and timezone.now() < self.trial_ends
+    @property
+    def trial_over(self): return bool(self.trial_ends) and not self.is_premium and timezone.now() >= self.trial_ends
     @property
     def trial_days_left(self): return max(0, -(-(self.trial_ends - timezone.now()) // timedelta(days=1))) if self.on_trial else 0
     def partners_started(self):

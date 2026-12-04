@@ -150,7 +150,7 @@ class LoginView(auth_views.LoginView):
         return reverse("dashboard" if self.request.user.is_staff else "ad_dashboard" if is_advertiser(self.request.user) else "m_dashboard")
 
 def plan_step_url():
-    """The signup step where a new member picks a package (or carries on for free)."""
+    """The step where a member picks a package (or carries on for free): shown once the profile is complete."""
     return reverse("m_membership") + "?welcome=1"
 
 def signup(request):
@@ -160,11 +160,11 @@ def signup(request):
     if form.is_valid():
         user = form.save(); login(request, user)
         from .verify import start
-        nxt = safe_next(request) or plan_step_url()   # signup -> verify email -> choose a package -> profile
+        # signup -> verify email -> complete the whole profile -> choose a package (ProfileGateMiddleware shows it)
+        nxt = safe_next(request) or reverse("m_profile_edit")
         if start(request, user):   # a code and a link are on their way; the account continues once one is used
             return redirect(reverse("verify_email") + "?" + urlencode({"next": nxt}))
-        if nxt != plan_step_url():   # the package step greets them itself
-            messages.success(request, _("Karibu Sakinah! Complete your profile so others can get to know you."))
+        messages.success(request, _("Karibu Sakinah! Complete your profile so others can get to know you."))
         return redirect(nxt)
     return render(request, "registration/signup.html", {"form": form, "next": safe_next(request) or "", "faces": faces()})
 
@@ -234,7 +234,7 @@ def message_block(mine, other=None):
     A plan buys the right to start a conversation and to keep writing in it. Without one you may
     still answer whoever wrote to you, one answer for each message they send.
     """
-    if mine is None: return _l("Kamilisha wasifu wako ili uweze kutuma ujumbe.")
+    if mine is None or not mine.profile_complete: return _l("Kamilisha wasifu wako ili uweze kutuma ujumbe.")
     has_plan = mine.allowance("daily_messages") != 0
     sent, got = Message.thread_counts(mine.user, other) if other is not None else (0, 0)
     if other is not None and (sent or got):                       # the conversation is already going
