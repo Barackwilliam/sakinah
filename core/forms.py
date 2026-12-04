@@ -10,11 +10,28 @@ LOCATIONS = ["Dar es Salaam", "Arusha", "Mwanza", "Dodoma", "Zanzibar", "Mbeya",
              "Njombe", "Simiyu", "Geita", "Songwe", "Pemba"]
 CITY = [(c, c) for c in LOCATIONS]
 
+MIN_AGE = 18   # nobody under 18 may join or make themselves younger than 18 later
+
+def age_field():
+    return forms.IntegerField(min_value=MIN_AGE, max_value=99, error_messages={
+        "min_value": _l("You must be at least 18 years old to join Sakinah."),
+        "max_value": _l("Please enter a real age.")})
+
+def check_birth_date(born):
+    """The age from a date of birth must be 18 or more, and the date can't be in the future."""
+    if born is None: return born
+    from django.utils import timezone
+    today = timezone.localdate()
+    if born > today: raise forms.ValidationError(_l("The date of birth can't be in the future."))
+    age = today.year - born.year - ((today.month, today.day) < (born.month, born.day))
+    if age < MIN_AGE: raise forms.ValidationError(_l("You must be at least 18 years old to join Sakinah."))
+    return born
+
 class SignupForm(UserCreationForm):
     name = forms.CharField(max_length=80, label=_l("Full name"))
     email = forms.EmailField()
     gender = forms.ChoiceField(choices=Member.GENDER, label=_l("I am a"))
-    age = forms.IntegerField(min_value=18, max_value=99)
+    age = age_field()
     city = forms.ChoiceField(choices=CITY)
     religion = forms.ChoiceField(choices=Member.RELIGION)
     occupation = forms.CharField(max_length=80)
@@ -56,7 +73,7 @@ class ProfileForm(forms.ModelForm):
         (_l("Contact"), "wa-f", ["phone", "whatsapp_ok"]),
     ]
     city = forms.ChoiceField(choices=CITY)
-    age = forms.IntegerField(min_value=18, max_value=99)
+    age = age_field()
     class Meta:
         model = Member
         fields = ["name", "age", "gender", "city", "origin", "photo", "bio", "goal", "height_cm", "body_type", "languages", "marital_status",

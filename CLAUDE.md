@@ -116,6 +116,7 @@ python manage.py makemessages -l sw -l ar -l fr -l en && msgfmt --check (compile
 - **"Hide my eyes" covers only the eyes with a magenta masquerade mask edged in gold (`core/faces.py`), not the whole face.** Members stay recognisable as people but harder to identify; YuNet gives the eye positions. Photos hidden earlier keep their old blur.
 - **Messages, read ticks, incoming calls and call set-up arrive live over one WebSocket per page (`static/js/live.js`).** The server sends a small nudge (`core/live_signals.py`, plus `members/calls.py` for `bulk_create`d call steps) and the page fetches through the normal views, so permissions and rendering stay in one place; polling stays as a slow backup. Measured locally: messages ~0.2 s, ringing ~0.15 s, call connected ~0.85 s after answering.
 - **ASGI means no kept-open DB connections (`CONN_MAX_AGE=0`) and a psycopg 3 pool instead.** One uvicorn process on the free plan; the in-memory channel layer only works inside one process, so add Redis (`REDIS_URL`) before scaling out.
+- **Members must be 18 or older (`core/forms.py` MIN_AGE):** signup and the profile refuse a lower age, and Settings refuses a date of birth under 18 or in the future.
 - **The admin dashboard is on its own subdomain (`ADMIN_HOST`, `AdminHostMiddleware`).** This keeps it away from the public site.
 
 ## 📐 Conventions

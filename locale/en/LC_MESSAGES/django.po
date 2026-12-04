@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Sakinah\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 15:05+0300\n"
+"POT-Creation-Date: 2026-12-04 15:25+0300\n"
 "PO-Revision-Date: 2026-11-20 00:00+0300\n"
 "Last-Translator: Sakinah\n"
 "Language-Team: Sakinah\n"
@@ -3276,7 +3276,7 @@ msgstr ""
 msgid "Leave empty to create it from the title."
 msgstr ""
 
-#: core/form_labels.py:88 core/forms.py:51 members/forms.py:16
+#: core/form_labels.py:88 core/forms.py:68 members/forms.py:16
 #: templates/member.html:67 templates/member.html:83
 msgid "Lifestyle"
 msgstr ""
@@ -3344,7 +3344,7 @@ msgstr ""
 msgid "Message"
 msgstr ""
 
-#: core/form_labels.py:100 dashboard/views.py:684 members/forms.py:106
+#: core/form_labels.py:100 dashboard/views.py:684 members/forms.py:107
 msgid "Months"
 msgstr ""
 
@@ -3479,7 +3479,7 @@ msgstr ""
 #: core/form_labels.py:127 dashboard/resources.py:190
 #: dashboard/templates/dashboard/overview.html:44
 #: dashboard/templates/dashboard/payments.html:24 dashboard/views.py:371
-#: dashboard/views.py:684 members/forms.py:105
+#: dashboard/views.py:684 members/forms.py:106
 #: members/templates/members/membership.html:83
 #: members/templates/members/membership.html:95
 msgid "Plan"
@@ -3668,204 +3668,216 @@ msgstr ""
 msgid "to"
 msgstr ""
 
-#: core/forms.py:14 core/forms_ads.py:93 core/models.py:786
+#: core/forms.py:17 core/forms.py:27
+msgid "You must be at least 18 years old to join Sakinah."
+msgstr ""
+
+#: core/forms.py:18
+msgid "Please enter a real age."
+msgstr ""
+
+#: core/forms.py:25
+msgid "The date of birth can't be in the future."
+msgstr ""
+
+#: core/forms.py:31 core/forms_ads.py:93 core/models.py:786
 #: core/models_ads.py:28
 msgid "Full name"
 msgstr ""
 
-#: core/forms.py:16 templates/home.html:10
+#: core/forms.py:33 templates/home.html:10
 msgid "I am a"
 msgstr ""
 
-#: core/forms.py:26
+#: core/forms.py:43
 msgid "Letters, numbers and @ . + - _ only."
 msgstr ""
 
-#: core/forms.py:27 core/forms_ads.py:98
+#: core/forms.py:44 core/forms_ads.py:98
 msgid "At least 8 characters, not only numbers."
 msgstr ""
 
-#: core/forms.py:29
+#: core/forms.py:46
 msgid "e.g. amina_28"
 msgstr ""
 
-#: core/forms.py:29 core/forms_support.py:25
+#: core/forms.py:46 core/forms_support.py:25
 msgid "Your full name"
 msgstr ""
 
-#: core/forms.py:29 core/forms_ads.py:29 core/forms_ads.py:97
+#: core/forms.py:46 core/forms_ads.py:29 core/forms_ads.py:97
 #: core/forms_support.py:26
 msgid "you@example.com"
 msgstr ""
 
-#: core/forms.py:29
+#: core/forms.py:46
 msgid "e.g. 28"
 msgstr ""
 
-#: core/forms.py:30
+#: core/forms.py:47
 msgid "e.g. Teacher"
 msgstr ""
 
-#: core/forms.py:30 core/forms_ads.py:99
+#: core/forms.py:47 core/forms_ads.py:99
 msgid "Create a password"
 msgstr ""
 
-#: core/forms.py:30
+#: core/forms.py:47
 msgid "Repeat the password"
 msgstr ""
 
-#: core/forms.py:35 core/views_verify.py:21
+#: core/forms.py:52 core/views_verify.py:21
 msgid "An account with this email already exists."
 msgstr ""
 
-#: core/forms.py:47 members/forms.py:11
+#: core/forms.py:64 members/forms.py:11
 msgid "Basic information"
 msgstr ""
 
-#: core/forms.py:48 members/forms.py:12
+#: core/forms.py:65 members/forms.py:12
 msgid "About me"
 msgstr ""
 
-#: core/forms.py:49 members/forms.py:14
+#: core/forms.py:66 members/forms.py:14
 msgid "Quick info"
 msgstr ""
 
-#: core/forms.py:50 members/forms.py:15
+#: core/forms.py:67 members/forms.py:15
 msgid "Education & career"
 msgstr ""
 
-#: core/forms.py:52 members/forms.py:17
+#: core/forms.py:69 members/forms.py:17
 msgid "Religion & values"
 msgstr ""
 
-#: core/forms.py:53 members/forms.py:18
+#: core/forms.py:70 members/forms.py:18
 msgid "Family background"
 msgstr ""
 
-#: core/forms.py:54
+#: core/forms.py:71
 msgid "Partner preferences"
 msgstr ""
 
-#: core/forms.py:56 dashboard/templates/dashboard/res_detail_ad-orders.html:9
+#: core/forms.py:73 dashboard/templates/dashboard/res_detail_ad-orders.html:9
 #: members/forms.py:19 templates/advertise/dash_detail.html:87
 msgid "Contact"
 msgstr ""
 
-#: core/forms.py:68
+#: core/forms.py:85
 msgid "Lengo (your marriage goal)"
 msgstr "Goal (your marriage goal)"
 
-#: core/forms.py:68
+#: core/forms.py:85
 msgid "Kuhusu Mimi (about me)"
 msgstr "About me"
 
-#: core/forms.py:68
+#: core/forms.py:85
 msgid "Asili / ethnicity"
 msgstr "Ethnicity"
 
-#: core/forms.py:69
+#: core/forms.py:86
 msgid "Tell others about yourself and what you are looking for."
 msgstr ""
 
-#: core/forms.py:72
+#: core/forms.py:89
 msgid "Add your WhatsApp number or untick WhatsApp messages."
 msgstr ""
 
-#: core/forms.py:83 core/js_strings.py:45
+#: core/forms.py:100 core/js_strings.py:45
 #: members/templates/members/messages.html:73
 msgid "Andika ujumbe wako hapa..."
 msgstr "Write your message here..."
 
-#: core/forms.py:91
+#: core/forms.py:108
 msgid "That voice note format is not supported."
 msgstr ""
 
-#: core/forms.py:92
+#: core/forms.py:109
 msgid "Voice notes can be up to 2 minutes long."
 msgstr ""
 
-#: core/forms.py:97
+#: core/forms.py:114
 msgid "Write a message, attach a photo or record a voice note."
 msgstr ""
 
-#: core/forms.py:104
+#: core/forms.py:121
 msgid "Email address or username"
 msgstr ""
 
-#: core/forms.py:105
+#: core/forms.py:122
 msgid "Enter your email address"
 msgstr ""
 
-#: core/forms.py:106
+#: core/forms.py:123
 msgid "Enter your password"
 msgstr ""
 
-#: core/forms.py:114
+#: core/forms.py:131
 msgid "This is an advertiser account. Please use the advertiser login."
 msgstr ""
 
-#: core/forms.py:122
+#: core/forms.py:139
 msgid "Tell the vendor about your event"
 msgstr ""
 
-#: core/forms.py:123 dashboard/resources.py:178 dashboard/resources.py:315
+#: core/forms.py:140 dashboard/resources.py:178 dashboard/resources.py:315
 msgid "Event date"
 msgstr ""
 
-#: core/forms.py:123
+#: core/forms.py:140
 msgid "Number of guests"
 msgstr ""
 
-#: core/forms.py:129
+#: core/forms.py:146
 msgid "Share your experience"
 msgstr ""
 
-#: core/forms.py:135
+#: core/forms.py:152
 msgid "Anything our team should know"
 msgstr ""
 
-#: core/forms.py:142
+#: core/forms.py:159
 msgid "Write a respectful comment"
 msgstr ""
 
-#: core/forms.py:150
+#: core/forms.py:167
 msgid ""
 "Special requests, e.g. flights, extra nights or a surprise for your spouse"
 msgstr ""
 
-#: core/forms.py:151
+#: core/forms.py:168
 msgid "Travel dates"
 msgstr ""
 
-#: core/forms.py:151
+#: core/forms.py:168
 msgid "Number of couples"
 msgstr ""
 
-#: core/forms.py:151 core/models_ads.py:85
+#: core/forms.py:168 core/models_ads.py:85
 msgid "Your name"
 msgstr ""
 
-#: core/forms.py:151 core/models_ads.py:86
+#: core/forms.py:168 core/models_ads.py:86
 msgid "Phone / WhatsApp"
 msgstr ""
 
-#: core/forms.py:151 core/models_ads.py:87
+#: core/forms.py:168 core/models_ads.py:87
 msgid "Email (optional)"
 msgstr ""
 
-#: core/forms.py:155
+#: core/forms.py:172
 msgid "Choose a date in the future."
 msgstr ""
 
-#: core/forms.py:162
+#: core/forms.py:179
 msgid "Share your honeymoon experience"
 msgstr ""
 
-#: core/forms.py:167
+#: core/forms.py:184
 msgid "Email, username or phone number"
 msgstr ""
 
-#: core/forms.py:168
+#: core/forms.py:185
 msgid "e.g. amina@example.com or 0712 345 678"
 msgstr ""
 
@@ -3942,18 +3954,18 @@ msgstr ""
 msgid "Photos can be up to 8 MB each."
 msgstr ""
 
-#: core/forms_ads.py:63 members/forms.py:112
+#: core/forms_ads.py:63 members/forms.py:113
 #: members/templates/members/membership.html:95
 #: templates/advertise/banner_detail.html:59
 #: templates/advertise/dash_detail.html:58
 msgid "Paid with"
 msgstr ""
 
-#: core/forms_ads.py:64 members/forms.py:113
+#: core/forms_ads.py:64 members/forms.py:114
 msgid "Phone number used"
 msgstr ""
 
-#: core/forms_ads.py:65 members/forms.py:114
+#: core/forms_ads.py:65 members/forms.py:115
 msgid "Transaction reference"
 msgstr ""
 
@@ -10318,7 +10330,7 @@ msgstr ""
 msgid "This username is taken."
 msgstr ""
 
-#: dashboard/views_manage.py:135 members/forms.py:60
+#: dashboard/views_manage.py:135 members/forms.py:61
 msgid "Another account uses this email."
 msgstr ""
 
@@ -10452,7 +10464,7 @@ msgid "at least 3 more photos"
 msgstr ""
 
 #: members/data.py:64 members/data.py:65 members/data.py:66 members/data.py:67
-#: members/forms.py:73 members/templates/members/profile.html:40
+#: members/forms.py:74 members/templates/members/profile.html:40
 #: templates/member.html:73
 msgid "About Me"
 msgstr ""
@@ -10523,28 +10535,28 @@ msgstr ""
 msgid "Date of Birth"
 msgstr ""
 
-#: members/forms.py:73 members/templates/members/find.html:16
+#: members/forms.py:74 members/templates/members/find.html:16
 #: members/templates/members/profile.html:48
 msgid "Profession"
 msgstr ""
 
-#: members/forms.py:89
+#: members/forms.py:90
 msgid "Must be greater than the minimum age."
 msgstr ""
 
-#: members/forms.py:106 members/forms.py:111
+#: members/forms.py:107 members/forms.py:112
 msgid "1 month"
 msgstr ""
 
-#: members/forms.py:106 members/forms.py:111
+#: members/forms.py:107 members/forms.py:112
 msgid "3 months"
 msgstr ""
 
-#: members/forms.py:106 members/forms.py:111
+#: members/forms.py:107 members/forms.py:112
 msgid "6 months"
 msgstr ""
 
-#: members/forms.py:106 members/forms.py:111
+#: members/forms.py:107 members/forms.py:112
 msgid "12 months"
 msgstr ""
 
