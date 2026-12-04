@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Sakinah\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 15:38+0300\n"
+"POT-Creation-Date: 2026-12-04 22:43+0300\n"
 "PO-Revision-Date: 2026-11-20 00:00+0300\n"
 "Last-Translator: Sakinah\n"
 "Language-Team: Sakinah\n"
@@ -126,7 +126,7 @@ msgid "View Advert"
 msgstr "Tazama Tangazo"
 
 #: core/content_strings.py:32 dashboard/templates/dashboard/members.html:18
-#: dashboard/templates/dashboard/members.html:38 dashboard/views.py:374
+#: dashboard/templates/dashboard/members.html:42 dashboard/views.py:395
 #: members/templates/members/membership.html:111
 msgid "Free"
 msgstr "Bure"
@@ -593,7 +593,7 @@ msgstr "Kuangaziwa kwenye ukurasa wa nyumbani"
 #: core/content_strings.py:142 core/form_labels.py:62
 #: dashboard/resources.py:215 dashboard/resources.py:334
 #: dashboard/resources.py:391 dashboard/resources.py:521
-#: dashboard/templates/dashboard/members.html:39 templates/advert.html:11
+#: dashboard/templates/dashboard/members.html:43 templates/advert.html:11
 #: templates/advertise/dash_detail.html:79
 #: templates/advertise/dash_new.html:27 templates/advertise/dash_new.html:65
 #: templates/advertise/landing.html:21
@@ -2410,7 +2410,7 @@ msgstr ""
 msgid "Member Dashboard"
 msgstr "Dashibodi ya Mwanachama"
 
-#: core/content_strings.py:494 dashboard/forms.py:8 dashboard/views.py:564
+#: core/content_strings.py:494 dashboard/forms.py:8 dashboard/views.py:585
 msgid "Men"
 msgstr "Wanaume"
 
@@ -3109,7 +3109,7 @@ msgstr ""
 msgid "Why encouragement at home helps both partners grow."
 msgstr "Kwa nini kutiana moyo nyumbani huwasaidia wenzi wote wawili kukua."
 
-#: core/content_strings.py:631 dashboard/forms.py:8 dashboard/views.py:564
+#: core/content_strings.py:631 dashboard/forms.py:8 dashboard/views.py:585
 msgid "Women"
 msgstr "Wanawake"
 
@@ -3223,7 +3223,6 @@ msgstr[0] "Nywila ni fupi mno. Inahitaji angalau herufi %d."
 msgstr[1] "Nywila ni fupi mno. Inahitaji angalau herufi %d."
 
 #: core/django_strings.py:21
-#| msgid "Your password is changed."
 msgid "This password is too common."
 msgstr "Nywila hii ni ya kawaida mno, chagua nyingine."
 
@@ -3237,7 +3236,6 @@ msgid "The password is too similar to the %(verbose_name)s."
 msgstr "Nywila inafanana sana na %(verbose_name)s."
 
 #: core/django_strings.py:24
-#| msgid "An account with this email already exists."
 msgid "A user with that username already exists."
 msgstr "Jina hili la mtumiaji tayari limechukuliwa."
 
@@ -3246,7 +3244,6 @@ msgid "This field is required."
 msgstr "Sehemu hii inahitajika."
 
 #: core/django_strings.py:26
-#| msgid "Enter your email address"
 msgid "Enter a valid email address."
 msgstr "Andika barua pepe sahihi."
 
@@ -3302,8 +3299,8 @@ msgstr "Maelekezo ya malipo ya matangazo"
 msgid "Advert image"
 msgstr "Picha ya tangazo"
 
-#: core/form_labels.py:13 dashboard/templates/dashboard/members.html:28
-#: dashboard/views.py:371 templates/home.html:12 templates/matches.html:7
+#: core/form_labels.py:13 dashboard/templates/dashboard/members.html:32
+#: dashboard/views.py:392 templates/home.html:12 templates/matches.html:7
 #: templates/member.html:17
 msgid "Age"
 msgstr "Umri"
@@ -3391,7 +3388,7 @@ msgid "Channel"
 msgstr "Njia"
 
 #: core/form_labels.py:34 core/forms_ads.py:16 core/models_ads.py:89
-#: dashboard/resources.py:460 dashboard/views.py:371
+#: dashboard/resources.py:460 dashboard/views.py:392
 msgid "City"
 msgstr "Mji"
 
@@ -3434,7 +3431,7 @@ msgstr "Sarafu"
 #: dashboard/templates/dashboard/overview.html:33
 #: dashboard/templates/dashboard/overview.html:38
 #: dashboard/templates/dashboard/overview.html:44
-#: dashboard/templates/dashboard/receipt.html:7 dashboard/views.py:684
+#: dashboard/templates/dashboard/receipt.html:7 dashboard/views.py:705
 #: members/templates/members/event_detail.html:11
 #: members/templates/members/membership.html:95
 msgid "Date"
@@ -3446,7 +3443,7 @@ msgid "Days"
 msgstr "Siku"
 
 #: core/form_labels.py:45 dashboard/templates/dashboard/payments.html:16
-#: dashboard/views.py:684 templates/advert.html:53
+#: dashboard/views.py:705 templates/advert.html:53
 msgid "Description"
 msgstr "Maelezo"
 
@@ -3471,7 +3468,7 @@ msgid "Duration"
 msgstr "Muda"
 
 #: core/form_labels.py:51 core/models.py:727 core/models.py:787
-#: dashboard/templates/dashboard/staff_list.html:4 dashboard/views.py:371
+#: dashboard/templates/dashboard/staff_list.html:4 dashboard/views.py:392
 #: templates/support/ticket.html:57
 msgid "Email"
 msgstr "Barua pepe"
@@ -3525,17 +3522,17 @@ msgid "Food preference"
 msgstr "Chakula anachopendelea"
 
 #: core/form_labels.py:65 dashboard/resources.py:601
-#: dashboard/templates/dashboard/payments.html:16 dashboard/views.py:684
+#: dashboard/templates/dashboard/payments.html:16 dashboard/views.py:705
 msgid "Gateway"
 msgstr "Njia ya malipo"
 
 #: core/form_labels.py:66 dashboard/templates/dashboard/communications.html:36
 #: dashboard/templates/dashboard/matches.html:9
 #: dashboard/templates/dashboard/members.html:15
-#: dashboard/templates/dashboard/members.html:28
+#: dashboard/templates/dashboard/members.html:32
 #: dashboard/templates/dashboard/overview.html:24
 #: dashboard/templates/dashboard/overview.html:28
-#: dashboard/templates/dashboard/overview.html:33 dashboard/views.py:371
+#: dashboard/templates/dashboard/overview.html:33 dashboard/views.py:392
 #: templates/member.html:18
 msgid "Gender"
 msgstr "Jinsia"
@@ -3625,7 +3622,7 @@ msgstr "Acha wazi ili litengenezwe kutoka kwa jina."
 msgid "Leave empty to create it from the title."
 msgstr "Acha wazi ili litengenezwe kutoka kwa kichwa."
 
-#: core/form_labels.py:88 core/forms.py:68 members/forms.py:16
+#: core/form_labels.py:88 core/forms.py:72 members/forms.py:16
 #: templates/member.html:67 templates/member.html:83
 msgid "Lifestyle"
 msgstr "Mtindo wa Maisha"
@@ -3635,7 +3632,7 @@ msgstr "Mtindo wa Maisha"
 #: dashboard/templates/dashboard/communications.html:37
 #: dashboard/templates/dashboard/matches.html:11
 #: dashboard/templates/dashboard/members.html:17
-#: dashboard/templates/dashboard/members.html:28
+#: dashboard/templates/dashboard/members.html:32
 #: dashboard/templates/dashboard/overview.html:24
 #: dashboard/templates/dashboard/overview.html:28
 #: dashboard/templates/dashboard/overview.html:33 members/forms.py:46
@@ -3689,13 +3686,13 @@ msgstr "Mwanachama tangu"
 #: dashboard/templates/dashboard/communications.html:29
 #: dashboard/templates/dashboard/matches.html:19
 #: dashboard/templates/dashboard/matches_messages.html:7
-#: dashboard/templates/dashboard/members.html:86 dashboard/views.py:462
+#: dashboard/templates/dashboard/members.html:90 dashboard/views.py:483
 #: members/templates/members/_card.html:22
 #: members/templates/members/_card.html:23 templates/honeymoon/package.html:82
 msgid "Message"
 msgstr "Ujumbe"
 
-#: core/form_labels.py:100 dashboard/views.py:684 members/forms.py:107
+#: core/form_labels.py:100 dashboard/views.py:705 members/forms.py:107
 msgid "Months"
 msgstr "Miezi"
 
@@ -3708,7 +3705,7 @@ msgstr "Hali ya mama"
 #: dashboard/templates/dashboard/overview.html:28
 #: dashboard/templates/dashboard/overview.html:33
 #: dashboard/templates/dashboard/overview.html:44
-#: dashboard/templates/dashboard/staff_list.html:4 dashboard/views.py:371
+#: dashboard/templates/dashboard/staff_list.html:4 dashboard/views.py:392
 #: templates/payments/checkout.html:22
 msgid "Name"
 msgstr "Jina"
@@ -3741,7 +3738,7 @@ msgstr "Taarifa za ujumbe"
 msgid "Notify system"
 msgstr "Taarifa za mfumo"
 
-#: core/form_labels.py:110 dashboard/views.py:371 templates/member.html:27
+#: core/form_labels.py:110 dashboard/views.py:392 templates/member.html:27
 #: templates/member.html:80 templates/member.html:123
 msgid "Occupation"
 msgstr "Kazi"
@@ -3800,15 +3797,15 @@ msgid "Period"
 msgstr "Kipindi"
 
 #: core/form_labels.py:121 dashboard/resources.py:177
-#: dashboard/templates/dashboard/receipt.html:7 dashboard/views.py:371
-#: dashboard/views.py:684 templates/payments/checkout.html:23
+#: dashboard/templates/dashboard/receipt.html:7 dashboard/views.py:392
+#: dashboard/views.py:705 templates/payments/checkout.html:23
 #: templates/support/ticket.html:58
 msgid "Phone"
 msgstr "Simu"
 
 #: core/form_labels.py:122
 #: dashboard/templates/dashboard/matches_messages.html:9
-#: dashboard/templates/dashboard/members.html:28
+#: dashboard/templates/dashboard/members.html:32
 msgid "Photo"
 msgstr "Picha"
 
@@ -3830,8 +3827,8 @@ msgstr "Picha ya 4"
 
 #: core/form_labels.py:127 dashboard/resources.py:190
 #: dashboard/templates/dashboard/overview.html:44
-#: dashboard/templates/dashboard/payments.html:24 dashboard/views.py:371
-#: dashboard/views.py:684 members/forms.py:106
+#: dashboard/templates/dashboard/payments.html:24 dashboard/views.py:392
+#: dashboard/views.py:705 members/forms.py:106
 #: members/templates/members/membership.html:83
 #: members/templates/members/membership.html:95
 msgid "Plan"
@@ -3845,7 +3842,7 @@ msgstr "Swala"
 msgid "Premium image"
 msgstr "Picha ya Premium"
 
-#: core/form_labels.py:130 dashboard/views.py:371
+#: core/form_labels.py:130 dashboard/views.py:392
 msgid "Premium until"
 msgstr "Premium hadi"
 
@@ -3880,7 +3877,7 @@ msgstr "Sababu"
 #: core/form_labels.py:137
 #: dashboard/templates/dashboard/res_detail_ad-orders.html:10
 #: dashboard/templates/dashboard/res_detail_banners.html:12
-#: dashboard/views.py:684
+#: dashboard/views.py:705
 msgid "Reference"
 msgstr "Kumbukumbu ya muamala"
 
@@ -3934,15 +3931,15 @@ msgstr "Muda wa kuanza"
 #: dashboard/resources.py:537 dashboard/resources.py:603
 #: dashboard/templates/dashboard/communications.html:43
 #: dashboard/templates/dashboard/members.html:19
-#: dashboard/templates/dashboard/members.html:28
+#: dashboard/templates/dashboard/members.html:32
 #: dashboard/templates/dashboard/overview.html:33
 #: dashboard/templates/dashboard/overview.html:38
 #: dashboard/templates/dashboard/overview.html:44
 #: dashboard/templates/dashboard/payments.html:16
 #: dashboard/templates/dashboard/res_detail_ad-orders.html:7
 #: dashboard/templates/dashboard/res_detail_banners.html:8
-#: dashboard/templates/dashboard/staff_list.html:4 dashboard/views.py:371
-#: dashboard/views.py:684 members/templates/members/membership.html:83
+#: dashboard/templates/dashboard/staff_list.html:4 dashboard/views.py:392
+#: dashboard/views.py:705 members/templates/members/membership.html:83
 #: members/templates/members/membership.html:95
 #: templates/advertise/banner_detail.html:79
 #: templates/advertise/dash_detail.html:84 templates/support/ticket.html:55
@@ -3953,7 +3950,7 @@ msgstr "Hali"
 #: dashboard/resources.py:251
 #: dashboard/templates/dashboard/communications.html:28
 #: dashboard/templates/dashboard/communications.html:43
-#: dashboard/templates/dashboard/members.html:85
+#: dashboard/templates/dashboard/members.html:89
 msgid "Subject"
 msgstr "Kichwa cha habari"
 
@@ -3992,8 +3989,8 @@ msgstr "Mtoa huduma"
 
 #: core/form_labels.py:158 dashboard/forms.py:9 dashboard/resources.py:461
 #: dashboard/templates/dashboard/matches.html:12
-#: dashboard/templates/dashboard/members.html:19 dashboard/views.py:170
-#: dashboard/views.py:289 dashboard/views.py:371
+#: dashboard/templates/dashboard/members.html:19 dashboard/views.py:171
+#: dashboard/views.py:290 dashboard/views.py:392
 #: members/templates/members/settings.html:48 templates/member.html:8
 #: templates/partials/member_card.html:5
 msgid "Verified"
@@ -4083,156 +4080,156 @@ msgstr "Rudia nenosiri"
 msgid "An account with this email already exists."
 msgstr "Tayari kuna akaunti yenye barua pepe hii."
 
-#: core/forms.py:64 members/forms.py:11
+#: core/forms.py:68 members/forms.py:11
 msgid "Basic information"
 msgstr "Taarifa za msingi"
 
-#: core/forms.py:65 members/forms.py:12
+#: core/forms.py:69 members/forms.py:12
 msgid "About me"
 msgstr "Kuhusu mimi"
 
-#: core/forms.py:66 members/forms.py:14
+#: core/forms.py:70 members/forms.py:14
 msgid "Quick info"
 msgstr "Taarifa za haraka"
 
-#: core/forms.py:67 members/forms.py:15
+#: core/forms.py:71 members/forms.py:15
 msgid "Education & career"
 msgstr "Elimu na kazi"
 
-#: core/forms.py:69 members/forms.py:17
+#: core/forms.py:73 members/forms.py:17
 msgid "Religion & values"
 msgstr "Dini na maadili"
 
-#: core/forms.py:70 members/forms.py:18
+#: core/forms.py:74 members/forms.py:18
 msgid "Family background"
 msgstr "Historia ya familia"
 
-#: core/forms.py:71
+#: core/forms.py:75
 msgid "Partner preferences"
 msgstr "Mapendeleo ya mwenza"
 
-#: core/forms.py:73 dashboard/templates/dashboard/res_detail_ad-orders.html:9
+#: core/forms.py:77 dashboard/templates/dashboard/res_detail_ad-orders.html:9
 #: members/forms.py:19 templates/advertise/dash_detail.html:87
 msgid "Contact"
 msgstr "Mawasiliano"
 
-#: core/forms.py:85
+#: core/forms.py:89
 msgid "Lengo (your marriage goal)"
 msgstr "Lengo (lengo lako la ndoa)"
 
-#: core/forms.py:85
+#: core/forms.py:89
 msgid "Kuhusu Mimi (about me)"
 msgstr "Kuhusu Mimi"
 
-#: core/forms.py:85
+#: core/forms.py:89
 msgid "Asili / ethnicity"
 msgstr "Asili"
 
-#: core/forms.py:86
+#: core/forms.py:90
 msgid "Tell others about yourself and what you are looking for."
 msgstr "Waeleze wengine kukuhusu na unachotafuta."
 
-#: core/forms.py:89
+#: core/forms.py:93
 msgid "Add your WhatsApp number or untick WhatsApp messages."
 msgstr "Weka namba yako ya WhatsApp au ondoa alama kwenye ujumbe wa WhatsApp."
 
-#: core/forms.py:100 core/js_strings.py:45
+#: core/forms.py:104 core/js_strings.py:45
 #: members/templates/members/messages.html:73
 msgid "Andika ujumbe wako hapa..."
 msgstr "Andika ujumbe wako hapa..."
 
-#: core/forms.py:108
+#: core/forms.py:112
 msgid "That voice note format is not supported."
 msgstr "Aina hii ya ujumbe wa sauti haikubaliki."
 
-#: core/forms.py:109
+#: core/forms.py:113
 msgid "Voice notes can be up to 2 minutes long."
 msgstr "Ujumbe wa sauti unaweza kuwa hadi dakika 2."
 
-#: core/forms.py:114
+#: core/forms.py:118
 msgid "Write a message, attach a photo or record a voice note."
 msgstr "Andika ujumbe, ambatisha picha au rekodi ujumbe wa sauti."
 
-#: core/forms.py:121
+#: core/forms.py:125
 msgid "Email address or username"
 msgstr "Barua pepe au jina la mtumiaji"
 
-#: core/forms.py:122
+#: core/forms.py:126
 msgid "Enter your email address"
 msgstr "Weka barua pepe yako"
 
-#: core/forms.py:123
+#: core/forms.py:127
 msgid "Enter your password"
 msgstr "Weka nenosiri lako"
 
-#: core/forms.py:131
+#: core/forms.py:135
 msgid "This is an advertiser account. Please use the advertiser login."
 msgstr "Hii ni akaunti ya mtangazaji. Tafadhali tumia login ya watangazaji."
 
-#: core/forms.py:139
+#: core/forms.py:143
 msgid "Tell the vendor about your event"
 msgstr "Mweleze mtoa huduma kuhusu tukio lako"
 
-#: core/forms.py:140 dashboard/resources.py:178 dashboard/resources.py:315
+#: core/forms.py:144 dashboard/resources.py:178 dashboard/resources.py:315
 msgid "Event date"
 msgstr "Tarehe ya tukio"
 
-#: core/forms.py:140
+#: core/forms.py:144
 msgid "Number of guests"
 msgstr "Idadi ya wageni"
 
-#: core/forms.py:146
+#: core/forms.py:150
 msgid "Share your experience"
 msgstr "Shiriki uzoefu wako"
 
-#: core/forms.py:152
+#: core/forms.py:156
 msgid "Anything our team should know"
 msgstr "Chochote timu yetu inapaswa kujua"
 
-#: core/forms.py:159
+#: core/forms.py:163
 msgid "Write a respectful comment"
 msgstr "Andika maoni ya heshima"
 
-#: core/forms.py:167
+#: core/forms.py:171
 msgid ""
 "Special requests, e.g. flights, extra nights or a surprise for your spouse"
 msgstr ""
 "Maombi maalum, mfano ndege, usiku wa ziada au zawadi ya kushtukiza kwa "
 "mwenzi wako"
 
-#: core/forms.py:168
+#: core/forms.py:172
 msgid "Travel dates"
 msgstr "Tarehe za safari"
 
-#: core/forms.py:168
+#: core/forms.py:172
 msgid "Number of couples"
 msgstr "Idadi ya wanandoa"
 
-#: core/forms.py:168 core/models_ads.py:85
+#: core/forms.py:172 core/models_ads.py:85
 msgid "Your name"
 msgstr "Jina lako"
 
-#: core/forms.py:168 core/models_ads.py:86
+#: core/forms.py:172 core/models_ads.py:86
 msgid "Phone / WhatsApp"
 msgstr "Simu / WhatsApp"
 
-#: core/forms.py:168 core/models_ads.py:87
+#: core/forms.py:172 core/models_ads.py:87
 msgid "Email (optional)"
 msgstr "Barua pepe (si lazima)"
 
-#: core/forms.py:172
+#: core/forms.py:176
 msgid "Choose a date in the future."
 msgstr "Chagua tarehe ijayo."
 
-#: core/forms.py:179
+#: core/forms.py:183
 msgid "Share your honeymoon experience"
 msgstr "Shiriki uzoefu wako wa fungate"
 
-#: core/forms.py:184
+#: core/forms.py:188
 msgid "Email, username or phone number"
 msgstr "Barua pepe, jina la mtumiaji au namba ya simu"
 
-#: core/forms.py:185
+#: core/forms.py:189
 msgid "e.g. amina@example.com or 0712 345 678"
 msgstr "mfano amina@example.com au 0712 345 678"
 
@@ -4276,7 +4273,7 @@ msgstr "Eleza tangazo lako"
 msgid "Price (TSh)"
 msgstr "Bei (TSh)"
 
-#: core/forms_ads.py:26 core/forms_ads.py:173
+#: core/forms_ads.py:26 core/forms_ads.py:177
 msgid "e.g. Al-Noor Events"
 msgstr "mfano Al-Noor Events"
 
@@ -4360,7 +4357,7 @@ msgstr "Tafadhali soma na ukubali sera ya matangazo ili kuendelea."
 msgid "An account with this email already exists. Sign in instead."
 msgstr "Tayari kuna akaunti yenye email hii. Ingia badala yake."
 
-#: core/forms_ads.py:135
+#: core/forms_ads.py:139
 msgid ""
 "This is a Sakinah member account. Use the member login, or create an "
 "advertiser account."
@@ -4368,19 +4365,19 @@ msgstr ""
 "Hii ni akaunti ya mwanachama wa Sakinah. Tumia login ya wanachama, au fungua"
 " akaunti ya mtangazaji."
 
-#: core/forms_ads.py:168 templates/advertise/banner_new.html:13
+#: core/forms_ads.py:172 templates/advertise/banner_new.html:13
 msgid "Choose a place"
 msgstr "Chagua nafasi"
 
-#: core/forms_ads.py:174
+#: core/forms_ads.py:178
 msgid "e.g. Big discounts on all phones this month"
 msgstr "mfano Punguzo kubwa kwa simu zote mwezi huu"
 
-#: core/forms_ads.py:175
+#: core/forms_ads.py:179
 msgid "e.g. https://yourshop.co.tz or 0712 345 678"
 msgstr "mfano https://dukalako.co.tz au 0712 345 678"
 
-#: core/forms_ads.py:181
+#: core/forms_ads.py:185
 msgid ""
 "This place is fully booked right now. Please choose another one or try again"
 " later."
@@ -4388,11 +4385,11 @@ msgstr ""
 "Nafasi hii imejaa kwa sasa. Tafadhali chagua nyingine au jaribu tena "
 "baadaye."
 
-#: core/forms_ads.py:189
+#: core/forms_ads.py:193
 msgid "Enter a website address or a WhatsApp number."
 msgstr "Weka anwani ya tovuti au namba ya WhatsApp."
 
-#: core/forms_ads.py:194
+#: core/forms_ads.py:198
 #, python-format
 msgid "The picture is too big. Please use one under %(mb)s MB."
 msgstr "Picha ni kubwa mno. Tafadhali tumia iliyo chini ya MB %(mb)s."
@@ -6556,8 +6553,8 @@ msgstr "Tenganisha kwa koma, mfano Maisha yenye afya, Mwenye mawazo wazi"
 
 #: core/models.py:133 core/models.py:134
 #: dashboard/templates/dashboard/base.html:38
-#: dashboard/templates/dashboard/communications.html:23 dashboard/views.py:212
-#: dashboard/views.py:289 dashboard/views.py:564
+#: dashboard/templates/dashboard/communications.html:23 dashboard/views.py:213
+#: dashboard/views.py:290 dashboard/views.py:585
 #: members/templates/members/_agefilters.html:1
 msgid "All Members"
 msgstr "Wanachama Wote"
@@ -6634,12 +6631,12 @@ msgid "Email verified"
 msgstr "Barua pepe imethibitishwa"
 
 #: core/models.py:167 dashboard/templates/dashboard/members.html:19
-#: dashboard/views.py:169 dashboard/views.py:289
+#: dashboard/views.py:170 dashboard/views.py:290
 msgid "Rejected"
 msgstr "Amekataliwa"
 
 #: core/models.py:167 dashboard/templates/dashboard/members.html:19
-#: dashboard/views.py:168 dashboard/views.py:289
+#: dashboard/views.py:169 dashboard/views.py:290
 msgid "Suspended"
 msgstr "Amesimamishwa"
 
@@ -6918,7 +6915,7 @@ msgid "Cash"
 msgstr "Taslimu"
 
 #: core/models.py:652 dashboard/templates/dashboard/members.html:19
-#: dashboard/views.py:170 dashboard/views.py:289
+#: dashboard/views.py:171 dashboard/views.py:290
 msgid "Pending"
 msgstr "Inasubiri"
 
@@ -8202,7 +8199,7 @@ msgstr "Wanachama waliokataliwa na waliosimamishwa hufichwa kwa kila mtu."
 
 #: dashboard/resources.py:146 dashboard/resources.py:166
 #: dashboard/templates/dashboard/base.html:25
-#: dashboard/templates/dashboard/base.html:46 dashboard/views.py:491
+#: dashboard/templates/dashboard/base.html:46 dashboard/views.py:512
 #: members/templates/members/base.html:26
 #: members/templates/members/base.html:47
 #: members/templates/members/events.html:1
@@ -8455,7 +8452,7 @@ msgstr "Tiketi"
 
 #: dashboard/resources.py:275 dashboard/resources.py:315
 #: dashboard/resources.py:627
-#: dashboard/templates/dashboard/communications.html:43 dashboard/views.py:684
+#: dashboard/templates/dashboard/communications.html:43 dashboard/views.py:705
 #: templates/support/ticket.html:54
 msgid "Type"
 msgstr "Aina"
@@ -8558,7 +8555,7 @@ msgstr ""
 
 #: dashboard/resources.py:374 dashboard/resources.py:434
 #: dashboard/resources.py:602 dashboard/templates/dashboard/overview.html:44
-#: dashboard/templates/dashboard/receipt.html:9 dashboard/views.py:684
+#: dashboard/templates/dashboard/receipt.html:9 dashboard/views.py:705
 #: members/templates/members/membership.html:95
 msgid "Amount"
 msgstr "Kiasi"
@@ -8603,8 +8600,8 @@ msgstr "Vifurushi vya Matangazo"
 msgid "The packages vendors choose on the Advertise with us page."
 msgstr "Vifurushi wanavyochagua watoa huduma kwenye ukurasa wa Tangaza Nasi."
 
-#: dashboard/resources.py:389 dashboard/resources.py:519 members/data.py:62
-#: members/data.py:63 members/templates/members/_ptabs.html:4
+#: dashboard/resources.py:389 dashboard/resources.py:519 members/data.py:65
+#: members/data.py:66 members/templates/members/_ptabs.html:4
 #: templates/advert.html:52 templates/advert.html:63
 #: templates/advertise/dash_new.html:47 templates/member.html:66
 msgid "Photos"
@@ -8760,12 +8757,12 @@ msgid "All gateways"
 msgstr "Njia zote za malipo"
 
 #: dashboard/resources.py:600 dashboard/templates/dashboard/payments.html:16
-#: dashboard/views.py:684 members/templates/members/membership.html:95
+#: dashboard/views.py:705 members/templates/members/membership.html:95
 #: templates/payments/checkout.html:21
 msgid "Invoice"
 msgstr "Ankara"
 
-#: dashboard/resources.py:600 dashboard/views.py:684
+#: dashboard/resources.py:600 dashboard/views.py:705
 msgid "Payer"
 msgstr "Mlipaji"
 
@@ -8947,18 +8944,18 @@ msgstr "Dashibodi ya Msimamizi Mkuu"
 msgid "Members Management"
 msgstr "Usimamizi wa Wanachama"
 
-#: dashboard/templates/dashboard/base.html:38 dashboard/views.py:282
+#: dashboard/templates/dashboard/base.html:38 dashboard/views.py:283
 msgid "Pending Approval"
 msgstr "Wanaosubiri Kuidhinishwa"
 
 #: dashboard/templates/dashboard/base.html:39
-#: dashboard/templates/dashboard/communications.html:26 dashboard/views.py:283
-#: dashboard/views.py:564 members/templates/members/safety.html:17
+#: dashboard/templates/dashboard/communications.html:26 dashboard/views.py:284
+#: dashboard/views.py:585 members/templates/members/safety.html:17
 #: templates/premium.html:9
 msgid "Verified Members"
 msgstr "Wanachama Waliothibitishwa"
 
-#: dashboard/templates/dashboard/base.html:39 dashboard/views.py:284
+#: dashboard/templates/dashboard/base.html:39 dashboard/views.py:285
 msgid "Rejected Members"
 msgstr "Wanachama Waliokataliwa"
 
@@ -8975,12 +8972,12 @@ msgid "Add Member"
 msgstr "Ongeza Mwanachama"
 
 #: dashboard/templates/dashboard/base.html:41
-#: dashboard/templates/dashboard/members.html:74
+#: dashboard/templates/dashboard/members.html:78
 msgid "Import Members"
 msgstr "Ingiza Wanachama"
 
 #: dashboard/templates/dashboard/base.html:41
-#: dashboard/templates/dashboard/members.html:73
+#: dashboard/templates/dashboard/members.html:77
 msgid "Export Members"
 msgstr "Hamisha Wanachama"
 
@@ -9154,8 +9151,8 @@ msgstr ""
 msgid "New Communication"
 msgstr "Mawasiliano Mapya"
 
-#: dashboard/templates/dashboard/communications.html:7 dashboard/views.py:207
-#: dashboard/views.py:208 dashboard/views.py:438 dashboard/views.py:440
+#: dashboard/templates/dashboard/communications.html:7 dashboard/views.py:208
+#: dashboard/views.py:209 dashboard/views.py:459 dashboard/views.py:461
 msgid "This month"
 msgstr "Mwezi huu"
 
@@ -9221,8 +9218,8 @@ msgstr "Wanaume Pekee"
 msgid "Only Females"
 msgstr "Wanawake Pekee"
 
-#: dashboard/templates/dashboard/communications.html:27 dashboard/views.py:205
-#: dashboard/views.py:213 dashboard/views.py:564
+#: dashboard/templates/dashboard/communications.html:27 dashboard/views.py:206
+#: dashboard/views.py:214 dashboard/views.py:585
 msgid "Premium Members"
 msgstr "Wanachama wa Premium"
 
@@ -9231,7 +9228,7 @@ msgid "Save as Draft"
 msgstr "Hifadhi kama Rasimu"
 
 #: dashboard/templates/dashboard/communications.html:30
-#: dashboard/templates/dashboard/members.html:75 templates/member.html:48
+#: dashboard/templates/dashboard/members.html:79 templates/member.html:48
 msgid "Send Message"
 msgstr "Tuma Ujumbe"
 
@@ -9261,7 +9258,7 @@ msgstr "Kiwango cha Umri"
 
 #: dashboard/templates/dashboard/communications.html:37
 #: dashboard/templates/dashboard/members.html:18
-#: dashboard/templates/dashboard/members.html:28
+#: dashboard/templates/dashboard/members.html:32
 msgid "Membership Plan"
 msgstr "Kifurushi cha Uanachama"
 
@@ -9286,7 +9283,7 @@ msgstr "Mawasiliano ya Hivi Karibuni"
 #: dashboard/templates/dashboard/matches.html:21
 #: dashboard/templates/dashboard/matches.html:27
 #: dashboard/templates/dashboard/matches.html:34
-#: dashboard/templates/dashboard/members.html:95
+#: dashboard/templates/dashboard/members.html:99
 #: dashboard/templates/dashboard/overview.html:23
 #: dashboard/templates/dashboard/overview.html:27
 #: dashboard/templates/dashboard/overview.html:32
@@ -9357,7 +9354,7 @@ msgstr "Idhinisha, thibitisha na saidia wanachama."
 msgid "Review and publish advertisers' adverts."
 msgstr "Kagua na chapisha matangazo ya watangazaji."
 
-#: dashboard/templates/dashboard/login.html:13 dashboard/views.py:493
+#: dashboard/templates/dashboard/login.html:13 dashboard/views.py:514
 #: dashboard/views_manage.py:197 templates/advertise/banner_detail.html:69
 #: templates/advertise/dash_detail.html:70
 msgid "Payments"
@@ -9486,7 +9483,7 @@ msgid "No activity yet."
 msgstr "Bado hakuna shughuli."
 
 #: dashboard/templates/dashboard/matches.html:28
-#: dashboard/templates/dashboard/members.html:66
+#: dashboard/templates/dashboard/members.html:70
 #: members/templates/members/find.html:39 templates/home.html:45
 msgid "Previous"
 msgstr "Iliyotangulia"
@@ -9508,13 +9505,13 @@ msgid "No members match this search."
 msgstr "Hakuna wanachama wanaolingana na utafutaji huu."
 
 #: dashboard/templates/dashboard/matches.html:33
-#: dashboard/templates/dashboard/members.html:68
+#: dashboard/templates/dashboard/members.html:72
 #: members/templates/members/find.html:41 templates/home.html:47
 msgid "Next"
 msgstr "Inayofuata"
 
-#: dashboard/templates/dashboard/matches.html:34 dashboard/views.py:207
-#: dashboard/views.py:439 members/templates/members/events.html:8
+#: dashboard/templates/dashboard/matches.html:34 dashboard/views.py:208
+#: dashboard/views.py:460 members/templates/members/events.html:8
 #: templates/events.html:20 templates/events.html:23 templates/home.html:89
 msgid "Upcoming Events"
 msgstr "Matukio Yajayo"
@@ -9575,7 +9572,7 @@ msgstr "Alama"
 msgid "Matched On"
 msgstr "Tarehe ya Kulingana"
 
-#: dashboard/templates/dashboard/matches_all.html:5 dashboard/views.py:475
+#: dashboard/templates/dashboard/matches_all.html:5 dashboard/views.py:496
 #: members/templates/members/base.html:24
 #: members/templates/members/base.html:42
 #: members/templates/members/dashboard.html:17
@@ -9692,49 +9689,83 @@ msgstr "Wanachama wenye ripoti zilizo wazi"
 msgid "Premium members"
 msgstr "Wanachama wa Premium"
 
+#: dashboard/templates/dashboard/members.html:27
+msgid "Accounts without a profile"
+msgstr "Akaunti zisizo na profile"
+
 #: dashboard/templates/dashboard/members.html:28
+msgid ""
+"These sign-ins have no member or advertiser profile, usually a sign-up that "
+"stopped half way. They are not in the list below, but they still hold the "
+"email, so signing up with it again is refused. Delete one to free its email."
+msgstr ""
+"Akaunti hizi hazina profile ya mwanachama wala ya mtangazaji, mara nyingi ni"
+" usajili uliokwama njiani. Hazionekani kwenye orodha iliyo chini, lakini "
+"bado zinashikilia email, kwa hiyo mtu akijisajili tena kwa email hiyo "
+"anakataliwa. Ifute ili email itumike tena."
+
+#: dashboard/templates/dashboard/members.html:29
+#| msgid "Created"
+msgid "created"
+msgstr "imeundwa"
+
+#: dashboard/templates/dashboard/members.html:30
+#| msgid "Delete my account"
+msgid "Delete this account for good?"
+msgstr "Futa akaunti hii kabisa?"
+
+#: dashboard/templates/dashboard/members.html:30
+#: dashboard/templates/dashboard/members.html:59
+#: dashboard/templates/dashboard/members.html:82
+#: dashboard/templates/dashboard/res_form.html:17
+#: dashboard/templates/dashboard/res_list.html:20
+#: dashboard/templates/dashboard/staff_list.html:9
+msgid "Delete"
+msgstr "Futa"
+
+#: dashboard/templates/dashboard/members.html:32
 msgid "Select all"
 msgstr "Chagua wote"
 
-#: dashboard/templates/dashboard/members.html:28 members/forms.py:50
+#: dashboard/templates/dashboard/members.html:32 members/forms.py:50
 msgid "Full Name"
 msgstr "Jina Kamili"
 
-#: dashboard/templates/dashboard/members.html:28
+#: dashboard/templates/dashboard/members.html:32
 msgid "Join Date"
 msgstr "Tarehe ya Kujiunga"
 
-#: dashboard/templates/dashboard/members.html:28
+#: dashboard/templates/dashboard/members.html:32
 #: dashboard/templates/dashboard/overview.html:24
 msgid "Last Active"
 msgstr "Alionekana Mwisho"
 
-#: dashboard/templates/dashboard/members.html:28
+#: dashboard/templates/dashboard/members.html:32
 #: dashboard/templates/dashboard/res_list.html:13
 #: dashboard/templates/dashboard/staff_list.html:4
 msgid "Actions"
 msgstr "Vitendo"
 
-#: dashboard/templates/dashboard/members.html:31
+#: dashboard/templates/dashboard/members.html:35
 #, python-format
 msgid "Select %(name)s"
 msgstr "Chagua %(name)s"
 
-#: dashboard/templates/dashboard/members.html:34
+#: dashboard/templates/dashboard/members.html:38
 #, python-format
 msgid "%(n_reports)s report"
 msgid_plural "%(n_reports)s reports"
 msgstr[0] "Ripoti %(n_reports)s"
 msgstr[1] "Ripoti %(n_reports)s"
 
-#: dashboard/templates/dashboard/members.html:43
+#: dashboard/templates/dashboard/members.html:47
 #: dashboard/templates/dashboard/res_detail_tickets.html:7
 #: members/templates/members/activity.html:24
 #: members/templates/members/messages.html:45
 msgid "View profile"
 msgstr "Tazama wasifu"
 
-#: dashboard/templates/dashboard/members.html:44
+#: dashboard/templates/dashboard/members.html:48
 #: dashboard/templates/dashboard/res_form.html:1
 #: dashboard/templates/dashboard/res_list.html:16
 #: dashboard/templates/dashboard/staff_list.html:8
@@ -9745,81 +9776,73 @@ msgstr "Tazama wasifu"
 msgid "Edit"
 msgstr "Hariri"
 
-#: dashboard/templates/dashboard/members.html:45
+#: dashboard/templates/dashboard/members.html:49
 #: members/templates/members/activity.html:24
 msgid "Send message"
 msgstr "Tuma ujumbe"
 
-#: dashboard/templates/dashboard/members.html:46
+#: dashboard/templates/dashboard/members.html:50
 #: dashboard/templates/dashboard/res_list.html:18
 msgid "More actions"
 msgstr "Vitendo zaidi"
 
-#: dashboard/templates/dashboard/members.html:48
+#: dashboard/templates/dashboard/members.html:52
 msgid "Remove verification"
 msgstr "Ondoa uthibitisho"
 
-#: dashboard/templates/dashboard/members.html:48
+#: dashboard/templates/dashboard/members.html:52
 msgid "Approve &amp; verify"
 msgstr "Idhinisha na thibitisha"
 
-#: dashboard/templates/dashboard/members.html:49
+#: dashboard/templates/dashboard/members.html:53
 msgid "Unfeature"
 msgstr "Ondoa kwenye walioangaziwa"
 
-#: dashboard/templates/dashboard/members.html:49
+#: dashboard/templates/dashboard/members.html:53
 msgid "Feature on home page"
 msgstr "Angazia kwenye ukurasa wa mwanzo"
 
-#: dashboard/templates/dashboard/members.html:50
-#: dashboard/templates/dashboard/members.html:76
+#: dashboard/templates/dashboard/members.html:54
+#: dashboard/templates/dashboard/members.html:80
 msgid "Activate"
 msgstr "Washa"
 
-#: dashboard/templates/dashboard/members.html:51
-#: dashboard/templates/dashboard/members.html:77
+#: dashboard/templates/dashboard/members.html:55
+#: dashboard/templates/dashboard/members.html:81
 msgid "Suspend"
 msgstr "Simamisha"
 
-#: dashboard/templates/dashboard/members.html:52
+#: dashboard/templates/dashboard/members.html:56
 msgid "Reject"
 msgstr "Kataa"
 
-#: dashboard/templates/dashboard/members.html:53
+#: dashboard/templates/dashboard/members.html:57
 msgid "Resolve reports"
 msgstr "Tatua ripoti"
 
-#: dashboard/templates/dashboard/members.html:54
+#: dashboard/templates/dashboard/members.html:58
 msgid "Password reset link"
 msgstr "Kiungo cha kuweka nenosiri jipya"
 
-#: dashboard/templates/dashboard/members.html:55
-#: dashboard/templates/dashboard/members.html:78
-#: dashboard/templates/dashboard/res_form.html:17
-#: dashboard/templates/dashboard/res_list.html:20
-#: dashboard/templates/dashboard/staff_list.html:9
-msgid "Delete"
-msgstr "Futa"
-
-#: dashboard/templates/dashboard/members.html:58
+#: dashboard/templates/dashboard/members.html:62
 msgid "No members match these filters."
 msgstr "Hakuna wanachama wanaolingana na vichujio hivi."
 
-#: dashboard/templates/dashboard/members.html:63
+#: dashboard/templates/dashboard/members.html:67
 msgid "Show"
 msgstr "Onyesha"
 
-#: dashboard/templates/dashboard/members.html:63
+#: dashboard/templates/dashboard/members.html:67
 msgid "entries"
 msgstr "kwa ukurasa"
 
-#: dashboard/templates/dashboard/members.html:64
+#: dashboard/templates/dashboard/members.html:68
 #, python-format
 msgid "Showing %(start_index)s to %(end_index)s of %(v_count)s members"
 msgstr ""
 "Inaonyesha %(start_index)s hadi %(end_index)s kati ya wanachama %(v_count)s"
 
-#: dashboard/templates/dashboard/members.html:73
+#: dashboard/templates/dashboard/members.html:77
 msgid ""
 "Exports the selected members, or everyone in this list when none are "
 "selected"
@@ -9827,7 +9850,7 @@ msgstr ""
 "Inahamisha wanachama uliowachagua, au kila mtu kwenye orodha hii kama "
 "hujachagua yeyote"
 
-#: dashboard/templates/dashboard/members.html:80
+#: dashboard/templates/dashboard/members.html:84
 msgid ""
 "selected. Export without a selection downloads every member in the current "
 "list."
@@ -9835,11 +9858,11 @@ msgstr ""
 "wamechaguliwa. Kuhamisha bila kuchagua kunapakua kila mwanachama kwenye "
 "orodha ya sasa."
 
-#: dashboard/templates/dashboard/members.html:83
+#: dashboard/templates/dashboard/members.html:87
 msgid "Send a message to the selected members"
 msgstr "Tuma ujumbe kwa wanachama uliowachagua"
 
-#: dashboard/templates/dashboard/members.html:84
+#: dashboard/templates/dashboard/members.html:88
 #, python-brace-format
 msgid ""
 "It arrives as a notification in their member dashboard. Use "
@@ -9848,24 +9871,24 @@ msgstr ""
 "Unawafikia kama taarifa kwenye dashibodi yao ya mwanachama. Tumia "
 "<code>{name}</code> kwa jina la kwanza la mwanachama."
 
-#: dashboard/templates/dashboard/members.html:85
+#: dashboard/templates/dashboard/members.html:89
 msgid "e.g. Please complete your profile"
 msgstr "mfano Tafadhali kamilisha wasifu wako"
 
-#: dashboard/templates/dashboard/members.html:86
+#: dashboard/templates/dashboard/members.html:90
 #, python-brace-format
 msgid "Assalamu Alaikum {name}, ..."
 msgstr "Assalamu Alaikum {name}, ..."
 
-#: dashboard/templates/dashboard/members.html:87
+#: dashboard/templates/dashboard/members.html:91
 msgid "Send to selected"
 msgstr "Tuma kwa waliochaguliwa"
 
-#: dashboard/templates/dashboard/members.html:90
+#: dashboard/templates/dashboard/members.html:94
 msgid "Import members from CSV"
 msgstr "Ingiza wanachama kutoka CSV"
 
-#: dashboard/templates/dashboard/members.html:91
+#: dashboard/templates/dashboard/members.html:95
 msgid ""
 "The first row must be the column names: <code>name, age, gender, city, "
 "occupation</code> and optionally <code>phone, education, bio</code>. Gender "
@@ -9875,15 +9898,15 @@ msgstr ""
 "occupation</code> na kwa hiari <code>phone, education, bio</code>. Jinsia ni"
 " M au F. Wanachama walioingizwa hawana akaunti ya kuingia hadi wajisajili."
 
-#: dashboard/templates/dashboard/members.html:92
+#: dashboard/templates/dashboard/members.html:96
 msgid "Import"
 msgstr "Ingiza"
 
-#: dashboard/templates/dashboard/members.html:95
+#: dashboard/templates/dashboard/members.html:99
 msgid "Open Reports"
 msgstr "Ripoti Zilizo Wazi"
 
-#: dashboard/templates/dashboard/members.html:96
+#: dashboard/templates/dashboard/members.html:100
 #, python-format
 msgid "by %(get_username)s, %(created)s ago"
 msgstr "na %(get_username)s, %(created)s zilizopita"
@@ -10090,8 +10113,8 @@ msgstr "Mwenendo wa mapato"
 msgid "Revenue by Service Type"
 msgstr "Mapato kwa Aina ya Huduma"
 
-#: dashboard/templates/dashboard/payments.html:10 dashboard/views.py:208
-#: dashboard/views.py:635
+#: dashboard/templates/dashboard/payments.html:10 dashboard/views.py:209
+#: dashboard/views.py:656
 msgid "Total Revenue"
 msgstr "Jumla ya Mapato"
 
@@ -10487,7 +10510,7 @@ msgstr "Wewe"
 msgid "Blocked"
 msgstr "Amezuiwa"
 
-#: dashboard/templates/dashboard/staff_list.html:7 dashboard/views.py:158
+#: dashboard/templates/dashboard/staff_list.html:7 dashboard/views.py:159
 msgid "Never"
 msgstr "Kamwe"
 
@@ -10516,114 +10539,128 @@ msgstr "Pakia"
 msgid "Remove"
 msgstr "Ondoa"
 
-#: dashboard/views.py:38
+#: dashboard/views.py:39
 msgid "Only the Super Admin can open that page."
 msgstr "Msimamizi Mkuu pekee ndiye anayeweza kufungua ukurasa huo."
 
-#: dashboard/views.py:49
+#: dashboard/views.py:50
 msgid "That area is for Sakinah administrators only."
 msgstr "Eneo hilo ni la wasimamizi wa Sakinah pekee."
 
-#: dashboard/views.py:160 members/templates/members/_card.html:6
+#: dashboard/views.py:161 members/templates/members/_card.html:6
 #: members/templates/members/_card.html:7
 #: members/templates/members/messages.html:32
 msgid "Online"
 msgstr "Mtandaoni"
 
-#: dashboard/views.py:161
+#: dashboard/views.py:162
 #, python-format
 msgid "%(n)d mins ago"
 msgstr "Dakika %(n)d zilizopita"
 
-#: dashboard/views.py:163
+#: dashboard/views.py:164
 #, python-format
 msgid "Today %(time)s"
 msgstr "Leo %(time)s"
 
-#: dashboard/views.py:164
+#: dashboard/views.py:165
 #, python-format
 msgid "Yesterday %(time)s"
 msgstr "Jana %(time)s"
 
-#: dashboard/views.py:203 dashboard/views.py:281 dashboard/views.py:436
+#: dashboard/views.py:204 dashboard/views.py:282 dashboard/views.py:457
 msgid "Total Members"
 msgstr "Jumla ya Wanachama"
 
-#: dashboard/views.py:203 dashboard/views.py:281 dashboard/views.py:436
+#: dashboard/views.py:204 dashboard/views.py:282 dashboard/views.py:457
 #, python-format
 msgid "New this month: %(n)s"
 msgstr "Wapya mwezi huu: %(n)s"
 
-#: dashboard/views.py:204
+#: dashboard/views.py:205
 msgid "Active Members"
 msgstr "Wanachama Hai"
 
-#: dashboard/views.py:204
+#: dashboard/views.py:205
 #, python-format
 msgid "Online now: %(n)s"
 msgstr "Mtandaoni sasa: %(n)s"
 
-#: dashboard/views.py:205
+#: dashboard/views.py:206
 #, python-format
 msgid "%(pct)s%% of total"
 msgstr "%(pct)s%% ya jumla"
 
-#: dashboard/views.py:206 dashboard/views.py:558
+#: dashboard/views.py:207 dashboard/views.py:579
 msgid "Total Messages"
 msgstr "Jumla ya Ujumbe"
 
-#: dashboard/views.py:206
+#: dashboard/views.py:207
 #, python-format
 msgid "Today: %(n)s"
 msgstr "Leo: %(n)s"
 
-#: dashboard/views.py:212 dashboard/views.py:473
+#: dashboard/views.py:213 dashboard/views.py:494
 msgid "New Members"
 msgstr "Wanachama Wapya"
 
-#: dashboard/views.py:282
+#: dashboard/views.py:283
 msgid "Awaiting verification"
 msgstr "Wanasubiri uthibitisho"
 
-#: dashboard/views.py:283
+#: dashboard/views.py:284
 #, python-format
 msgid "%(pct)s%% active and verified"
 msgstr "%(pct)s%% hai na wamethibitishwa"
 
-#: dashboard/views.py:284
+#: dashboard/views.py:285
 msgid "Did not meet criteria"
 msgstr "Hawakukidhi vigezo"
 
-#: dashboard/views.py:285
+#: dashboard/views.py:286
 msgid "Suspended Members"
 msgstr "Wanachama Waliosimamishwa"
 
-#: dashboard/views.py:285
+#: dashboard/views.py:286
 msgid "Temporarily suspended"
 msgstr "Wamesimamishwa kwa muda"
 
-#: dashboard/views.py:292
+#: dashboard/views.py:293
 msgid "Search members by name, email, phone, location..."
 msgstr "Tafuta wanachama kwa jina, barua pepe, simu, mahali..."
 
-#: dashboard/views.py:299 members/templates/members/safety.html:67
+#: dashboard/views.py:310
+#| msgid "Staff accounts can't be deleted here."
+msgid "That account cannot be deleted from here."
+msgstr "Akaunti hiyo haiwezi kufutwa hapa."
+
+#: dashboard/views.py:313
+#, python-format
+msgid ""
+"The account %(email)s was deleted. That email can now be used to sign up "
+"again."
+msgstr ""
+"Akaunti %(email)s imefutwa. Email hiyo sasa inaweza kutumika kujisajili "
+"upya."
+
+#: dashboard/views.py:320 members/templates/members/safety.html:67
 #: members/templates/members/verification.html:9
 msgid "Your profile is verified"
 msgstr "Wasifu wako umethibitishwa"
 
-#: dashboard/views.py:299
+#: dashboard/views.py:320
 msgid "Your profile now shows the verified badge."
 msgstr "Wasifu wako sasa unaonyesha beji ya uthibitisho."
 
-#: dashboard/views.py:306
+#: dashboard/views.py:327
 msgid "Contact support if you think this is a mistake."
 msgstr "Wasiliana na msaada kama unadhani hili ni kosa."
 
-#: dashboard/views.py:324
+#: dashboard/views.py:345
 msgid "Password links are only for member accounts."
 msgstr "Viungo vya nenosiri ni kwa akaunti za wanachama pekee."
 
-#: dashboard/views.py:330
+#: dashboard/views.py:351
 #, python-format
 msgid ""
 "Password reset link for %(name)s (works once, for 3 days). Copy it and send "
@@ -10632,45 +10669,45 @@ msgstr ""
 "Kiungo cha kuweka nenosiri jipya kwa %(name)s (kinatumika mara moja, kwa "
 "siku 3). Kinakili na umtumie: %(user)s"
 
-#: dashboard/views.py:333
+#: dashboard/views.py:354
 #, python-format
 msgid "%(name)s %(done)s."
 msgstr "%(name)s %(done)s."
 
-#: dashboard/views.py:334
+#: dashboard/views.py:355
 msgid "That action is not allowed for this member."
 msgstr "Kitendo hicho hakiruhusiwi kwa mwanachama huyu."
 
-#: dashboard/views.py:347
+#: dashboard/views.py:368
 msgid "Select at least one member first."
 msgstr "Chagua angalau mwanachama mmoja kwanza."
 
-#: dashboard/views.py:352
+#: dashboard/views.py:373
 msgid "Write a subject for the message."
 msgstr "Andika kichwa cha ujumbe."
 
-#: dashboard/views.py:356
+#: dashboard/views.py:377
 #, python-format
 msgid "Message sent to %(n)d member."
 msgid_plural "Message sent to %(n)d members."
 msgstr[0] "Ujumbe umetumwa kwa mwanachama %(n)d."
 msgstr[1] "Ujumbe umetumwa kwa wanachama %(n)d."
 
-#: dashboard/views.py:357
+#: dashboard/views.py:378
 #, python-format
 msgid "%(n)d without a login account was skipped."
 msgid_plural "%(n)d without a login account were skipped."
 msgstr[0] "%(n)d asiye na akaunti ya kuingia ameachwa."
 msgstr[1] "%(n)d wasio na akaunti ya kuingia wameachwa."
 
-#: dashboard/views.py:361
+#: dashboard/views.py:382
 #, python-format
 msgid "%(n)d member %(done)s."
 msgid_plural "%(n)d members %(done)s."
 msgstr[0] "Mwanachama %(n)d: %(done)s."
 msgstr[1] "Wanachama %(n)d: %(done)s."
 
-#: dashboard/views.py:362
+#: dashboard/views.py:383
 #, python-format
 msgid "%(n)d member skipped (staff accounts cannot be changed here)."
 msgid_plural "%(n)d members skipped (staff accounts cannot be changed here)."
@@ -10681,34 +10718,34 @@ msgstr[1] ""
 "Wanachama %(n)d wameachwa (akaunti za wafanyakazi haziwezi kubadilishwa "
 "hapa)."
 
-#: dashboard/views.py:371
+#: dashboard/views.py:392
 msgid "Member ID"
 msgstr "Namba ya Mwanachama"
 
-#: dashboard/views.py:371
+#: dashboard/views.py:392
 msgid "Joined"
 msgstr "Alijiunga"
 
-#: dashboard/views.py:371
+#: dashboard/views.py:392
 msgid "Last active"
 msgstr "Alionekana mwisho"
 
-#: dashboard/views.py:384
+#: dashboard/views.py:405
 msgid "Choose a .csv file to import."
 msgstr "Chagua faili la .csv la kuingiza."
 
-#: dashboard/views.py:387
+#: dashboard/views.py:408
 msgid "The file must be saved as UTF-8 CSV."
 msgstr "Faili lazima lihifadhiwe kama UTF-8 CSV."
 
-#: dashboard/views.py:398
+#: dashboard/views.py:419
 #, python-format
 msgid "Imported %(n)d member."
 msgid_plural "Imported %(n)d members."
 msgstr[0] "Mwanachama %(n)d ameingizwa."
 msgstr[1] "Wanachama %(n)d wameingizwa."
 
-#: dashboard/views.py:399
+#: dashboard/views.py:420
 #, python-format
 msgid ""
 "Skipped %(n)d row with missing or invalid name, age, gender or city (rows "
@@ -10723,127 +10760,127 @@ msgstr[1] ""
 "Mistari %(n)d imeachwa kwa kukosa au kuwa na jina, umri, jinsia au mji usio "
 "sahihi (mistari %(rows)s)."
 
-#: dashboard/views.py:437 members/templates/members/matches.html:19
+#: dashboard/views.py:458 members/templates/members/matches.html:19
 msgid "Total Matches"
 msgstr "Jumla ya Ulinganisho"
 
-#: dashboard/views.py:437
+#: dashboard/views.py:458
 msgid "New matches this month"
 msgstr "Ulinganisho mpya mwezi huu"
 
-#: dashboard/views.py:438
+#: dashboard/views.py:459
 msgid "Messages Exchanged"
 msgstr "Ujumbe Uliobadilishwa"
 
-#: dashboard/views.py:439
+#: dashboard/views.py:460
 msgid "Scheduled"
 msgstr "Yamepangwa"
 
-#: dashboard/views.py:440
+#: dashboard/views.py:461
 msgid "Total Activities"
 msgstr "Jumla ya Shughuli"
 
-#: dashboard/views.py:456
+#: dashboard/views.py:477
 msgid "liked a profile"
 msgstr "amependa wasifu"
 
-#: dashboard/views.py:456 members/templates/members/_card.html:10
+#: dashboard/views.py:477 members/templates/members/_card.html:10
 #: templates/partials/like_button.html:2 templates/partials/like_button.html:3
 msgid "Like"
 msgstr "Penda"
 
-#: dashboard/views.py:459
+#: dashboard/views.py:480
 #, python-format
 msgid "joined an event: %(title)s"
 msgstr "amejiunga na tukio: %(title)s"
 
-#: dashboard/views.py:459
+#: dashboard/views.py:480
 msgid "Event Registration"
 msgstr "Usajili wa Tukio"
 
-#: dashboard/views.py:462
+#: dashboard/views.py:483
 msgid "sent a message"
 msgstr "ametuma ujumbe"
 
-#: dashboard/views.py:464
+#: dashboard/views.py:485
 msgid "received a new match"
 msgstr "amepata mlinganisho mpya"
 
-#: dashboard/views.py:464
+#: dashboard/views.py:485
 msgid "New Match"
 msgstr "Mlinganisho Mpya"
 
-#: dashboard/views.py:466
+#: dashboard/views.py:487
 msgid "joined Sakinah"
 msgstr "amejiunga na Sakinah"
 
-#: dashboard/views.py:466
+#: dashboard/views.py:487
 msgid "New Member"
 msgstr "Mwanachama Mpya"
 
-#: dashboard/views.py:474 members/templates/members/base.html:25
+#: dashboard/views.py:495 members/templates/members/base.html:25
 #: members/templates/members/dashboard.html:15 members/views.py:479
 #: members/views.py:496 templates/partials/tabbar.html:3
 msgid "Matches"
 msgstr "Tuliolingana"
 
-#: dashboard/views.py:476
+#: dashboard/views.py:497
 msgid "Event Participants"
 msgstr "Washiriki wa Matukio"
 
-#: dashboard/views.py:479
+#: dashboard/views.py:500
 msgid "Search members by name, email, location..."
 msgstr "Tafuta wanachama kwa jina, barua pepe, mahali..."
 
-#: dashboard/views.py:488
+#: dashboard/views.py:509
 msgid "Sakinah report"
 msgstr "Ripoti ya Sakinah"
 
-#: dashboard/views.py:489
+#: dashboard/views.py:510
 msgid "New members"
 msgstr "Wanachama wapya"
 
-#: dashboard/views.py:490
+#: dashboard/views.py:511
 msgid "Total members"
 msgstr "Jumla ya wanachama"
 
-#: dashboard/views.py:490
+#: dashboard/views.py:511
 msgid "New adverts"
 msgstr "Matangazo mapya"
 
-#: dashboard/views.py:492
+#: dashboard/views.py:513
 msgid "Event registrations"
 msgstr "Usajili wa matukio"
 
-#: dashboard/views.py:493
+#: dashboard/views.py:514
 msgid "Revenue"
 msgstr "Mapato"
 
-#: dashboard/views.py:540
+#: dashboard/views.py:561
 msgid "Saved as draft."
 msgstr "Imehifadhiwa kama rasimu."
 
-#: dashboard/views.py:542
+#: dashboard/views.py:563
 #, python-format
 msgid "Sent to %(n)d member."
 msgid_plural "Sent to %(n)d members."
 msgstr[0] "Imetumwa kwa mwanachama %(n)d."
 msgstr[1] "Imetumwa kwa wanachama %(n)d."
 
-#: dashboard/views.py:543
+#: dashboard/views.py:564
 #, python-format
 msgid "Could not send: %(e)s. Saved as draft."
 msgstr "Haikuweza kutumwa: %(e)s. Imehifadhiwa kama rasimu."
 
-#: dashboard/views.py:558
+#: dashboard/views.py:579
 msgid "Emails Sent"
 msgstr "Barua Pepe Zilizotumwa"
 
-#: dashboard/views.py:559
+#: dashboard/views.py:580
 msgid "In-App Messages"
 msgstr "Ujumbe wa Ndani"
 
-#: dashboard/views.py:559 dashboard/views.py:572
+#: dashboard/views.py:580 dashboard/views.py:593
 #: members/templates/members/base.html:19
 #: members/templates/members/notifications.html:1
 #: members/templates/members/notifications.html:3
@@ -10855,19 +10892,19 @@ msgstr "Ujumbe wa Ndani"
 msgid "Notifications"
 msgstr "Taarifa"
 
-#: dashboard/views.py:560
+#: dashboard/views.py:581
 msgid "Member Messages"
 msgstr "Ujumbe wa Wanachama"
 
-#: dashboard/views.py:571
+#: dashboard/views.py:592
 msgid "Emails"
 msgstr "Barua pepe"
 
-#: dashboard/views.py:571
+#: dashboard/views.py:592
 msgid "In-App"
 msgstr "Ndani ya programu"
 
-#: dashboard/views.py:581
+#: dashboard/views.py:602
 msgid ""
 "Brevo is blocking the server's IP address. In Brevo open Security > "
 "Authorised IPs and turn off IP blocking (Render's IP changes)."
@@ -10875,7 +10912,7 @@ msgstr ""
 "Brevo inazuia anwani ya IP ya seva. Kwenye Brevo fungua Security > "
 "Authorised IPs na uzime uzuiaji wa IP (IP ya Render hubadilika)."
 
-#: dashboard/views.py:583
+#: dashboard/views.py:604
 #, python-format
 msgid ""
 "The sender address %(email)s is not verified in Brevo. Add and confirm it "
@@ -10886,7 +10923,7 @@ msgstr ""
 "uithibitishe kwenye Senders, au weka DEFAULT_FROM_EMAIL kwenye Render iwe "
 "anwani uliyothibitisha."
 
-#: dashboard/views.py:585
+#: dashboard/views.py:606
 msgid ""
 "The API key was rejected. Create a new key in Brevo (SMTP & API > API Keys) "
 "and paste it again as BREVO_API_KEY on Render."
@@ -10894,7 +10931,7 @@ msgstr ""
 "API key imekataliwa. Tengeneza key mpya kwenye Brevo (SMTP & API > API Keys)"
 " na uiweke upya kama BREVO_API_KEY kwenye Render."
 
-#: dashboard/views.py:587
+#: dashboard/views.py:608
 msgid ""
 "Your Brevo account cannot send transactional email yet. Finish the account "
 "activation in Brevo or contact their support."
@@ -10902,30 +10939,30 @@ msgstr ""
 "Akaunti yako ya Brevo bado haiwezi kutuma email za mfumo. Maliza kuwezesha "
 "akaunti kwenye Brevo au wasiliana na support yao."
 
-#: dashboard/views.py:588
+#: dashboard/views.py:609
 msgid "Check the error above in your email provider's dashboard."
 msgstr ""
 "Angalia kosa hilo hapo juu kwenye dashboard ya mtoa huduma wako wa email."
 
-#: dashboard/views.py:597
+#: dashboard/views.py:618
 msgid "Type the email address to send the test to."
 msgstr "Andika email ya kutumia majaribio."
 
-#: dashboard/views.py:599
+#: dashboard/views.py:620
 #, python-format
 msgid "Test email from %(brand)s"
 msgstr "Email ya majaribio kutoka %(brand)s"
 
-#: dashboard/views.py:600
+#: dashboard/views.py:621
 msgid "If you can read this, emails (and sign-up codes) are working."
 msgstr "Ukiweza kusoma hii, email (na code za usajili) zinafanya kazi."
 
-#: dashboard/views.py:602
+#: dashboard/views.py:623
 #, python-format
 msgid "The test email failed: %(e)s"
 msgstr "Email ya majaribio imeshindwa: %(e)s"
 
-#: dashboard/views.py:604
+#: dashboard/views.py:625
 #, python-format
 msgid ""
 "Test email sent to %(to)s. If it is not in the inbox in a few minutes, look "
@@ -10934,62 +10971,62 @@ msgstr ""
 "Email ya majaribio imetumwa kwa %(to)s. Isipofika kwenye inbox baada ya "
 "dakika chache, angalia Spam."
 
-#: dashboard/views.py:619
+#: dashboard/views.py:640
 #, python-format
 msgid "Payment %(invoice_no)s recorded."
 msgstr "Malipo %(invoice_no)s yamerekodiwa."
 
-#: dashboard/views.py:619
+#: dashboard/views.py:640
 #, python-format
 msgid "%(plan)s activated for %(payer)s."
 msgstr "%(plan)s kimewashwa kwa %(payer)s."
 
-#: dashboard/views.py:621
+#: dashboard/views.py:642
 msgid "Please correct the payment form."
 msgstr "Tafadhali sahihisha fomu ya malipo."
 
-#: dashboard/views.py:636
+#: dashboard/views.py:657
 msgid "Total Transactions"
 msgstr "Jumla ya Miamala"
 
-#: dashboard/views.py:637
+#: dashboard/views.py:658
 msgid "Paying Members"
 msgstr "Wanachama Wanaolipa"
 
-#: dashboard/views.py:638
+#: dashboard/views.py:659
 msgid "Premium Revenue"
 msgstr "Mapato ya Premium"
 
-#: dashboard/views.py:639
+#: dashboard/views.py:660
 msgid "Advert Revenue"
 msgstr "Mapato ya Matangazo"
 
-#: dashboard/views.py:646
+#: dashboard/views.py:667
 msgid "No payments"
 msgstr "Hakuna malipo"
 
-#: dashboard/views.py:665
+#: dashboard/views.py:686
 msgid "Collected in period"
 msgstr "Yaliyokusanywa katika kipindi"
 
-#: dashboard/views.py:665
+#: dashboard/views.py:686
 msgid "Pending payments"
 msgstr "Malipo yanayosubiri"
 
-#: dashboard/views.py:665
+#: dashboard/views.py:686
 msgid "Refunds"
 msgstr "Marejesho"
 
-#: dashboard/views.py:665
+#: dashboard/views.py:686
 msgid "Net revenue"
 msgstr "Mapato halisi"
 
-#: dashboard/views.py:675
+#: dashboard/views.py:696
 #, python-format
 msgid "%(invoice_no)s %(result)s."
 msgstr "%(invoice_no)s: %(result)s."
 
-#: dashboard/views.py:718
+#: dashboard/views.py:739
 msgid ""
 "This login is for Sakinah administrators only. Members sign in on the main "
 "site."
@@ -11180,79 +11217,79 @@ msgstr ""
 "%(first_name)s yuko kwenye simu nyingine. Jaribu tena baada ya dakika "
 "chache."
 
-#: members/data.py:58 members/data.py:59 members/data.py:60 members/data.py:61
+#: members/data.py:61 members/data.py:62 members/data.py:63 members/data.py:64
 msgid "Basic Information"
 msgstr "Taarifa za Msingi"
 
-#: members/data.py:58
+#: members/data.py:61
 msgid "name, age, city and occupation"
 msgstr "jina, umri, mji na kazi"
 
-#: members/data.py:59
+#: members/data.py:62
 msgid "education"
 msgstr "elimu"
 
-#: members/data.py:60
+#: members/data.py:63
 msgid "height"
 msgstr "urefu"
 
-#: members/data.py:61
+#: members/data.py:64
 msgid "languages"
 msgstr "lugha"
 
-#: members/data.py:62
+#: members/data.py:65
 msgid "profile photo"
 msgstr "picha ya wasifu"
 
-#: members/data.py:63
+#: members/data.py:66
 msgid "at least 3 more photos"
 msgstr "angalau picha 3 zaidi"
 
-#: members/data.py:64 members/data.py:65 members/data.py:66 members/data.py:67
+#: members/data.py:67 members/data.py:68 members/data.py:69 members/data.py:70
 #: members/forms.py:74 members/templates/members/profile.html:40
 #: templates/member.html:73
 msgid "About Me"
 msgstr "Kuhusu Mimi"
 
-#: members/data.py:64
+#: members/data.py:67
 msgid "about me"
 msgstr "kuhusu mimi"
 
-#: members/data.py:65
+#: members/data.py:68
 msgid "interests"
 msgstr "mambo unayopenda"
 
-#: members/data.py:66
+#: members/data.py:69
 msgid "religion & values"
 msgstr "dini na maadili"
 
-#: members/data.py:67
+#: members/data.py:70
 msgid "family background"
 msgstr "historia ya familia"
 
-#: members/data.py:68 members/data.py:69
+#: members/data.py:71 members/data.py:72
 #: members/templates/members/preferences.html:1
 #: members/templates/members/preferences.html:7
 #: members/templates/members/profile.html:74
 msgid "Partner Preferences"
 msgstr "Mapendeleo ya Mwenza"
 
-#: members/data.py:68
+#: members/data.py:71
 msgid "preferred age"
 msgstr "umri unaopendelewa"
 
-#: members/data.py:69
+#: members/data.py:72
 msgid "preferred location"
 msgstr "mahali panapopendelewa"
 
-#: members/data.py:70 members/templates/members/_ptabs.html:6
+#: members/data.py:73 members/templates/members/_ptabs.html:6
 #: members/templates/members/safety.html:10
 #: members/templates/members/safety.html:66
 #: members/templates/members/verification.html:1
 msgid "Verification"
 msgstr "Uthibitisho"
 
-#: members/data.py:70
+#: members/data.py:73
 msgid "verified profile"
 msgstr "wasifu uliothibitishwa"
 
@@ -17628,7 +17665,6 @@ msgid "Video ni huduma ya kifurushi - bofya kujiunga"
 msgstr "Video ni huduma ya kifurushi - bofya kujiunga"
 
 #: templates/partials/signup_fields.html:2
-#| msgid "Your advert was not approved"
 msgid "Your account was not created yet"
 msgstr "Akaunti yako bado haijafunguliwa"
 

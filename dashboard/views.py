@@ -1,6 +1,7 @@
 from django.utils.translation import gettext_lazy as _l
 from django.utils.translation import gettext as _, ngettext
 import csv
+from urllib.parse import urlencode
 from datetime import date, timedelta
 from functools import wraps
 from django.conf import settings
@@ -290,7 +291,27 @@ def members(request):
         "qs": params.urlencode(), "keep": keep.urlencode(), "per": per, "locations": LOCATIONS, "plans": Plan.objects.filter(price__gt=0), "ages": AGE_FILTERS,
         "page_range": pg.paginator.get_elided_page_range(pg.number, on_each_side=2, on_ends=1), "show_import": "import" in g,
         "search_hint": _l("Search members by name, email, phone, location..."),
-        "reports": Report.objects.filter(resolved=False).select_related("member", "reporter")[:6]})
+        "reports": Report.objects.filter(resolved=False).select_related("member", "reporter")[:6],
+        "orphans": orphan_accounts(g.get("q", "").strip())})
+
+def orphan_accounts(q=""):
+    """Sign-ins with no member or advertiser profile (a sign-up that broke half way). They hold on to an email, so a new
+    sign-up with it is refused, yet they show in no list. Staff accounts are never included."""
+    from django.contrib.auth import get_user_model
+    qs = get_user_model().objects.filter(member__isnull=True, advertiser__isnull=True, is_staff=False, is_superuser=False)
+    if not q: return []
+    return list(qs.filter(Q(email__icontains=q) | Q(username__icontains=q)).order_by("-date_joined")[:10])
+
+@staff_required
+@require_POST
+def orphan_delete(request, pk):
+    u = next((u for u in orphan_accounts(request.POST.get("q", "")) if u.pk == pk), None)
+    if u is None:
+        messages.error(request, _("That account cannot be deleted from here."))
+    else:
+        email = u.email or u.username; u.delete()
+        messages.success(request, _("The account %(email)s was deleted. That email can now be used to sign up again.") % {"email": email})
+    return redirect(reverse("dash_members") + "?" + urlencode({"q": request.POST.get("q", "")}))
 
 def apply_member_action(m, act, request):
     """One place for single and bulk member actions. Returns a short past-tense label or None."""

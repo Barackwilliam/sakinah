@@ -52,6 +52,10 @@ class SignupForm(UserCreationForm):
         if User.objects.filter(email__iexact=e).exists(): raise forms.ValidationError(_("An account with this email already exists."))
         return e
     def save(self, commit=True):
+        from django.db import transaction
+        with transaction.atomic():   # the account and its profile are saved together, or not at all
+            return self._save()
+    def _save(self):
         user = super().save(commit=False)
         user.email = self.cleaned_data["email"]
         user.save()

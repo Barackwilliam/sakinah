@@ -24,6 +24,10 @@
       <a class="va" href="?f=reported">{% translate "Members with open reports" %}</a><a class="va" href="?f=premium">{% translate "Premium members" %}</a></div>
   </form>
 
+  {% if orphans %}<div class="orph" role="status"><b>{% translate "Accounts without a profile" %}</b>
+    <p>{% translate "These sign-ins have no member or advertiser profile, usually a sign-up that stopped half way. They are not in the list below, but they still hold the email, so signing up with it again is refused. Delete one to free its email." %}</p>
+    <ul>{% for u in orphans %}<li><span>{{ u.email|default:u.username }} <small>{% translate "created" %} {{ u.date_joined|date:"d M Y H:i" }}</small></span>
+      <form method="post" action="{% url 'dash_orphan_delete' u.pk %}" onsubmit="return confirm('{% translate "Delete this account for good?" %}')">{% csrf_token %}<input type="hidden" name="q" value="{{ f.q }}"><button class="ab rd">{% translate "Delete" %}</button></form></li>{% endfor %}</ul></div>{% endif %}
   <form id="bulk" method="post" action="{% url 'dash_members_bulk' %}">{% csrf_token %}<input type="hidden" name="back" value="{{ request.get_full_path }}"></form>
   <div class="atw"><table class="atab mtable"><thead><tr><th><input type="checkbox" id="allck" aria-label="{% translate 'Select all' %}"></th><th>#</th><th>{% translate "Photo" %}</th><th>{% translate "Full Name" %}</th><th>{% translate "Gender" %}</th><th>{% translate "Age" %}</th><th>{% translate "Location" %}</th><th>{% translate "Membership Plan" %}</th><th>{% translate "Status" %}</th><th>{% translate "Join Date" %}</th><th>{% translate "Last Active" %}</th><th class="c">{% translate "Actions" %}</th></tr></thead><tbody>
   {% for m in rows %}

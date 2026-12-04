@@ -117,6 +117,10 @@ class AdvertiserSignupForm(forms.Form):
         return d
 
     def save(self):
+        from django.db import transaction
+        with transaction.atomic():   # the account and its advertiser profile are saved together, or not at all
+            return self._save()
+    def _save(self):
         d, User = self.cleaned_data, get_user_model()
         base = re.sub(r"[^\w.@+-]", "", d["email"].split("@")[0])[:120] or "advertiser"
         username = base

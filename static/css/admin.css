@@ -226,3 +226,8 @@ html[lang=ar] *{letter-spacing:0!important}
 .lang summary .car{width:14px;height:14px;opacity:.6;transition:transform .2s}.lang[open] summary .car{transform:rotate(180deg)}
 .lang form{min-width:200px}.lang button{gap:12px;padding:11px 12px}.lang button .flag{width:26px;height:18px}.lang button .tick{width:16px;height:16px;margin-inline-start:auto;color:#0b4b34}
 @media(max-width:369px){.lang summary b{display:none}}
+/* accounts without a profile (Members Management search) */
+.orph{margin:14px 0;padding:14px 16px;border:1.5px solid #f2c94c;border-radius:12px;background:#fffbea}
+.orph p{margin:4px 0 10px;font-size:13px;color:#6b5a1e}.orph ul{list-style:none;margin:0;padding:0}
+.orph li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid #f3e3a6}
+.orph small{color:#8a7a45;margin-inline-start:6px}.orph form{margin:0}.ab.rd{background:#d32f2f;border-color:#d32f2f}

@@ -7,6 +7,7 @@ urlpatterns = [
     path("members/", views.members, name="dash_members"),
     path("members/<int:pk>/action/", views.member_action, name="dash_member_action"),
     path("members/bulk/", views.members_bulk, name="dash_members_bulk"),
+    path("members/orphan/<int:pk>/delete/", views.orphan_delete, name="dash_orphan_delete"),
     path("members/export.csv", views.members_csv, name="dash_members_csv"),
     path("members/import/", views.members_import, name="dash_members_import"),
     path("matches/", views.matches, name="dash_matches"),
