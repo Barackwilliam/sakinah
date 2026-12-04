@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Sakinah\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 15:25+0300\n"
+"POT-Creation-Date: 2026-12-04 15:38+0300\n"
 "PO-Revision-Date: 2026-11-20 00:00+0300\n"
 "Last-Translator: Sakinah\n"
 "Language-Team: Sakinah\n"
@@ -2905,6 +2905,43 @@ msgid "%(num)d minute"
 msgid_plural "%(num)d minutes"
 msgstr[0] ""
 msgstr[1] ""
+
+#: core/django_strings.py:18
+msgid "The two password fields didn’t match."
+msgstr ""
+
+#: core/django_strings.py:19
+#, python-format
+msgid "This password is too short. It must contain at least %d character."
+msgid_plural ""
+"This password is too short. It must contain at least %d characters."
+msgstr[0] ""
+msgstr[1] ""
+
+#: core/django_strings.py:21
+msgid "This password is too common."
+msgstr ""
+
+#: core/django_strings.py:22
+msgid "This password is entirely numeric."
+msgstr ""
+
+#: core/django_strings.py:23
+#, python-format
+msgid "The password is too similar to the %(verbose_name)s."
+msgstr ""
+
+#: core/django_strings.py:24
+msgid "A user with that username already exists."
+msgstr ""
+
+#: core/django_strings.py:25
+msgid "This field is required."
+msgstr ""
+
+#: core/django_strings.py:26
+msgid "Enter a valid email address."
+msgstr ""
 
 #: core/faces.py:78
 msgid ""
@@ -7334,7 +7371,7 @@ msgid ""
 msgstr ""
 
 #: core/views_legal.py:19 templates/legal/page.html:14
-#: templates/partials/signup_fields.html:18
+#: templates/partials/signup_fields.html:20
 msgid "Privacy Policy"
 msgstr ""
 
@@ -16473,7 +16510,7 @@ msgstr ""
 msgid "Send a suggestion"
 msgstr ""
 
-#: templates/partials/footer.html:13 templates/partials/signup_fields.html:18
+#: templates/partials/footer.html:13 templates/partials/signup_fields.html:20
 msgid "Terms"
 msgstr ""
 
@@ -16622,22 +16659,33 @@ msgid "Video ni huduma ya kifurushi - bofya kujiunga"
 msgstr "Video comes with a plan - tap to join"
 
 #: templates/partials/signup_fields.html:2
+msgid "Your account was not created yet"
+msgstr ""
+
+#: templates/partials/signup_fields.html:2
+#, python-format
+msgid "Please fix the %(n)s item marked in red below."
+msgid_plural "Please fix the %(n)s items marked in red below."
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/partials/signup_fields.html:4
 msgid "Kuhusu wewe &middot; About you"
 msgstr "About you"
 
-#: templates/partials/signup_fields.html:11
+#: templates/partials/signup_fields.html:13
 msgid "Akaunti &middot; Account"
 msgstr "Account"
 
-#: templates/partials/signup_fields.html:18
+#: templates/partials/signup_fields.html:20
 msgid "I agree to the"
 msgstr ""
 
-#: templates/partials/signup_fields.html:18
+#: templates/partials/signup_fields.html:20
 msgid "and"
 msgstr ""
 
-#: templates/partials/signup_fields.html:18
+#: templates/partials/signup_fields.html:20
 msgid ", and I am 18 or older."
 msgstr ""
 

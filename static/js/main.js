@@ -144,3 +144,7 @@ $$('[data-toggle-filters]').forEach(b=>b.addEventListener('click',()=>{const f=$
 // Services menu in the phone drawer: the arrow opens the list of services
 (function(){const dd=document.getElementById('nav-dd'); if(!dd) return; const b=dd.querySelector('.nav-dd-x');
   b.addEventListener('click',()=>{const o=dd.classList.toggle('open'); b.setAttribute('aria-expanded',o)});})();
+// A form that came back with errors: bring the first red field into view and put the cursor in it
+(function(){const f=document.querySelector('.fld.bad');if(!f) return;
+  const s=document.querySelector('.ferr-sum');(s||f).scrollIntoView({block:'center'});
+  const i=f.querySelector('input:not([type=hidden]),select,textarea');if(i) try{i.focus({preventScroll:true})}catch(_){}})();
