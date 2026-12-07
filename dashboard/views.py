@@ -108,7 +108,9 @@ def badge_counts():
         data["n_ads"] = AdOrder.objects.filter(status="paid").count()   # payments waiting to be confirmed
         from core.models import BannerOrder
         data["n_banners"] = BannerOrder.objects.filter(status="review").count() + BannerOrder.objects.filter(status="awaiting_payment", payments__status="pending").distinct().count()
-        data["n_alerts"] += data["n_bookings"] + data["n_ads"] + data["n_banners"]
+        from core.models import ProfileChange
+        data["n_changes"] = ProfileChange.objects.filter(status="pending").values("member").distinct().count()
+        data["n_alerts"] += data["n_bookings"] + data["n_ads"] + data["n_banners"] + data["n_changes"]
         cache.set("admin-badges", data, 30)
     return data
 
@@ -312,6 +314,37 @@ def orphan_delete(request, pk):
         email = u.email or u.username; u.delete()
         messages.success(request, _("The account %(email)s was deleted. That email can now be used to sign up again.") % {"email": email})
     return redirect(reverse("dash_members") + "?" + urlencode({"q": request.POST.get("q", "")}))
+
+@staff_required
+def profile_changes(request):
+    """Members' changes to locked details (name, age, photo...) wait here; the profile shows the old value until approved."""
+    from django.core.cache import cache
+    from core.models import ProfileChange
+    from core import profile_changes as pc
+    if request.method == "POST":
+        ids = [int(i) for i in request.POST.getlist("ids") if i.isdigit()]
+        act, note = request.POST.get("act"), request.POST.get("note", "").strip()
+        done = 0
+        for ch in ProfileChange.objects.filter(pk__in=ids, status="pending").select_related("member"):
+            if act == "approve": pc.apply(ch, request.user); done += 1
+            elif act == "reject": pc.reject(ch, request.user, note); done += 1
+        cache.delete("admin-badges")
+        if done:
+            messages.success(request, (ngettext("%(n)d change approved.", "%(n)d changes approved.", done) if act == "approve"
+                                       else ngettext("%(n)d change rejected.", "%(n)d changes rejected.", done)) % {"n": done})
+        return redirect(request.get_full_path())
+    tab = request.GET.get("tab", "pending")
+    rows = ProfileChange.objects.filter(status=tab if tab in ("pending", "approved", "rejected") else "pending").select_related("member", "reviewed_by")[:200]
+    groups = {}
+    for c in rows:
+        c.label = pc.label(c.field)
+        c.old_shown, c.new_shown = (pc.shown(c.field, c.old_value), pc.shown(c.field, c.new_value)) if c.field != "photo" else ("", "")
+        if c.field == "photo" and c.old_value:
+            from django.core.files.storage import default_storage
+            c.old_url = default_storage.url(c.old_value)
+        groups.setdefault(c.member_id, {"member": c.member, "changes": []})["changes"].append(c)
+    counts = {s: ProfileChange.objects.filter(status=s).count() for s in ("pending", "approved", "rejected")}
+    return page(request, "dashboard/profile_changes.html", {"nav": "members", "sub": "changes", "groups": list(groups.values()), "tab": tab, "counts": counts})
 
 def apply_member_action(m, act, request):
     """One place for single and bulk member actions. Returns a short past-tense label or None."""

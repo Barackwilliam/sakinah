@@ -231,3 +231,12 @@ html[lang=ar] *{letter-spacing:0!important}
 .orph p{margin:4px 0 10px;font-size:13px;color:#6b5a1e}.orph ul{list-style:none;margin:0;padding:0}
 .orph li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid #f3e3a6}
 .orph small{color:#8a7a45;margin-inline-start:6px}.orph form{margin:0}.ab.rd{background:#d32f2f;border-color:#d32f2f}
+/* profile changes waiting for approval */
+.pcg{margin-bottom:16px}.pcg-h{display:flex;align-items:center;gap:12px;margin-bottom:10px}.pcg-h>div{flex:1}
+.pcg-h img,.pcg-av{width:46px;height:46px;border-radius:50%;object-fit:cover;display:grid;place-items:center;background:#f3e3a6;color:#7a5a00}
+.pcg-h small{display:block;color:#888;font-size:12px}
+.pcg-old{color:#999;text-decoration:line-through}.pcg-new{color:#0f6b43;font-weight:600}
+.pcg-ph{width:64px;height:64px;border-radius:10px;object-fit:cover;border:2px solid #e3dfe1}.pcg-ph.new{border-color:#16a34a}
+.pcg-del{color:#d32f2f}.pcg-t td{vertical-align:middle}
+.pcg-a{display:flex;gap:8px;justify-content:flex-end;align-items:center;margin-top:12px;flex-wrap:wrap}
+.pcg-a input{flex:1;min-width:200px;max-width:420px;padding:9px 12px;border:1px solid #e3dfe1;border-radius:9px;font:inherit}

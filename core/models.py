@@ -859,3 +859,23 @@ class EmailVerification(models.Model):
     def __str__(self): return f"{self.email} ({'used' if self.used else 'open'})"
     @property
     def expired(self): return self.created < timezone.now() - timedelta(hours=24)
+
+
+class ProfileChange(models.Model):
+    """A change a member made to a locked part of the profile (name, age, photo...). It waits here and the profile keeps
+    showing the old value until an admin approves it (core/profile_changes.py). This stops people quietly rewriting who
+    they are after talking to others."""
+    STATUS = [("pending", _("Pending")), ("approved", _("Approved")), ("rejected", _("Rejected"))]
+    member = models.ForeignKey(Member, on_delete=models.CASCADE, related_name="changes")
+    field = models.CharField(max_length=40)
+    old_value = models.TextField(blank=True)
+    new_value = models.TextField(blank=True)
+    new_photo = models.ImageField(upload_to="members/pending/", blank=True)
+    reason = models.CharField(max_length=300, blank=True)
+    status = models.CharField(max_length=10, choices=STATUS, default="pending", db_index=True)
+    created = models.DateTimeField(auto_now_add=True)
+    reviewed_by = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL, related_name="+")
+    reviewed_at = models.DateTimeField(null=True, blank=True)
+    note = models.CharField(max_length=300, blank=True)
+    class Meta: ordering = ["-created"]
+    def __str__(self): return f"{self.member} {self.field} ({self.status})"

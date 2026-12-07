@@ -78,7 +78,9 @@ class FlowTests(TestCase):
                                                              religion="Islam", practice="practising", marital_status="single", origin="Mtanzania", bio="Hello"))
         me = Member.objects.get(user__username="juma")
         self.assertRedirects(r, reverse("m_profile"))
-        self.assertEqual((me.city, me.bio), ("Mwanza", "Hello"))
+        self.assertEqual(me.bio, "Hello")                                   # free to change
+        self.assertNotEqual(me.city, "Mwanza")                              # a locked detail waits for an admin
+        self.assertTrue(me.changes.filter(field="city", new_value="Mwanza", status="pending").exists())
 
     def test_logout(self):
         self.signup()
@@ -1648,3 +1650,66 @@ class PackagesAt85Tests(TestCase):
         Member.objects.filter(pk=me.pk).update(education="Degree")
         r = self.client.get(reverse("m_membership"))
         self.assertTemplateUsed(r, "members/membership.html")
+
+
+class LockedProfileTests(TestCase):
+    """Once filled in, who a member is (name, city, photo...) changes only after an admin approves; others see the old details."""
+    def setUp(self):
+        from core.testing import ready_all
+        self.u = User.objects.create_user("lock", "lock@example.com")
+        self.me = Member.objects.create(user=self.u, name="Rashid Musa", age=31, gender="M", city="Dodoma", occupation="Engineer")
+        ready_all(self)
+        self.client.force_login(self.u)
+
+    def post_profile(self, **changes):
+        from members.forms import MemberProfileForm
+        f = MemberProfileForm(instance=self.me)
+        data = {}
+        for name, field in f.fields.items():
+            v = f.initial.get(name, field.initial)
+            if v is None or v is False: continue
+            data[name] = v
+        data.update(changes)
+        return self.client.post(reverse("m_profile_edit"), data)
+
+    def test_changing_a_locked_detail_waits_for_approval(self):
+        from core.models import ProfileChange
+        from core import profile_changes as pc
+        self.post_profile(name="Rashidi Mussa", city="Arusha", education="Degree", change_reason="Typing mistake")
+        self.me.refresh_from_db()
+        self.assertEqual((self.me.name, self.me.city), ("Rashid Musa", "Dodoma"))   # others still see the old details
+        self.assertEqual(self.me.education, "Degree")                             # an empty field fills in at once
+        ch = ProfileChange.objects.get(field="name")
+        self.assertEqual((ch.old_value, ch.new_value, ch.reason, ch.status), ("Rashid Musa", "Rashidi Mussa", "Typing mistake", "pending"))
+        self.assertTrue(ProfileChange.objects.filter(field="city", new_value="Arusha").exists())
+        self.assertContains(self.client.get(reverse("m_profile_edit")), "Rashidi Mussa")   # the member sees what is waiting
+        # a second edit replaces the waiting one instead of piling up
+        self.post_profile(name="Rashidi Musa")
+        self.assertEqual(ProfileChange.objects.filter(field="name", status="pending").get().new_value, "Rashidi Musa")
+        # staff approve the name and reject the city
+        boss = User.objects.create_user("boss", is_staff=True); self.client.force_login(boss)
+        r = self.client.get(reverse("dash_changes")); self.assertContains(r, "Rashidi Musa")
+        name, city = ProfileChange.objects.get(field="name", status="pending"), ProfileChange.objects.get(field="city")
+        self.client.post(reverse("dash_changes"), {"ids": [name.pk], "act": "approve"})
+        self.client.post(reverse("dash_changes"), {"ids": [city.pk], "act": "reject", "note": "Send proof"})
+        self.me.refresh_from_db()
+        self.assertEqual((self.me.name, self.me.city), ("Rashidi Musa", "Dodoma"))
+        self.assertTrue(Notification.objects.filter(user=self.u, body__contains="Send proof").exists())
+        self.assertFalse(ProfileChange.objects.filter(status="pending").exists())
+
+    def test_main_photo_changes_wait_but_gallery_photos_do_not(self):
+        from django.core.files.base import ContentFile
+        from core.models import MemberPhoto, ProfileChange
+        Member.objects.filter(pk=self.me.pk).update(photo="members/old.jpg")
+        extra = MemberPhoto.objects.create(member=self.me, image="members/extra.jpg", order=2)
+        self.client.post(reverse("m_photo_action", args=[extra.pk]), {"act": "main"})
+        self.me.refresh_from_db(); self.assertEqual(self.me.photo.name, "members/old.jpg")
+        self.client.post(reverse("m_photo_main"), {"act": "delete"})
+        self.me.refresh_from_db(); self.assertEqual(self.me.photo.name, "members/old.jpg")   # removing it waits too
+        ch = ProfileChange.objects.get(field="photo")
+        self.assertEqual(ch.new_photo.name, "")                                            # the latest request replaced the first
+        ProfileChange.objects.filter(pk=ch.pk).update(new_photo="members/extra.jpg")
+        from core import profile_changes as pc
+        pc.apply(ProfileChange.objects.get(pk=ch.pk), None)
+        self.me.refresh_from_db(); extra.refresh_from_db()
+        self.assertEqual((self.me.photo.name, extra.image.name), ("members/extra.jpg", "members/old.jpg"))   # swapped
