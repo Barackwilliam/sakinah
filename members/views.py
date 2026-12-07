@@ -550,6 +550,11 @@ PLAN_STYLE = ["basic", "silver", "gold", "platinum", "tanzanite"]
 @login_required
 def membership(request):
     me, tab = me_or_create(request), request.GET.get("tab", "plans")
+    if not data.packages_open(me):   # no packages and no payment buttons until the profile is at 85%
+        comp = data.completion(me)
+        return page(request, "members/membership_locked.html", {"me": me, "comp": comp, "need": data.PACKAGES_PCT,
+            "gap": max(data.PACKAGES_PCT - comp["pct"], 0), "welcome": "welcome" in request.GET}, "membership",
+            search_hint=_l("Search members, events, topics..."))
     plans = list(Plan.objects.all())
     for i, p in enumerate(plans):   # style by name when it is one of the mockup tiers, otherwise by rank
         p.style = "ps-" + (p.name.lower() if p.name.lower() in PLAN_STYLE else PLAN_STYLE[min(i, 4)])

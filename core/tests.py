@@ -234,6 +234,7 @@ class SiteSectionTests(TestCase):
                                 daily_messages=-1, call_minutes=5)
         self.assertEqual(p.feature_list, [(True, "Start as many chats as you like"), (True, "5 minutes of voice and video calls"),
                                           (True, "Priority support"), (False, "Incognito mode")])
+        from core.testing import packages_ready; packages_ready(self.user.member)
         self.client.force_login(self.user)
         r = self.client.get(reverse("premium"))
         self.assertContains(r, "Most Popular"); self.assertContains(r, "Incognito mode")
@@ -244,6 +245,7 @@ class SiteSectionTests(TestCase):
         home = self.client.get(reverse("home"))
         self.assertNotContains(home, f'href="{reverse("premium")}"')   # not in the menu, footer or Premium card
         self.assertNotContains(home, "/month")
+        from core.testing import packages_ready; packages_ready(self.user.member)
         self.client.force_login(self.user)
         self.assertContains(self.client.get(reverse("home")), f'href="{reverse("premium")}"')
         self.assertEqual(self.client.get(reverse("premium")).status_code, 200)
@@ -1015,6 +1017,7 @@ class PesapalTests(TestCase):
         self.patch = mock.patch("core.pesapal._call", self.fake); self.patch.start()
         self.user = User.objects.create_user("juma", "juma@example.com", secrets.token_urlsafe(16))
         self.me = Member.objects.create(user=self.user, name="Juma Ali", age=30, gender="M", city="Arusha", occupation="Teacher", phone="0712000111")
+        from core.testing import packages_ready; packages_ready(self.me)
         self.gold = Plan.objects.create(name="Gold", price=150, order=3)
         SiteSetting.objects.update_or_create(pk=1, defaults={"days_per_month": 3})
         cache.clear()
@@ -1627,3 +1630,21 @@ class MinimumAgeTests(TestCase):
         born = timezone.localdate().replace(year=timezone.localdate().year - 16)
         f = AccountForm({"name": "Kijana", "birth_date": born, "gender": "M", "city": "Arusha", "email": "k@example.com"}, instance=me)
         self.assertFalse(f.is_valid()); self.assertIn("birth_date", f.errors)
+
+
+class PackagesAt85Tests(TestCase):
+    """Packages and payment buttons appear only once the profile meter is at 85% (essentials alone give about 82%)."""
+    def test_packages_wait_for_85_percent(self):
+        from members import data
+        u = User.objects.create_user("pk85")
+        me = Member.objects.create(user=u, name="Rashid Musa", age=31, gender="M", city="Dodoma", occupation="Engineer",
+            photo="members/x.jpg", prayer="Always", bio="A calm and honest man who loves his family and his faith.",
+            pref_age_min=22, pref_age_max=32, profile_completed_at=timezone.now())
+        self.client.force_login(u)
+        self.assertLess(data.completion(me)["pct"], 85)
+        r = self.client.get(reverse("m_membership"))
+        self.assertTemplateUsed(r, "members/membership_locked.html"); self.assertNotContains(r, "Tanzanite")
+        self.assertRedirects(self.client.get(reverse("premium")), reverse("m_membership"))
+        Member.objects.filter(pk=me.pk).update(education="Degree")
+        r = self.client.get(reverse("m_membership"))
+        self.assertTemplateUsed(r, "members/membership.html")
