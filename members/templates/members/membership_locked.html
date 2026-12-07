@@ -1,0 +1,20 @@
+{% extends "members/base.html" %}{% load i18n lang %}{% block title %}{% translate "Membership" %}{% endblock %}
+{% block content %}
+{% include "members/_banner.html" with icon="crown" title=_("Membership") sub=_("Choose a membership plan to unlock more features and find your life partner easily.") quote=_("Na Mwenyezi Mungu aliwaumba kwa jozi.") ref=_("Qur'an 78:8") art="mosque" %}
+{% if welcome %}<div class="wstep">
+  <span class="wstep-ic"><svg><use href="{{ micons }}#m-crown"/></svg></span>
+  <div class="wstep-t"><b>{% translate "Well done! Your 7-day free trial has started" %}</b>
+    <p>{% translate "You can now search, send messages and call. Packages open once your profile reaches 85%." %}</p></div>
+  <a class="btn" href="{% url 'm_find' %}">{% translate "Start my free trial" %}</a>
+</div>{% endif %}
+<section class="pklock">
+  <div class="pk-ring" style="--p:{{ comp.pct }}"><b>{{ comp.pct }}%</b><small>{% blocktranslate %}of {{ need }}%{% endblocktranslate %}</small></div>
+  <div class="pk-t">
+    <h2>{% translate "Packages open when your profile reaches 85%" %}</h2>
+    <p>{% blocktranslate %}You need {{ gap }}% more. A fuller profile helps others trust you, and keeps Sakinah safe from fake accounts.{% endblocktranslate %}</p>
+    {% if comp.missing %}<b class="pk-h">{% translate "Add any of these to get there:" %}</b>
+    <ul class="pk-miss">{% for m in comp.missing %}<li><svg><use href="{{ micons }}#m-plus"/></svg>{{ m }}</li>{% endfor %}</ul>{% endif %}
+    <a class="btn" href="{% url 'm_profile_edit' %}">{% translate "Complete my profile" %}</a>
+  </div>
+</section>
+{% endblock %}

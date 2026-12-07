@@ -34,8 +34,9 @@
   <aside class="asb" id="msb">
     <nav>
       <a class="top {% if nav == 'dashboard' %}on{% endif %}" href="{% url 'dashboard' %}"><svg><use href="#m-home"/></svg>{% if is_owner %}{% translate "Super Admin Dashboard" %}{% else %}{% translate "Dashboard" %}{% endif %}</a>
-      <details {% if nav == 'members' %}open{% endif %}><summary class="{% if nav == 'members' %}on{% endif %}"><svg><use href="#m-people"/></svg>{% translate "Members Management" %}</summary>
+      <details {% if nav == 'members' %}open{% endif %}><summary class="{% if nav == 'members' %}on{% endif %}"><svg><use href="#m-people"/></svg>{% translate "Members Management" %}{% if n_changes %}<i>{{ n_changes }}</i>{% endif %}</summary>
         <div class="sub"><a href="{% url 'dash_members' %}" class="{% if nav == 'members' and not sub %}on{% endif %}">{% translate "All Members" %}</a><a href="{% url 'dash_members' %}?f=pending" class="{% if sub == 'pending' %}on{% endif %}">{% translate "Pending Approval" %}</a>
+          <a href="{% url 'dash_changes' %}" class="{% if sub == 'changes' %}on{% endif %}">{% translate "Profile Changes" %}{% if n_changes %} ({{ n_changes }}){% endif %}</a>
           <a href="{% url 'dash_members' %}?f=verified" class="{% if sub == 'verified' %}on{% endif %}">{% translate "Verified Members" %}</a><a href="{% url 'dash_members' %}?f=rejected" class="{% if sub == 'rejected' %}on{% endif %}">{% translate "Rejected Members" %}</a>
           <a href="{% url 'dash_members' %}?f=suspended" class="{% if sub == 'suspended' %}on{% endif %}">{% translate "Inactive / Suspended" %}</a><a href="{% url 'dash_members' %}?f=reported" class="{% if sub == 'reported' %}on{% endif %}">{% translate "Reported Members" %}</a>
           <a href="{% url 'dash_manage_add' 'members' %}" class="{% if sub == 'members' %}on{% endif %}">{% translate "Add Member" %}</a><a href="{% url 'dash_members' %}?import=1#import">{% translate "Import Members" %}</a><a href="{% url 'dash_members_csv' %}">{% translate "Export Members" %}</a></div></details>

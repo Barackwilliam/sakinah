@@ -85,6 +85,9 @@ def pay(request, invoice):
     """Our checkout page: a summary of what is being paid for, with Pesapal's payment form opened inside it."""
     if not request.user.is_authenticated: return redirect(f"{reverse('login')}?next={request.path}")
     p = _mine(request, invoice)
+    if p.kind == "premium":
+        from members import data
+        if not data.packages_open(getattr(request.user, "member", None)): return redirect("m_membership")
     if p.status != "pending" or not p.checkout_url: return redirect(after_payment_url(p))
     title, detail, back = _item(p)
     return render(request, "payments/checkout.html", {"p": p, "title": title, "detail": detail, "back": back,

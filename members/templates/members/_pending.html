@@ -1,0 +1,8 @@
+{% load i18n lang %}{% if pending_changes %}<section class="pchg" role="status">
+  <div class="pchg-h"><span class="pchg-ic"><svg><use href="{{ micons }}#m-clock"/></svg></span>
+    <div><b>{% translate "Waiting for admin approval" %}</b><p>{% translate "Others keep seeing your old details until our team approves these changes. We will notify you." %}</p></div></div>
+  <ul>{% for c in pending_changes %}<li><b>{{ c.label|capfirst }}</b>
+    {% if c.field == "photo" %}{% if c.new_photo %}<img src="{{ c.new_photo.url }}" alt="">{% else %}<em>{% translate "remove the photo" %}</em>{% endif %}
+    {% else %}<span class="old">{{ c.old_shown|default:"—" }}</span><svg><use href="{{ micons }}#m-arrow"/></svg><span class="new">{{ c.new_shown|default:"—" }}</span>{% endif %}
+    <small>{{ c.created|date:"d M Y" }}</small></li>{% endfor %}</ul>
+</section>{% endif %}

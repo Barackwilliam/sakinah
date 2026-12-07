@@ -1,6 +1,7 @@
 {% extends "members/base.html" %}{% load i18n lang assets %}{% block head %}<script src="{% asset 'js/camera.js' %}" defer></script>{% endblock %}{% block title %}{% translate "Settings" %}{% endblock %}
 {% block content %}
 {% include "members/_banner.html" with icon="gear" title=_("Settings") sub=_("Manage your account, preferences and privacy to get the best experience on Sakinah.") quote=_("Na Mwenyezi Mungu aliwaumba kwa jozi.") ref=_("Qur'an 78:8") art="mosque" %}
+{% include "members/_pending.html" %}
 <nav class="ptabs st-tabs">
   <a href="#account" class="on"><svg><use href="{{ micons }}#m-user"/></svg>{% translate "Account Settings" %}</a>
   <a href="#profile"><svg><use href="{{ micons }}#m-edit"/></svg>{% translate "Profile Settings" %}</a>
@@ -26,6 +27,7 @@
     {% include "members/_hfield.html" with f=f.birth_date %}{% include "members/_hfield.html" with f=f.gender %}{% include "members/_hfield.html" with f=f.city %}
     <label class="prow hideface"><svg><use href="{{ micons }}#m-eye-off"/></svg><span><b>{% translate "Hide my eyes" %}</b><small>{% translate "Cover your eyes with a mask on the photo you choose here and on future uploads." %}</small></span>{{ f.hide_face }}<i class="sw"></i></label>
     {% for e in f.photo.errors %}<p class="ferr">{{ e }}</p>{% endfor %}
+    {% include "members/_hfield.html" with f=f.change_reason %}
     <div class="stb"><button class="btn">{% translate "Save Changes" %}</button></div>
   </form>
   {% endwith %}

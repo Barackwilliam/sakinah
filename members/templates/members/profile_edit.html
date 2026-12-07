@@ -2,6 +2,7 @@
 {% block content %}
 {% include "members/_banner.html" with icon="user" title=_("My Profile") sub=_("Manage your profile information to get better matches.") quote=_("Na Mwenyezi Mungu aliwaumba kwa jozi.") ref=_("Qur'an 78:8") art="mosque" %}
 {% include "members/_ptabs.html" %}
+{% include "members/_pending.html" %}
 <form method="post" class="fform">{% csrf_token %}
   {% if form.non_field_errors %}<p class="ferr">{{ form.non_field_errors|join:" " }}</p>{% endif %}
   {% for title, icon, fields in form.sections %}
@@ -10,6 +11,8 @@
     <div class="fgrid">{% for f in fields %}{% include "members/_field.html" %}{% endfor %}</div>
   </section>
   {% endfor %}
+  {% if form.change_reason %}<section class="box fsec lockbox"><h3 class="bh"><svg class="mag"><use href="{{ micons }}#m-lock"/></svg>{% translate "Changing your details?" %}</h3>
+    <div class="fgrid">{% include "members/_field.html" with f=form.change_reason wide=True %}</div></section>{% endif %}
   <div class="fbtns"><a class="btn o" href="{% url 'm_profile' %}">{% translate "Cancel" %}</a><button class="btn">{% translate "Save Profile" %}<svg><use href="{{ micons }}#m-arrow"/></svg></button></div>
 </form>
 {% endblock %}

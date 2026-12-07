@@ -273,8 +273,22 @@ def profile_edit(request):
     form = MemberProfileForm(request.POST or None, instance=me)
     if form.is_valid():
         form.save(); messages.success(request, _("Profile saved."))
+        held_note(request, form)
         return redirect("m_profile")
-    return page(request, "members/profile_edit.html", {"me": me, "form": form, "tab": "edit"}, "profile")
+    return page(request, "members/profile_edit.html", {"me": me, "form": form, "tab": "edit", "pending_changes": pending_list(me)}, "profile")
+
+def held_note(request, form):
+    if getattr(form, "held", None):
+        messages.info(request, _("Sent for approval: %(what)s. Others keep seeing the old details until our team approves the change.")
+                      % {"what": ", ".join(form.held)})
+
+def pending_list(me):
+    from core.profile_changes import label, shown
+    rows = list(me.changes.filter(status="pending")) if me.pk else []
+    for c in rows:
+        c.label = label(c.field)
+        c.old_shown, c.new_shown = (shown(c.field, c.old_value), shown(c.field, c.new_value)) if c.field != "photo" else ("", "")
+    return rows
 
 @login_required
 def photos(request):
@@ -290,7 +304,7 @@ def photos(request):
             me.hide_face = hidden; me.save(update_fields=["photo", "hide_face"])   # the switch stays as the member left it
             messages.success(request, _("Photo added with your face hidden.") if hidden else _("Photo added."))
             return redirect(safe_next(request) or "m_photos")
-    return page(request, "members/photos.html", {"me": me, "form": form, "photos": me.photos.all(), "tab": "photos",
+    return page(request, "members/photos.html", {"me": me, "form": form, "photos": me.photos.all(), "tab": "photos", "pending_changes": pending_list(me),
         "n_photos": (1 if me.photo else 0) + data.photo_count(me)}, "profile")
 
 def hide_face_on(request, field):
@@ -318,18 +332,17 @@ def photo_action(request, pk=None):
         field = me.photo if pk is None else get_object_or_404(MemberPhoto, pk=pk, member=me).image
         if field: hide_face_on(request, field)
         return redirect(safe_next(request) or "m_photos")
-    if pk is None:          # the main photo
+    from core.profile_changes import hold
+    sent = _("Sent for approval: %(what)s. Others keep seeing the old details until our team approves the change.") % {"what": _("Profile photo")}
+    if pk is None:          # the main photo: removing it waits for approval, like changing it
         if act == "delete" and me.photo:
-            nxt = me.photos.first()
-            me.photo = nxt.image if nxt else ""; me.save(update_fields=["photo"])
-            if nxt: nxt.delete()
+            hold(me, "photo", new_photo="", reason=request.POST.get("reason", "")); messages.info(request, sent)
     else:
         p = get_object_or_404(MemberPhoto, pk=pk, member=me)
         if act == "delete": p.delete()
         elif act == "main":
-            old = me.photo; me.photo = p.image; me.save(update_fields=["photo"])
-            if old: p.image = old; p.save(update_fields=["image"])
-            else: p.delete()
+            if me.photo: hold(me, "photo", new_photo=p.image.name, reason=request.POST.get("reason", "")); messages.info(request, sent)
+            else: me.photo = p.image; me.save(update_fields=["photo"]); p.delete()
     return redirect(safe_next(request) or "m_photos")
 
 @login_required
@@ -550,6 +563,11 @@ PLAN_STYLE = ["basic", "silver", "gold", "platinum", "tanzanite"]
 @login_required
 def membership(request):
     me, tab = me_or_create(request), request.GET.get("tab", "plans")
+    if not data.packages_open(me):   # no packages and no payment buttons until the profile is at 85%
+        comp = data.completion(me)
+        return page(request, "members/membership_locked.html", {"me": me, "comp": comp, "need": data.PACKAGES_PCT,
+            "gap": max(data.PACKAGES_PCT - comp["pct"], 0), "welcome": "welcome" in request.GET}, "membership",
+            search_hint=_l("Search members, events, topics..."))
     plans = list(Plan.objects.all())
     for i, p in enumerate(plans):   # style by name when it is one of the mockup tiers, otherwise by rank
         p.style = "ps-" + (p.name.lower() if p.name.lower() in PLAN_STYLE else PLAN_STYLE[min(i, 4)])
@@ -641,6 +659,7 @@ def settings_page(request):
     if section in forms and forms[section].is_valid():
         old_email = request.user.email
         forms[section].save()
+        held_note(request, forms[section])
         request.user.refresh_from_db()
         if section == "account" and request.user.email.lower() != (old_email or "").lower():
             from core.verify import start
@@ -658,7 +677,8 @@ def settings_page(request):
     others = 0
     for s in Session.objects.filter(expire_date__gte=timezone.now()):
         if s.get_decoded().get("_auth_user_id") == str(request.user.pk) and s.session_key != request.session.session_key: others += 1
-    return page(request, "members/settings.html", {"me": me, "forms": forms, "tab": request.GET.get("tab", "account"), "other_sessions": others}, "settings")
+    return page(request, "members/settings.html", {"me": me, "forms": forms, "tab": request.GET.get("tab", "account"), "other_sessions": others,
+                                                   "pending_changes": pending_list(me)}, "settings")
 
 @login_required
 def password(request):

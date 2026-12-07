@@ -1,0 +1,38 @@
+{% extends "dashboard/base.html" %}{% load i18n %}{% block title %}{% translate "Profile Changes" %}{% endblock %}
+{% block content %}
+{% include "dashboard/_banner.html" with icon="m-people" title=_("Profile Changes") sub=_("Members cannot change their name, age, photo and other key details on their own. Check each change here; the profile shows the old details until you approve.") %}
+<div class="mtabs-row"><nav class="mtabs">
+  <a href="?tab=pending" class="{% if tab == 'pending' %}on{% endif %}">{% translate "Waiting" %} ({{ counts.pending }})</a>
+  <a href="?tab=approved" class="{% if tab == 'approved' %}on{% endif %}">{% translate "Approved" %} ({{ counts.approved }})</a>
+  <a href="?tab=rejected" class="{% if tab == 'rejected' %}on{% endif %}">{% translate "Rejected" %} ({{ counts.rejected }})</a></nav></div>
+{% for g in groups %}
+<section class="apanel pcg">
+  <header class="pcg-h">
+    {% if g.member.photo %}<img src="{{ g.member.card_photo.url }}" alt="">{% else %}<b class="pcg-av">{{ g.member.name|first }}</b>{% endif %}
+    <div><b>{{ g.member.name }}</b><small>{{ g.member.code }} · {{ g.member.user.email }} · {% translate "joined" %} {{ g.member.joined|date:"d M Y" }}</small></div>
+    <a class="ab lt" href="{% url 'dash_manage_edit' 'members' g.member.pk %}">{% translate "View member" %}</a>
+  </header>
+  <form method="post">{% csrf_token %}
+  <table class="atab pcg-t"><thead><tr>{% if tab == 'pending' %}<th><input type="checkbox" checked onclick="this.closest('form').querySelectorAll('[name=ids]').forEach(c=>c.checked=this.checked)" aria-label="{% translate 'Select all' %}"></th>{% endif %}
+    <th>{% translate "Detail" %}</th><th>{% translate "Now" %}</th><th>{% translate "Asked for" %}</th><th>{% translate "Reason" %}</th><th>{% translate "Date" %}</th>{% if tab != 'pending' %}<th>{% translate "Checked by" %}</th>{% endif %}</tr></thead>
+  <tbody>{% for c in g.changes %}<tr>
+    {% if tab == 'pending' %}<td><input type="checkbox" name="ids" value="{{ c.pk }}" checked></td>{% endif %}
+    <td><b>{{ c.label|capfirst }}</b></td>
+    {% if c.field == "photo" %}
+      <td>{% if c.old_url %}<img class="pcg-ph" src="{{ c.old_url }}" alt="">{% else %}—{% endif %}</td>
+      <td>{% if c.new_photo %}<a href="{{ c.new_photo.url }}" target="_blank" rel="noopener"><img class="pcg-ph new" src="{{ c.new_photo.url }}" alt=""></a>{% else %}<em class="pcg-del">{% translate "remove the photo" %}</em>{% endif %}</td>
+    {% else %}
+      <td class="pcg-old">{{ c.old_shown|default:"—" }}</td><td class="pcg-new">{{ c.new_shown|default:"—" }}</td>
+    {% endif %}
+    <td>{{ c.reason|default:"—" }}</td><td>{{ c.created|date:"d M Y H:i" }}</td>
+    {% if tab != 'pending' %}<td>{{ c.reviewed_by.get_full_name|default:c.reviewed_by.username|default:"—" }}{% if c.note %}<small class="muted"> · {{ c.note }}</small>{% endif %}</td>{% endif %}
+  </tr>{% endfor %}</tbody></table>
+  {% if tab == 'pending' %}<div class="pcg-a">
+    <input name="note" maxlength="300" placeholder="{% translate 'Reason if you reject (the member sees it)' %}">
+    <button class="ab rd" name="act" value="reject">{% translate "Reject" %}</button>
+    <button class="ab g" name="act" value="approve">{% translate "Approve" %}</button></div>{% endif %}
+  </form>
+</section>
+{% empty %}<section class="apanel"><p class="muted c" style="padding:30px">{% if tab == 'pending' %}{% translate "No changes are waiting. All profiles are up to date." %}{% else %}{% translate "Nothing here yet." %}{% endif %}</p></section>
+{% endfor %}
+{% endblock %}

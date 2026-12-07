@@ -57,6 +57,7 @@ def period_counts(qs, field="created"):
 # (section, label, test, essential). The essentials are what a member needs before messaging, calling or searching;
 # together they make up ESSENTIAL_PCT of the profile meter, so a member with only the essentials reads 80%.
 ESSENTIAL_PCT = 80
+PACKAGES_PCT = 85   # packages and the payment buttons are shown only from here (client's request)
 COMPLETION = [
     (_l("Basic Information"), _l("name, age, city and occupation"), lambda m: all([m.name, m.age, m.city, m.occupation]), True),
     (_l("Basic Information"), _l("education"), lambda m: bool(m.education), False),
@@ -88,6 +89,10 @@ def completion(member):
     pct = ESSENTIAL_PCT * sum(need) / len(need) + (100 - ESSENTIAL_PCT) * sum(extra) / len(extra)
     return {"pct": round(pct), "sections": sections,
             "missing": [label for _, label, ok in done if not ok]}
+
+def packages_open(member):
+    """Whether the member may see the packages and pay for one: the profile meter must be at PACKAGES_PCT or more."""
+    return member is not None and completion(member)["pct"] >= PACKAGES_PCT
 
 def missing_required(member):
     """The parts of the profile still needed before the member may message, call or search (empty when ready)."""

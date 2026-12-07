@@ -2,6 +2,7 @@
 {% block content %}
 {% include "members/_banner.html" with icon="user" title=_("My Profile") sub=_("Manage your profile information to get better matches.") quote=_("Na Mwenyezi Mungu aliwaumba kwa jozi.") ref=_("Qur'an 78:8") art="mosque" %}
 {% include "members/_ptabs.html" %}
+{% include "members/_pending.html" %}
 <div class="page-g">
   <section class="box fsec">
     <h3 class="bh"><svg class="mag"><use href="{{ micons }}#m-camera"/></svg>{% blocktranslate %}My Photos ({{ n_photos }}/6){% endblocktranslate %}</h3>

@@ -123,6 +123,7 @@ class MemberAreaTests(TestCase):
 
     def test_payment_request_is_pending(self):
         plan = Plan.objects.create(name="Gold", price=50000)
+        from core.testing import packages_ready; packages_ready(self.user.member)
         r = self.client.post(reverse("m_membership"), {"plan": plan.pk, "months": 3, "gateway": "mpesa", "phone": "0712345678", "reference": "QWE123"})
         self.assertRedirects(r, reverse("m_membership") + "?tab=history")
         p = Payment.objects.get(user=self.user)
