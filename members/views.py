@@ -799,24 +799,20 @@ def messages_feed(request, pk):
 # ---------- guided profile set-up ----------
 @login_required
 def setup(request, key=None):
-    """One step at a time, essentials first (members/setup.py). Opening it without a step goes to the next one to do."""
+    """One step at a time, in order (members/setup.py). No step can be skipped, and later steps open only once the
+    earlier ones are done. Opening it without a step goes to the one to do now."""
     from . import setup as S
     me = me_or_create(request)
-    skipped = request.session.get("setup_skipped", [])
-    if key is None:
-        nk = S.next_key(me, skipped=skipped)
-        return redirect("m_setup_step", nk) if nk else redirect("m_setup_done")
+    now = S.current(me)
+    if key is None or S.step(key) is None or not S.reachable(key, me):
+        return redirect("m_setup_step", now) if now else redirect("m_setup_done")
     s = S.step(key)
-    if s is None: raise Http404
-    title, tip, icon, fields, essential = s[1], s[2], s[3], s[4], s[5]
+    title, tip, icon, fields = s[1], s[2], s[3], s[4]
     before = data.completion(me)["pct"]
     form, photo_form = S.step_form(key, me, request.POST or None), None
     if not fields:
         photo_form = PhotoForm(request.POST or None, request.FILES or None, hide_face=me.hide_face)
     if request.method == "POST":
-        if request.POST.get("go") == "skip" and not essential:
-            request.session["setup_skipped"] = sorted(set(skipped) | {key})
-            return setup_next(request, me, key, before)
         if photo_form is not None and request.FILES:
             if photo_form.is_valid():
                 hidden = photo_form.cleaned_data["hide_face"]
@@ -824,38 +820,49 @@ def setup(request, key=None):
                 elif (1 if me.photo else 0) + me.photos.count() < 6:
                     MemberPhoto.objects.create(member=me, image=photo_form.cleaned_data["image"], order=me.photos.count() + 2)
                 me.hide_face = hidden; me.save(update_fields=["photo", "hide_face"])
-                if key == "gallery" and not s[6](me): return redirect("m_setup_step", key)   # keep adding until there are 3
+                me.__dict__.pop("_photo_count", None)   # count the photo just added
+                if not S.done(key, me):   # more photos to add on this step
+                    return redirect("m_setup_step", key)
                 return setup_next(request, me, key, before)
         elif photo_form is not None:
-            if s[6](me) or not essential: return setup_next(request, me, key, before)
-            messages.error(request, _("Add your photo to continue."))
+            if S.done(key, me): return setup_next(request, me, key, before)
+            messages.error(request, _("Add your photo to continue.") if key == "photo"
+                           else _("Add at least %(n)s more photos to continue.") % {"n": S.EXTRA_PHOTOS})
         elif form.is_valid():
             form.save(); held_note(request, form)
             return setup_next(request, me, key, before)
     n = S.KEYS.index(key)
-    steps = [{"key": k, "title": t, "icon": i, "essential": e, "done": d(me), "on": k == key, "n": j + 1}
-             for j, (k, t, _tip, i, _f, e, d) in enumerate(S.STEPS)]
+    steps = [{"key": k, "title": t, "icon": i, "done": S.done(k, me), "on": k == key, "n": j + 1, "open": S.reachable(k, me)}
+             for j, (k, t, _tip, i, *_r) in enumerate(S.STEPS)]
     comp = data.completion(me)
+    left = [k for k in S.KEYS if not S.done(k, me)]
     return page(request, "members/setup.html", {"me": me, "form": form, "photo_form": photo_form, "key": key, "title": title, "tip": tip,
-        "icon": icon, "essential": essential, "steps": steps, "n": n + 1, "total": len(S.STEPS), "comp": comp,
-        "prev": S.KEYS[n - 1] if n else None, "photos": me.photos.all(), "n_photos": (1 if me.photo else 0) + data.photo_count(me),
-        "essential_pct": data.ESSENTIAL_PCT, "packages_pct": data.PACKAGES_PCT, "pending_changes": pending_list(me)}, "profile")
+        "icon": icon, "steps": steps, "n": n + 1, "total": len(S.STEPS), "comp": comp, "prev": S.KEYS[n - 1] if n else None,
+        "photos": me.photos.all(), "n_photos": (1 if me.photo else 0) + data.photo_count(me), "extra": data.photo_count(me),
+        "extra_need": S.EXTRA_PHOTOS, "steps_left": len(left), "minutes_left": sum(S.MINUTES[k] for k in left),
+        "live": S.live(key, me, comp["pct"]), "is_done": S.done(key, me), "last": n + 1 == len(S.STEPS),
+        "essential_pct": data.ESSENTIAL_PCT, "packages_pct": data.PACKAGES_PCT, "pending_changes": pending_list(me),
+        "party": request.session.pop("setup_party", None)}, "profile")
 
 def setup_next(request, me, key, before):
-    """After a step: celebrate the 80% and 85% marks when they are passed, then go on to the next step."""
+    """After a step: celebrate the 80% and 85% marks when they are passed, then go on to the next step to do."""
     from . import setup as S
     me.refresh_from_db()
     if data.check_complete(me):
         request.session["profile_ok"] = True
         messages.success(request, _("Well done! Your free trial has started: you can now search, send messages and call."))
+        request.session["setup_party"] = data.ESSENTIAL_PCT
     after = data.completion(me)["pct"]
     if before < data.PACKAGES_PCT <= after:
         messages.success(request, _("Your profile is at %(pct)s%%: the packages are now open to you.") % {"pct": after})
-    nk = S.next_key(me, after=key, skipped=request.session.get("setup_skipped", []))
+        request.session["setup_party"] = data.PACKAGES_PCT
+    nk = S.current(me)
     return redirect("m_setup_step", nk) if nk else redirect("m_setup_done")
 
 @login_required
 def setup_done(request):
+    from . import setup as S
     me = me_or_create(request)
-    request.session.pop("setup_skipped", None)
+    now = S.current(me)
+    if now: return redirect("m_setup_step", now)   # the end page comes only after every step
     return page(request, "members/setup_done.html", {"me": me, "comp": data.completion(me), "packages_open": data.packages_open(me)}, "profile")

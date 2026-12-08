@@ -1716,35 +1716,43 @@ class LockedProfileTests(TestCase):
 
 
 class ProfileSetupWizardTests(TestCase):
-    """The guided set-up asks one step at a time, essentials first, and says when 80% and 85% are passed."""
+    """The guided set-up asks one step at a time, in order: no step can be skipped or jumped over."""
     def test_step_by_step(self):
         import io
         from PIL import Image
         from django.core.files.uploadedfile import SimpleUploadedFile
+        def jpg():
+            buf = io.BytesIO(); Image.new("RGB", (60, 60), "green").save(buf, "JPEG")
+            return SimpleUploadedFile("me.jpg", buf.getvalue(), "image/jpeg")
         u = User.objects.create_user("wiz")
-        me = Member.objects.create(user=u, name="Rashid Musa", age=31, gender="M", city="Dodoma", occupation="Engineer")
+        me = Member.objects.create(user=u, name="Rashid Musa", age=31, gender="M", city="Dodoma", occupation="Engineer", languages="")
         self.client.force_login(u)
         step = lambda k: reverse("m_setup_step", args=[k])
         self.assertRedirects(self.client.get(reverse("m_setup")), step("photo"))
-        # an essential step cannot be skipped
-        self.assertContains(self.client.post(step("photo"), {"go": "skip"}), "Add your photo to continue")
-        buf = io.BytesIO(); Image.new("RGB", (60, 60), "green").save(buf, "JPEG")
-        r = self.client.post(step("photo"), {"image": SimpleUploadedFile("me.jpg", buf.getvalue(), "image/jpeg")})
-        self.assertRedirects(r, step("faith"), fetch_redirect_response=False)
-        r = self.client.post(step("faith"), {"religion": "Islam", "practice": "practising", "prayer": ""})
-        self.assertEqual(r.status_code, 200)                                               # prayer is needed here
+        self.assertRedirects(self.client.get(step("career")), step("photo"))               # later steps are locked
+        self.assertRedirects(self.client.get(reverse("m_setup_done")), step("photo"))
+        self.assertContains(self.client.post(step("photo"), {"go": "save"}), "Add your photo to continue")
+        self.assertRedirects(self.client.post(step("photo"), {"image": jpg()}), step("faith"), fetch_redirect_response=False)
+        self.assertEqual(self.client.post(step("faith"), {"religion": "Islam", "practice": "practising", "prayer": ""}).status_code, 200)
         self.assertRedirects(self.client.post(step("faith"), {"religion": "Islam", "practice": "practising", "prayer": "Five times a day"}),
                              step("about"), fetch_redirect_response=False)
         self.assertEqual(self.client.post(step("about"), {"bio": "Too short"}).status_code, 200)
         self.client.post(step("about"), {"bio": "A calm and honest man who loves his family and his faith.", "goal": ""})
-        r = self.client.post(step("partner"), {"pref_age_min": 22, "pref_age_max": 32}, follow=True)
+        self.assertEqual(self.client.post(step("partner"), {"pref_age_min": 22, "pref_age_max": 32}).status_code, 200)   # place too
+        r = self.client.post(step("partner"), {"pref_age_min": 22, "pref_age_max": 32, "pref_location": "Dodoma"}, follow=True)
         self.assertRedirects(r, step("career"))
         self.assertContains(r, "Your free trial has started")
         me.refresh_from_db(); self.assertIsNotNone(me.profile_completed_at)
+        self.assertEqual(self.client.get(step("faith")).status_code, 200)                    # going back is fine
         r = self.client.post(step("career"), {"education": "Degree", "occupation": "Engineer"}, follow=True)
         self.assertContains(r, "the packages are now open")
         self.assertRedirects(r, step("life"))
-        # optional steps can be skipped; then the set-up ends
-        for k in ("life", "family", "gallery"): r = self.client.post(step(k), {"go": "skip"})
-        self.assertRedirects(r, reverse("m_setup_done"), fetch_redirect_response=False)
+        self.assertEqual(self.client.post(step("life"), {"go": "skip"}).status_code, 200)    # there is no skipping
+        self.client.post(step("life"), {"height_cm": 175, "languages": "Swahili", "interests": "Reading", "marital_status": "single"})
+        self.client.post(step("family"), {"father_status": "Alive", "mother_status": "Alive", "family_type": "Nuclear"})
+        r = self.client.post(step("gallery"), {"image": jpg()})
+        self.assertRedirects(r, step("gallery"), fetch_redirect_response=False)               # 1 of 3: stay
+        self.assertContains(self.client.post(step("gallery"), {"go": "save"}), "Add at least 3 more photos")
+        self.client.post(step("gallery"), {"image": jpg()})
+        self.assertRedirects(self.client.post(step("gallery"), {"image": jpg()}), reverse("m_setup_done"), fetch_redirect_response=False)
         self.assertContains(self.client.get(reverse("m_setup_done")), "Your profile is ready")

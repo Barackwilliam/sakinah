@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Sakinah\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 10:46+0300\n"
+"POT-Creation-Date: 2026-12-08 10:56+0300\n"
 "PO-Revision-Date: 2026-11-20 00:00+0300\n"
 "Last-Translator: Sakinah\n"
 "Language-Team: Sakinah\n"
@@ -16,7 +16,8 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
+"&& n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
 
 #: core/content_strings.py:8 dashboard/templates/dashboard/base.html:19
 #: templates/about.html:8 templates/legal/page.html:38
@@ -401,8 +402,7 @@ msgstr "برامج النساء"
 #: members/templates/members/base.html:22
 #: members/templates/members/base.html:40
 #: members/templates/members/dashboard.html:16
-#: members/templates/members/find.html:1
-#: members/templates/members/find.html:28
+#: members/templates/members/find.html:1 members/templates/members/find.html:28
 #: members/templates/members/liked.html:19
 #: members/templates/members/matches.html:15
 #: members/templates/members/messages.html:23
@@ -548,8 +548,8 @@ msgid ""
 "Namba), kisha weka namba ya simu uliyotumia na namba ya muamala hapa chini. "
 "Tutathibitisha malipo na tangazo lako litaanza kuonekana mara moja."
 msgstr ""
-"ادفع عبر M-Pesa أو Mixx by Yas أو Airtel Money إلى رقم الدفع الخاص بنا (Lipa"
-" Namba)، ثم أدخل رقم الهاتف الذي استخدمته ورقم المعاملة أدناه. سنؤكد الدفع "
+"ادفع عبر M-Pesa أو Mixx by Yas أو Airtel Money إلى رقم الدفع الخاص بنا (Lipa "
+"Namba)، ثم أدخل رقم الهاتف الذي استخدمته ورقم المعاملة أدناه. سنؤكد الدفع "
 "ويبدأ ظهور إعلانك فورًا."
 
 #: core/content_strings.py:133
@@ -592,9 +592,8 @@ msgstr "إبراز في الصفحة الرئيسية"
 #: dashboard/resources.py:215 dashboard/resources.py:334
 #: dashboard/resources.py:391 dashboard/resources.py:521
 #: dashboard/templates/dashboard/members.html:43 templates/advert.html:11
-#: templates/advertise/dash_detail.html:79
-#: templates/advertise/dash_new.html:27 templates/advertise/dash_new.html:65
-#: templates/advertise/landing.html:21
+#: templates/advertise/dash_detail.html:79 templates/advertise/dash_new.html:27
+#: templates/advertise/dash_new.html:65 templates/advertise/landing.html:21
 msgid "Featured"
 msgstr "مميّز"
 
@@ -942,8 +941,8 @@ msgstr ""
 
 #: core/content_strings.py:218
 msgid ""
-"A carefully planned honeymoon in Kilimanjaro for 4 days and 3 nights. Relax,"
-" explore and celebrate the start of your marriage with experiences made for "
+"A carefully planned honeymoon in Kilimanjaro for 4 days and 3 nights. Relax, "
+"explore and celebrate the start of your marriage with experiences made for "
 "couples."
 msgstr ""
 "شهر عسل مخطط بعناية في كليمنجارو لمدة 4 أيام و3 ليالٍ. استرخيا واستكشفا "
@@ -1036,8 +1035,8 @@ msgid ""
 "explore and celebrate the start of your marriage with experiences made for "
 "couples."
 msgstr ""
-"شهر عسل مخطط بعناية في زنجبار لمدة 3 أيام و2 ليالٍ. استرخيا واستكشفا واحتفلا"
-" ببداية زواجكما بتجارب مصممة للأزواج."
+"شهر عسل مخطط بعناية في زنجبار لمدة 3 أيام و2 ليالٍ. استرخيا واستكشفا واحتفلا "
+"ببداية زواجكما بتجارب مصممة للأزواج."
 
 #: core/content_strings.py:229
 msgid ""
@@ -1045,8 +1044,8 @@ msgid ""
 "explore and celebrate the start of your marriage with experiences made for "
 "couples."
 msgstr ""
-"شهر عسل مخطط بعناية في زنجبار لمدة 4 أيام و3 ليالٍ. استرخيا واستكشفا واحتفلا"
-" ببداية زواجكما بتجارب مصممة للأزواج."
+"شهر عسل مخطط بعناية في زنجبار لمدة 4 أيام و3 ليالٍ. استرخيا واستكشفا واحتفلا "
+"ببداية زواجكما بتجارب مصممة للأزواج."
 
 #: core/content_strings.py:230
 msgid ""
@@ -1054,8 +1053,8 @@ msgid ""
 "explore and celebrate the start of your marriage with experiences made for "
 "couples."
 msgstr ""
-"شهر عسل مخطط بعناية في زنجبار لمدة 5 أيام و4 ليالٍ. استرخيا واستكشفا واحتفلا"
-" ببداية زواجكما بتجارب مصممة للأزواج."
+"شهر عسل مخطط بعناية في زنجبار لمدة 5 أيام و4 ليالٍ. استرخيا واستكشفا واحتفلا "
+"ببداية زواجكما بتجارب مصممة للأزواج."
 
 #: core/content_strings.py:231
 msgid ""
@@ -1063,8 +1062,8 @@ msgid ""
 "explore and celebrate the start of your marriage with experiences made for "
 "couples."
 msgstr ""
-"شهر عسل مخطط بعناية في زنجبار لمدة 6 أيام و5 ليالٍ. استرخيا واستكشفا واحتفلا"
-" ببداية زواجكما بتجارب مصممة للأزواج."
+"شهر عسل مخطط بعناية في زنجبار لمدة 6 أيام و5 ليالٍ. استرخيا واستكشفا واحتفلا "
+"ببداية زواجكما بتجارب مصممة للأزواج."
 
 #: core/content_strings.py:232
 msgid ""
@@ -1072,8 +1071,8 @@ msgid ""
 "explore and celebrate the start of your marriage with experiences made for "
 "couples."
 msgstr ""
-"شهر عسل مخطط بعناية في زنجبار لمدة 7 أيام و6 ليالٍ. استرخيا واستكشفا واحتفلا"
-" ببداية زواجكما بتجارب مصممة للأزواج."
+"شهر عسل مخطط بعناية في زنجبار لمدة 7 أيام و6 ليالٍ. استرخيا واستكشفا واحتفلا "
+"ببداية زواجكما بتجارب مصممة للأزواج."
 
 #: core/content_strings.py:233
 msgid ""
@@ -1081,8 +1080,8 @@ msgid ""
 "explore and celebrate the start of your marriage with experiences made for "
 "couples."
 msgstr ""
-"شهر عسل مخطط بعناية في زنجبار لمدة 8 أيام و7 ليالٍ. استرخيا واستكشفا واحتفلا"
-" ببداية زواجكما بتجارب مصممة للأزواج."
+"شهر عسل مخطط بعناية في زنجبار لمدة 8 أيام و7 ليالٍ. استرخيا واستكشفا واحتفلا "
+"ببداية زواجكما بتجارب مصممة للأزواج."
 
 #: core/content_strings.py:234
 msgid ""
@@ -1220,8 +1219,8 @@ msgstr ""
 
 #: core/content_strings.py:264
 msgid ""
-"A romantic room at a beach hotel chosen for couples, with a private bathroom"
-" and beautiful views."
+"A romantic room at a beach hotel chosen for couples, with a private bathroom "
+"and beautiful views."
 msgstr ""
 "غرفة رومانسية في فندق على الشاطئ مختارة للأزواج، مع حمام خاص وإطلالات جميلة."
 
@@ -1230,8 +1229,7 @@ msgid ""
 "A romantic room at a beach resort chosen for couples, with a private "
 "bathroom and beautiful views."
 msgstr ""
-"غرفة رومانسية في منتجع على الشاطئ مختارة للأزواج، مع حمام خاص وإطلالات "
-"جميلة."
+"غرفة رومانسية في منتجع على الشاطئ مختارة للأزواج، مع حمام خاص وإطلالات جميلة."
 
 #: core/content_strings.py:266
 msgid ""
@@ -1258,8 +1256,7 @@ msgstr ""
 msgid ""
 "A romantic room at a luxury hotel chosen for couples, with a private "
 "bathroom and beautiful views."
-msgstr ""
-"غرفة رومانسية في فندق فاخر مختارة للأزواج، مع حمام خاص وإطلالات جميلة."
+msgstr "غرفة رومانسية في فندق فاخر مختارة للأزواج، مع حمام خاص وإطلالات جميلة."
 
 #: core/content_strings.py:270
 msgid ""
@@ -1279,8 +1276,7 @@ msgstr ""
 msgid ""
 "A romantic room at a mountain lodge chosen for couples, with a private "
 "bathroom and beautiful views."
-msgstr ""
-"غرفة رومانسية في نُزل جبلي مختارة للأزواج، مع حمام خاص وإطلالات جميلة."
+msgstr "غرفة رومانسية في نُزل جبلي مختارة للأزواج، مع حمام خاص وإطلالات جميلة."
 
 #: core/content_strings.py:273
 msgid ""
@@ -1293,15 +1289,13 @@ msgstr ""
 msgid ""
 "A romantic room at a private villa chosen for couples, with a private "
 "bathroom and beautiful views."
-msgstr ""
-"غرفة رومانسية في فيلا خاصة مختارة للأزواج، مع حمام خاص وإطلالات جميلة."
+msgstr "غرفة رومانسية في فيلا خاصة مختارة للأزواج، مع حمام خاص وإطلالات جميلة."
 
 #: core/content_strings.py:275
 msgid ""
 "A romantic room at a safari lodge chosen for couples, with a private "
 "bathroom and beautiful views."
-msgstr ""
-"غرفة رومانسية في نُزل سفاري مختارة للأزواج، مع حمام خاص وإطلالات جميلة."
+msgstr "غرفة رومانسية في نُزل سفاري مختارة للأزواج، مع حمام خاص وإطلالات جميلة."
 
 #: core/content_strings.py:276
 msgid ""
@@ -1332,11 +1326,11 @@ msgstr ""
 #: core/content_strings.py:281
 msgid ""
 "Agree on a calm time to discuss serious matters, never in front of the "
-"children, and close every difficult conversation with a sincere dua for each"
-" other."
+"children, and close every difficult conversation with a sincere dua for each "
+"other."
 msgstr ""
-"اتفقا على وقت هادئ لمناقشة الأمور الجادة، وليس أمام الأطفال أبدًا، واختما كل"
-" حديث صعب بدعاء صادق لبعضكما."
+"اتفقا على وقت هادئ لمناقشة الأمور الجادة، وليس أمام الأطفال أبدًا، واختما كل "
+"حديث صعب بدعاء صادق لبعضكما."
 
 #: core/content_strings.py:282
 msgid ""
@@ -1360,8 +1354,8 @@ msgid ""
 "Al-Noor Wedding Hall offers a beautiful, spacious and elegant venue for "
 "Islamic weddings (Nikah and Walima)."
 msgstr ""
-"تقدم Al-Noor Wedding Hall مكانًا جميلًا وواسعًا وأنيقًا لحفلات الزفاف "
-"الإسلامية (النكاح والوليمة)."
+"تقدم Al-Noor Wedding Hall مكانًا جميلًا وواسعًا وأنيقًا لحفلات الزفاف الإسلامية "
+"(النكاح والوليمة)."
 
 #: core/content_strings.py:286
 msgid "Al-Noor Wedding Hall, Dar es Salaam"
@@ -1378,8 +1372,8 @@ msgid ""
 "Amani Gardens offers a beautiful, spacious and elegant venue for Islamic "
 "weddings (Nikah and Walima)."
 msgstr ""
-"تقدم Amani Gardens مكانًا جميلًا وواسعًا وأنيقًا لحفلات الزفاف الإسلامية "
-"(النكاح والوليمة)."
+"تقدم Amani Gardens مكانًا جميلًا وواسعًا وأنيقًا لحفلات الزفاف الإسلامية (النكاح "
+"والوليمة)."
 
 #: core/content_strings.py:289
 msgid "Amani Gardens, Dar es Salaam"
@@ -1424,8 +1418,8 @@ msgid ""
 "Avoid interest-based loans, set a monthly budget together, give sadaqah "
 "regularly and build an emergency fund."
 msgstr ""
-"تجنبا القروض الربوية، وضعا ميزانية شهرية معًا، وتصدقا بانتظام، وكوّنا "
-"صندوقًا للطوارئ."
+"تجنبا القروض الربوية، وضعا ميزانية شهرية معًا، وتصدقا بانتظام، وكوّنا صندوقًا "
+"للطوارئ."
 
 #: core/content_strings.py:299
 msgid ""
@@ -1465,11 +1459,11 @@ msgstr "الأكثر مبيعًا"
 
 #: core/content_strings.py:307
 msgid ""
-"Boat trip to Mnemba Atoll for snorkeling with turtles and dolphins, followed"
-" by a sunset dhow cruise."
+"Boat trip to Mnemba Atoll for snorkeling with turtles and dolphins, followed "
+"by a sunset dhow cruise."
 msgstr ""
-"رحلة بالقارب إلى جزيرة منيمبا للغطس مع السلاحف والدلافين، تليها رحلة بالمركب"
-" الشراعي عند الغروب."
+"رحلة بالقارب إلى جزيرة منيمبا للغطس مع السلاحف والدلافين، تليها رحلة بالمركب "
+"الشراعي عند الغروب."
 
 #: core/content_strings.py:308
 msgid "Boutique Hotel"
@@ -1570,8 +1564,8 @@ msgstr "مصلى نظيف"
 
 #: core/content_strings.py:331
 msgid ""
-"Clear agreement about money removes one of the most common sources of stress"
-" at home."
+"Clear agreement about money removes one of the most common sources of stress "
+"at home."
 msgstr "الاتفاق الواضح حول المال يزيل أحد أكثر أسباب التوتر شيوعًا في البيت."
 
 #: core/content_strings.py:332 dashboard/templates/dashboard/base.html:56
@@ -1641,8 +1635,8 @@ msgid ""
 "Couples who support each other report more peace at home and more patience "
 "with life's tests."
 msgstr ""
-"الأزواج الذين يدعمون بعضهم ينعمون بسلام أكبر في البيت وصبر أكبر على ابتلاءات"
-" الحياة."
+"الأزواج الذين يدعمون بعضهم ينعمون بسلام أكبر في البيت وصبر أكبر على ابتلاءات "
+"الحياة."
 
 #: core/content_strings.py:347
 msgid "Crater Lodge"
@@ -1921,8 +1915,7 @@ msgstr ""
 "كل كلمة طيبة وكل وجبة مشتركة وكل تضحية لأجل شريكك قد تكون عبادة إذا كانت "
 "لوجه الله."
 
-#: core/content_strings.py:414 templates/about.html:36
-#: templates/member.html:68
+#: core/content_strings.py:414 templates/about.html:36 templates/member.html:68
 msgid "Family"
 msgstr "الأسرة"
 
@@ -1944,8 +1937,8 @@ msgstr "التخطيط المالي، الأسرة"
 
 #: core/content_strings.py:419
 msgid ""
-"Five-star hotels, desert safaris, fine dining and the world's tallest tower:"
-" Dubai blends luxury and adventure, with halal food everywhere."
+"Five-star hotels, desert safaris, fine dining and the world's tallest tower: "
+"Dubai blends luxury and adventure, with halal food everywhere."
 msgstr ""
 "فنادق خمس نجوم وسفاري الصحراء ومطاعم راقية وأطول برج في العالم: دبي تجمع "
 "الفخامة والمغامرة مع طعام حلال في كل مكان."
@@ -2061,8 +2054,8 @@ msgid ""
 "experiences designed for couples."
 msgstr ""
 "استمتعا بعطلة رومانسية في زنجبار، حيث المياه الفيروزية والشواطئ الرملية "
-"البيضاء والمنتجعات الفاخرة تصنع الأجواء المثالية لشهر العسل. تجمع هذه الباقة"
-" بين الاسترخاء والمغامرة وتجارب لا تُنسى مصممة للأزواج."
+"البيضاء والمنتجعات الفاخرة تصنع الأجواء المثالية لشهر العسل. تجمع هذه الباقة "
+"بين الاسترخاء والمغامرة وتجارب لا تُنسى مصممة للأزواج."
 
 #: core/content_strings.py:445
 msgid "Interactive session with qualified Islamic counsellors."
@@ -2212,8 +2205,8 @@ msgid ""
 "Make the home a place of prayer, reading and gentle conversation. Limit "
 "screens together as a family and replace them with shared activities."
 msgstr ""
-"اجعلوا البيت مكانًا للصلاة والقراءة والحديث اللطيف. قلّلوا الشاشات معًا "
-"كأسرة واستبدلوها بأنشطة مشتركة."
+"اجعلوا البيت مكانًا للصلاة والقراءة والحديث اللطيف. قلّلوا الشاشات معًا كأسرة "
+"واستبدلوها بأنشطة مشتركة."
 
 #: core/content_strings.py:478
 msgid "Maldives"
@@ -2369,8 +2362,8 @@ msgid ""
 "environment for your special day, with modern facilities and professional "
 "services."
 msgstr ""
-"صُممت قاعتنا لتوفير أجواء مريحة ومحتشمة لا تُنسى ليومكم المميز، مع مرافق "
-"حديثة وخدمات احترافية."
+"صُممت قاعتنا لتوفير أجواء مريحة ومحتشمة لا تُنسى ليومكم المميز، مع مرافق حديثة "
+"وخدمات احترافية."
 
 #: core/content_strings.py:512
 msgid "Overwater Villa"
@@ -2571,11 +2564,11 @@ msgstr "القرآن والحياة الأسرية"
 
 #: core/content_strings.py:552
 msgid ""
-"Raha Wedding Hall offers a beautiful, spacious and elegant venue for Islamic"
-" weddings (Nikah and Walima)."
+"Raha Wedding Hall offers a beautiful, spacious and elegant venue for Islamic "
+"weddings (Nikah and Walima)."
 msgstr ""
-"تقدم Raha Wedding Hall مكانًا جميلًا وواسعًا وأنيقًا لحفلات الزفاف الإسلامية"
-" (النكاح والوليمة)."
+"تقدم Raha Wedding Hall مكانًا جميلًا وواسعًا وأنيقًا لحفلات الزفاف الإسلامية "
+"(النكاح والوليمة)."
 
 #: core/content_strings.py:553
 msgid "Raha Wedding Hall, Dar es Salaam"
@@ -2590,8 +2583,7 @@ msgid ""
 "Reflect on your past relationships and family patterns honestly so you can "
 "bring maturity and patience into your new home."
 msgstr ""
-"تأمل بصدق في علاقاتك السابقة وأنماط أسرتك لتحمل النضج والصبر إلى بيتك "
-"الجديد."
+"تأمل بصدق في علاقاتك السابقة وأنماط أسرتك لتحمل النضج والصبر إلى بيتك الجديد."
 
 #: core/content_strings.py:556
 msgid "Relax, take photos and enjoy local food."
@@ -2759,8 +2751,8 @@ msgstr "المناسبات الخاصة (ذكرى الزواج)"
 
 #: core/content_strings.py:595
 msgid ""
-"Spend on what will last: counselling, a home and savings for the first years"
-" of marriage."
+"Spend on what will last: counselling, a home and savings for the first years "
+"of marriage."
 msgstr ""
 "أنفقا على ما يدوم: الاستشارة والمسكن والادخار للسنوات الأولى من الزواج."
 
@@ -2784,8 +2776,8 @@ msgstr "ابدأ بنية صادقة، واختر شريكك لدينه وخلق
 
 #: core/content_strings.py:600
 msgid ""
-"Stay on the rim of the world's largest intact volcanic caldera and explore a"
-" crater full of lions, rhinos and flamingos."
+"Stay on the rim of the world's largest intact volcanic caldera and explore a "
+"crater full of lions, rhinos and flamingos."
 msgstr ""
 "أقيما على حافة أكبر فوهة بركانية سليمة في العالم واستكشفا فوهة تعج بالأسود "
 "ووحيد القرن وطيور النحام."
@@ -2813,8 +2805,8 @@ msgid ""
 "Strengthen your relationship with Allah, learn the basic rights and duties "
 "of spouses, and build healthy habits with money, time and health."
 msgstr ""
-"قوِّ علاقتك بالله، وتعلّم الحقوق والواجبات الأساسية للزوجين، وابنِ عادات "
-"صحية في المال والوقت والصحة."
+"قوِّ علاقتك بالله، وتعلّم الحقوق والواجبات الأساسية للزوجين، وابنِ عادات صحية في "
+"المال والوقت والصحة."
 
 #: core/content_strings.py:606
 msgid "Sunset Cruise"
@@ -2845,8 +2837,7 @@ msgid "Tables, chairs and VIP seating"
 msgstr "طاولات وكراسٍ ومقاعد لكبار الضيوف"
 
 #: core/content_strings.py:611
-msgid ""
-"Talk openly about income, debts and goals before and after the wedding."
+msgid "Talk openly about income, debts and goals before and after the wedding."
 msgstr "تحدثا بصراحة عن الدخل والديون والأهداف قبل الزفاف وبعده."
 
 #: core/content_strings.py:612
@@ -2924,11 +2915,11 @@ msgstr ""
 
 #: core/content_strings.py:627
 msgid ""
-"Walk the narrow streets of historic Stone Town, visit a spice farm and enjoy"
-" a Swahili lunch together."
+"Walk the narrow streets of historic Stone Town, visit a spice farm and enjoy "
+"a Swahili lunch together."
 msgstr ""
-"تجولا في أزقة ستون تاون التاريخية، وزورا مزرعة توابل، واستمتعا بغداء سواحيلي"
-" معًا."
+"تجولا في أزقة ستون تاون التاريخية، وزورا مزرعة توابل، واستمتعا بغداء سواحيلي "
+"معًا."
 
 #: core/content_strings.py:628
 msgid "Waterfall Hike"
@@ -2961,12 +2952,12 @@ msgstr "النساء، نقاش"
 #: core/content_strings.py:634
 msgid ""
 "You stay in an ocean-view honeymoon suite with a king-size canopy bed, "
-"private terrace and outdoor shower. The resort has an infinity pool, a quiet"
-" prayer room, halal restaurants and direct access to a white-sand beach."
+"private terrace and outdoor shower. The resort has an infinity pool, a quiet "
+"prayer room, halal restaurants and direct access to a white-sand beach."
 msgstr ""
-"تقيمان في جناح شهر عسل مطل على المحيط بسرير كبير بمظلة وشرفة خاصة ودش خارجي."
-" يضم المنتجع مسبحًا لا متناهيًا ومصلى هادئًا ومطاعم حلال ووصولًا مباشرًا إلى"
-" شاطئ رملي أبيض."
+"تقيمان في جناح شهر عسل مطل على المحيط بسرير كبير بمظلة وشرفة خاصة ودش خارجي. "
+"يضم المنتجع مسبحًا لا متناهيًا ومصلى هادئًا ومطاعم حلال ووصولًا مباشرًا إلى شاطئ "
+"رملي أبيض."
 
 #: core/content_strings.py:635
 msgid "Zanzibar"
@@ -3121,7 +3112,7 @@ msgstr ""
 
 #: core/faces.py:85 members/templates/members/photos.html:9
 #: members/templates/members/settings.html:28
-#: members/templates/members/setup.html:41
+#: members/templates/members/setup.html:66
 msgid "Hide my eyes"
 msgstr "أخفِ عينيّ"
 
@@ -3290,9 +3281,8 @@ msgstr "الأزواج"
 msgid "Currency"
 msgstr "العملة"
 
-#: core/form_labels.py:43 dashboard/resources.py:156
-#: dashboard/resources.py:302 dashboard/resources.py:558
-#: dashboard/templates/dashboard/overview.html:28
+#: core/form_labels.py:43 dashboard/resources.py:156 dashboard/resources.py:302
+#: dashboard/resources.py:558 dashboard/templates/dashboard/overview.html:28
 #: dashboard/templates/dashboard/overview.html:33
 #: dashboard/templates/dashboard/overview.html:38
 #: dashboard/templates/dashboard/overview.html:44
@@ -3303,8 +3293,7 @@ msgstr "العملة"
 msgid "Date"
 msgstr "التاريخ"
 
-#: core/form_labels.py:44 dashboard/resources.py:388
-#: dashboard/resources.py:450
+#: core/form_labels.py:44 dashboard/resources.py:388 dashboard/resources.py:450
 msgid "Days"
 msgstr "الأيام"
 
@@ -3318,9 +3307,8 @@ msgstr "الوصف"
 msgid "Destination"
 msgstr "الوجهة"
 
-#: core/form_labels.py:47 dashboard/resources.py:301
-#: dashboard/resources.py:628 templates/advert.html:50
-#: templates/advert.html:59
+#: core/form_labels.py:47 dashboard/resources.py:301 dashboard/resources.py:628
+#: templates/advert.html:50 templates/advert.html:59
 msgid "Details"
 msgstr "التفاصيل"
 
@@ -3494,8 +3482,8 @@ msgstr "اتركه فارغًا لإنشائه من العنوان."
 msgid "Lifestyle"
 msgstr "نمط الحياة"
 
-#: core/form_labels.py:89 core/profile_changes.py:26
-#: dashboard/resources.py:157 dashboard/resources.py:332
+#: core/form_labels.py:89 core/profile_changes.py:26 dashboard/resources.py:157
+#: dashboard/resources.py:332
 #: dashboard/templates/dashboard/communications.html:37
 #: dashboard/templates/dashboard/matches.html:11
 #: dashboard/templates/dashboard/members.html:17
@@ -3535,9 +3523,8 @@ msgstr "الحد الأقصى للصور"
 msgid "Meals detail"
 msgstr "تفاصيل الوجبات"
 
-#: core/form_labels.py:97 dashboard/resources.py:176
-#: dashboard/resources.py:557 dashboard/resources.py:611
-#: dashboard/templates/dashboard/matches_all.html:5
+#: core/form_labels.py:97 dashboard/resources.py:176 dashboard/resources.py:557
+#: dashboard/resources.py:611 dashboard/templates/dashboard/matches_all.html:5
 #: dashboard/templates/dashboard/overview.html:38
 #: dashboard/templates/dashboard/overview.html:44
 #: members/templates/members/base.html:31
@@ -3634,8 +3621,7 @@ msgstr "نظرة عامة"
 #: dashboard/resources.py:517 dashboard/resources.py:548
 #: dashboard/resources.py:557
 #: dashboard/templates/dashboard/res_detail_ad-orders.html:8
-#: templates/advertise/dash_detail.html:85
-#: templates/advertise/dash_new.html:71
+#: templates/advertise/dash_detail.html:85 templates/advertise/dash_new.html:71
 msgid "Package"
 msgstr "الباقة"
 
@@ -3880,8 +3866,7 @@ msgstr "مستعد للانتقال"
 msgid "Workplace"
 msgstr "مكان العمل"
 
-#: core/form_labels.py:163
-#: dashboard/templates/dashboard/communications.html:36
+#: core/form_labels.py:163 dashboard/templates/dashboard/communications.html:36
 #: members/templates/members/settings.html:69
 msgid "to"
 msgstr "إلى"
@@ -3964,7 +3949,7 @@ msgstr "معلومات سريعة"
 msgid "Education & career"
 msgstr "التعليم والعمل"
 
-#: core/forms.py:73 members/forms.py:18 members/setup.py:24
+#: core/forms.py:73 members/forms.py:18 members/setup.py:34
 msgid "Religion & values"
 msgstr "الدين والقيم"
 
@@ -4157,8 +4142,7 @@ msgstr "مثال: منزل بغرفتي نوم للإيجار في مبيزي"
 
 #: core/forms_ads.py:32
 msgid ""
-"What you offer, what is included, where you are and why customers choose "
-"you."
+"What you offer, what is included, where you are and why customers choose you."
 msgstr "ما تقدمه، وما يشمله، وأين أنت، ولماذا يختارك العملاء."
 
 #: core/forms_ads.py:33
@@ -4243,8 +4227,8 @@ msgstr "مثال: https://yourshop.co.tz أو 0712 345 678"
 
 #: core/forms_ads.py:185
 msgid ""
-"This place is fully booked right now. Please choose another one or try again"
-" later."
+"This place is fully booked right now. Please choose another one or try again "
+"later."
 msgstr ""
 "هذا المكان محجوز بالكامل حاليًا. يرجى اختيار مكان آخر أو المحاولة لاحقًا."
 
@@ -4295,7 +4279,7 @@ msgstr "ردك"
 
 #: core/js_strings.py:7 members/templates/members/photos.html:22
 #: members/templates/members/settings.html:21
-#: members/templates/members/setup.html:37
+#: members/templates/members/setup.html:62
 msgid "Take a photo"
 msgstr "التقط صورة"
 
@@ -4520,8 +4504,8 @@ msgid ""
 "suitable marriage partners with sincere intentions, respect, dignity and "
 "Islamic values."
 msgstr ""
-"سكينة منصة زواج إلكترونية صُممت لمساعدة الأفراد على إيجاد شركاء زواج مناسبين"
-" بنية صادقة واحترام وكرامة وقيم إسلامية."
+"سكينة منصة زواج إلكترونية صُممت لمساعدة الأفراد على إيجاد شركاء زواج مناسبين "
+"بنية صادقة واحترام وكرامة وقيم إسلامية."
 
 #: core/legal.py:15
 msgid ""
@@ -4728,8 +4712,7 @@ msgstr ""
 msgid ""
 "Members are encouraged to undertake independent verification before making "
 "important personal or marriage decisions."
-msgstr ""
-"يُشجَّع الأعضاء على التحقق بأنفسهم قبل اتخاذ قرارات شخصية أو زوجية مهمة."
+msgstr "يُشجَّع الأعضاء على التحقق بأنفسهم قبل اتخاذ قرارات شخصية أو زوجية مهمة."
 
 #: core/legal.py:45
 msgid "Prohibited Activities"
@@ -4777,8 +4760,8 @@ msgstr "الإبلاغ والحظر"
 
 #: core/legal.py:51
 msgid ""
-"Members have the right to report suspicious profiles, inappropriate messages"
-" and misconduct."
+"Members have the right to report suspicious profiles, inappropriate messages "
+"and misconduct."
 msgstr ""
 "يحق للأعضاء الإبلاغ عن الملفات المريبة والرسائل غير اللائقة وسوء السلوك."
 
@@ -4803,8 +4786,7 @@ msgid ""
 "Sakinah reserves the right to restrict, suspend or terminate accounts where "
 "members:"
 msgstr ""
-"تحتفظ سكينة بحق تقييد الحسابات أو تعليقها أو إنهائها إذا قام الأعضاء بما "
-"يلي:"
+"تحتفظ سكينة بحق تقييد الحسابات أو تعليقها أو إنهائها إذا قام الأعضاء بما يلي:"
 
 #: core/legal.py:56
 msgid "Violate these Terms and Conditions."
@@ -4873,8 +4855,8 @@ msgid ""
 "Members are responsible for their own interactions, verification and safety "
 "when communicating or meeting other members."
 msgstr ""
-"الأعضاء مسؤولون عن تفاعلاتهم وتحققهم وسلامتهم عند التواصل مع الأعضاء الآخرين"
-" أو لقائهم."
+"الأعضاء مسؤولون عن تفاعلاتهم وتحققهم وسلامتهم عند التواصل مع الأعضاء الآخرين "
+"أو لقائهم."
 
 #: core/legal.py:66
 msgid ""
@@ -4895,13 +4877,13 @@ msgstr "تحتفظ سكينة بحق تحديث هذه الشروط والأحك
 
 #: core/legal.py:69
 msgid ""
-"Members will be notified of significant changes where appropriate. Continued"
-" use of the platform after changes take effect constitutes acceptance of the"
-" revised terms, subject to applicable law."
+"Members will be notified of significant changes where appropriate. Continued "
+"use of the platform after changes take effect constitutes acceptance of the "
+"revised terms, subject to applicable law."
 msgstr ""
-"سيُبلَّغ الأعضاء بالتغييرات الجوهرية عند الاقتضاء. ويُعد الاستمرار في "
-"استخدام المنصة بعد سريان التغييرات قبولًا للشروط المعدلة، مع مراعاة القانون "
-"المعمول به."
+"سيُبلَّغ الأعضاء بالتغييرات الجوهرية عند الاقتضاء. ويُعد الاستمرار في استخدام "
+"المنصة بعد سريان التغييرات قبولًا للشروط المعدلة، مع مراعاة القانون المعمول "
+"به."
 
 #: core/legal.py:70
 msgid "Governing Law"
@@ -4947,8 +4929,8 @@ msgid ""
 "find suitable marriage partners through meaningful introductions, mutual "
 "understanding, trust and respect."
 msgstr ""
-"سكينة منصة زواج إلكترونية مكرسة لمساعدة الأفراد على إيجاد شركاء زواج مناسبين"
-" من خلال تعارف هادف وتفاهم متبادل وثقة واحترام."
+"سكينة منصة زواج إلكترونية مكرسة لمساعدة الأفراد على إيجاد شركاء زواج مناسبين "
+"من خلال تعارف هادف وتفاهم متبادل وثقة واحترام."
 
 #: core/legal.py:84
 msgid ""
@@ -4957,16 +4939,15 @@ msgid ""
 "process, share and protect your information when you visit or use our "
 "website and services."
 msgstr ""
-"نحن نقدّر خصوصيتك ونلتزم بحماية معلوماتك الشخصية. توضح سياسة الخصوصية هذه "
-"كيف نجمع معلوماتك ونستخدمها ونخزنها ونعالجها ونشاركها ونحميها عند زيارة "
-"موقعنا أو استخدام خدماتنا."
+"نحن نقدّر خصوصيتك ونلتزم بحماية معلوماتك الشخصية. توضح سياسة الخصوصية هذه كيف "
+"نجمع معلوماتك ونستخدمها ونخزنها ونعالجها ونشاركها ونحميها عند زيارة موقعنا "
+"أو استخدام خدماتنا."
 
 #: core/legal.py:85
 msgid ""
 "By registering or using Sakinah, you acknowledge that you have read this "
 "Privacy Policy."
-msgstr ""
-"بالتسجيل في سكينة أو استخدامها، فإنك تقرّ بأنك قرأت سياسة الخصوصية هذه."
+msgstr "بالتسجيل في سكينة أو استخدامها، فإنك تقرّ بأنك قرأت سياسة الخصوصية هذه."
 
 #: core/legal.py:86
 msgid "Information We Collect"
@@ -5232,8 +5213,8 @@ msgid ""
 "Members are encouraged not to disclose unnecessary sensitive information in "
 "public profile descriptions or private communications."
 msgstr ""
-"يُنصح الأعضاء بعدم الإفصاح عن معلومات حساسة غير ضرورية في أوصاف الملف العامة"
-" أو المراسلات الخاصة."
+"يُنصح الأعضاء بعدم الإفصاح عن معلومات حساسة غير ضرورية في أوصاف الملف العامة "
+"أو المراسلات الخاصة."
 
 #: core/legal.py:120
 msgid "Data Security"
@@ -5241,8 +5222,8 @@ msgstr "أمن البيانات"
 
 #: core/legal.py:121
 msgid ""
-"We take reasonable technical and organisational measures to protect members'"
-" information against:"
+"We take reasonable technical and organisational measures to protect members' "
+"information against:"
 msgstr "نتخذ تدابير تقنية وتنظيمية معقولة لحماية معلومات الأعضاء من:"
 
 #: core/legal.py:122
@@ -5268,8 +5249,7 @@ msgstr "الأنشطة الاحتيالية."
 #: core/legal.py:123
 msgid ""
 "Security measures may include password protection, access restrictions, "
-"secure connections, system monitoring and authorised administrative "
-"controls."
+"secure connections, system monitoring and authorised administrative controls."
 msgstr ""
 "قد تشمل التدابير الأمنية الحماية بكلمة مرور وتقييد الوصول والاتصالات الآمنة "
 "ومراقبة الأنظمة والضوابط الإدارية المعتمدة."
@@ -5311,8 +5291,8 @@ msgid ""
 "When information is no longer required, it will be securely deleted, "
 "anonymised or otherwise handled in accordance with applicable laws."
 msgstr ""
-"عندما لا تعود المعلومات مطلوبة، ستُحذف بأمان أو تُجعل مجهولة الهوية أو "
-"تُعالج بطريقة أخرى وفق القوانين المعمول بها."
+"عندما لا تعود المعلومات مطلوبة، ستُحذف بأمان أو تُجعل مجهولة الهوية أو تُعالج "
+"بطريقة أخرى وفق القوانين المعمول بها."
 
 #: core/legal.py:130
 msgid "Cookies and Tracking Technologies"
@@ -5344,8 +5324,8 @@ msgstr "الحفاظ على الأمان."
 
 #: core/legal.py:133
 msgid ""
-"Members may manage cookies through their browser settings. Disabling certain"
-" cookies may affect some website functions."
+"Members may manage cookies through their browser settings. Disabling certain "
+"cookies may affect some website functions."
 msgstr ""
 "يمكن للأعضاء إدارة ملفات تعريف الارتباط من إعدادات المتصفح. وقد يؤثر تعطيل "
 "بعضها على بعض وظائف الموقع."
@@ -5387,13 +5367,13 @@ msgid ""
 "Such providers may process information on behalf of Sakinah under "
 "appropriate contractual and legal safeguards."
 msgstr ""
-"قد يعالج هؤلاء المزودون المعلومات نيابة عن سكينة وفق ضمانات تعاقدية وقانونية"
-" مناسبة."
+"قد يعالج هؤلاء المزودون المعلومات نيابة عن سكينة وفق ضمانات تعاقدية وقانونية "
+"مناسبة."
 
 #: core/legal.py:138
 msgid ""
-"Sakinah is not responsible for the independent privacy practices of external"
-" websites or services. Members should review their respective privacy "
+"Sakinah is not responsible for the independent privacy practices of external "
+"websites or services. Members should review their respective privacy "
 "policies."
 msgstr ""
 "سكينة غير مسؤولة عن ممارسات الخصوصية المستقلة للمواقع أو الخدمات الخارجية. "
@@ -5562,8 +5542,7 @@ msgstr ""
 msgid ""
 "Where significant changes are made, members will be notified through "
 "appropriate communication channels."
-msgstr ""
-"عند إجراء تغييرات جوهرية، سيُبلَّغ الأعضاء عبر قنوات التواصل المناسبة."
+msgstr "عند إجراء تغييرات جوهرية، سيُبلَّغ الأعضاء عبر قنوات التواصل المناسبة."
 
 #: core/legal.py:166
 msgid "The updated policy will be published on www.sakinah.co.tz."
@@ -5578,8 +5557,8 @@ msgid ""
 "Sakinah aims to comply with applicable personal data protection and privacy "
 "laws of the United Republic of Tanzania, including:"
 msgstr ""
-"تسعى سكينة إلى الامتثال لقوانين حماية البيانات الشخصية والخصوصية المعمول بها"
-" في جمهورية تنزانيا المتحدة، ومنها:"
+"تسعى سكينة إلى الامتثال لقوانين حماية البيانات الشخصية والخصوصية المعمول بها "
+"في جمهورية تنزانيا المتحدة، ومنها:"
 
 #: core/legal.py:169
 msgid "The Personal Data Protection Act, 2022 (Chapter 44)."
@@ -5691,8 +5670,7 @@ msgstr "احذر من الاحتيال العاطفي"
 msgid ""
 "Fraudsters may create fake matrimonial profiles to gain trust and exploit "
 "members financially."
-msgstr ""
-"قد ينشئ المحتالون ملفات زواج مزيفة لكسب الثقة واستغلال الأعضاء ماليًا."
+msgstr "قد ينشئ المحتالون ملفات زواج مزيفة لكسب الثقة واستغلال الأعضاء ماليًا."
 
 #: core/legal.py:193
 msgid "Watch out for people who:"
@@ -5834,8 +5812,7 @@ msgstr "لا تشعر أبدًا بالضغط لمشاركة صور خاصة أ�
 msgid ""
 "Do not send photographs or videos that could expose you to blackmail, "
 "embarrassment or exploitation."
-msgstr ""
-"لا ترسل صورًا أو مقاطع فيديو قد تعرضك للابتزاز أو الإحراج أو الاستغلال."
+msgstr "لا ترسل صورًا أو مقاطع فيديو قد تعرضك للابتزاز أو الإحراج أو الاستغلال."
 
 #: core/legal.py:214
 msgid "Sharing another member's photographs without permission is prohibited."
@@ -6014,8 +5991,8 @@ msgid ""
 "Contact your bank or mobile money provider immediately if financial "
 "information or money is involved."
 msgstr ""
-"تواصل فورًا مع بنكك أو مزود المحفظة الإلكترونية إذا تعلق الأمر بمعلومات "
-"مالية أو أموال."
+"تواصل فورًا مع بنكك أو مزود المحفظة الإلكترونية إذا تعلق الأمر بمعلومات مالية "
+"أو أموال."
 
 #: core/legal.py:240
 msgid "Report criminal conduct to the appropriate Tanzanian authorities."
@@ -6090,8 +6067,7 @@ msgid ""
 "Members are encouraged to involve a Wali, family members or trusted "
 "representatives when appropriate."
 msgstr ""
-"يُشجَّع الأعضاء على إشراك الولي أو أفراد الأسرة أو ممثلين موثوقين عند "
-"الاقتضاء."
+"يُشجَّع الأعضاء على إشراك الولي أو أفراد الأسرة أو ممثلين موثوقين عند الاقتضاء."
 
 #: core/legal.py:251
 msgid ""
@@ -6204,8 +6180,8 @@ msgid ""
 "How many days count as one month of membership or advertising. Use a small "
 "number like 3 while testing payments, then 30."
 msgstr ""
-"عدد الأيام التي تُحتسب شهرًا واحدًا للعضوية أو الإعلانات. استخدم رقمًا "
-"صغيرًا مثل 3 أثناء اختبار المدفوعات، ثم 30."
+"عدد الأيام التي تُحتسب شهرًا واحدًا للعضوية أو الإعلانات. استخدم رقمًا صغيرًا مثل "
+"3 أثناء اختبار المدفوعات، ثم 30."
 
 #: core/models.py:35 core/models.py:116
 msgid "WhatsApp number with country code, e.g. 255712345678"
@@ -6231,8 +6207,8 @@ msgstr "الرسائل يوميًا"
 msgid ""
 "How many messages this plan may send in 24 hours. 0 = none, -1 = unlimited."
 msgstr ""
-"عدد الرسائل التي يمكن لهذه الباقة إرسالها خلال 24 ساعة. 0 = لا شيء، ‎-1 = "
-"غير محدود."
+"عدد الرسائل التي يمكن لهذه الباقة إرسالها خلال 24 ساعة. 0 = لا شيء، ‎-1 = غير "
+"محدود."
 
 #: core/models.py:70
 msgid "Call minutes per month"
@@ -6365,8 +6341,7 @@ msgstr "مفصولة بفواصل، مثل نمط حياة صحي، منفتح �
 msgid "All Members"
 msgstr "جميع الأعضاء"
 
-#: core/models.py:133 core/models.py:134
-#: members/templates/members/find.html:20
+#: core/models.py:133 core/models.py:134 members/templates/members/find.html:20
 msgid "Verified Members Only"
 msgstr "الأعضاء الموثّقون فقط"
 
@@ -6795,8 +6770,8 @@ msgstr "شكوى"
 #: dashboard/templates/dashboard/res_detail_banners.html:13
 #: templates/advertise/banner_detail.html:11
 #: templates/advertise/banner_new.html:8
-#: templates/advertise/dash_detail.html:11
-#: templates/advertise/dash_new.html:10 templates/payments/return.html:2
+#: templates/advertise/dash_detail.html:11 templates/advertise/dash_new.html:10
+#: templates/payments/return.html:2
 msgid "Payment"
 msgstr "الدفع"
 
@@ -6875,8 +6850,7 @@ msgstr "عدد أيام تمييز الإعلان على الموقع، مثل 7
 
 #: core/models_ads.py:51
 msgid ""
-"One per line. Start a line with - for something the package does not "
-"include."
+"One per line. Start a line with - for something the package does not include."
 msgstr "عنصر في كل سطر. ابدأ السطر بـ - لما لا تتضمنه الباقة."
 
 #: core/models_ads.py:52
@@ -6936,7 +6910,7 @@ msgid "Price is negotiable"
 msgstr "السعر قابل للتفاوض"
 
 #: core/models_ads.py:95 members/templates/members/photos.html:12
-#: members/templates/members/setup.html:31
+#: members/templates/members/setup.html:57
 msgid "Main photo"
 msgstr "الصورة الرئيسية"
 
@@ -6971,8 +6945,7 @@ msgstr "البانرات في الوقت نفسه"
 #: core/models_banners.py:22
 msgid ""
 "How many banners may run here at once. They take turns on each page view."
-msgstr ""
-"عدد البانرات التي يمكن عرضها هنا في وقت واحد. تتناوب مع كل عرض للصفحة."
+msgstr "عدد البانرات التي يمكن عرضها هنا في وقت واحد. تتناوب مع كل عرض للصفحة."
 
 #: core/models_banners.py:28
 msgid "Banner place"
@@ -7014,8 +6987,7 @@ msgstr "الرابط"
 
 #: core/models_banners.py:63
 msgid ""
-"Where people go when they tap the banner: your website, or a WhatsApp "
-"number."
+"Where people go when they tap the banner: your website, or a WhatsApp number."
 msgstr "إلى أين يذهب الناس عند النقر على البانر: موقعك، أو رقم واتساب."
 
 #: core/models_banners.py:64
@@ -7257,8 +7229,8 @@ msgstr "الميزة الثالثة على البطاقة، مثل النقل م
 
 #: core/models_honeymoon.py:66
 msgid ""
-"Icon for the extra: car, plane, map, dive, heart, villa, safari, wave, hike,"
-" gift."
+"Icon for the extra: car, plane, map, dive, heart, villa, safari, wave, hike, "
+"gift."
 msgstr ""
 "أيقونة الإضافة: car, plane, map, dive, heart, villa, safari, wave, hike, "
 "gift."
@@ -7367,8 +7339,8 @@ msgid ""
 "Changes to name, age, gender, city, religion, marital status, work, "
 "education, phone or photo are checked by our team before others see them."
 msgstr ""
-"تُراجع فرقتنا تغييرات الاسم والعمر والجنس والمدينة والدين والحالة الاجتماعية"
-" والعمل والتعليم والهاتف والصورة قبل أن يراها الآخرون."
+"تُراجع فرقتنا تغييرات الاسم والعمر والجنس والمدينة والدين والحالة الاجتماعية "
+"والعمل والتعليم والهاتف والصورة قبل أن يراها الآخرون."
 
 #: core/profile_changes.py:76
 msgid "Changes need admin approval."
@@ -7549,8 +7521,8 @@ msgstr ""
 
 #: core/views.py:246
 msgid ""
-"Umefikia kikomo cha mazungumzo mapya ya leo. Utaweza kuanzisha mengine baada"
-" ya masaa 24, au ongeza kifurushi."
+"Umefikia kikomo cha mazungumzo mapya ya leo. Utaweza kuanzisha mengine baada "
+"ya masaa 24, au ongeza kifurushi."
 msgstr ""
 "لقد بلغت حد المحادثات الجديدة لهذا اليوم. يمكنك بدء المزيد بعد 24 ساعة، أو "
 "قم بترقية باقتك."
@@ -7724,9 +7696,9 @@ msgstr "عروض خاصة للأزواج"
 
 #: core/views_honeymoon.py:129 core/views_honeymoon.py:156
 #: members/templates/members/base.html:21 templates/advert.html:5
-#: templates/advertise/dash_base.html:6
-#: templates/honeymoon/destinations.html:5 templates/partials/crumbs.html:2
-#: templates/partials/navbar.html:5 templates/partials/tabbar.html:2
+#: templates/advertise/dash_base.html:6 templates/honeymoon/destinations.html:5
+#: templates/partials/crumbs.html:2 templates/partials/navbar.html:5
+#: templates/partials/tabbar.html:2
 msgid "Home"
 msgstr "الرئيسية"
 
@@ -7749,8 +7721,8 @@ msgid ""
 "Asante! Your request for %(title)s was sent. Our travel team will contact "
 "you on %(phone)s very soon."
 msgstr ""
-"شكرًا! تم إرسال طلبك لـ %(title)s. سيتواصل معك فريق السفر على %(phone)s "
-"قريبًا جدًا."
+"شكرًا! تم إرسال طلبك لـ %(title)s. سيتواصل معك فريق السفر على %(phone)s قريبًا "
+"جدًا."
 
 #: core/views_honeymoon.py:176
 #, python-format
@@ -7785,8 +7757,8 @@ msgstr ""
 
 #: core/views_legal.py:12
 msgid ""
-"By registering, signing in or using Sakinah you agree to these terms. Please"
-" read them carefully."
+"By registering, signing in or using Sakinah you agree to these terms. Please "
+"read them carefully."
 msgstr ""
 "بالتسجيل أو تسجيل الدخول أو استخدام سكينة فإنك توافق على هذه الشروط. يرجى "
 "قراءتها بعناية."
@@ -7840,8 +7812,8 @@ msgid ""
 "Guidance on spotting suspicious behaviour, protecting your personal "
 "information, preventing fraud and reporting inappropriate conduct."
 msgstr ""
-"إرشادات لاكتشاف السلوك المريب وحماية معلوماتك الشخصية ومنع الاحتيال والإبلاغ"
-" عن التصرفات غير اللائقة."
+"إرشادات لاكتشاف السلوك المريب وحماية معلوماتك الشخصية ومنع الاحتيال والإبلاغ "
+"عن التصرفات غير اللائقة."
 
 #: core/views_legal.py:30
 msgid ""
@@ -7922,14 +7894,14 @@ msgid ""
 "You have sent several tickets in the last hour. Please wait a little, or "
 "reply in a ticket you already opened."
 msgstr ""
-"لقد أرسلت عدة تذاكر خلال الساعة الماضية. انتظر قليلًا، أو رد في تذكرة فتحتها"
-" من قبل."
+"لقد أرسلت عدة تذاكر خلال الساعة الماضية. انتظر قليلًا، أو رد في تذكرة فتحتها "
+"من قبل."
 
 #: core/views_support.py:34
 #, python-format
 msgid ""
-"Thank you! Your ticket number is %(number)s. Keep this page's link to follow"
-" it."
+"Thank you! Your ticket number is %(number)s. Keep this page's link to follow "
+"it."
 msgstr "شكرًا! رقم تذكرتك هو %(number)s. احتفظ برابط هذه الصفحة لمتابعتها."
 
 #: core/views_support.py:46
@@ -8397,8 +8369,8 @@ msgid ""
 "Vendors who used Advertise with us. Confirm the payment to publish the "
 "advert; it then runs for the package's days."
 msgstr ""
-"المزوّدون الذين استخدموا «أعلن معنا». أكّد الدفع لنشر الإعلان، ثم يستمر لعدد"
-" أيام الباقة."
+"المزوّدون الذين استخدموا «أعلن معنا». أكّد الدفع لنشر الإعلان، ثم يستمر لعدد "
+"أيام الباقة."
 
 #: dashboard/resources.py:374 dashboard/resources.py:434
 #: dashboard/resources.py:602 dashboard/templates/dashboard/overview.html:44
@@ -8512,8 +8484,8 @@ msgstr "فئات الخدمات"
 
 #: dashboard/resources.py:477
 msgid ""
-"Hongera! Your honeymoon booking is confirmed. Our team will share the travel"
-" details with you."
+"Hongera! Your honeymoon booking is confirmed. Our team will share the travel "
+"details with you."
 msgstr "مبروك! تم تأكيد حجز شهر العسل. سيشاركك فريقنا تفاصيل السفر."
 
 #: dashboard/resources.py:478
@@ -8564,7 +8536,7 @@ msgid "All regions"
 msgstr "جميع المناطق"
 
 #: dashboard/resources.py:535 dashboard/templates/dashboard/base.html:67
-#: members/templates/members/setup.html:13
+#: members/templates/members/setup.html:32
 #: templates/advertise/dash_base.html:23 templates/advertise/dash_list.html:32
 #: templates/honeymoon/packages.html:3 templates/partials/footer.html:11
 #: templates/partials/navbar.html:15
@@ -8703,8 +8675,7 @@ msgstr "بريميوم:"
 
 #: dashboard/templates/dashboard/base.html:3
 #: dashboard/templates/dashboard/base.html:36
-#: members/templates/members/base.html:4
-#: members/templates/members/base.html:39
+#: members/templates/members/base.html:4 members/templates/members/base.html:39
 #: members/templates/members/dashboard.html:1
 #: templates/advertise/dash_base.html:19 templates/partials/auth_links.html:6
 msgid "Dashboard"
@@ -8770,9 +8741,8 @@ msgid "Change password"
 msgstr "تغيير كلمة المرور"
 
 #: dashboard/templates/dashboard/base.html:31
-#: members/templates/members/base.html:33
-#: templates/advertise/dash_base.html:16 templates/partials/auth_links.html:4
-#: templates/partials/auth_links.html:11
+#: members/templates/members/base.html:33 templates/advertise/dash_base.html:16
+#: templates/partials/auth_links.html:4 templates/partials/auth_links.html:11
 msgid "Logout"
 msgstr "تسجيل الخروج"
 
@@ -9055,8 +9025,8 @@ msgid ""
 "Add BREVO_API_KEY (or RESEND_API_KEY) on Render to send real email. In-app "
 "messages and notifications work now."
 msgstr ""
-"لم يتم إعداد البريد الإلكتروني بعد، لذا تُطبع الرسائل في سجل الخادم فقط. أضف"
-" BREVO_API_KEY (أو RESEND_API_KEY) على Render لإرسال بريد حقيقي. الرسائل "
+"لم يتم إعداد البريد الإلكتروني بعد، لذا تُطبع الرسائل في سجل الخادم فقط. أضف "
+"BREVO_API_KEY (أو RESEND_API_KEY) على Render لإرسال بريد حقيقي. الرسائل "
 "الداخلية والإشعارات تعمل الآن."
 
 #: dashboard/templates/dashboard/communications.html:24
@@ -9234,8 +9204,7 @@ msgstr "انتقل إلى دخول الأعضاء"
 
 #: dashboard/templates/dashboard/matches.html:3
 msgid ""
-"Manage member matches, activities and events to build meaningful "
-"connections."
+"Manage member matches, activities and events to build meaningful connections."
 msgstr "أدر تطابقات الأعضاء وأنشطتهم وفعالياتهم لبناء علاقات هادفة."
 
 #: dashboard/templates/dashboard/matches.html:7
@@ -9300,8 +9269,7 @@ msgstr "بريميوم"
 #: dashboard/templates/dashboard/members.html:20
 #: dashboard/templates/dashboard/res_list.html:10
 #: members/templates/members/find.html:5
-#: templates/honeymoon/destinations.html:10
-#: templates/honeymoon/packages.html:8
+#: templates/honeymoon/destinations.html:10 templates/honeymoon/packages.html:8
 msgid "Reset"
 msgstr "إعادة تعيين"
 
@@ -9546,9 +9514,9 @@ msgid ""
 "stopped half way. They are not in the list below, but they still hold the "
 "email, so signing up with it again is refused. Delete one to free its email."
 msgstr ""
-"هذه الحسابات ليس لها ملف عضو أو معلن، وغالبًا ما تكون تسجيلًا توقف في "
-"منتصفه. لا تظهر في القائمة أدناه، لكنها ما زالت تحجز البريد الإلكتروني، لذلك"
-" يُرفض التسجيل به مرة أخرى. احذف الحساب لتحرير بريده."
+"هذه الحسابات ليس لها ملف عضو أو معلن، وغالبًا ما تكون تسجيلًا توقف في منتصفه. "
+"لا تظهر في القائمة أدناه، لكنها ما زالت تحجز البريد الإلكتروني، لذلك يُرفض "
+"التسجيل به مرة أخرى. احذف الحساب لتحرير بريده."
 
 #: dashboard/templates/dashboard/members.html:29
 msgid "created"
@@ -9689,8 +9657,7 @@ msgstr "عرض %(start_index)s إلى %(end_index)s من %(v_count)s عضو"
 
 #: dashboard/templates/dashboard/members.html:77
 msgid ""
-"Exports the selected members, or everyone in this list when none are "
-"selected"
+"Exports the selected members, or everyone in this list when none are selected"
 msgstr "يصدّر الأعضاء المحددين، أو كل من في هذه القائمة إن لم يُحدَّد أحد"
 
 #: dashboard/templates/dashboard/members.html:84
@@ -9706,8 +9673,8 @@ msgstr "أرسل رسالة إلى الأعضاء المحددين"
 #: dashboard/templates/dashboard/members.html:88
 #, python-brace-format
 msgid ""
-"It arrives as a notification in their member dashboard. Use "
-"<code>{name}</code> for the member's first name."
+"It arrives as a notification in their member dashboard. Use <code>{name}</"
+"code> for the member's first name."
 msgstr ""
 "تصلهم كإشعار في لوحة العضو. استخدم <code>{name}</code> للاسم الأول للعضو."
 
@@ -9761,8 +9728,7 @@ msgid "Welcome, Super Admin"
 msgstr "مرحبًا أيها المدير العام"
 
 #: dashboard/templates/dashboard/overview.html:4
-msgid ""
-"Manage Sakinah platform, members, content, payments and all activities."
+msgid "Manage Sakinah platform, members, content, payments and all activities."
 msgstr "أدر منصة سكينة والأعضاء والمحتوى والمدفوعات وجميع الأنشطة."
 
 #: dashboard/templates/dashboard/overview.html:6
@@ -9996,8 +9962,8 @@ msgid ""
 "No payments recorded yet. Use <b>Record Manual Payment</b> when a member "
 "pays by mobile money, bank or cash."
 msgstr ""
-"لم تُسجَّل أي مدفوعات بعد. استخدم <b>تسجيل دفعة يدوية</b> عندما يدفع عضو عبر"
-" المحفظة الهاتفية أو البنك أو نقدًا."
+"لم تُسجَّل أي مدفوعات بعد. استخدم <b>تسجيل دفعة يدوية</b> عندما يدفع عضو عبر "
+"المحفظة الهاتفية أو البنك أو نقدًا."
 
 #: dashboard/templates/dashboard/payments.html:23
 msgid "Subscription Plans Revenue"
@@ -10032,8 +9998,8 @@ msgstr "حفظ الدفعة"
 #: dashboard/templates/dashboard/payments.html:34
 msgid ""
 "Online gateways (Selcom, Pesapal, AzamPay) are not connected yet, so record "
-"mobile money, bank and cash payments here. A completed Premium payment for a"
-" member activates their plan immediately."
+"mobile money, bank and cash payments here. A completed Premium payment for a "
+"member activates their plan immediately."
 msgstr ""
 "بوابات الدفع الإلكتروني (Selcom وPesapal وAzamPay) غير متصلة بعد، لذا سجّل "
 "هنا المدفوعات عبر المحفظة الهاتفية والبنك والنقد. الدفعة المكتملة لباقة "
@@ -10147,8 +10113,8 @@ msgstr "طباعة / حفظ كملف PDF"
 #: templates/advertise/banner_detail.html:51
 #: templates/advertise/banner_new.html:17
 #: templates/advertise/banner_new.html:20
-#: templates/advertise/dash_detail.html:50
-#: templates/advertise/dash_new.html:23 templates/advertise/dash_new.html:27
+#: templates/advertise/dash_detail.html:50 templates/advertise/dash_new.html:23
+#: templates/advertise/dash_new.html:27
 #, python-format
 msgid "%(days)s day"
 msgid_plural "%(days)s days"
@@ -10540,8 +10506,7 @@ msgstr "لا يمكن حذف هذا الحساب من هنا."
 msgid ""
 "The account %(email)s was deleted. That email can now be used to sign up "
 "again."
-msgstr ""
-"تم حذف الحساب %(email)s. يمكن الآن استخدام هذا البريد للتسجيل من جديد."
+msgstr "تم حذف الحساب %(email)s. يمكن الآن استخدام هذا البريد للتسجيل من جديد."
 
 #: dashboard/views.py:333
 #, python-format
@@ -10692,8 +10657,8 @@ msgid_plural ""
 "Skipped %(n)d rows with missing or invalid name, age, gender or city (rows "
 "%(rows)s)."
 msgstr[0] ""
-"تم تخطي %(n)d صف بسبب اسم أو عمر أو جنس أو مدينة مفقودة أو غير صالحة (الصفوف"
-" %(rows)s)."
+"تم تخطي %(n)d صف بسبب اسم أو عمر أو جنس أو مدينة مفقودة أو غير صالحة (الصفوف "
+"%(rows)s)."
 msgstr[1] ""
 "تم تخطي صف واحد بسبب اسم أو عمر أو جنس أو مدينة مفقودة أو غير صالحة (الصفوف "
 "%(rows)s)."
@@ -10707,8 +10672,8 @@ msgstr[4] ""
 "تم تخطي %(n)d صفًا بسبب اسم أو عمر أو جنس أو مدينة مفقودة أو غير صالحة "
 "(الصفوف %(rows)s)."
 msgstr[5] ""
-"تم تخطي %(n)d صف بسبب اسم أو عمر أو جنس أو مدينة مفقودة أو غير صالحة (الصفوف"
-" %(rows)s)."
+"تم تخطي %(n)d صف بسبب اسم أو عمر أو جنس أو مدينة مفقودة أو غير صالحة (الصفوف "
+"%(rows)s)."
 
 #: dashboard/views.py:491 members/templates/members/matches.html:19
 msgid "Total Matches"
@@ -10840,9 +10805,9 @@ msgstr "الرسائل الداخلية"
 #: members/templates/members/notifications.html:3
 #: templates/advertise/dash_base.html:10 templates/advertise/dash_base.html:22
 #: templates/advertise/dash_notifications.html:1
-#: templates/advertise/dash_notifications.html:3
-#: templates/notifications.html:3 templates/notifications.html:5
-#: templates/partials/auth_links.html:3 templates/partials/auth_links.html:8
+#: templates/advertise/dash_notifications.html:3 templates/notifications.html:3
+#: templates/notifications.html:5 templates/partials/auth_links.html:3
+#: templates/partials/auth_links.html:8
 msgid "Notifications"
 msgstr "الإشعارات"
 
@@ -10881,8 +10846,8 @@ msgid ""
 "The API key was rejected. Create a new key in Brevo (SMTP & API > API Keys) "
 "and paste it again as BREVO_API_KEY on Render."
 msgstr ""
-"تم رفض مفتاح API. أنشئ مفتاحًا جديدًا في Brevo (SMTP & API > API Keys) "
-"والصقه مجددًا كـ BREVO_API_KEY على Render."
+"تم رفض مفتاح API. أنشئ مفتاحًا جديدًا في Brevo (SMTP & API > API Keys) والصقه "
+"مجددًا كـ BREVO_API_KEY على Render."
 
 #: dashboard/views.py:641
 msgid ""
@@ -11124,8 +11089,8 @@ msgstr "لقد استخدمت كل دقائق مكالماتك"
 #: members/calls.py:63
 #, python-format
 msgid ""
-"All the voice and video call minutes on your %(plan)s are used. Messages and"
-" everything else on your plan keep working. Renew or upgrade to call again."
+"All the voice and video call minutes on your %(plan)s are used. Messages and "
+"everything else on your plan keep working. Renew or upgrade to call again."
 msgstr ""
 "نفدت كل دقائق المكالمات الصوتية والمرئية في باقة %(plan)s. تبقى الرسائل "
 "وبقية خدمات باقتك تعمل. جدّد الباقة أو رقّها لتتصل مجددًا."
@@ -11136,8 +11101,7 @@ msgstr "أكمل ملفك الشخصي أولًا."
 
 #: members/calls.py:86 members/views.py:187
 msgid "Your 7-day free trial has ended. Choose a package to keep calling."
-msgstr ""
-"انتهت فترتك التجريبية المجانية لمدة 7 أيام. اختر باقة لمواصلة الاتصال."
+msgstr "انتهت فترتك التجريبية المجانية لمدة 7 أيام. اختر باقة لمواصلة الاتصال."
 
 #: members/calls.py:87 members/views.py:188
 msgid "Your plan does not include calls. Upgrade to call other members."
@@ -11276,80 +11240,82 @@ msgstr "6 أشهر"
 msgid "12 months"
 msgstr "12 شهرًا"
 
-#: members/setup.py:22
+#: members/setup.py:32
 msgid "Your profile photo"
 msgstr "صورتك الشخصية"
 
-#: members/setup.py:22
+#: members/setup.py:32
 msgid ""
 "A clear, recent photo of you. You can cover your eyes with a mask if you "
 "prefer."
 msgstr "صورة حديثة وواضحة لك. يمكنك تغطية عينيك بقناع إن أردت."
 
-#: members/setup.py:24
+#: members/setup.py:34
 msgid ""
 "Your faith and how you practise it matter most to people looking for a "
 "spouse here."
 msgstr "إيمانك وطريقة ممارستك له هما الأهم لمن يبحث عن شريك هنا."
 
-#: members/setup.py:26
+#: members/setup.py:36
 msgid "About you"
 msgstr "عنك"
 
-#: members/setup.py:26
+#: members/setup.py:36
 msgid "A few sentences about who you are and the marriage you hope for."
 msgstr "بضع جمل عن نفسك والزواج الذي تأمله."
 
-#: members/setup.py:28
+#: members/setup.py:38
 msgid "Who you are looking for"
 msgstr "من تبحث عنه"
 
-#: members/setup.py:28
-msgid "The age you are looking for lets us show you the right people."
-msgstr "العمر الذي تبحث عنه يساعدنا على إظهار الأشخاص المناسبين لك."
+#: members/setup.py:38
+msgid "The age and place you are looking for let us show you the right people."
+msgstr "العمر والمكان الذي تبحث فيه يساعداننا على إظهار الأشخاص المناسبين لك."
 
-#: members/setup.py:30
+#: members/setup.py:41
 msgid "Education & work"
 msgstr "التعليم والعمل"
 
-#: members/setup.py:30
+#: members/setup.py:41
 msgid "This step takes your profile to 85%, which opens the packages."
 msgstr "هذه الخطوة توصل ملفك إلى 85%، فتُفتح الباقات."
 
-#: members/setup.py:32
+#: members/setup.py:43
 msgid "Your lifestyle"
 msgstr "نمط حياتك"
 
-#: members/setup.py:32
-msgid ""
-"Height, languages and what you enjoy help others find things in common."
+#: members/setup.py:43
+msgid "Height, languages and what you enjoy help others find things in common."
 msgstr "الطول واللغات وما تحبه يساعد الآخرين على إيجاد ما يجمعكم."
 
-#: members/setup.py:35
+#: members/setup.py:46
 msgid "Your family"
 msgstr "عائلتك"
 
-#: members/setup.py:35
+#: members/setup.py:46
 msgid "Families matter in a nikah: share a little about yours."
 msgstr "للعائلة مكانة في النكاح: شارك القليل عن عائلتك."
 
-#: members/setup.py:37
+#: members/setup.py:49
 msgid "More photos"
 msgstr "صور إضافية"
 
-#: members/setup.py:37
-msgid "Profiles with 3 or more extra photos get far more interest."
-msgstr "الملفات التي تحوي 3 صور إضافية أو أكثر تحظى باهتمام أكبر بكثير."
+#: members/setup.py:49
+msgid ""
+"Add at least 3 more photos. Profiles with several photos get far more "
+"interest."
+msgstr ""
+"أضف 3 صور أخرى على الأقل. الملفات التي فيها عدة صور تلقى اهتمامًا أكبر بكثير."
 
-#: members/setup.py:68
+#: members/setup.py:90
 msgid "Do you pray? How often?"
 msgstr "هل تصلي؟ كم مرة؟"
 
-#: members/setup.py:69
+#: members/setup.py:91
 msgid "e.g. Five times a day"
 msgstr "مثال: خمس مرات في اليوم"
 
-#: members/setup.py:71
+#: members/setup.py:93
 msgid "Write at least 40 characters, about two short sentences."
 msgstr "اكتب 40 حرفًا على الأقل، أي جملتين قصيرتين تقريبًا."
 
@@ -11681,13 +11647,12 @@ msgstr "ملفي الشخصي"
 msgid "Settings"
 msgstr "الإعدادات"
 
-#: members/templates/members/base.html:32
-#: templates/advertise/dash_base.html:15
+#: members/templates/members/base.html:32 templates/advertise/dash_base.html:15
 msgid "Main website"
 msgstr "الموقع الرئيسي"
 
-#: members/templates/members/base.html:32
-#: templates/advertise/dash_base.html:15 templates/partials/auth_links.html:6
+#: members/templates/members/base.html:32 templates/advertise/dash_base.html:15
+#: templates/partials/auth_links.html:6
 msgid "Admin dashboard"
 msgstr "لوحة تحكم المدير"
 
@@ -11726,8 +11691,8 @@ msgstr "العضوية"
 msgid "Safety &amp; Privacy"
 msgstr "الأمان والخصوصية"
 
-#: members/templates/members/base.html:51
-#: members/templates/members/help.html:1 templates/advertise/dash_base.html:27
+#: members/templates/members/base.html:51 members/templates/members/help.html:1
+#: templates/advertise/dash_base.html:27
 msgid "Help &amp; Support"
 msgstr "المساعدة والدعم"
 
@@ -11735,9 +11700,7 @@ msgstr "المساعدة والدعم"
 msgid ""
 "&ldquo;Na katika Ishara Zake ni kuwa Amekuumbieni wake zenu kutokana na "
 "nafsi zenu ili mpate utulivu kwao...&rdquo;"
-msgstr ""
-"&ldquo;وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا "
-"لِّتَسْكُنُوا إِلَيْهَا...&rdquo;"
+msgstr "&ldquo;وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا...&rdquo;"
 
 #: members/templates/members/base.html:54
 msgid "(Qur'an 30:21)"
@@ -11779,8 +11742,8 @@ msgstr[5] "الفترة التجريبية: متبقٍ %(n)s يوم"
 
 #: members/templates/members/base.html:63
 msgid ""
-"Unlimited messages with up to 5 people, and an hour of voice and video calls"
-" every day."
+"Unlimited messages with up to 5 people, and an hour of voice and video calls "
+"every day."
 msgstr ""
 "رسائل غير محدودة مع ما يصل إلى 5 أشخاص، وساعة من المكالمات الصوتية والمرئية "
 "كل يوم."
@@ -11980,8 +11943,7 @@ msgstr "نشط حتى %(premium_until)s"
 msgid ""
 "Pata Mwenza, Pata Utulivu. Tunakuunganisha na watu waaminifu kwa ajili ya "
 "ndoa yenye baraka."
-msgstr ""
-"اعثر على شريك، اعثر على السكينة. نصلك بأشخاص صادقين من أجل زواج مبارك."
+msgstr "اعثر على شريك، اعثر على السكينة. نصلك بأشخاص صادقين من أجل زواج مبارك."
 
 #: members/templates/members/event_detail.html:3
 msgid "Back to Events"
@@ -12227,8 +12189,7 @@ msgstr "البحث عن الأعضاء"
 
 #: members/templates/members/find.html:28
 msgid ""
-"Search and connect with genuine members for a serious and halal "
-"relationship."
+"Search and connect with genuine members for a serious and halal relationship."
 msgstr "ابحث وتواصل مع أعضاء حقيقيين من أجل علاقة جادة وحلال."
 
 #: members/templates/members/find.html:32
@@ -12281,10 +12242,8 @@ msgstr[4] "تم العثور على %(v_count)s عضوًا"
 msgstr[5] "تم العثور على %(v_count)s عضو"
 
 #: members/templates/members/find.html:43
-msgid ""
-"No members match these filters. Try widening the age range or location."
-msgstr ""
-"لا يوجد أعضاء يطابقون هذه الفلاتر. جرّب توسيع الفئة العمرية أو الموقع."
+msgid "No members match these filters. Try widening the age range or location."
+msgstr "لا يوجد أعضاء يطابقون هذه الفلاتر. جرّب توسيع الفئة العمرية أو الموقع."
 
 #: members/templates/members/help.html:3 templates/advertise/dash_base.html:25
 msgid "Help & Support"
@@ -12314,18 +12273,15 @@ msgstr "تصفّح المقالات"
 msgid "Get help from our support team."
 msgstr "احصل على المساعدة من فريق الدعم."
 
-#: members/templates/members/help.html:6
-#: members/templates/members/help.html:36
+#: members/templates/members/help.html:6 members/templates/members/help.html:36
 msgid "Send a Message"
 msgstr "أرسل رسالة"
 
-#: members/templates/members/help.html:7
-#: members/templates/members/help.html:37
+#: members/templates/members/help.html:7 members/templates/members/help.html:37
 msgid "Live Chat"
 msgstr "الدردشة المباشرة"
 
-#: members/templates/members/help.html:7
-#: members/templates/members/help.html:37
+#: members/templates/members/help.html:7 members/templates/members/help.html:37
 msgid "Chat with our support agent (when online)."
 msgstr "تحدث مع موظف الدعم (عند توفره)."
 
@@ -12341,8 +12297,7 @@ msgstr "الإبلاغ عن مشكلة"
 msgid "Report problems or suspicious behaviour."
 msgstr "أبلغ عن المشكلات أو السلوك المريب."
 
-#: members/templates/members/help.html:8
-#: members/templates/members/help.html:45
+#: members/templates/members/help.html:8 members/templates/members/help.html:45
 msgid "Report Now"
 msgstr "أبلغ الآن"
 
@@ -12632,9 +12587,7 @@ msgstr "أشخاص يطابقون تفضيلاتك ويبادلونك الاهت
 msgid ""
 "Na Miongoni mwa Aya zake ni kwamba amekuumbieni wake zenu mpate utulivu "
 "katikao."
-msgstr ""
-"وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا"
-" إِلَيْهَا."
+msgstr "وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا."
 
 #: members/templates/members/matches.html:3
 #: templates/registration/login.html:14
@@ -12720,11 +12673,9 @@ msgstr "ملفك جاهز: اختر باقتك"
 
 #: members/templates/members/membership.html:7
 msgid ""
-"Pick a package now, or start with your 7-day free trial and upgrade any "
-"time."
+"Pick a package now, or start with your 7-day free trial and upgrade any time."
 msgstr ""
-"اختر باقة الآن، أو ابدأ بالتجربة المجانية لمدة 7 أيام وقم بالترقية في أي "
-"وقت."
+"اختر باقة الآن، أو ابدأ بالتجربة المجانية لمدة 7 أيام وقم بالترقية في أي وقت."
 
 #: members/templates/members/membership.html:8
 #: members/templates/members/membership_locked.html:8
@@ -13017,8 +12968,8 @@ msgid ""
 "You can now search, send messages and call. Packages open once your profile "
 "reaches 85%%."
 msgstr ""
-"يمكنك الآن البحث وإرسال الرسائل والاتصال. تُفتح الباقات عندما يصل ملفك "
-"الشخصي إلى 85%%."
+"يمكنك الآن البحث وإرسال الرسائل والاتصال. تُفتح الباقات عندما يصل ملفك الشخصي "
+"إلى 85%%."
 
 #: members/templates/members/membership_locked.html:11
 #, python-format
@@ -13078,7 +13029,7 @@ msgid "No conversations here yet."
 msgstr "لا توجد محادثات هنا بعد."
 
 #: members/templates/members/messages.html:30
-#: members/templates/members/setup.html:52
+#: members/templates/members/setup.html:76
 msgid "Back"
 msgstr "رجوع"
 
@@ -13286,21 +13237,20 @@ msgid "My Photos (%(n_photos)s/6)"
 msgstr "صوري (%(n_photos)s/6)"
 
 #: members/templates/members/photos.html:9
-#: members/templates/members/setup.html:41
+#: members/templates/members/setup.html:66
 msgid ""
-"Turn this on before adding a photo: your eyes are covered with a mask so you"
-" are harder to recognise. You decide."
-msgstr ""
-"فعّل هذا قبل إضافة صورة: تُغطّى عيناك بقناع ليصعب التعرّف عليك. القرار لك."
+"Turn this on before adding a photo: your eyes are covered with a mask so you "
+"are harder to recognise. You decide."
+msgstr "فعّل هذا قبل إضافة صورة: تُغطّى عيناك بقناع ليصعب التعرّف عليك. القرار لك."
 
 #: members/templates/members/photos.html:13
 #: members/templates/members/photos.html:18
 msgid ""
-"Cover your eyes on this photo? This cannot be undone; upload the photo again"
-" to show your eyes."
+"Cover your eyes on this photo? This cannot be undone; upload the photo again "
+"to show your eyes."
 msgstr ""
-"تغطية عينيك في هذه الصورة؟ لا يمكن التراجع عن ذلك؛ ارفع الصورة مجددًا لإظهار"
-" عينيك."
+"تغطية عينيك في هذه الصورة؟ لا يمكن التراجع عن ذلك؛ ارفع الصورة مجددًا لإظهار "
+"عينيك."
 
 #: members/templates/members/photos.html:13
 #: members/templates/members/photos.html:18
@@ -13332,7 +13282,7 @@ msgid "Add Photo"
 msgstr "إضافة صورة"
 
 #: members/templates/members/photos.html:21
-#: members/templates/members/setup.html:35
+#: members/templates/members/setup.html:60
 msgid "From your gallery"
 msgstr "من معرض الصور"
 
@@ -13379,8 +13329,8 @@ msgstr "غيّر ذلك في إعدادات الخصوصية"
 
 #: members/templates/members/preferences.html:8
 msgid ""
-"These settings decide who appears in your suggested matches on the dashboard"
-" and the default filters in Find a Match."
+"These settings decide who appears in your suggested matches on the dashboard "
+"and the default filters in Find a Match."
 msgstr ""
 "تحدد هذه الإعدادات من يظهر في التطابقات المقترحة في لوحة التحكم والفلاتر "
 "الافتراضية في «ابحث عن شريك»."
@@ -13768,8 +13718,8 @@ msgstr "وثّق ملفي الشخصي"
 
 #: members/templates/members/safety.html:73
 msgid ""
-"Blocked members cannot see your profile or message you, and you will not see"
-" them."
+"Blocked members cannot see your profile or message you, and you will not see "
+"them."
 msgstr "لا يمكن للأعضاء المحظورين رؤية ملفك أو مراسلتك، ولن تراهم أنت."
 
 #: members/templates/members/safety.html:74
@@ -13857,8 +13807,7 @@ msgstr "مشاركة بيانات الاتصال الشخصية مبكرًا"
 msgid "Any illegal activities"
 msgstr "أي أنشطة غير قانونية"
 
-#: members/templates/members/safety.html:93
-#: templates/honeymoon/package.html:90
+#: members/templates/members/safety.html:93 templates/honeymoon/package.html:90
 msgid "Need Help?"
 msgstr "تحتاج مساعدة؟"
 
@@ -13898,8 +13847,7 @@ msgstr "عنوان البريد الإلكتروني"
 msgid ""
 "Cover your eyes with a mask on the photo you choose here and on future "
 "uploads."
-msgstr ""
-"غطِّ عينيك بقناع في الصورة التي تختارها هنا وفي الصور التي ترفعها لاحقًا."
+msgstr "غطِّ عينيك بقناع في الصورة التي تختارها هنا وفي الصور التي ترفعها لاحقًا."
 
 #: members/templates/members/settings.html:31
 #: members/templates/members/settings.html:39
@@ -14053,8 +14001,7 @@ msgstr "إعادة تفعيل حسابك وإظهار ملفك الشخصي مج
 
 #: members/templates/members/settings.html:91
 msgid ""
-"Deactivate your account? Your profile will be hidden until you reactivate "
-"it."
+"Deactivate your account? Your profile will be hidden until you reactivate it."
 msgstr "إلغاء تفعيل حسابك؟ سيُخفى ملفك الشخصي حتى تعيد تفعيله."
 
 #: members/templates/members/settings.html:91
@@ -14083,8 +14030,7 @@ msgstr "احذف حسابك نهائيًا"
 
 #: members/templates/members/settings.html:93
 msgid ""
-"This permanently deletes your account, profile, messages and likes. "
-"Continue?"
+"This permanently deletes your account, profile, messages and likes. Continue?"
 msgstr ""
 "سيؤدي هذا إلى حذف حسابك وملفك ورسائلك وإعجاباتك نهائيًا. هل تريد المتابعة؟"
 
@@ -14101,82 +14047,91 @@ msgid "Delete my account"
 msgstr "احذف حسابي"
 
 #: members/templates/members/setup.html:1
-#: members/templates/members/setup.html:6
+#: members/templates/members/setup.html:12
 #: members/templates/members/setup_done.html:1
 msgid "Set up your profile"
 msgstr "أنشئ ملفك الشخصي"
 
+#: members/templates/members/setup.html:4
+#, python-format
+msgid ""
+"Save this step to reach %(essential_pct)s%%: search, messages and calls open!"
+msgstr ""
+"احفظ هذه الخطوة لتصل إلى %(essential_pct)s%%: يُفتح البحث والرسائل والمكالمات!"
+
 #: members/templates/members/setup.html:5
+#, python-format
+msgid "Save this step to reach %(packages_pct)s%%: the packages open!"
+msgstr "احفظ هذه الخطوة لتصل إلى %(packages_pct)s%%: تُفتح الباقات!"
+
+#: members/templates/members/setup.html:6
+#: members/templates/members/setup.html:15
+#, python-format
+msgid "~%(m)s min left"
+msgstr "تبقّى ~%(m)s د"
+
+#: members/templates/members/setup.html:11
 #, python-format
 msgid "Step %(n)s of %(total)s"
 msgstr "الخطوة %(n)s من %(total)s"
 
-#: members/templates/members/setup.html:7
-msgid ""
-"One short step at a time. Start with the required ones; we will take you to "
-"the next."
-msgstr "خطوة قصيرة تلو الأخرى. ابدأ بالمطلوب وسننقلك إلى التالية."
+#: members/templates/members/setup.html:13
+msgid "One short step at a time. Finish each step to open the next one."
+msgstr "خطوة قصيرة واحدة في كل مرة. أكمل كل خطوة لتفتح التي تليها."
 
-#: members/templates/members/setup.html:8
+#: members/templates/members/setup.html:16
+#, python-format
+msgid "%(k)s step to go"
+msgid_plural "%(k)s steps to go"
+msgstr[0] "تبقّت %(k)s خطوات"
+msgstr[1] "تبقّت %(k)s خطوات"
+msgstr[2] "تبقّت %(k)s خطوات"
+msgstr[3] "تبقّت %(k)s خطوات"
+msgstr[4] "تبقّت %(k)s خطوات"
+msgstr[5] "تبقّت %(k)s خطوات"
+
+#: members/templates/members/setup.html:21
 #: members/templates/members/setup_done.html:4
 msgid "complete"
 msgstr "مكتمل"
 
-#: members/templates/members/setup.html:12
+#: members/templates/members/setup.html:29
 msgid "Search, messages & calls"
 msgstr "البحث والرسائل والمكالمات"
 
-#: members/templates/members/setup.html:19
-#: members/templates/members/setup.html:26
-msgid "Required"
-msgstr "مطلوب"
+#: members/templates/members/setup.html:54
+#, python-format
+msgid "%(extra)s of %(extra_need)s extra photos"
+msgstr "%(extra)s من %(extra_need)s صور إضافية"
 
-#: members/templates/members/setup.html:26
-msgid "Optional"
-msgstr "اختياري"
-
-#: members/templates/members/setup.html:35
+#: members/templates/members/setup.html:60
 msgid "Choose a photo"
 msgstr "اختر صورة"
 
-#: members/templates/members/setup.html:37
+#: members/templates/members/setup.html:62
 msgid "Selfie or back camera"
 msgstr "سيلفي أو الكاميرا الخلفية"
 
-#: members/templates/members/setup.html:44
+#: members/templates/members/setup.html:77 members/views.py:829
+msgid "Add your photo to continue."
+msgstr "أضف صورتك للمتابعة."
+
+#: members/templates/members/setup.html:77 members/views.py:830
 #, python-format
-msgid "%(n)s photo so far."
-msgid_plural "%(n)s photos so far."
-msgstr[0] "%(n)s صورة حتى الآن."
-msgstr[1] "%(n)s صورة حتى الآن."
-msgstr[2] "%(n)s صورة حتى الآن."
-msgstr[3] "%(n)s صورة حتى الآن."
-msgstr[4] "%(n)s صورة حتى الآن."
-msgstr[5] "%(n)s صورة حتى الآن."
+msgid "Add at least %(n)s more photos to continue."
+msgstr "أضف %(n)s صور أخرى على الأقل للمتابعة."
 
-#: members/templates/members/setup.html:44
-msgid "You can manage them any time under My Profile > Photos."
-msgstr "يمكنك إدارتها في أي وقت من ملفي > الصور."
+#: members/templates/members/setup.html:77
+msgid "Fill in the parts marked * to continue."
+msgstr "املأ الحقول المعلّمة بـ * للمتابعة."
 
-#: members/templates/members/setup.html:53
-msgid "Skip for now"
-msgstr "تخطَّ الآن"
-
-#: members/templates/members/setup.html:54
+#: members/templates/members/setup.html:79
 msgid "Finish"
 msgstr "إنهاء"
 
-#: members/templates/members/setup.html:54
+#: members/templates/members/setup.html:79
 msgid "Save and continue"
 msgstr "احفظ وتابع"
-
-#: members/templates/members/setup.html:58
-msgid "Prefer to see everything at once?"
-msgstr "تفضّل رؤية كل شيء مرة واحدة؟"
-
-#: members/templates/members/setup.html:58
-msgid "Open the full profile form"
-msgstr "افتح نموذج الملف الكامل"
 
 #: members/templates/members/setup_done.html:5
 msgid "Your profile is ready"
@@ -14221,8 +14176,8 @@ msgstr "أرسلت طلب توثيق في %(created)s. سيراجعه فريقن
 #: members/templates/members/verification.html:13
 msgid ""
 "Verified members get more trust and more responses. Upload a clear photo of "
-"your National ID (NIDA), passport or driving licence. It is only seen by our"
-" admin team."
+"your National ID (NIDA), passport or driving licence. It is only seen by our "
+"admin team."
 msgstr ""
 "الأعضاء الموثّقون يحظون بثقة أكبر وردود أكثر. ارفع صورة واضحة لبطاقة الهوية "
 "الوطنية (NIDA) أو جواز السفر أو رخصة القيادة. لا يراها إلا فريق الإدارة."
@@ -14309,8 +14264,8 @@ msgid ""
 "Your %(plan)s ended on %(date)s. You are now on the free plan. Renew any "
 "time to get its features back."
 msgstr ""
-"انتهت باقة %(plan)s في %(date)s. أنت الآن على الباقة المجانية. جدّد في أي "
-"وقت لاستعادة مزاياها."
+"انتهت باقة %(plan)s في %(date)s. أنت الآن على الباقة المجانية. جدّد في أي وقت "
+"لاستعادة مزاياها."
 
 #: members/views.py:42
 msgid "Your package has ended"
@@ -14555,8 +14510,8 @@ msgid ""
 "No. Plans do not renew automatically, so you are never charged without "
 "asking. Renew any time from this page."
 msgstr ""
-"لا. لا تتجدد الباقات تلقائيًا، لذا لن تُخصم منك أي مبالغ دون طلبك. جدّد في "
-"أي وقت من هذه الصفحة."
+"لا. لا تتجدد الباقات تلقائيًا، لذا لن تُخصم منك أي مبالغ دون طلبك. جدّد في أي "
+"وقت من هذه الصفحة."
 
 #: members/views.py:608
 msgid "Can I change my plan?"
@@ -14567,8 +14522,8 @@ msgid ""
 "Yes. Pay for the new plan and it starts after confirmation. Remaining time "
 "on a paid plan is kept."
 msgstr ""
-"نعم. ادفع للباقة الجديدة وتبدأ بعد التأكيد. يُحتفظ بالمدة المتبقية من الباقة"
-" المدفوعة."
+"نعم. ادفع للباقة الجديدة وتبدأ بعد التأكيد. يُحتفظ بالمدة المتبقية من الباقة "
+"المدفوعة."
 
 #: members/views.py:609 templates/premium.html:8
 msgid "Advanced Search"
@@ -14695,8 +14650,8 @@ msgid ""
 "Join free, complete your profile with a clear photo, set your partner "
 "preferences, then use Find a Match."
 msgstr ""
-"انضم مجانًا، وأكمل ملفك بصورة واضحة، وحدد تفضيلات الشريك، ثم استخدم «ابحث عن"
-" شريك»."
+"انضم مجانًا، وأكمل ملفك بصورة واضحة، وحدد تفضيلات الشريك، ثم استخدم «ابحث عن "
+"شريك»."
 
 #: members/views.py:740
 msgid "Is Sakinah free?"
@@ -14704,8 +14659,8 @@ msgstr "هل سكينة مجانية؟"
 
 #: members/views.py:740
 msgid ""
-"Yes. Creating a profile, searching and sending likes are free. Premium plans"
-" add more features."
+"Yes. Creating a profile, searching and sending likes are free. Premium plans "
+"add more features."
 msgstr ""
 "نعم. إنشاء الملف والبحث وإرسال الإعجابات مجانية. باقات بريميوم تضيف ميزات "
 "أكثر."
@@ -14762,8 +14717,7 @@ msgstr "لماذا لا أستطيع مراسلة شخص ما؟"
 msgid ""
 "Some members only accept messages from verified or matched members. Check "
 "their profile."
-msgstr ""
-"بعض الأعضاء يقبلون الرسائل من الموثّقين أو المتطابقين فقط. راجع ملفهم."
+msgstr "بعض الأعضاء يقبلون الرسائل من الموثّقين أو المتطابقين فقط. راجع ملفهم."
 
 #: members/views.py:747
 msgid "Membership & Payments"
@@ -14802,8 +14756,8 @@ msgstr "من يمكنه رؤية ملفي الشخصي؟"
 
 #: members/views.py:751
 msgid ""
-"You decide in Safety & Privacy: everyone, verified members, premium members,"
-" or hidden."
+"You decide in Safety & Privacy: everyone, verified members, premium members, "
+"or hidden."
 msgstr ""
 "أنت تقرر في الأمان والخصوصية: الجميع أو الموثّقون أو أعضاء بريميوم أو مخفي."
 
@@ -14813,8 +14767,8 @@ msgstr "كيف أحظر شخصًا؟"
 
 #: members/views.py:752
 msgid ""
-"Open their profile or conversation and choose Block. Manage blocked users in"
-" Safety & Privacy."
+"Open their profile or conversation and choose Block. Manage blocked users in "
+"Safety & Privacy."
 msgstr "افتح ملفه أو محادثته واختر حظر. أدر المحظورين في الأمان والخصوصية."
 
 #: members/views.py:753
@@ -14859,8 +14813,8 @@ msgid ""
 "Fake profiles, inappropriate photos, harassment, asking for money and "
 "sharing contact details too early."
 msgstr ""
-"الملفات المزيفة والصور غير اللائقة والتحرش وطلب المال ومشاركة بيانات الاتصال"
-" مبكرًا."
+"الملفات المزيفة والصور غير اللائقة والتحرش وطلب المال ومشاركة بيانات الاتصال "
+"مبكرًا."
 
 #: members/views.py:758
 msgid "What happens when I report someone?"
@@ -14875,25 +14829,19 @@ msgstr "يراجع فريقنا كل بلاغ بسرية وقد يحذّر ال�
 msgid ""
 "Asante! Our support team received your message and will reply by email or "
 "notification."
-msgstr ""
-"شكرًا! تلقى فريق الدعم رسالتك وسيرد عبر البريد الإلكتروني أو الإشعارات."
+msgstr "شكرًا! تلقى فريق الدعم رسالتك وسيرد عبر البريد الإلكتروني أو الإشعارات."
 
 #: members/views.py:773
 msgid "Search members, topics, or help articles..."
 msgstr "ابحث عن الأعضاء أو المواضيع أو مقالات المساعدة..."
 
-#: members/views.py:831
-msgid "Add your photo to continue."
-msgstr "أضف صورتك للمتابعة."
-
-#: members/views.py:850
+#: members/views.py:853
 msgid ""
 "Well done! Your free trial has started: you can now search, send messages "
 "and call."
-msgstr ""
-"أحسنت! بدأت تجربتك المجانية: يمكنك الآن البحث وإرسال الرسائل والاتصال."
+msgstr "أحسنت! بدأت تجربتك المجانية: يمكنك الآن البحث وإرسال الرسائل والاتصال."
 
-#: members/views.py:853
+#: members/views.py:857
 #, python-format
 msgid "Your profile is at %(pct)s%%: the packages are now open to you."
 msgstr "وصل ملفك إلى %(pct)s%%: الباقات متاحة لك الآن."
@@ -14932,11 +14880,11 @@ msgstr ""
 #: templates/about.html:18
 msgid ""
 "Our platform provides a welcoming and secure environment where individuals "
-"can discover potential partners, connect, communicate and explore meaningful"
-" relationships with marriage as the ultimate goal."
+"can discover potential partners, connect, communicate and explore meaningful "
+"relationships with marriage as the ultimate goal."
 msgstr ""
-"توفر منصتنا بيئة ودودة وآمنة يمكن فيها للأفراد اكتشاف شركاء محتملين والتواصل"
-" والتحدث واستكشاف علاقات هادفة يكون الزواج غايتها."
+"توفر منصتنا بيئة ودودة وآمنة يمكن فيها للأفراد اكتشاف شركاء محتملين والتواصل "
+"والتحدث واستكشاف علاقات هادفة يكون الزواج غايتها."
 
 #: templates/about.html:22
 msgid "Our Mission"
@@ -15072,8 +15020,7 @@ msgid "Our Commitment"
 msgstr "التزامنا"
 
 #: templates/about.html:56
-msgid ""
-"Choosing a life partner is one of the most important decisions in life."
+msgid "Choosing a life partner is one of the most important decisions in life."
 msgstr "اختيار شريك الحياة من أهم قرارات الحياة."
 
 #: templates/about.html:57
@@ -15090,8 +15037,8 @@ msgid ""
 "We do not promise marriage or guarantee compatibility. Instead, we provide "
 "the platform and tools to help individuals make informed decisions."
 msgstr ""
-"نحن لا نعد بالزواج ولا نضمن التوافق، بل نوفر المنصة والأدوات لمساعدة الأفراد"
-" على اتخاذ قرارات واعية."
+"نحن لا نعد بالزواج ولا نضمن التوافق، بل نوفر المنصة والأدوات لمساعدة الأفراد "
+"على اتخاذ قرارات واعية."
 
 #: templates/about.html:62
 msgid "Join Sakinah Today"
@@ -15102,8 +15049,8 @@ msgid ""
 "Your journey towards finding a suitable life partner starts here. Register "
 "today and take the first step towards building a meaningful future together."
 msgstr ""
-"رحلتك نحو إيجاد شريك الحياة المناسب تبدأ هنا. سجّل اليوم واتخذ الخطوة الأولى"
-" لبناء مستقبل هادف معًا."
+"رحلتك نحو إيجاد شريك الحياة المناسب تبدأ هنا. سجّل اليوم واتخذ الخطوة الأولى "
+"لبناء مستقبل هادف معًا."
 
 #: templates/about.html:65
 #, python-format
@@ -15342,23 +15289,23 @@ msgid_plural ""
 "Pay %(currency)s %(amount)s for %(days)s days. Our team checks the picture "
 "and your banner goes live."
 msgstr[0] ""
-"ادفع %(currency)s %(amount)s مقابل %(days)s يوم. يراجع فريقنا الصورة ثم ينشر"
-" البانر."
+"ادفع %(currency)s %(amount)s مقابل %(days)s يوم. يراجع فريقنا الصورة ثم ينشر "
+"البانر."
 msgstr[1] ""
-"ادفع %(currency)s %(amount)s مقابل %(days)s يوم. يراجع فريقنا الصورة ثم ينشر"
-" البانر."
+"ادفع %(currency)s %(amount)s مقابل %(days)s يوم. يراجع فريقنا الصورة ثم ينشر "
+"البانر."
 msgstr[2] ""
-"ادفع %(currency)s %(amount)s مقابل %(days)s يوم. يراجع فريقنا الصورة ثم ينشر"
-" البانر."
+"ادفع %(currency)s %(amount)s مقابل %(days)s يوم. يراجع فريقنا الصورة ثم ينشر "
+"البانر."
 msgstr[3] ""
-"ادفع %(currency)s %(amount)s مقابل %(days)s يوم. يراجع فريقنا الصورة ثم ينشر"
-" البانر."
+"ادفع %(currency)s %(amount)s مقابل %(days)s يوم. يراجع فريقنا الصورة ثم ينشر "
+"البانر."
 msgstr[4] ""
-"ادفع %(currency)s %(amount)s مقابل %(days)s يوم. يراجع فريقنا الصورة ثم ينشر"
-" البانر."
+"ادفع %(currency)s %(amount)s مقابل %(days)s يوم. يراجع فريقنا الصورة ثم ينشر "
+"البانر."
 msgstr[5] ""
-"ادفع %(currency)s %(amount)s مقابل %(days)s يوم. يراجع فريقنا الصورة ثم ينشر"
-" البانر."
+"ادفع %(currency)s %(amount)s مقابل %(days)s يوم. يراجع فريقنا الصورة ثم ينشر "
+"البانر."
 
 #: templates/advertise/banner_detail.html:29
 msgid "Paid. Our team is checking your banner"
@@ -15371,8 +15318,8 @@ msgstr "تم استلام الدفع ونحن نؤكده"
 
 #: templates/advertise/banner_detail.html:30
 msgid ""
-"It goes live as soon as it is approved, usually within a few hours. You will"
-" get a notification."
+"It goes live as soon as it is approved, usually within a few hours. You will "
+"get a notification."
 msgstr "يُنشر فور الموافقة عليه، عادة خلال ساعات قليلة. سيصلك إشعار."
 
 #: templates/advertise/banner_detail.html:32
@@ -15462,8 +15409,7 @@ msgid "I have paid - submit"
 msgstr "لقد دفعت - إرسال"
 
 #: templates/advertise/banner_detail.html:76
-#: templates/advertise/banner_new.html:8
-#: templates/advertise/banner_new.html:25
+#: templates/advertise/banner_new.html:8 templates/advertise/banner_new.html:25
 msgid "Your banner"
 msgstr "البانر الخاص بك"
 
@@ -15532,8 +15478,8 @@ msgid ""
 "Choose a place, upload your picture, pay with Pesapal. Our team checks it "
 "and it goes live for the place's days."
 msgstr ""
-"اختر مكانًا، ارفع صورتك، وادفع عبر Pesapal. يراجعها فريقنا ثم تُعرض طوال "
-"أيام المكان."
+"اختر مكانًا، ارفع صورتك، وادفع عبر Pesapal. يراجعها فريقنا ثم تُعرض طوال أيام "
+"المكان."
 
 #: templates/advertise/banners.html:11 templates/advertise/dash_list.html:13
 msgid "Live now"
@@ -15634,28 +15580,28 @@ msgid_plural ""
 "Pay %(currency)s %(amount)s for %(days)s days on the site. Your advert goes "
 "live as soon as the payment is confirmed."
 msgstr[0] ""
-"ادفع %(currency)s %(amount)s مقابل %(days)s يوم على الموقع. يُنشر إعلانك فور"
-" تأكيد الدفع."
+"ادفع %(currency)s %(amount)s مقابل %(days)s يوم على الموقع. يُنشر إعلانك فور "
+"تأكيد الدفع."
 msgstr[1] ""
-"ادفع %(currency)s %(amount)s مقابل %(days)s يوم على الموقع. يُنشر إعلانك فور"
-" تأكيد الدفع."
+"ادفع %(currency)s %(amount)s مقابل %(days)s يوم على الموقع. يُنشر إعلانك فور "
+"تأكيد الدفع."
 msgstr[2] ""
-"ادفع %(currency)s %(amount)s مقابل %(days)s يوم على الموقع. يُنشر إعلانك فور"
-" تأكيد الدفع."
+"ادفع %(currency)s %(amount)s مقابل %(days)s يوم على الموقع. يُنشر إعلانك فور "
+"تأكيد الدفع."
 msgstr[3] ""
-"ادفع %(currency)s %(amount)s مقابل %(days)s يوم على الموقع. يُنشر إعلانك فور"
-" تأكيد الدفع."
+"ادفع %(currency)s %(amount)s مقابل %(days)s يوم على الموقع. يُنشر إعلانك فور "
+"تأكيد الدفع."
 msgstr[4] ""
-"ادفع %(currency)s %(amount)s مقابل %(days)s يوم على الموقع. يُنشر إعلانك فور"
-" تأكيد الدفع."
+"ادفع %(currency)s %(amount)s مقابل %(days)s يوم على الموقع. يُنشر إعلانك فور "
+"تأكيد الدفع."
 msgstr[5] ""
-"ادفع %(currency)s %(amount)s مقابل %(days)s يوم على الموقع. يُنشر إعلانك فور"
-" تأكيد الدفع."
+"ادفع %(currency)s %(amount)s مقابل %(days)s يوم على الموقع. يُنشر إعلانك فور "
+"تأكيد الدفع."
 
 #: templates/advertise/dash_detail.html:26
 msgid ""
-"Your advert goes live as soon as the payment is confirmed. This page updates"
-" on its own."
+"Your advert goes live as soon as the payment is confirmed. This page updates "
+"on its own."
 msgstr "سيظهر إعلانك فور تأكيد الدفع. تتحدث هذه الصفحة تلقائيًا."
 
 #: templates/advertise/dash_detail.html:28
@@ -15834,12 +15780,12 @@ msgstr "ضع عملك أمام <em>آلاف التنزانيين</em>"
 #, python-format
 msgid ""
 "%(brand)s is visited every day by serious, active people from all over "
-"Tanzania. Advertise your shop, service, property, vehicle, job or event, and"
-" let customers reach you directly."
+"Tanzania. Advertise your shop, service, property, vehicle, job or event, and "
+"let customers reach you directly."
 msgstr ""
-"يزور %(brand)s يوميًا أشخاص جادون ونشطون من جميع أنحاء تنزانيا. أعلن عن "
-"متجرك أو خدمتك أو عقارك أو سيارتك أو وظيفتك أو فعاليتك، ودع العملاء يتواصلون"
-" معك مباشرة."
+"يزور %(brand)s يوميًا أشخاص جادون ونشطون من جميع أنحاء تنزانيا. أعلن عن متجرك "
+"أو خدمتك أو عقارك أو سيارتك أو وظيفتك أو فعاليتك، ودع العملاء يتواصلون معك "
+"مباشرة."
 
 #: templates/advertise/landing.html:11 templates/advertise/landing.html:139
 msgid "Start my advert"
@@ -15967,8 +15913,7 @@ msgstr "يترك العملاء الراضون تقييمات ومراجعات،
 
 #: templates/advertise/landing.html:62
 msgid ""
-"Your advert page shows how many people viewed it and how many sent "
-"inquiries."
+"Your advert page shows how many people viewed it and how many sent inquiries."
 msgstr "تعرض صفحة إعلانك عدد من شاهده وعدد من أرسل استفسارات."
 
 #: templates/advertise/landing.html:63
@@ -16004,8 +15949,8 @@ msgid ""
 "Pay securely with Pesapal: M-Pesa, Airtel Money, Mixx by Yas, HaloPesa or "
 "card."
 msgstr ""
-"ادفع بأمان عبر Pesapal: M-Pesa أو Airtel Money أو Mixx by Yas أو HaloPesa أو"
-" البطاقة."
+"ادفع بأمان عبر Pesapal: M-Pesa أو Airtel Money أو Mixx by Yas أو HaloPesa أو "
+"البطاقة."
 
 #: templates/advertise/landing.html:74
 msgid "Go live"
@@ -16026,8 +15971,8 @@ msgstr "أسعار بسيطة بلا مفاجآت"
 
 #: templates/advertise/landing.html:81
 msgid ""
-"Your advert with photos, price and contacts, at the top of its category. Pay"
-" once for the whole period and renew any time."
+"Your advert with photos, price and contacts, at the top of its category. Pay "
+"once for the whole period and renew any time."
 msgstr ""
 "إعلانك بالصور والسعر ووسائل التواصل في صدارة فئته. ادفع مرة واحدة للمدة "
 "كاملة وجدّد متى شئت."
@@ -16040,8 +15985,7 @@ msgstr "ادفع بأمان عبر"
 msgid ""
 "A picture with your link in a fixed place on Sakinah. Our team checks it, "
 "then it runs for the whole period."
-msgstr ""
-"صورة برابطك في مكان ثابت على سكينة. يراجعها فريقنا ثم تُعرض طوال المدة."
+msgstr "صورة برابطك في مكان ثابت على سكينة. يراجعها فريقنا ثم تُعرض طوال المدة."
 
 #: templates/advertise/landing.html:114 templates/services.html:14
 msgid "Categories"
@@ -16073,12 +16017,12 @@ msgstr "متى يظهر إعلاني؟"
 
 #: templates/advertise/landing.html:127
 msgid ""
-"Straight after you pay. Pesapal confirms the payment within moments and your"
-" advert is published automatically. You can follow it under My Adverts in "
+"Straight after you pay. Pesapal confirms the payment within moments and your "
+"advert is published automatically. You can follow it under My Adverts in "
 "your account."
 msgstr ""
-"مباشرة بعد الدفع. يؤكد Pesapal الدفع خلال لحظات ويُنشر إعلانك تلقائيًا. "
-"يمكنك متابعته في «إعلاناتي» داخل حسابك."
+"مباشرة بعد الدفع. يؤكد Pesapal الدفع خلال لحظات ويُنشر إعلانك تلقائيًا. يمكنك "
+"متابعته في «إعلاناتي» داخل حسابك."
 
 #: templates/advertise/landing.html:128
 msgid ""
@@ -16086,8 +16030,8 @@ msgid ""
 "Mastercard. You are taken to Pesapal's secure page and brought back to your "
 "account."
 msgstr ""
-"إلكترونيًا عبر Pesapal: M-Pesa أو Airtel Money أو Mixx by Yas أو HaloPesa أو"
-" Visa أو Mastercard. تنتقل إلى صفحة Pesapal الآمنة ثم تعود إلى حسابك."
+"إلكترونيًا عبر Pesapal: M-Pesa أو Airtel Money أو Mixx by Yas أو HaloPesa أو "
+"Visa أو Mastercard. تنتقل إلى صفحة Pesapal الآمنة ثم تعود إلى حسابك."
 
 #: templates/advertise/landing.html:129
 msgid "Do I need an account?"
@@ -16098,8 +16042,8 @@ msgid ""
 "Yes, a free Sakinah account. Your adverts, payments and results are kept "
 "together under My Adverts, so you can renew any time from any device."
 msgstr ""
-"نعم، حساب مجاني في سكينة. تبقى إعلاناتك ومدفوعاتك ونتائجك معًا في "
-"«إعلاناتي»، فيمكنك التجديد في أي وقت ومن أي جهاز."
+"نعم، حساب مجاني في سكينة. تبقى إعلاناتك ومدفوعاتك ونتائجك معًا في «إعلاناتي»، "
+"فيمكنك التجديد في أي وقت ومن أي جهاز."
 
 #: templates/advertise/landing.html:130
 msgid "What happens when my package ends?"
@@ -16216,8 +16160,8 @@ msgstr "يجب أن تكون الأسماء والأسعار والصور وبي
 
 #: templates/advertise/register.html:21
 msgid ""
-"Our team reviews every advert and may refuse or remove one that breaks these"
-" rules."
+"Our team reviews every advert and may refuse or remove one that breaks these "
+"rules."
 msgstr "يراجع فريقنا كل إعلان وقد يرفض أو يحذف أي إعلان يخالف هذه القواعد."
 
 #: templates/advertise/register.html:22
@@ -16399,8 +16343,8 @@ msgstr "التقِ وتعلّم وتواصل"
 
 #: templates/events.html:7
 msgid ""
-"Join our events, workshops and seminars designed to guide, support and bring"
-" people together for meaningful relationships and successful marriages."
+"Join our events, workshops and seminars designed to guide, support and bring "
+"people together for meaningful relationships and successful marriages."
 msgstr ""
 "انضم إلى فعالياتنا وورشنا وندواتنا المصممة للإرشاد والدعم وجمع الناس من أجل "
 "علاقات هادفة وزيجات ناجحة."
@@ -16423,8 +16367,8 @@ msgstr "ابنِ علاقات"
 
 #: templates/events.html:10
 msgid ""
-"&ldquo;Good events create better opportunities for righteous "
-"connections.&rdquo;"
+"&ldquo;Good events create better opportunities for righteous connections."
+"&rdquo;"
 msgstr "&ldquo;الفعاليات الجيدة تصنع فرصًا أفضل لعلاقات صالحة.&rdquo;"
 
 #: templates/events.html:17
@@ -16478,8 +16422,8 @@ msgstr "استضف فعالية"
 #: templates/events.html:52
 #, python-format
 msgid ""
-"Are you a vendor, expert or organization? You can host your marriage-related"
-" event on %(brand)s."
+"Are you a vendor, expert or organization? You can host your marriage-related "
+"event on %(brand)s."
 msgstr ""
 "هل أنت مزوّد أو خبير أو مؤسسة؟ يمكنك استضافة فعاليتك المتعلقة بالزواج على "
 "%(brand)s."
@@ -16583,8 +16527,7 @@ msgid "Everything you need for your Nikah"
 msgstr "كل ما تحتاجه لنكاحك"
 
 #: templates/home.html:52
-msgid ""
-"Discover trusted vendors and services to make your special day perfect."
+msgid "Discover trusted vendors and services to make your special day perfect."
 msgstr "اكتشف مزوّدين وخدمات موثوقة لتجعل يومك المميز مثاليًا."
 
 #: templates/home.html:52
@@ -16675,9 +16618,8 @@ msgstr "%(days)s أيام %(nights)s ليالٍ"
 msgid "From %(currency)s %(from_price)s"
 msgstr "ابتداءً من %(from_price)s %(currency)s"
 
-#: templates/honeymoon/_dest_card.html:10
-#: templates/honeymoon/_pkg_card.html:10 templates/honeymoon/package.html:72
-#: templates/honeymoon/package.html:98
+#: templates/honeymoon/_dest_card.html:10 templates/honeymoon/_pkg_card.html:10
+#: templates/honeymoon/package.html:72 templates/honeymoon/package.html:98
 msgid "per couple"
 msgstr "للزوجين"
 
@@ -17561,8 +17503,7 @@ msgstr "انضم إلى %(brand)s"
 msgid ""
 "Ili kutazama profaili au kuwasiliana na mwanachama, jisajili bure au ingia "
 "kwenye akaunti yako."
-msgstr ""
-"لعرض الملفات الشخصية أو التواصل مع عضو، سجّل مجانًا أو ادخل إلى حسابك."
+msgstr "لعرض الملفات الشخصية أو التواصل مع عضو، سجّل مجانًا أو ادخل إلى حسابك."
 
 #: templates/partials/auth_modal.html:6
 msgid "Jisajili"
@@ -17611,8 +17552,7 @@ msgstr "ابدأ رحلة زواجك اليوم"
 #: templates/partials/footer.html:4
 #, python-format
 msgid ""
-"Join %(brand)s free and meet verified people who share your faith and "
-"values."
+"Join %(brand)s free and meet verified people who share your faith and values."
 msgstr ""
 "انضم إلى %(brand)s مجانًا وتعرّف على أشخاص موثّقين يشاركونك الإيمان والقيم."
 
@@ -17697,8 +17637,8 @@ msgstr "هل ما زلت هنا؟"
 
 #: templates/partials/idle.html:5
 msgid ""
-"You have been inactive for 5 minutes. For your safety you will be signed out"
-" when the countdown ends."
+"You have been inactive for 5 minutes. For your safety you will be signed out "
+"when the countdown ends."
 msgstr ""
 "لم تقم بأي نشاط منذ 5 دقائق. حفاظًا على أمانك سيتم تسجيل خروجك عند انتهاء "
 "العد التنازلي."
@@ -17909,8 +17849,7 @@ msgstr "طرق الدفع"
 msgid ""
 "The payment is handled by Pesapal. Sakinah never sees your PIN or card "
 "number."
-msgstr ""
-"تتولى Pesapal عملية الدفع. لا ترى سكينة رمزك السري أو رقم بطاقتك أبدًا."
+msgstr "تتولى Pesapal عملية الدفع. لا ترى سكينة رمزك السري أو رقم بطاقتك أبدًا."
 
 #: templates/payments/checkout.html:37
 msgid "Waiting for your payment"
@@ -17959,8 +17898,8 @@ msgid ""
 "verified members, communicate freely and increase your chances of finding "
 "the right partner."
 msgstr ""
-"قم بالترقية إلى بريميوم وافتح ميزات متقدمة للتواصل مع أعضاء جادّين وموثّقين،"
-" والتحدث بحرية، وزيادة فرصك في إيجاد الشريك المناسب."
+"قم بالترقية إلى بريميوم وافتح ميزات متقدمة للتواصل مع أعضاء جادّين وموثّقين، "
+"والتحدث بحرية، وزيادة فرصك في إيجاد الشريك المناسب."
 
 #: templates/premium.html:8
 msgid "Unlimited Messaging"
@@ -17975,8 +17914,7 @@ msgid "Priority Support"
 msgstr "دعم ذو أولوية"
 
 #: templates/premium.html:11
-msgid ""
-"&ldquo;Invest in your future. Find a partner with shared values.&rdquo;"
+msgid "&ldquo;Invest in your future. Find a partner with shared values.&rdquo;"
 msgstr "&ldquo;استثمر في مستقبلك. اعثر على شريك يشاركك القيم.&rdquo;"
 
 #: templates/premium.html:23
@@ -18094,8 +18032,8 @@ msgid ""
 "yourselves that you may find tranquility in them, and He placed between you "
 "affection and mercy.&rdquo;"
 msgstr ""
-"&ldquo;وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا "
-"لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً&rdquo;"
+"&ldquo;وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً "
+"وَرَحْمَةً&rdquo;"
 
 #: templates/registration/login.html:18
 msgid "Don't have an account?"
@@ -18104,8 +18042,8 @@ msgstr "ليس لديك حساب؟"
 #: templates/registration/login.html:21
 #, python-format
 msgid ""
-"Login to your %(brand)s account and continue your journey towards a brighter"
-" future."
+"Login to your %(brand)s account and continue your journey towards a brighter "
+"future."
 msgstr "سجّل الدخول إلى حسابك في %(brand)s وواصل رحلتك نحو مستقبل أجمل."
 
 #: templates/registration/login.html:26
@@ -18155,9 +18093,9 @@ msgstr "تحقق من بريدك الإلكتروني"
 
 #: templates/registration/password_reset_done.html:3
 msgid ""
-"If we found an account, a link to choose a new password is on its way to the"
-" email on that account. It can take a few minutes, so check your <b>spam</b>"
-" or <b>promotions</b> folder too. The link works for 3 days."
+"If we found an account, a link to choose a new password is on its way to the "
+"email on that account. It can take a few minutes, so check your <b>spam</b> "
+"or <b>promotions</b> folder too. The link works for 3 days."
 msgstr ""
 "إذا وجدنا حسابًا، فإن رابط اختيار كلمة مرور جديدة في طريقه إلى البريد "
 "الإلكتروني لهذا الحساب. قد يستغرق ذلك بضع دقائق، لذا تحقق أيضًا من مجلد "
@@ -18165,8 +18103,8 @@ msgstr ""
 
 #: templates/registration/password_reset_done.html:4
 msgid ""
-"No email after 10 minutes, or no email on your account? Our support team can"
-" send you a reset link directly"
+"No email after 10 minutes, or no email on your account? Our support team can "
+"send you a reset link directly"
 msgstr ""
 "لم يصلك بريد بعد 10 دقائق، أو لا يوجد بريد في حسابك؟ يمكن لفريق الدعم إرسال "
 "رابط إعادة التعيين إليك مباشرة"
@@ -18206,8 +18144,8 @@ msgstr "الزر لا يعمل؟ انسخ هذا الرابط في متصفحك:
 
 #: templates/registration/password_reset_email.html:12
 msgid ""
-"The link works for 3 days and only once. If you did not ask for this, ignore"
-" this email; your password stays the same."
+"The link works for 3 days and only once. If you did not ask for this, ignore "
+"this email; your password stays the same."
 msgstr ""
 "يعمل الرابط لمدة 3 أيام ولمرة واحدة فقط. إن لم تطلب ذلك فتجاهل هذه الرسالة؛ "
 "ستبقى كلمة مرورك كما هي."
@@ -18318,8 +18256,7 @@ msgstr "تسجيل الخروج"
 msgid ""
 "Welcome to Sakinah! To finish creating your account, enter this code on the "
 "sign-up page:"
-msgstr ""
-"مرحبًا بك في سكينة! لإكمال إنشاء حسابك، أدخل هذا الرمز في صفحة التسجيل:"
+msgstr "مرحبًا بك في سكينة! لإكمال إنشاء حسابك، أدخل هذا الرمز في صفحة التسجيل:"
 
 #: templates/registration/verify_email.html:10
 #: templates/registration/verify_email.txt:7
@@ -18335,8 +18272,7 @@ msgstr "تفعيل حسابي"
 msgid ""
 "The code and the link work for 24 hours. If you did not create an account, "
 "you can ignore this email."
-msgstr ""
-"يعمل الرمز والرابط لمدة 24 ساعة. إذا لم تنشئ حسابًا فتجاهل هذه الرسالة."
+msgstr "يعمل الرمز والرابط لمدة 24 ساعة. إذا لم تنشئ حسابًا فتجاهل هذه الرسالة."
 
 #: templates/registration/verify_email.txt:1
 #, python-format
@@ -18352,8 +18288,8 @@ msgid ""
 "Wedding services, shops, property, vehicles, jobs and more from advertisers "
 "who respect your values."
 msgstr ""
-"خدمات الأعراس والمتاجر والعقارات والمركبات والوظائف وغيرها من معلنين يحترمون"
-" قيمك."
+"خدمات الأعراس والمتاجر والعقارات والمركبات والوظائف وغيرها من معلنين يحترمون "
+"قيمك."
 
 #: templates/services.html:8
 msgid "Search adverts, businesses or cities"
@@ -18401,8 +18337,7 @@ msgstr "أعلن عن عملك"
 msgid ""
 "Reach thousands of people on Sakinah. Create your advert in minutes and pay "
 "with Pesapal."
-msgstr ""
-"صِل إلى آلاف الأشخاص على سكينة. أنشئ إعلانك في دقائق وادفع عبر Pesapal."
+msgstr "صِل إلى آلاف الأشخاص على سكينة. أنشئ إعلانك في دقائق وادفع عبر Pesapal."
 
 #: templates/support/support.html:2
 #, python-format
@@ -18560,8 +18495,8 @@ msgstr "آخر تحديث"
 
 #: templates/support/ticket.html:59
 msgid ""
-"Keep this page's link private: anyone with it can read this ticket. Bookmark"
-" it to come back."
+"Keep this page's link private: anyone with it can read this ticket. Bookmark "
+"it to come back."
 msgstr ""
 "احتفظ برابط هذه الصفحة سرًا: يمكن لأي شخص يملكه قراءة هذه التذكرة. احفظه في "
 "المفضلة للعودة."
@@ -18569,6 +18504,38 @@ msgstr ""
 #: templates/support/ticket.html:60
 msgid "Copy link"
 msgstr "انسخ الرابط"
+
+#~ msgid "Prefer to see everything at once?"
+#~ msgstr "تفضّل رؤية كل شيء مرة واحدة؟"
+
+#~ msgid "Open the full profile form"
+#~ msgstr "افتح نموذج الملف الكامل"
+
+#, fuzzy, python-format
+#~ msgid "~%%s min left"
+#~ msgstr "متبقٍ %(n)s"
+
+#~ msgid "Required"
+#~ msgstr "مطلوب"
+
+#~ msgid "Optional"
+#~ msgstr "اختياري"
+
+#, python-format
+#~ msgid "%(n)s photo so far."
+#~ msgid_plural "%(n)s photos so far."
+#~ msgstr[0] "%(n)s صورة حتى الآن."
+#~ msgstr[1] "%(n)s صورة حتى الآن."
+#~ msgstr[2] "%(n)s صورة حتى الآن."
+#~ msgstr[3] "%(n)s صورة حتى الآن."
+#~ msgstr[4] "%(n)s صورة حتى الآن."
+#~ msgstr[5] "%(n)s صورة حتى الآن."
+
+#~ msgid "You can manage them any time under My Profile > Photos."
+#~ msgstr "يمكنك إدارتها في أي وقت من ملفي > الصور."
+
+#~ msgid "Skip for now"
+#~ msgstr "تخطَّ الآن"
 
 #~ msgid "Continue for free for now"
 #~ msgstr "تابع مجانًا الآن"

@@ -1,60 +1,130 @@
 {% extends "members/base.html" %}{% load i18n %}{% block title %}{% translate "Set up your profile" %}{% endblock %}
 {% block content %}
-<section class="wz">
-  <header class="wz-top">
-    <div><span class="wz-kick">{% blocktranslate %}Step {{ n }} of {{ total }}{% endblocktranslate %}</span>
+<section class="wz" id="wz" data-minutes="{{ minutes_left }}" data-party="{{ party|default:'' }}" data-done="{{ is_done|yesno:'1,' }}"
+  data-t80="{% blocktranslate %}Save this step to reach {{ essential_pct }}%: search, messages and calls open!{% endblocktranslate %}"
+  data-t85="{% blocktranslate %}Save this step to reach {{ packages_pct }}%: the packages open!{% endblocktranslate %}"
+  data-tmin="{% blocktranslate with m='%s' %}~{{ m }} min left{% endblocktranslate %}">
+  {{ live|json_script:"wz-live" }}
+
+  <header class="wz-hero">
+    <div class="wz-hero-t">
+      <span class="wz-kick"><i class="wz-dot"></i>{% blocktranslate %}Step {{ n }} of {{ total }}{% endblocktranslate %}</span>
       <h1>{% translate "Set up your profile" %}</h1>
-      <p>{% translate "One short step at a time. Start with the required ones; we will take you to the next." %}</p></div>
-    <div class="wz-pct"><b>{{ comp.pct }}%</b><small>{% translate "complete" %}</small></div>
+      <p>{% translate "One short step at a time. Finish each step to open the next one." %}</p>
+      <div class="wz-chips">
+        <span class="wz-chip"><svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></g></svg><b id="wz-min">{% blocktranslate with m=minutes_left %}~{{ m }} min left{% endblocktranslate %}</b></span>
+        <span class="wz-chip"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h10M4 18h6"/></svg>{% blocktranslate count k=steps_left %}{{ k }} step to go{% plural %}{{ k }} steps to go{% endblocktranslate %}</span>
+      </div>
+    </div>
+    <div class="wz-ring" style="--p:{{ comp.pct }}">
+      <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="trk" cx="60" cy="60" r="52"/><circle class="val" id="wz-arc" cx="60" cy="60" r="52" pathLength="100"/></svg>
+      <div><b><span id="wz-pct">{{ comp.pct }}</span>%</b><small>{% translate "complete" %}</small></div>
+    </div>
   </header>
-  <div class="wz-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ comp.pct }}">
-    <i style="width:{{ comp.pct }}%"></i>
-    <span class="wz-mark{% if comp.pct >= essential_pct %} hit{% endif %}" style="left:{{ essential_pct }}%"><em>{{ essential_pct }}%</em><small>{% translate "Search, messages & calls" %}</small></span>
-    <span class="wz-mark r{% if comp.pct >= packages_pct %} hit{% endif %}" style="left:{{ packages_pct }}%"><em>{{ packages_pct }}%</em><small>{% translate "Packages" %}</small></span>
+
+  <div class="wz-track" aria-hidden="true">
+    <div class="wz-bar"><i id="wz-fill" style="width:{{ comp.pct }}%"></i></div>
+    <span class="wz-flag{% if comp.pct >= essential_pct %} hit{% endif %}" data-at="{{ essential_pct }}" style="--at:{{ essential_pct }}%">
+      <i><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M7 11V8a5 5 0 0 1 9.6-2M5 11h14v10H5z"/></svg></i>
+      <em>{{ essential_pct }}%</em><small>{% translate "Search, messages & calls" %}</small></span>
+    <span class="wz-flag r{% if comp.pct >= packages_pct %} hit{% endif %}" data-at="{{ packages_pct }}" style="--at:{{ packages_pct }}%">
+      <i><svg viewBox="0 0 24 24"><path fill="currentColor" d="M2.5 7.5 7.5 11l4.5-7 4.5 7 5-3.5L19.5 18h-15zM4.5 19.5h15V21h-15z"/></svg></i>
+      <em>{{ packages_pct }}%</em><small>{% translate "Packages" %}</small></span>
   </div>
 
-  <ol class="wz-steps">{% for s in steps %}
-    <li class="{% if s.on %}on{% elif s.done %}done{% endif %}"><a href="{% url 'm_setup_step' s.key %}">
-      <span class="wz-n">{% if s.done and not s.on %}<svg><use href="{{ micons }}#m-check-c"/></svg>{% else %}{{ s.n }}{% endif %}</span>
-      <span class="wz-t">{{ s.title }}{% if s.essential %}<b>{% translate "Required" %}</b>{% endif %}</span></a></li>{% endfor %}
+  <ol class="wz-steps" style="--done:{{ n|add:'-1' }};--total:{{ total }}">{% for s in steps %}
+    <li class="{% if s.on %}on{% elif s.done %}done{% elif not s.open %}lock{% endif %}" style="--i:{{ forloop.counter0 }}">
+      {% if s.open and not s.on %}<a href="{% url 'm_setup_step' s.key %}">{% else %}<span>{% endif %}
+        <span class="wz-node">{% if s.done and not s.on %}<svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.5 4.5L19 7.5"/></svg>{% elif not s.open %}<svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5z"/></svg>{% else %}<svg><use href="{{ micons }}#m-{{ s.icon }}"/></svg>{% endif %}</span>
+        <span class="wz-lab">{{ s.title }}</span>
+      {% if s.open and not s.on %}</a>{% else %}</span>{% endif %}</li>{% endfor %}
   </ol>
 
   {% include "members/_pending.html" %}
 
-  <div class="wz-card">
-    <div class="wz-h"><span class="wz-ic"><svg><use href="{{ micons }}#m-{{ icon }}"/></svg></span>
-      <div><h2>{{ title }} {% if essential %}<b class="wz-req">{% translate "Required" %}</b>{% else %}<b class="wz-opt">{% translate "Optional" %}</b>{% endif %}</h2><p>{{ tip }}</p></div></div>
+  <div class="wz-card" id="wz-card">
+    <div class="wz-h">
+      <span class="wz-ic"><svg><use href="{{ micons }}#m-{{ icon }}"/></svg></span>
+      <div><h2>{{ title }}</h2><p>{{ tip }}</p></div>
+      <span class="wz-num">{{ n }}<small>/{{ total }}</small></span>
+    </div>
 
     {% if photo_form %}
       <form method="post" enctype="multipart/form-data" id="wzph">{% csrf_token %}
+        {% if key == "gallery" %}<div class="wz-count"><span>{% blocktranslate %}{{ extra }} of {{ extra_need }} extra photos{% endblocktranslate %}</span>
+          <div class="wz-dots">{% for i in "123"|make_list %}<i class="{% if forloop.counter <= extra %}on{% endif %}"></i>{% endfor %}</div></div>{% endif %}
         <div class="wz-photos">
           {% if me.photo %}<figure class="main"><img src="{{ me.card_photo.url }}" alt=""><figcaption>{% translate "Main photo" %}</figcaption></figure>{% endif %}
-          {% if key == "gallery" %}{% for p in photos %}<figure><img loading="lazy" src="{{ p.image.url }}" alt=""></figure>{% endfor %}{% endif %}
+          {% if key == "gallery" %}{% for p in photos %}<figure style="--i:{{ forloop.counter }}"><img loading="lazy" src="{{ p.image.url }}" alt=""></figure>{% endfor %}{% endif %}
           {% if key == "gallery" and n_photos < 6 or key == "photo" and not me.photo %}
-          <div class="wz-add">
-            <label class="wz-up"><svg><use href="{{ micons }}#m-image"/></svg><b>{% translate "Choose a photo" %}</b><small>{% translate "From your gallery" %}</small>
-              <input type="file" name="image" id="wzimg" accept="image/*" onchange="this.form.submit()" hidden></label>
-            <button type="button" class="wz-up wz-cam" data-camera="#wzimg"><svg><use href="{{ micons }}#m-camera"/></svg><b>{% translate "Take a photo" %}</b><small>{% translate "Selfie or back camera" %}</small></button>
-          </div>{% endif %}
+            <label class="wz-up"><span class="wz-up-i"><svg><use href="{{ micons }}#m-image"/></svg></span><b>{% translate "Choose a photo" %}</b><small>{% translate "From your gallery" %}</small>
+              <input type="file" name="image" id="wzimg" accept="image/*" onchange="document.getElementById('wz').classList.add('busy');this.form.submit()" hidden></label>
+            <button type="button" class="wz-up wz-cam" data-camera="#wzimg"><span class="wz-up-i"><svg><use href="{{ micons }}#m-camera"/></svg></span><b>{% translate "Take a photo" %}</b><small>{% translate "Selfie or back camera" %}</small></button>
+          {% endif %}
         </div>
         {% if key == "photo" and not me.photo or key == "gallery" and n_photos < 6 %}
         <label class="prow hideface"><svg><use href="{{ micons }}#m-eye-off"/></svg><span><b>{% translate "Hide my eyes" %}</b><small>{% translate "Turn this on before adding a photo: your eyes are covered with a mask so you are harder to recognise. You decide." %}</small></span>
           <input type="checkbox" name="hide_face" {% if photo_form.hide_face.value %}checked{% endif %}><i class="sw"></i></label>{% endif %}
         {% for e in photo_form.image.errors %}<p class="ferr">{{ e }}</p>{% endfor %}
-        {% if key == "gallery" %}<p class="wz-note">{% blocktranslate count n=n_photos %}{{ n }} photo so far.{% plural %}{{ n }} photos so far.{% endblocktranslate %} {% translate "You can manage them any time under My Profile > Photos." %}</p>{% endif %}
       </form>
     {% endif %}
 
-    <form method="post" class="fform" id="wzf">{% csrf_token %}
+    <form method="post" class="fform" id="wzf" novalidate>{% csrf_token %}
       {% if form %}{% if form.non_field_errors %}<p class="ferr">{{ form.non_field_errors|join:" " }}</p>{% endif %}
-      <div class="fgrid">{% for f in form %}{% include "members/_field.html" %}{% endfor %}</div>{% endif %}
+      <div class="fgrid wz-fields">{% for f in form %}{% include "members/_field.html" %}{% endfor %}</div>{% endif %}
       <div class="wz-btns">
-        {% if prev %}<a class="btn o" href="{% url 'm_setup_step' prev %}"><svg class="flip"><use href="{{ micons }}#m-arrow"/></svg>{% translate "Back" %}</a>{% else %}<span></span>{% endif %}
-        <div>{% if not essential %}<button class="btn lt" name="go" value="skip" formnovalidate>{% translate "Skip for now" %}</button>{% endif %}
-          <button class="btn" name="go" value="save">{% if n == total %}{% translate "Finish" %}{% else %}{% translate "Save and continue" %}{% endif %}<svg><use href="{{ micons }}#m-arrow"/></svg></button></div>
+        {% if prev %}<a class="wz-back" href="{% url 'm_setup_step' prev %}"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M15 6l-6 6 6 6"/></svg>{% translate "Back" %}</a>{% else %}<span></span>{% endif %}
+        <span class="wz-hint" id="wz-hint">{% if photo_form and not is_done %}{% if key == "photo" %}{% translate "Add your photo to continue." %}{% else %}{% blocktranslate with n=extra_need %}Add at least {{ n }} more photos to continue.{% endblocktranslate %}{% endif %}{% elif form %}{% translate "Fill in the parts marked * to continue." %}{% endif %}</span>
+        <button class="wz-go" id="wz-go" name="go" value="save" {% if photo_form and not is_done %}disabled{% endif %}>
+          <span>{% if last %}{% translate "Finish" %}{% else %}{% translate "Save and continue" %}{% endif %}</span>
+          <svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
       </div>
     </form>
   </div>
-  <p class="wz-foot">{% translate "Prefer to see everything at once?" %} <a href="{% url 'm_profile_edit' %}">{% translate "Open the full profile form" %}</a></p>
+  <div class="wz-toast" id="wz-toast" role="status" aria-live="polite" hidden></div>
 </section>
+<script>
+/* Live progress: the percentage, ring and bar climb as the member fills this step in, before saving.
+   members/setup.py live() gives the starting point and what each part of this step is worth. */
+(function(){
+  var wz=document.getElementById('wz'), data=JSON.parse(document.getElementById('wz-live').textContent),
+      form=document.getElementById('wzf'), go=document.getElementById('wz-go'), hint=document.getElementById('wz-hint'),
+      pctEl=document.getElementById('wz-pct'), arc=document.getElementById('wz-arc'), fill=document.getElementById('wz-fill'),
+      minEl=document.getElementById('wz-min'), toast=document.getElementById('wz-toast'),
+      calm=matchMedia('(prefers-reduced-motion: reduce)').matches, shown=+pctEl.textContent, said={}, tween;
+  var startMin=+wz.dataset.minutes, stepMin=Math.max(1,Math.round(startMin/Math.max(1,document.querySelectorAll('.wz-steps li:not(.done)').length)));
+  function val(name){var els=form.querySelectorAll('[name="'+name+'"]');if(!els.length)return '';var e=els[0];
+    if(e.type==='checkbox')return e.checked?'1':'';return (e.value||'').trim()}
+  function ok(rule){
+    if(rule[0]==='all')return rule[1].every(function(f){return val(f)});
+    if(rule[0]==='any')return rule[1].some(function(f){return val(f)});
+    if(rule[0]==='min')return val(rule[1]).length>=rule[2];
+    return false}                                                   // photo parts are already counted in base
+  function target(){var t=data.base;data.parts.forEach(function(p){if(p.rule[0].indexOf('photo')===0)return;if(ok(p.rule))t+=p.w});return Math.min(100,Math.round(t))}
+  function paint(v){pctEl.textContent=Math.round(v);arc.style.strokeDashoffset=100-v;fill.style.width=v+'%';
+    document.querySelectorAll('.wz-flag').forEach(function(f){f.classList.toggle('hit',v>=+f.dataset.at)})}
+  function animate(to){cancelAnimationFrame(tween);if(calm){shown=to;paint(to);return}
+    var from=shown,t0=performance.now();(function step(t){var k=Math.min(1,(t-t0)/600),e=1-Math.pow(1-k,3);shown=from+(to-from)*e;paint(shown);if(k<1)tween=requestAnimationFrame(step)})(t0)}
+  function say(text){toast.textContent=text;toast.hidden=false;toast.classList.remove('in');void toast.offsetWidth;toast.classList.add('in');
+    clearTimeout(say.t);say.t=setTimeout(function(){toast.hidden=true},4200)}
+  function update(){
+    var to=target();
+    [[data.essential,'t80'],[data.packages,'t85']].forEach(function(m){
+      if(shown<m[0]&&to>=m[0]&&!said[m[0]]&&data.base<m[0]){said[m[0]]=1;say(wz.dataset[m[1]]);burst(24)}});
+    animate(to);
+    form.querySelectorAll('.ff').forEach(function(l){var i=l.querySelector('input,select,textarea');if(!i||i.type==='hidden')return;
+      l.classList.toggle('ok',!!(i.value||'').trim()&&(!i.minLength||i.minLength<1||i.value.trim().length>=i.minLength))});
+    if(wz.querySelector('.wz-fields')){var ready=form.checkValidity();go.disabled=!ready;go.classList.toggle('ready',ready);hint.classList.toggle('hide',ready);
+      var left=startMin-(ready?stepMin:0);minEl.textContent=wz.dataset.tmin.replace('%s',Math.max(left,0))}
+  }
+  function burst(n){if(calm)return;var box=document.createElement('div');box.className='wz-conf';
+    for(var i=0;i<n;i++){var p=document.createElement('i');p.style.setProperty('--x',(Math.random()*2-1)*260+'px');p.style.setProperty('--y',(-120-Math.random()*220)+'px');
+      p.style.setProperty('--r',(Math.random()*720-360)+'deg');p.style.setProperty('--d',(0.9+Math.random()*0.8)+'s');p.style.background=['#00831e','#d0186b','#d4a62a','#2fb34f'][i%4];box.appendChild(p)}
+    (document.getElementById('wz-card')).appendChild(box);setTimeout(function(){box.remove()},2000)}
+  form.addEventListener('input',update);form.addEventListener('change',update);
+  form.addEventListener('submit',function(e){if(go.disabled){e.preventDefault();return}wz.classList.add('busy')});
+  if(wz.querySelector('.wz-fields'))update(); else paint(shown);
+  if(wz.dataset.party)setTimeout(function(){burst(60)},350);
+})();
+</script>
 {% endblock %}
