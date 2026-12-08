@@ -752,6 +752,22 @@ html[lang=ar] *{letter-spacing:0!important}
 .wz-go.ready::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);background-size:200% 100%;animation:wzShine 2.2s linear infinite}
 .wz.busy .wz-go{pointer-events:none}.wz.busy .wz-go svg{animation:wzSpin .8s linear infinite}
 @keyframes wzSpin{to{transform:rotate(360deg)}}
+/* fast steps (static/js/wizard.js): a thin loading line, the card slides out and the next one in; no replayed entrances */
+.wz-load{position:fixed;left:0;top:0;height:3px;width:0;z-index:9999;background:linear-gradient(90deg,var(--g),#d4a62a,#d0186b);opacity:0;transition:opacity .2s}
+.wz-load.on{opacity:1;animation:wzLoad 1.2s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes wzLoad{from{width:0}to{width:85%}}
+.wz-card.leaving{opacity:.5;transform:translateX(-18px);transition:opacity .18s,transform .18s}
+.wz-fast .wz-hero,.wz-fast .wz-steps li,.wz-fast .wz-card,.wz-fast .wz-fields .ff{animation:none}
+.wz-fast .wz-card.enter{animation:wzIn .3s ease both}
+@keyframes wzIn{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
+.wz.busy .wz-photos{opacity:.6;pointer-events:none}
+.wz.busy .wz-up{animation:wzBlink 1s infinite}
+/* "12 of 40 characters" under a field with a minimum length */
+.wz-cnt{display:flex;align-items:center;gap:10px;margin-top:7px;font-size:12.5px;color:#b0135a;font-weight:600}
+.wz-cnt i{flex:0 0 110px;height:6px;border-radius:99px;background:#f6e3ec;overflow:hidden}
+.wz-cnt b{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#d0186b,#d4a62a);transition:width .25s}
+.wz-cnt.ok{color:var(--g)}.wz-cnt.ok b{background:var(--g)}
+.wz-hint{font-weight:600;color:#b0135a}
 .wz-foot{text-align:center;color:#888;font-size:13px;margin-top:16px}
 /* toast + confetti */
 .wz-toast{position:fixed;left:50%;bottom:90px;z-index:50;transform:translateX(-50%);max-width:min(92vw,460px);padding:13px 18px;border-radius:14px;background:#0f3d1f;color:#fff;

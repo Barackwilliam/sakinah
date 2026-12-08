@@ -115,4 +115,5 @@ def step_form(key, member, post=None):
     if "bio" in form.fields:
         form.fields["bio"].validators.append(MinLengthValidator(40, _l("Write at least 40 characters, about two short sentences.")))
         form.fields["bio"].widget.attrs["minlength"] = 40
+        form.fields["bio"].help_text = _l("Write at least 40 characters, about two short sentences.")
     return form

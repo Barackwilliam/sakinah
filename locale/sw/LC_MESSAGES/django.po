@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Sakinah\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 11:00+0300\n"
+"POT-Creation-Date: 2026-12-08 11:42+0300\n"
 "PO-Revision-Date: 2026-11-20 00:00+0300\n"
 "Last-Translator: Sakinah\n"
 "Language-Team: Sakinah\n"
@@ -219,7 +219,7 @@ msgstr "Ungana zaidi na upate wenza bora."
 msgid "All Basic features"
 msgstr "Vipengele vyote vya Basic"
 
-#: core/content_strings.py:55 members/views.py:433
+#: core/content_strings.py:55 members/views.py:435
 msgid "Priority in search results"
 msgstr "Kipaumbele kwenye matokeo ya utafutaji"
 
@@ -3258,7 +3258,7 @@ msgstr ""
 
 #: core/faces.py:85 members/templates/members/photos.html:9
 #: members/templates/members/settings.html:28
-#: members/templates/members/setup.html:66
+#: members/templates/members/setup.html:72
 msgid "Hide my eyes"
 msgstr "Ficha macho yangu"
 
@@ -4438,7 +4438,7 @@ msgstr "Jibu lako"
 
 #: core/js_strings.py:7 members/templates/members/photos.html:22
 #: members/templates/members/settings.html:21
-#: members/templates/members/setup.html:62
+#: members/templates/members/setup.html:68
 msgid "Take a photo"
 msgstr "Piga picha"
 
@@ -4536,7 +4536,7 @@ msgstr "Inapiga…"
 msgid "The call could not be started."
 msgstr "Simu haikuweza kuanzishwa."
 
-#: core/js_strings.py:30
+#: core/js_strings.py:30 members/templates/members/setup.html:12
 msgid "No connection. Check your internet and try again."
 msgstr "Hakuna mtandao. Angalia intaneti yako kisha ujaribu tena."
 
@@ -7160,7 +7160,7 @@ msgid "Price is negotiable"
 msgstr "Bei inajadilika"
 
 #: core/models_ads.py:95 members/templates/members/photos.html:12
-#: members/templates/members/setup.html:57
+#: members/templates/members/setup.html:63
 msgid "Main photo"
 msgstr "Picha kuu"
 
@@ -7587,7 +7587,7 @@ msgstr "Tarehe ya Kuzaliwa"
 msgid "Marital Status"
 msgstr "Hali ya Ndoa"
 
-#: core/profile_changes.py:28 members/views.py:336
+#: core/profile_changes.py:28 members/views.py:338
 msgid "Profile photo"
 msgstr "Picha ya profile"
 
@@ -7742,7 +7742,7 @@ msgstr "Umeondoa kupenda kwa %(name)s."
 msgid "Karibu Sakinah! Complete your profile so others can get to know you."
 msgstr "Karibu Sakinah! Kamilisha wasifu wako ili wengine wakufahamu."
 
-#: core/views.py:178 members/views.py:275
+#: core/views.py:178 members/views.py:277
 msgid "Profile saved."
 msgstr "Wasifu umehifadhiwa."
 
@@ -7835,7 +7835,7 @@ msgid "Your advert is ready. One last step: pay to publish it."
 msgstr ""
 "Tangazo lako liko tayari. Hatua moja ya mwisho: lipia ili lichapishwe."
 
-#: core/views_ads.py:195 core/views_banners.py:68 members/views.py:596
+#: core/views_ads.py:195 core/views_banners.py:68 members/views.py:598
 msgid ""
 "We could not open the payment page right now. Please try again in a moment."
 msgstr ""
@@ -8825,7 +8825,7 @@ msgid "All regions"
 msgstr "Kanda zote"
 
 #: dashboard/resources.py:535 dashboard/templates/dashboard/base.html:67
-#: members/templates/members/setup.html:32
+#: members/templates/members/setup.html:38
 #: templates/advertise/dash_base.html:23 templates/advertise/dash_list.html:32
 #: templates/honeymoon/packages.html:3 templates/partials/footer.html:11
 #: templates/partials/navbar.html:15
@@ -9688,8 +9688,8 @@ msgstr "Tarehe ya Kulingana"
 #: members/templates/members/dashboard.html:17
 #: members/templates/members/messages.html:1
 #: members/templates/members/messages.html:3
-#: members/templates/members/notifications.html:12 members/views.py:492
-#: members/views.py:509
+#: members/templates/members/notifications.html:12 members/views.py:494
+#: members/views.py:511
 msgid "Messages"
 msgstr "Ujumbe"
 
@@ -10994,8 +10994,8 @@ msgid "New Member"
 msgstr "Mwanachama Mpya"
 
 #: dashboard/views.py:528 members/templates/members/base.html:25
-#: members/templates/members/dashboard.html:15 members/views.py:492
-#: members/views.py:509 templates/partials/tabbar.html:3
+#: members/templates/members/dashboard.html:15 members/views.py:494
+#: members/views.py:511 templates/partials/tabbar.html:3
 msgid "Matches"
 msgstr "Tuliolingana"
 
@@ -11219,7 +11219,7 @@ msgstr "%(item)s kimeongezwa."
 msgid "%(item)s saved."
 msgstr "%(item)s kimehifadhiwa."
 
-#: dashboard/views_manage.py:89 members/views.py:732
+#: dashboard/views_manage.py:89 members/views.py:734
 msgid "Staff accounts can't be deleted here."
 msgstr "Akaunti za wafanyakazi haziwezi kufutwa hapa."
 
@@ -11307,11 +11307,11 @@ msgstr "Maelezo ya biashara"
 msgid "Images"
 msgstr "Picha"
 
-#: dashboard/views_manage.py:207 members/views.py:673 members/views.py:675
+#: dashboard/views_manage.py:207 members/views.py:675 members/views.py:677
 msgid "Settings saved."
 msgstr "Mipangilio imehifadhiwa."
 
-#: dashboard/views_manage.py:218 members/views.py:688
+#: dashboard/views_manage.py:218 members/views.py:690
 msgid "Password changed."
 msgstr "Nenosiri limebadilishwa."
 
@@ -11327,11 +11327,11 @@ msgstr "Simu hazipatikani kwa akaunti hii."
 msgid "You can't call this member."
 msgstr "Huwezi kumpigia mwanachama huyu."
 
-#: members/calls.py:21 members/views.py:185
+#: members/calls.py:21 members/views.py:187
 msgid "Complete your profile before calling."
 msgstr "Kamilisha wasifu wako kabla ya kupiga simu."
 
-#: members/calls.py:24 members/views.py:190
+#: members/calls.py:24 members/views.py:192
 msgid ""
 "You have used today's free hour of calls. It starts again at midnight, or "
 "choose a package."
@@ -11365,19 +11365,19 @@ msgstr ""
 msgid "Complete your profile first."
 msgstr "Kamilisha wasifu wako kwanza."
 
-#: members/calls.py:86 members/views.py:187
+#: members/calls.py:86 members/views.py:189
 msgid "Your 7-day free trial has ended. Choose a package to keep calling."
 msgstr ""
 "Siku 7 zako za majaribio bure zimeisha. Chagua kifurushi ili uendelee kupiga"
 " simu."
 
-#: members/calls.py:87 members/views.py:188
+#: members/calls.py:87 members/views.py:190
 msgid "Your plan does not include calls. Upgrade to call other members."
 msgstr ""
 "Kifurushi chako hakina simu. Pandisha kifurushi ili upige simu kwa wanachama"
 " wengine."
 
-#: members/calls.py:90 members/views.py:192
+#: members/calls.py:90 members/views.py:194
 msgid ""
 "You have used all the call minutes on your plan. Renew or upgrade to call "
 "again."
@@ -11634,7 +11634,7 @@ msgid "Likes You"
 msgstr "Anakupenda"
 
 #: members/templates/members/_card.html:15
-#: members/templates/members/matches.html:20 members/views.py:125
+#: members/templates/members/matches.html:20 members/views.py:127
 msgid "You Liked"
 msgstr "Umempenda"
 
@@ -11943,8 +11943,8 @@ msgstr "Tuliolingana Nao"
 
 #: members/templates/members/base.html:44
 #: members/templates/members/views.html:1
-#: members/templates/members/views.html:3 members/views.py:488
-#: members/views.py:491 members/views.py:509 templates/about.html:47
+#: members/templates/members/views.html:3 members/views.py:490
+#: members/views.py:493 members/views.py:511 templates/about.html:47
 msgid "Profile Views"
 msgstr "Waliotazama Wasifu"
 
@@ -12279,7 +12279,7 @@ msgstr "Umesajiliwa &middot; Ghairi"
 msgid "This event has ended"
 msgstr "Tukio hili limeisha"
 
-#: members/templates/members/event_detail.html:22 members/views.py:492
+#: members/templates/members/event_detail.html:22 members/views.py:494
 msgid "Saved"
 msgstr "Imehifadhiwa"
 
@@ -12714,7 +12714,7 @@ msgstr "Miongozo na makala ya hatua kwa hatua."
 msgid "Read Guides"
 msgstr "Soma Miongozo"
 
-#: members/templates/members/help.html:52 members/views.py:756
+#: members/templates/members/help.html:52 members/views.py:758
 msgid "Community Guidelines"
 msgstr "Miongozo ya Jamii"
 
@@ -12822,12 +12822,12 @@ msgstr "Jumla ya Waliopenda"
 msgid "New Likes"
 msgstr "Wapya Waliopenda"
 
-#: members/templates/members/liked.html:24 members/views.py:403
+#: members/templates/members/liked.html:24 members/views.py:405
 msgid "This Week"
 msgstr "Wiki Hii"
 
-#: members/templates/members/liked.html:24 members/views.py:403
-#: members/views.py:409
+#: members/templates/members/liked.html:24 members/views.py:405
+#: members/views.py:411
 msgid "This Month"
 msgstr "Mwezi Huu"
 
@@ -12887,7 +12887,7 @@ msgstr ""
 msgid "Qur'an 30:21"
 msgstr "Qur'an 30:21"
 
-#: members/templates/members/matches.html:8 members/views.py:125
+#: members/templates/members/matches.html:8 members/views.py:127
 msgid "All Matches"
 msgstr "Wote Tuliolingana"
 
@@ -12907,16 +12907,16 @@ msgstr "ili kujenga ulinganisho wako."
 msgid "Your Matches Summary"
 msgstr "Muhtasari wa Ulinganisho Wako"
 
-#: members/templates/members/matches.html:19 members/views.py:125
-#: members/views.py:489
+#: members/templates/members/matches.html:19 members/views.py:127
+#: members/views.py:491
 msgid "Mutual Matches"
 msgstr "Mliopendana"
 
-#: members/templates/members/matches.html:20 members/views.py:125
+#: members/templates/members/matches.html:20 members/views.py:127
 msgid "People Who Liked You"
 msgstr "Waliokupenda"
 
-#: members/templates/members/matches.html:21 members/views.py:125
+#: members/templates/members/matches.html:21 members/views.py:127
 #: templates/member.html:50
 msgid "Shortlisted"
 msgstr "Kwenye Orodha Fupi"
@@ -13087,7 +13087,7 @@ msgstr "Faida za Uanachama"
 msgid "Why Upgrade?"
 msgstr "Kwa Nini Upandishe?"
 
-#: members/templates/members/membership.html:67 members/views.py:433
+#: members/templates/members/membership.html:67 members/views.py:435
 msgid "Get more profile views"
 msgstr "Pata watazamaji zaidi wa wasifu"
 
@@ -13099,7 +13099,7 @@ msgstr "Pata wenza bora haraka zaidi"
 msgid "Access advanced search filters"
 msgstr "Tumia vichujio vya kina vya utafutaji"
 
-#: members/templates/members/membership.html:68 members/views.py:611
+#: members/templates/members/membership.html:68 members/views.py:613
 msgid "Join exclusive events"
 msgstr "Jiunge na matukio maalum"
 
@@ -13319,7 +13319,7 @@ msgid "No conversations here yet."
 msgstr "Bado hakuna mazungumzo hapa."
 
 #: members/templates/members/messages.html:30
-#: members/templates/members/setup.html:76
+#: members/templates/members/setup.html:82
 msgid "Back"
 msgstr "Rudi"
 
@@ -13527,7 +13527,7 @@ msgid "My Photos (%(n_photos)s/6)"
 msgstr "Picha Zangu (%(n_photos)s/6)"
 
 #: members/templates/members/photos.html:9
-#: members/templates/members/setup.html:66
+#: members/templates/members/setup.html:72
 msgid ""
 "Turn this on before adding a photo: your eyes are covered with a mask so you"
 " are harder to recognise. You decide."
@@ -13574,7 +13574,7 @@ msgid "Add Photo"
 msgstr "Ongeza Picha"
 
 #: members/templates/members/photos.html:21
-#: members/templates/members/setup.html:60
+#: members/templates/members/setup.html:66
 msgid "From your gallery"
 msgstr "Kutoka kwenye picha zako"
 
@@ -13795,7 +13795,7 @@ msgstr "Unabadilisha taarifa zako?"
 msgid "Save Profile"
 msgstr "Hifadhi Wasifu"
 
-#: members/templates/members/safety.html:3 members/views.py:750
+#: members/templates/members/safety.html:3 members/views.py:752
 msgid "Safety & Privacy"
 msgstr "Usalama na Faragha"
 
@@ -14221,7 +14221,7 @@ msgstr "Thibitisha utambulisho wako upate kuaminika zaidi"
 msgid "Choose what notifications you want to receive."
 msgstr "Chagua taarifa unazotaka kupokea."
 
-#: members/templates/members/settings.html:57 members/views.py:489
+#: members/templates/members/settings.html:57 members/views.py:491
 msgid "New Messages"
 msgstr "Ujumbe Mpya"
 
@@ -14347,7 +14347,7 @@ msgid "Delete my account"
 msgstr "Futa akaunti yangu"
 
 #: members/templates/members/setup.html:1
-#: members/templates/members/setup.html:12
+#: members/templates/members/setup.html:18
 #: members/templates/members/setup_done.html:1
 msgid "Set up your profile"
 msgstr "Tengeneza profile yako"
@@ -14367,85 +14367,106 @@ msgid "Save this step to reach %(packages_pct)s%%: the packages open!"
 msgstr "Hifadhi hatua hii ufikie %(packages_pct)s%%: vifurushi vinafunguka!"
 
 #: members/templates/members/setup.html:6
-#: members/templates/members/setup.html:15
+#: members/templates/members/setup.html:21
 #, python-format
 msgid "~%(m)s min left"
 msgstr "Zimebaki ~dk %(m)s"
 
+#: members/templates/members/setup.html:7
+#, python-format
+msgid "%(n)s of %(min)s characters, %(left)s more to go"
+msgstr "Herufi %(n)s kati ya %(min)s, zimebaki %(left)s"
+
+#: members/templates/members/setup.html:8
+#, python-format
+msgid "%(n)s characters: enough!"
+msgstr "Herufi %(n)s: zinatosha!"
+
+#: members/templates/members/setup.html:9
+#, python-format
+msgid "%(field)s: write %(n)s more characters (at least %(min)s) to continue."
+msgstr "%(field)s: andika herufi %(n)s zaidi (angalau %(min)s) ili kuendelea."
+
+#: members/templates/members/setup.html:10
+#, python-format
+msgid "Fill in %(field)s to continue."
+msgstr "Jaza %(field)s ili kuendelea."
+
 #: members/templates/members/setup.html:11
+#: members/templates/members/setup.html:83
+msgid "Or skip it and come back later."
+msgstr "Au iruke, utarudi baadaye."
+
+#: members/templates/members/setup.html:17
 #, python-format
 msgid "Step %(n)s of %(total)s"
 msgstr "Hatua %(n)s kati ya %(total)s"
 
-#: members/templates/members/setup.html:13
+#: members/templates/members/setup.html:19
 msgid "One short step at a time. Finish each step to open the next one."
 msgstr ""
 "Hatua moja fupi kwa wakati. Maliza kila hatua ili kufungua inayofuata."
 
-#: members/templates/members/setup.html:16
+#: members/templates/members/setup.html:22
 #, python-format
 msgid "%(k)s step to go"
 msgid_plural "%(k)s steps to go"
 msgstr[0] "Imebaki hatua %(k)s"
 msgstr[1] "Zimebaki hatua %(k)s"
 
-#: members/templates/members/setup.html:21
+#: members/templates/members/setup.html:27
 #: members/templates/members/setup_done.html:4
 msgid "complete"
 msgstr "imekamilika"
 
-#: members/templates/members/setup.html:29
+#: members/templates/members/setup.html:35
 msgid "Search, messages & calls"
 msgstr "Kutafuta, ujumbe na simu"
 
-#: members/templates/members/setup.html:39
-#: members/templates/members/setup.html:48
+#: members/templates/members/setup.html:45
+#: members/templates/members/setup.html:54
 msgid "Optional"
 msgstr "Hiari"
 
-#: members/templates/members/setup.html:48
+#: members/templates/members/setup.html:54
 msgid "Required"
 msgstr "Lazima"
 
-#: members/templates/members/setup.html:54
+#: members/templates/members/setup.html:60
 #, python-format
 msgid "%(extra)s of %(extra_need)s extra photos"
 msgstr "Picha za ziada %(extra)s kati ya %(extra_need)s"
 
-#: members/templates/members/setup.html:60
+#: members/templates/members/setup.html:66
 msgid "Choose a photo"
 msgstr "Chagua picha"
 
-#: members/templates/members/setup.html:62
+#: members/templates/members/setup.html:68
 msgid "Selfie or back camera"
 msgstr "Selfie au kamera ya nyuma"
 
-#: members/templates/members/setup.html:77 members/views.py:837
+#: members/templates/members/setup.html:83 members/views.py:858
 msgid "Add your photo to continue."
 msgstr "Weka picha yako ili kuendelea."
 
-#: members/templates/members/setup.html:77 members/views.py:838
+#: members/templates/members/setup.html:83 members/views.py:859
 #, python-format
 msgid "Add at least %(n)s more photos to continue."
 msgstr "Ongeza angalau picha %(n)s zaidi ili kuendelea."
 
-#: members/templates/members/setup.html:77
+#: members/templates/members/setup.html:83
 msgid "Fill in the parts marked * to continue."
 msgstr "Jaza sehemu zenye alama * ili kuendelea."
 
-#: members/templates/members/setup.html:77
-msgid "Or skip it and come back later."
-msgstr "Au iruke, utarudi baadaye."
-
-#: members/templates/members/setup.html:78
+#: members/templates/members/setup.html:84
 msgid "Skip"
 msgstr "Ruka"
 
-#: members/templates/members/setup.html:80
+#: members/templates/members/setup.html:86
 msgid "Finish"
 msgstr "Maliza"
 
-#: members/templates/members/setup.html:80
+#: members/templates/members/setup.html:86
 msgid "Save and continue"
 msgstr "Hifadhi na endelea"
 
@@ -14573,7 +14594,7 @@ msgstr "Sasa hivi"
 msgid "%(time)s ago"
 msgstr "%(time)s zilizopita"
 
-#: members/views.py:40
+#: members/views.py:42
 #, python-format
 msgid ""
 "Your %(plan)s ended on %(date)s. You are now on the free plan. Renew any "
@@ -14582,35 +14603,35 @@ msgstr ""
 "Kifurushi chako cha %(plan)s kimeisha tarehe %(date)s. Sasa uko kwenye "
 "kifurushi cha bure. Rudia wakati wowote kurudisha huduma zake."
 
-#: members/views.py:42
+#: members/views.py:44
 msgid "Your package has ended"
 msgstr "Kifurushi chako kimeisha"
 
-#: members/views.py:81
+#: members/views.py:83
 msgid "People who liked you"
 msgstr "Waliokupenda"
 
-#: members/views.py:81
+#: members/views.py:83
 msgid "Profile views"
 msgstr "Waliotazama wasifu"
 
-#: members/views.py:82
+#: members/views.py:84
 msgid "New messages"
 msgstr "Ujumbe mpya"
 
-#: members/views.py:83
+#: members/views.py:85
 msgid "Mutual matches"
 msgstr "Mliopendana"
 
-#: members/views.py:84
+#: members/views.py:86
 msgid "New notifications"
 msgstr "Taarifa mpya"
 
-#: members/views.py:167
+#: members/views.py:169
 msgid "Complete your profile before sending messages."
 msgstr "Kamilisha wasifu wako kabla ya kutuma ujumbe."
 
-#: members/views.py:175
+#: members/views.py:177
 msgid ""
 "Your 7-day free trial has ended. Choose a package to keep starting "
 "conversations - answering someone is always free."
@@ -14618,7 +14639,7 @@ msgstr ""
 "Siku 7 zako za majaribio bure zimeisha. Chagua kifurushi ili uendelee "
 "kuanzisha mazungumzo - kumjibu mtu ni bure daima."
 
-#: members/views.py:176
+#: members/views.py:178
 msgid ""
 "Your plan cannot start a conversation. Upgrade to write first - answering "
 "someone is always free."
@@ -14626,7 +14647,7 @@ msgstr ""
 "Kifurushi chako hakiwezi kuanzisha mazungumzo. Pandisha kifurushi ili "
 "uandike kwanza - kumjibu mtu ni bure kila wakati."
 
-#: members/views.py:178
+#: members/views.py:180
 msgid ""
 "Your free trial lets you start conversations with 5 people, and you have "
 "reached them. Choose a package to write to more."
@@ -14634,7 +14655,7 @@ msgstr ""
 "Kipindi cha majaribio kinakuruhusu kuanzisha mazungumzo na watu 5, na "
 "umeshawafikia. Chagua kifurushi ili uwaandikie wengine zaidi."
 
-#: members/views.py:180
+#: members/views.py:182
 msgid ""
 "You have started all of today's conversations. More in 24 hours, or upgrade "
 "for a bigger plan."
@@ -14642,40 +14663,40 @@ msgstr ""
 "Umeanzisha mazungumzo yote ya leo. Zaidi baada ya saa 24, au pandisha "
 "kifurushi kikubwa zaidi."
 
-#: members/views.py:209
+#: members/views.py:211
 msgid "This member is no longer on Sakinah."
 msgstr "Mwanachama huyu hayupo tena Sakinah."
 
-#: members/views.py:214
+#: members/views.py:216
 msgid "You can't message this member."
 msgstr "Huwezi kumtumia ujumbe mwanachama huyu."
 
-#: members/views.py:216
+#: members/views.py:218
 #, python-format
 msgid "%(name)s only accepts messages from %(lower)s."
 msgstr "%(name)s anapokea ujumbe kutoka kwa %(lower)s pekee."
 
-#: members/views.py:234
+#: members/views.py:236
 msgid "The voice note could not be sent."
 msgstr "Ujumbe wa sauti haukuweza kutumwa."
 
-#: members/views.py:267
+#: members/views.py:269
 msgid "Show my profile to all members"
 msgstr "Onyesha wasifu wangu kwa wanachama wote"
 
-#: members/views.py:267
+#: members/views.py:269
 msgid "Show only to verified members"
 msgstr "Onyesha kwa wanachama waliothibitishwa pekee"
 
-#: members/views.py:268
+#: members/views.py:270
 msgid "Show only to premium members"
 msgstr "Onyesha kwa wanachama wa premium pekee"
 
-#: members/views.py:268
+#: members/views.py:270
 msgid "Hide my profile"
 msgstr "Ficha wasifu wangu"
 
-#: members/views.py:282 members/views.py:336
+#: members/views.py:284 members/views.py:338
 #, python-format
 msgid ""
 "Sent for approval: %(what)s. Others keep seeing the old details until our "
@@ -14684,120 +14705,120 @@ msgstr ""
 "Imetumwa kwa idhini: %(what)s. Wengine wataendelea kuona taarifa za zamani "
 "hadi timu yetu iidhinishe."
 
-#: members/views.py:299
+#: members/views.py:301
 msgid "You can have up to 6 photos. Remove one first."
 msgstr "Unaweza kuwa na picha hadi 6. Ondoa moja kwanza."
 
-#: members/views.py:305
+#: members/views.py:307
 msgid "Photo added with your face hidden."
 msgstr "Picha imeongezwa na uso wako umefichwa."
 
-#: members/views.py:305
+#: members/views.py:307
 msgid "Photo added."
 msgstr "Picha imeongezwa."
 
-#: members/views.py:320
+#: members/views.py:322
 msgid "We could not find a face in this photo, so it was left as it is."
 msgstr ""
 "Hatukuweza kupata uso kwenye picha hii, kwa hiyo imeachwa kama ilivyo."
 
-#: members/views.py:324
+#: members/views.py:326
 msgid "Your face is now hidden on this photo."
 msgstr "Uso wako sasa umefichwa kwenye picha hii."
 
-#: members/views.py:352
+#: members/views.py:354
 msgid "Partner preferences saved."
 msgstr "Mapendeleo ya mwenza yamehifadhiwa."
 
-#: members/views.py:358
+#: members/views.py:360
 msgid "Please verify my profile"
 msgstr "Tafadhali thibitisha wasifu wangu"
 
-#: members/views.py:361
+#: members/views.py:363
 msgid "Attach a photo of your ID so we can verify you."
 msgstr "Ambatisha picha ya kitambulisho chako ili tukuthibitishe."
 
-#: members/views.py:364
+#: members/views.py:366
 msgid "Verification request sent. Our team will review it soon."
 msgstr "Ombi la uthibitisho limetumwa. Timu yetu italikagua hivi karibuni."
 
-#: members/views.py:374
+#: members/views.py:376
 msgid "Profile visibility updated."
 msgstr "Mwonekano wa wasifu umesasishwa."
 
-#: members/views.py:403
+#: members/views.py:405
 msgid "Total Profile Views"
 msgstr "Jumla ya Waliotazama Wasifu"
 
-#: members/views.py:404 members/views.py:409
+#: members/views.py:406 members/views.py:411
 msgid "Last 3 Months"
 msgstr "Miezi 3 Iliyopita"
 
-#: members/views.py:404
+#: members/views.py:406
 msgid "Unique Visitors"
 msgstr "Wageni Tofauti"
 
-#: members/views.py:408
+#: members/views.py:410
 msgid "All Views"
 msgstr "Wote Waliotazama"
 
-#: members/views.py:408
+#: members/views.py:410
 msgid "Recent (7 days)"
 msgstr "Karibuni (siku 7)"
 
-#: members/views.py:433
+#: members/views.py:435
 msgid "See who liked you"
 msgstr "Ona waliokupenda"
 
-#: members/views.py:433
+#: members/views.py:435
 msgid "Advanced filters"
 msgstr "Vichujio vya kina"
 
-#: members/views.py:444
+#: members/views.py:446
 msgid "viewed your profile"
 msgstr "ametazama wasifu wako"
 
-#: members/views.py:448
+#: members/views.py:450
 msgid "liked your profile"
 msgstr "amependa wasifu wako"
 
-#: members/views.py:459
+#: members/views.py:461
 msgid "sent you a message"
 msgstr "amekutumia ujumbe"
 
-#: members/views.py:465
+#: members/views.py:467
 msgid "All members"
 msgstr "Wanachama wote"
 
-#: members/views.py:488
+#: members/views.py:490
 msgid "People Who Liked Me"
 msgstr "Walionipenda"
 
-#: members/views.py:490 members/views.py:509
+#: members/views.py:492 members/views.py:511
 msgid "Saved Profiles"
 msgstr "Wasifu Uliohifadhiwa"
 
-#: members/views.py:491 members/views.py:509
+#: members/views.py:493 members/views.py:511
 msgid "Likes"
 msgstr "Waliopenda"
 
-#: members/views.py:509
+#: members/views.py:511
 msgid "All Activities"
 msgstr "Shughuli Zote"
 
-#: members/views.py:509
+#: members/views.py:511
 msgid "Search Activity"
 msgstr "Shughuli za Utafutaji"
 
-#: members/views.py:543
+#: members/views.py:545
 msgid "Search events, topics, locations..."
 msgstr "Tafuta matukio, mada, maeneo..."
 
-#: members/views.py:570 members/views.py:622
+#: members/views.py:572 members/views.py:624
 msgid "Search members, events, topics..."
 msgstr "Tafuta wanachama, matukio, mada..."
 
-#: members/views.py:603
+#: members/views.py:605
 msgid ""
 "Asante! We received your payment details. Your plan will be activated once "
 "our team confirms the payment."
@@ -14805,15 +14826,15 @@ msgstr ""
 "Asante! Tumepokea maelezo ya malipo yako. Kifurushi chako kitawashwa timu "
 "yetu itakapothibitisha malipo."
 
-#: members/views.py:605 templates/advertise/landing.html:128
+#: members/views.py:607 templates/advertise/landing.html:128
 msgid "How do I pay?"
 msgstr "Nalipaje?"
 
-#: members/views.py:606
+#: members/views.py:608
 msgid "When is my plan activated?"
 msgstr "Kifurushi changu kinawashwa lini?"
 
-#: members/views.py:606
+#: members/views.py:608
 msgid ""
 "As soon as our team confirms your payment, usually within a few hours. You "
 "will get a notification."
@@ -14821,11 +14842,11 @@ msgstr ""
 "Mara tu timu yetu inapothibitisha malipo yako, kwa kawaida ndani ya saa "
 "chache. Utapata taarifa."
 
-#: members/views.py:607
+#: members/views.py:609
 msgid "Does my plan renew automatically?"
 msgstr "Je, kifurushi changu kinajihuisha chenyewe?"
 
-#: members/views.py:607
+#: members/views.py:609
 msgid ""
 "No. Plans do not renew automatically, so you are never charged without "
 "asking. Renew any time from this page."
@@ -14833,11 +14854,11 @@ msgstr ""
 "Hapana. Vifurushi havijihuishi vyenyewe, kwa hiyo hutozwi pesa bila kuomba. "
 "Huisha wakati wowote kwenye ukurasa huu."
 
-#: members/views.py:608
+#: members/views.py:610
 msgid "Can I change my plan?"
 msgstr "Naweza kubadilisha kifurushi changu?"
 
-#: members/views.py:608
+#: members/views.py:610
 msgid ""
 "Yes. Pay for the new plan and it starts after confirmation. Remaining time "
 "on a paid plan is kept."
@@ -14845,126 +14866,126 @@ msgstr ""
 "Ndiyo. Lipia kifurushi kipya nacho kinaanza baada ya uthibitisho. Muda "
 "uliobaki kwenye kifurushi cha kulipia unabaki."
 
-#: members/views.py:609 templates/premium.html:8
+#: members/views.py:611 templates/premium.html:8
 msgid "Advanced Search"
 msgstr "Utafutaji wa Kina"
 
-#: members/views.py:609
+#: members/views.py:611
 msgid "Find matches with detailed preferences"
 msgstr "Pata wenza kwa mapendeleo ya kina"
 
-#: members/views.py:609
+#: members/views.py:611
 msgid "See Who Liked You"
 msgstr "Ona Waliokupenda"
 
-#: members/views.py:609
+#: members/views.py:611
 msgid "Know who is interested in you"
 msgstr "Jua nani anavutiwa nawe"
 
-#: members/views.py:610
+#: members/views.py:612
 msgid "Unlimited Messages"
 msgstr "Ujumbe Bila Kikomo"
 
-#: members/views.py:610
+#: members/views.py:612
 msgid "Chat without limits"
 msgstr "Ongea bila kikomo"
 
-#: members/views.py:610
+#: members/views.py:612
 msgid "Featured Profile"
 msgstr "Wasifu Ulioangaziwa"
 
-#: members/views.py:610
+#: members/views.py:612
 msgid "Get more visibility"
 msgstr "Onekana zaidi"
 
-#: members/views.py:611
+#: members/views.py:613
 msgid "Priority in Search"
 msgstr "Kipaumbele Kwenye Utafutaji"
 
-#: members/views.py:611
+#: members/views.py:613
 msgid "Appear at the top"
 msgstr "Onekana juu"
 
-#: members/views.py:611
+#: members/views.py:613
 msgid "Access to Premium Events"
 msgstr "Kushiriki Matukio ya Premium"
 
-#: members/views.py:612
+#: members/views.py:614
 msgid "Verified Badge"
 msgstr "Beji ya Uthibitisho"
 
-#: members/views.py:612
+#: members/views.py:614
 msgid "Build trust and credibility"
 msgstr "Jenga uaminifu na kukubalika"
 
-#: members/views.py:612
+#: members/views.py:614
 msgid "Dedicated Support"
 msgstr "Msaada Maalum"
 
-#: members/views.py:612
+#: members/views.py:614
 msgid "Get priority assistance"
 msgstr "Pata msaada wa kipaumbele"
 
-#: members/views.py:634
+#: members/views.py:636
 msgid "Privacy settings saved."
 msgstr "Mipangilio ya faragha imehifadhiwa."
 
-#: members/views.py:648
+#: members/views.py:650
 #, python-format
 msgid "%(name)s blocked. They can no longer see or message you."
 msgstr "%(name)s amezuiwa. Hataweza tena kukuona wala kukutumia ujumbe."
 
-#: members/views.py:648
+#: members/views.py:650
 #, python-format
 msgid "%(name)s unblocked."
 msgstr "Kizuizi cha %(name)s kimeondolewa."
 
-#: members/views.py:667
+#: members/views.py:669
 msgid ""
 "We sent a code to your new email address. Enter it to confirm the change."
 msgstr ""
 "Tumetuma code kwenye barua pepe yako mpya. Iweke ili kuthibitisha "
 "mabadiliko."
 
-#: members/views.py:698
+#: members/views.py:700
 #, python-format
 msgid "Logged out of %(n)d other session."
 msgid_plural "Logged out of %(n)d other sessions."
 msgstr[0] "Umetoka kwenye kipindi %(n)d kingine."
 msgstr[1] "Umetoka kwenye vipindi %(n)d vingine."
 
-#: members/views.py:720
+#: members/views.py:722
 msgid "Welcome back! Your profile is visible again."
 msgstr "Karibu tena! Wasifu wako unaonekana tena."
 
-#: members/views.py:722
+#: members/views.py:724
 msgid ""
 "Your account is deactivated. Your profile is hidden until you reactivate it."
 msgstr "Akaunti yako imezimwa. Wasifu wako umefichwa hadi utakapoirudisha."
 
-#: members/views.py:730
+#: members/views.py:732
 msgid "Password is incorrect. Your account was not deleted."
 msgstr "Nenosiri si sahihi. Akaunti yako haijafutwa."
 
-#: members/views.py:734
+#: members/views.py:736
 msgid "Your account and profile were deleted. Kwaheri."
 msgstr "Akaunti yako na wasifu wako vimefutwa. Kwaheri."
 
-#: members/views.py:738
+#: members/views.py:740
 msgid "Getting Started"
 msgstr "Kuanza"
 
-#: members/views.py:738
+#: members/views.py:740
 msgid ""
 "Learn how to create an account, complete your profile and start searching."
 msgstr ""
 "Jifunze jinsi ya kutengeneza akaunti, kukamilisha wasifu na kuanza kutafuta."
 
-#: members/views.py:739
+#: members/views.py:741
 msgid "How do I start?"
 msgstr "Naanzaje?"
 
-#: members/views.py:739
+#: members/views.py:741
 msgid ""
 "Join free, complete your profile with a clear photo, set your partner "
 "preferences, then use Find a Match."
@@ -14972,11 +14993,11 @@ msgstr ""
 "Jiunge bure, kamilisha wasifu wako kwa picha iliyo wazi, weka mapendeleo ya "
 "mwenza, kisha tumia Tafuta Mwenza."
 
-#: members/views.py:740
+#: members/views.py:742
 msgid "Is Sakinah free?"
 msgstr "Je, Sakinah ni bure?"
 
-#: members/views.py:740
+#: members/views.py:742
 msgid ""
 "Yes. Creating a profile, searching and sending likes are free. Premium plans"
 " add more features."
@@ -14984,20 +15005,20 @@ msgstr ""
 "Ndiyo. Kutengeneza wasifu, kutafuta na kutuma kupenda ni bure. Vifurushi vya"
 " Premium vinaongeza vipengele zaidi."
 
-#: members/views.py:741
+#: members/views.py:743
 msgid "Profile & Verification"
 msgstr "Wasifu na Uthibitisho"
 
-#: members/views.py:741
+#: members/views.py:743
 msgid "How to verify your profile, upload photos and keep your account safe."
 msgstr ""
 "Jinsi ya kuthibitisha wasifu, kupakia picha na kuweka akaunti yako salama."
 
-#: members/views.py:742
+#: members/views.py:744
 msgid "How do I get verified?"
 msgstr "Nathibitishwaje?"
 
-#: members/views.py:742
+#: members/views.py:744
 msgid ""
 "Go to My Profile > Verification and send a request with a photo of your ID. "
 "Our team reviews it."
@@ -15005,37 +15026,37 @@ msgstr ""
 "Nenda Wasifu Wangu > Uthibitisho na utume ombi pamoja na picha ya "
 "kitambulisho chako. Timu yetu italikagua."
 
-#: members/views.py:743
+#: members/views.py:745
 msgid "How many photos can I add?"
 msgstr "Naweza kuongeza picha ngapi?"
 
-#: members/views.py:743
+#: members/views.py:745
 msgid "Up to 6 photos. Use clear, recent and modest photos."
 msgstr "Hadi picha 6. Tumia picha zilizo wazi, za karibuni na za staha."
 
-#: members/views.py:744
+#: members/views.py:746
 msgid "Finding a Match"
 msgstr "Kumpata Mwenza"
 
-#: members/views.py:744
+#: members/views.py:746
 msgid "Tips on using search filters, likes, messages and matches."
 msgstr ""
 "Vidokezo vya kutumia vichujio vya utafutaji, kupenda, ujumbe na ulinganisho."
 
-#: members/views.py:745
+#: members/views.py:747
 msgid "What is a mutual match?"
 msgstr "Mlinganisho wa pande zote ni nini?"
 
-#: members/views.py:745
+#: members/views.py:747
 msgid ""
 "When you like someone and they like you back, it becomes a mutual match."
 msgstr "Ukimpenda mtu naye akakupenda, huo unakuwa mlinganisho wa pande zote."
 
-#: members/views.py:746
+#: members/views.py:748
 msgid "Why can't I message someone?"
 msgstr "Kwa nini siwezi kumtumia mtu ujumbe?"
 
-#: members/views.py:746
+#: members/views.py:748
 msgid ""
 "Some members only accept messages from verified or matched members. Check "
 "their profile."
@@ -15043,19 +15064,19 @@ msgstr ""
 "Baadhi ya wanachama hupokea ujumbe kutoka kwa waliothibitishwa au "
 "mliolingana pekee. Angalia wasifu wao."
 
-#: members/views.py:747
+#: members/views.py:749
 msgid "Membership & Payments"
 msgstr "Uanachama na Malipo"
 
-#: members/views.py:747
+#: members/views.py:749
 msgid "Information about membership plans, payments and benefits."
 msgstr "Taarifa kuhusu vifurushi vya uanachama, malipo na faida."
 
-#: members/views.py:748
+#: members/views.py:750
 msgid "How do I upgrade?"
 msgstr "Napandishaje?"
 
-#: members/views.py:748
+#: members/views.py:750
 msgid ""
 "Open Membership, choose a plan, pay by mobile money and enter the "
 "transaction reference."
@@ -15063,23 +15084,23 @@ msgstr ""
 "Fungua Uanachama, chagua kifurushi, lipa kwa pesa ya simu na weka namba ya "
 "muamala."
 
-#: members/views.py:749
+#: members/views.py:751
 msgid "Do plans renew automatically?"
 msgstr "Je, vifurushi vinajihuisha vyenyewe?"
 
-#: members/views.py:749
+#: members/views.py:751
 msgid "No. You choose when to renew."
 msgstr "Hapana. Wewe ndiye unaamua wakati wa kuhuisha."
 
-#: members/views.py:750
+#: members/views.py:752
 msgid "How we protect your information and keep the community safe."
 msgstr "Jinsi tunavyolinda taarifa zako na kuweka jamii salama."
 
-#: members/views.py:751
+#: members/views.py:753
 msgid "Who can see my profile?"
 msgstr "Nani anaweza kuona wasifu wangu?"
 
-#: members/views.py:751
+#: members/views.py:753
 msgid ""
 "You decide in Safety & Privacy: everyone, verified members, premium members,"
 " or hidden."
@@ -15087,11 +15108,11 @@ msgstr ""
 "Unaamua kwenye Usalama na Faragha: kila mtu, waliothibitishwa, wa premium, "
 "au kufichwa."
 
-#: members/views.py:752
+#: members/views.py:754
 msgid "How do I block someone?"
 msgstr "Namzuiaje mtu?"
 
-#: members/views.py:752
+#: members/views.py:754
 msgid ""
 "Open their profile or conversation and choose Block. Manage blocked users in"
 " Safety & Privacy."
@@ -15099,30 +15120,30 @@ msgstr ""
 "Fungua wasifu au mazungumzo yake na uchague Zuia. Simamia waliozuiwa kwenye "
 "Usalama na Faragha."
 
-#: members/views.py:753
+#: members/views.py:755
 msgid "Technical Support"
 msgstr "Msaada wa Kiufundi"
 
-#: members/views.py:753
+#: members/views.py:755
 msgid "Help with login, password, errors and other technical issues."
 msgstr ""
 "Msaada wa kuingia, nenosiri, hitilafu na matatizo mengine ya kiufundi."
 
-#: members/views.py:754
+#: members/views.py:756
 msgid "I forgot my password"
 msgstr "Nimesahau nenosiri langu"
 
-#: members/views.py:754
+#: members/views.py:756
 msgid "Use 'Forgot password?' on the login page to get a reset link by email."
 msgstr ""
 "Tumia 'Umesahau nenosiri?' kwenye ukurasa wa kuingia upate kiungo kwa barua "
 "pepe."
 
-#: members/views.py:755
+#: members/views.py:757
 msgid "The site is not working"
 msgstr "Tovuti haifanyi kazi"
 
-#: members/views.py:755
+#: members/views.py:757
 msgid ""
 "Refresh the page or try another browser. If it continues, submit a ticket "
 "below."
@@ -15130,15 +15151,15 @@ msgstr ""
 "Onyesha upya ukurasa au jaribu kivinjari kingine. Ikiendelea, wasilisha "
 "tiketi hapa chini."
 
-#: members/views.py:756
+#: members/views.py:758
 msgid "Our rules for a respectful and Islamic community."
 msgstr "Sheria zetu kwa jamii ya heshima na ya Kiislamu."
 
-#: members/views.py:757
+#: members/views.py:759
 msgid "What is not allowed?"
 msgstr "Nini hakiruhusiwi?"
 
-#: members/views.py:757
+#: members/views.py:759
 msgid ""
 "Fake profiles, inappropriate photos, harassment, asking for money and "
 "sharing contact details too early."
@@ -15146,18 +15167,18 @@ msgstr ""
 "Wasifu bandia, picha zisizofaa, unyanyasaji, kuomba pesa na kutoa "
 "mawasiliano mapema mno."
 
-#: members/views.py:758
+#: members/views.py:760
 msgid "What happens when I report someone?"
 msgstr "Nini hutokea ninapomripoti mtu?"
 
-#: members/views.py:758
+#: members/views.py:760
 msgid ""
 "Our team reviews every report privately and may warn or remove the member."
 msgstr ""
 "Timu yetu hukagua kila ripoti kwa siri na inaweza kumwonya au kumwondoa "
 "mwanachama."
 
-#: members/views.py:768
+#: members/views.py:770
 msgid ""
 "Asante! Our support team received your message and will reply by email or "
 "notification."
@@ -15165,15 +15186,15 @@ msgstr ""
 "Asante! Timu yetu ya msaada imepokea ujumbe wako na itajibu kwa barua pepe "
 "au taarifa."
 
-#: members/views.py:773
+#: members/views.py:775
 msgid "Search members, topics, or help articles..."
 msgstr "Tafuta wanachama, mada au makala za msaada..."
 
-#: members/views.py:822
+#: members/views.py:843
 msgid "This step is needed to use Sakinah, so it cannot be skipped."
 msgstr "Hatua hii inahitajika ili kutumia Sakinah, kwa hiyo haiwezi kurukwa."
 
-#: members/views.py:863
+#: members/views.py:884
 msgid ""
 "Well done! Your free trial has started: you can now search, send messages "
 "and call."
@@ -15181,7 +15202,7 @@ msgstr ""
 "Hongera! Majaribio yako ya bure yameanza: sasa unaweza kutafuta, kutuma "
 "ujumbe na kupiga simu."
 
-#: members/views.py:867
+#: members/views.py:888
 #, python-format
 msgid "Your profile is at %(pct)s%%: the packages are now open to you."
 msgstr "Profile yako imefika %(pct)s%%: vifurushi sasa vimefunguka kwako."

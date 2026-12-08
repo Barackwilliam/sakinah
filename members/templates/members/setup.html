@@ -1,9 +1,15 @@
-{% extends "members/base.html" %}{% load i18n %}{% block title %}{% translate "Set up your profile" %}{% endblock %}
+{% extends "members/base.html" %}{% load i18n assets %}{% block head %}<script src="{% asset 'js/camera.js' %}" defer></script><script src="{% asset 'js/wizard.js' %}" defer></script>{% endblock %}{% block title %}{% translate "Set up your profile" %}{% endblock %}
 {% block content %}
 <section class="wz" id="wz" data-minutes="{{ minutes_left }}" data-party="{{ party|default:'' }}" data-done="{{ is_done|yesno:'1,' }}"
   data-t80="{% blocktranslate %}Save this step to reach {{ essential_pct }}%: search, messages and calls open!{% endblocktranslate %}"
   data-t85="{% blocktranslate %}Save this step to reach {{ packages_pct }}%: the packages open!{% endblocktranslate %}"
-  data-tmin="{% blocktranslate with m='%s' %}~{{ m }} min left{% endblocktranslate %}">
+  data-tmin="{% blocktranslate with m='{m}' %}~{{ m }} min left{% endblocktranslate %}"{% if optional %} data-optional="1"{% endif %}
+  data-tchars="{% blocktranslate with n='{n}' min='{min}' left='{left}' %}{{ n }} of {{ min }} characters, {{ left }} more to go{% endblocktranslate %}"
+  data-tcharsok="{% blocktranslate with n='{n}' %}{{ n }} characters: enough!{% endblocktranslate %}"
+  data-tshort="{% blocktranslate with field='{field}' n='{n}' min='{min}' %}{{ field }}: write {{ n }} more characters (at least {{ min }}) to continue.{% endblocktranslate %}"
+  data-tempty="{% blocktranslate with field='{field}' %}Fill in {{ field }} to continue.{% endblocktranslate %}"
+  data-tskip="{% translate "Or skip it and come back later." %}"
+  data-tnet="{% translate "No connection. Check your internet and try again." %}">
   {{ live|json_script:"wz-live" }}
 
   <header class="wz-hero">
@@ -58,7 +64,7 @@
           {% if key == "gallery" %}{% for p in photos %}<figure style="--i:{{ forloop.counter }}"><img loading="lazy" src="{{ p.image.url }}" alt=""></figure>{% endfor %}{% endif %}
           {% if key == "gallery" and n_photos < 6 or key == "photo" and not me.photo %}
             <label class="wz-up"><span class="wz-up-i"><svg><use href="{{ micons }}#m-image"/></svg></span><b>{% translate "Choose a photo" %}</b><small>{% translate "From your gallery" %}</small>
-              <input type="file" name="image" id="wzimg" accept="image/*" onchange="document.getElementById('wz').classList.add('busy');this.form.submit()" hidden></label>
+              <input type="file" name="image" id="wzimg" accept="image/*" hidden></label>
             <button type="button" class="wz-up wz-cam" data-camera="#wzimg"><span class="wz-up-i"><svg><use href="{{ micons }}#m-camera"/></svg></span><b>{% translate "Take a photo" %}</b><small>{% translate "Selfie or back camera" %}</small></button>
           {% endif %}
         </div>
@@ -84,48 +90,4 @@
   </div>
   <div class="wz-toast" id="wz-toast" role="status" aria-live="polite" hidden></div>
 </section>
-<script>
-/* Live progress: the percentage, ring and bar climb as the member fills this step in, before saving.
-   members/setup.py live() gives the starting point and what each part of this step is worth. */
-(function(){
-  var wz=document.getElementById('wz'), data=JSON.parse(document.getElementById('wz-live').textContent),
-      form=document.getElementById('wzf'), go=document.getElementById('wz-go'), hint=document.getElementById('wz-hint'),
-      pctEl=document.getElementById('wz-pct'), arc=document.getElementById('wz-arc'), fill=document.getElementById('wz-fill'),
-      minEl=document.getElementById('wz-min'), toast=document.getElementById('wz-toast'),
-      calm=matchMedia('(prefers-reduced-motion: reduce)').matches, shown=+pctEl.textContent, said={}, tween;
-  var startMin=+wz.dataset.minutes, stepMin=Math.max(1,Math.round(startMin/Math.max(1,document.querySelectorAll('.wz-steps li:not(.done)').length)));
-  function val(name){var els=form.querySelectorAll('[name="'+name+'"]');if(!els.length)return '';var e=els[0];
-    if(e.type==='checkbox')return e.checked?'1':'';return (e.value||'').trim()}
-  function ok(rule){
-    if(rule[0]==='all')return rule[1].every(function(f){return val(f)});
-    if(rule[0]==='any')return rule[1].some(function(f){return val(f)});
-    if(rule[0]==='min')return val(rule[1]).length>=rule[2];
-    return false}                                                   // photo parts are already counted in base
-  function target(){var t=data.base;data.parts.forEach(function(p){if(p.rule[0].indexOf('photo')===0)return;if(ok(p.rule))t+=p.w});return Math.min(100,Math.round(t))}
-  function paint(v){pctEl.textContent=Math.round(v);arc.style.strokeDashoffset=100-v;fill.style.width=v+'%';
-    document.querySelectorAll('.wz-flag').forEach(function(f){f.classList.toggle('hit',v>=+f.dataset.at)})}
-  function animate(to){cancelAnimationFrame(tween);if(calm){shown=to;paint(to);return}
-    var from=shown,t0=performance.now();(function step(t){var k=Math.min(1,(t-t0)/600),e=1-Math.pow(1-k,3);shown=from+(to-from)*e;paint(shown);if(k<1)tween=requestAnimationFrame(step)})(t0)}
-  function say(text){toast.textContent=text;toast.hidden=false;toast.classList.remove('in');void toast.offsetWidth;toast.classList.add('in');
-    clearTimeout(say.t);say.t=setTimeout(function(){toast.hidden=true},4200)}
-  function update(){
-    var to=target();
-    [[data.essential,'t80'],[data.packages,'t85']].forEach(function(m){
-      if(shown<m[0]&&to>=m[0]&&!said[m[0]]&&data.base<m[0]){said[m[0]]=1;say(wz.dataset[m[1]]);burst(24)}});
-    animate(to);
-    form.querySelectorAll('.ff').forEach(function(l){var i=l.querySelector('input,select,textarea');if(!i||i.type==='hidden')return;
-      l.classList.toggle('ok',!!(i.value||'').trim()&&(!i.minLength||i.minLength<1||i.value.trim().length>=i.minLength))});
-    if(wz.querySelector('.wz-fields')){var ready=form.checkValidity();go.disabled=!ready;go.classList.toggle('ready',ready);hint.classList.toggle('hide',ready);
-      var left=startMin-(ready?stepMin:0);minEl.textContent=wz.dataset.tmin.replace('%s',Math.max(left,0))}
-  }
-  function burst(n){if(calm)return;var box=document.createElement('div');box.className='wz-conf';
-    for(var i=0;i<n;i++){var p=document.createElement('i');p.style.setProperty('--x',(Math.random()*2-1)*260+'px');p.style.setProperty('--y',(-120-Math.random()*220)+'px');
-      p.style.setProperty('--r',(Math.random()*720-360)+'deg');p.style.setProperty('--d',(0.9+Math.random()*0.8)+'s');p.style.background=['#00831e','#d0186b','#d4a62a','#2fb34f'][i%4];box.appendChild(p)}
-    (document.getElementById('wz-card')).appendChild(box);setTimeout(function(){box.remove()},2000)}
-  form.addEventListener('input',update);form.addEventListener('change',update);
-  form.addEventListener('submit',function(e){var skip=e.submitter&&e.submitter.value==='skip';if(go.disabled&&!skip){e.preventDefault();return}wz.classList.add('busy')});
-  if(wz.querySelector('.wz-fields'))update(); else paint(shown);
-  if(wz.dataset.party)setTimeout(function(){burst(60)},350);
-})();
-</script>
 {% endblock %}
