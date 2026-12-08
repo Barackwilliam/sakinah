@@ -25,7 +25,7 @@ class FlowTests(TestCase):
 
     def test_signup_creates_member_and_logs_in(self):
         r = self.signup()
-        self.assertRedirects(r, reverse("m_profile_edit"))   # next step: complete the profile (packages come after it)
+        self.assertRedirects(r, reverse("m_setup"), fetch_redirect_response=False)   # next step: complete the profile (packages come after it)
         self.assertEqual(self.client.get(reverse("signup")).status_code, 302)
         m = Member.objects.get(user__username="juma")
         self.assertEqual((m.name, m.gender, m.city), ("Juma Ali", "M", "Arusha"))
@@ -45,7 +45,7 @@ class FlowTests(TestCase):
 
     def test_logged_in_man_sees_women_and_not_himself(self):
         self.signup()
-        self.assertRedirects(self.client.get(reverse("matches")), reverse("m_profile_edit"))   # not before the profile is complete
+        self.assertRedirects(self.client.get(reverse("matches")), reverse("m_setup"), fetch_redirect_response=False)   # not before the profile is complete
         from core.testing import ready_all; ready_all()
         r = self.client.get(reverse("matches"))
         self.assertContains(r, "Amina"); self.assertNotContains(r, "Omar"); self.assertNotContains(r, "Juma Ali")
@@ -101,7 +101,7 @@ class FlowTests(TestCase):
     def test_signup_returns_to_next(self):
         url = reverse("thread", args=[self.amina.pk])
         self.assertRedirects(self.signup(next=url), url)
-        self.assertRedirects(self.signup_external(), reverse("m_profile_edit"))
+        self.assertRedirects(self.signup_external(), reverse("m_setup"), fetch_redirect_response=False)
 
     def signup_external(self):
         self.client.logout()
@@ -1338,7 +1338,7 @@ class EmailVerificationTests(TestCase):
     def test_signing_up_sends_a_code_and_a_link_and_holds_the_account_until_it_is_used(self):
         from django.core import mail
         r = self.signup()
-        self.assertRedirects(r, reverse("verify_email") + "?" + urlencode({"next": reverse("m_profile_edit")}), fetch_redirect_response=False)
+        self.assertRedirects(r, reverse("verify_email") + "?" + urlencode({"next": reverse("m_setup")}), fetch_redirect_response=False)
         self.assertEqual(len(mail.outbox), 1)
         self.assertEqual(mail.outbox[0].to, ["juma@example.com"])
         self.assertIn("/account/verify-email/", mail.outbox[0].body)
@@ -1347,7 +1347,7 @@ class EmailVerificationTests(TestCase):
         self.assertTrue(r["Location"].startswith(reverse("verify_email")))
         self.assertEqual(self.client.get(reverse("home")).status_code, 200)   # the public site stays open
         r = self.client.post(reverse("verify_email"), {"action": "code", "code": self.code()})
-        self.assertRedirects(r, reverse("m_profile_edit"), fetch_redirect_response=False)
+        self.assertRedirects(r, reverse("m_setup"), fetch_redirect_response=False)
         self.assertTrue(Member.objects.get(user__username="juma").email_verified)
         self.assertEqual(self.client.get(reverse("m_dashboard")).status_code, 200)
 
@@ -1392,7 +1392,7 @@ class EmailVerificationTests(TestCase):
         self.assertEqual(self.client.get(reverse("m_dashboard")).status_code, 200)
         with override_settings(EMAIL_LIVE=False):
             self.client.logout()
-            self.assertRedirects(self.signup(), reverse("m_profile_edit"), fetch_redirect_response=False)
+            self.assertRedirects(self.signup(), reverse("m_setup"), fetch_redirect_response=False)
 
 
 @override_settings(EMAIL_BACKEND="django.core.mail.backends.locmem.EmailBackend")
@@ -1594,9 +1594,9 @@ class ProfileFirstTests(TestCase):
         her = Member.objects.create(user=User.objects.create_user("her"), name="Halima Ally", age=26, gender="F", city="Dodoma",
                                     profile_completed_at=timezone.now())
         self.client.force_login(u)
-        edit = reverse("m_profile_edit")
-        self.assertRedirects(self.client.get(reverse("m_find"), HTTP_ACCEPT="text/html"), edit)
-        self.assertRedirects(self.client.get(reverse("matches"), HTTP_ACCEPT="text/html"), edit)
+        edit = reverse("m_setup")
+        self.assertRedirects(self.client.get(reverse("m_find"), HTTP_ACCEPT="text/html"), edit, fetch_redirect_response=False)
+        self.assertRedirects(self.client.get(reverse("matches"), HTTP_ACCEPT="text/html"), edit, fetch_redirect_response=False)
         self.client.post(reverse("m_messages_with", args=[her.pk]), {"body": "Salaam"})
         r = self.client.post(reverse("m_call_start", args=[her.pk]), {"kind": "voice"}, HTTP_X_REQUESTED_WITH="fetch")
         self.assertEqual(r.status_code, 403)
@@ -1713,3 +1713,57 @@ class LockedProfileTests(TestCase):
         pc.apply(ProfileChange.objects.get(pk=ch.pk), None)
         self.me.refresh_from_db(); extra.refresh_from_db()
         self.assertEqual((self.me.photo.name, extra.image.name), ("members/extra.jpg", "members/old.jpg"))   # swapped
+
+
+class ProfileSetupWizardTests(TestCase):
+    """The guided set-up: the four required (80%) steps come first, in order, and cannot be skipped; the rest can."""
+    def test_step_by_step(self):
+        import io
+        from PIL import Image
+        from django.core.files.uploadedfile import SimpleUploadedFile
+        def jpg():
+            buf = io.BytesIO(); Image.new("RGB", (60, 60), "green").save(buf, "JPEG")
+            return SimpleUploadedFile("me.jpg", buf.getvalue(), "image/jpeg")
+        u = User.objects.create_user("wiz")
+        me = Member.objects.create(user=u, name="Rashid Musa", age=31, gender="M", city="Dodoma", occupation="Engineer", languages="")
+        self.client.force_login(u)
+        step = lambda k: reverse("m_setup_step", args=[k])
+        self.assertRedirects(self.client.get(reverse("m_setup")), step("photo"))
+        self.assertRedirects(self.client.get(step("career")), step("photo"))               # later steps are locked
+        self.assertRedirects(self.client.get(reverse("m_setup_done")), step("photo"))
+        self.assertContains(self.client.post(step("photo"), {"go": "save"}), "Add your photo to continue")
+        self.assertContains(self.client.post(step("photo"), {"go": "skip"}), "cannot be skipped")
+        self.assertRedirects(self.client.post(step("photo"), {"image": jpg()}), step("faith"), fetch_redirect_response=False)
+        self.assertEqual(self.client.post(step("faith"), {"religion": "Islam", "practice": "practising", "prayer": ""}).status_code, 200)
+        self.assertRedirects(self.client.post(step("faith"), {"religion": "Islam", "practice": "practising", "prayer": "Five times a day"}),
+                             step("about"), fetch_redirect_response=False)
+        self.assertEqual(self.client.post(step("about"), {"bio": "Too short"}).status_code, 200)
+        self.client.post(step("about"), {"bio": "A calm and honest man who loves his family and his faith.", "goal": ""})
+        self.assertEqual(self.client.post(step("partner"), {"pref_age_min": 22}).status_code, 200)
+        r = self.client.post(step("partner"), {"pref_age_min": 22, "pref_age_max": 32, "pref_location": "Dodoma"}, follow=True)
+        self.assertRedirects(r, step("career"))
+        self.assertContains(r, "Your free trial has started")
+        me.refresh_from_db(); self.assertIsNotNone(me.profile_completed_at)
+        self.assertEqual(self.client.get(step("faith")).status_code, 200)                    # going back is fine
+        r = self.client.post(step("career"), {"education": "Degree", "occupation": "Engineer"}, follow=True)
+        self.assertContains(r, "the packages are now open")
+        self.assertRedirects(r, step("life"))
+        self.assertRedirects(self.client.post(step("life"), {"go": "skip"}), step("family"), fetch_redirect_response=False)  # optional
+        self.assertRedirects(self.client.get(reverse("m_setup")), step("family"))
+        self.client.post(step("family"), {"father_status": "Alive", "mother_status": "Alive", "family_type": "Nuclear"})
+        r = self.client.post(step("gallery"), {"image": jpg()})
+        self.assertRedirects(r, step("gallery"), fetch_redirect_response=False)               # 1 of 3: stay
+        self.assertContains(self.client.post(step("gallery"), {"go": "save"}), "Add at least 3 more photos")
+        self.client.post(step("gallery"), {"image": jpg()})
+        self.assertRedirects(self.client.post(step("gallery"), {"image": jpg()}), reverse("m_setup_done"), fetch_redirect_response=False)
+        self.assertContains(self.client.get(reverse("m_setup_done")), "Your profile is ready")
+        self.assertRedirects(self.client.get(reverse("m_setup")), step("life"))       # later: back to the skipped step
+        self.assertEqual(self.client.get(step("life")).status_code, 200)
+
+    def test_optional_steps_wait_for_the_required_ones(self):
+        u = User.objects.create_user("wiz2")
+        Member.objects.create(user=u, name="Asha", age=25, gender="F", city="Arusha", occupation="Nurse")
+        self.client.force_login(u)
+        self.assertRedirects(self.client.get(reverse("m_setup_step", args=["family"])), reverse("m_setup_step", args=["photo"]))
+        r = self.client.post(reverse("m_setup_step", args=["family"]), {"go": "skip"})
+        self.assertRedirects(r, reverse("m_setup_step", args=["photo"]), fetch_redirect_response=False)

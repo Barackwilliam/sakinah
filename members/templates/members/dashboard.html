@@ -6,7 +6,7 @@
     <div class="dh-t"><em>{% translate "Assalamu Alaikum," %}</em><h1>{{ me.first_name }} <span class="wave">&#128075;</span></h1>
       <p>{% translate "Karibu Sakinah. Endelea kuboresha wasifu wako ili kupata mwenza anayekufaa." %}</p></div>
     <div class="dh-prog"><div><b>{% translate "Ukamili wa Wasifu" %}</b><span class="bar"><i style="width:{{ comp.pct }}%"></i></span><em>{{ comp.pct }}%</em></div>
-      <a class="btn lg" href="{% url 'm_profile_edit' %}">{% translate "Complete Profile" %} <svg><use href="{{ micons }}#m-arrow"/></svg></a></div>
+      <a class="btn lg" href="{% url 'm_setup' %}">{% translate "Complete Profile" %} <svg><use href="{{ micons }}#m-arrow"/></svg></a></div>
   </div>
   <img class="dh-art" src="{% static 'img/member/hero_art.jpg' %}" alt="{% translate 'Ndoa ni Ibadah, Utulivu na Baraka' %}">
 </section>

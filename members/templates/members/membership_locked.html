@@ -14,7 +14,7 @@
     <p>{% blocktranslate %}You need {{ gap }}% more. A fuller profile helps others trust you, and keeps Sakinah safe from fake accounts.{% endblocktranslate %}</p>
     {% if comp.missing %}<b class="pk-h">{% translate "Add any of these to get there:" %}</b>
     <ul class="pk-miss">{% for m in comp.missing %}<li><svg><use href="{{ micons }}#m-plus"/></svg>{{ m }}</li>{% endfor %}</ul>{% endif %}
-    <a class="btn" href="{% url 'm_profile_edit' %}">{% translate "Complete my profile" %}</a>
+    <a class="btn" href="{% url 'm_setup' %}">{% translate "Complete my profile" %}</a>
   </div>
 </section>
 {% endblock %}

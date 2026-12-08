@@ -161,7 +161,7 @@ def signup(request):
         user = form.save(); login(request, user)
         from .verify import start
         # signup -> verify email -> complete the whole profile -> choose a package (ProfileGateMiddleware shows it)
-        nxt = safe_next(request) or reverse("m_profile_edit")
+        nxt = safe_next(request) or reverse("m_setup")
         if start(request, user):   # a code and a link are on their way; the account continues once one is used
             return redirect(reverse("verify_email") + "?" + urlencode({"next": nxt}))
         messages.success(request, _("Karibu Sakinah! Complete your profile so others can get to know you."))

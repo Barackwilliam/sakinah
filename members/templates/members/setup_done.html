@@ -1,0 +1,13 @@
+{% extends "members/base.html" %}{% load i18n %}{% block title %}{% translate "Set up your profile" %}{% endblock %}
+{% block content %}
+<section class="wz wz-end">
+  <div class="pk-ring" style="--p:{{ comp.pct }}"><b>{{ comp.pct }}%</b><small>{% translate "complete" %}</small></div>
+  <h1>{% translate "Your profile is ready" %}</h1>
+  <p>{% if comp.pct < 100 %}{% translate "You can add the parts you skipped any time from Edit Profile. A fuller profile gets more interest." %}{% else %}{% translate "Every part is filled in. May Allah bless your search." %}{% endif %}</p>
+  <div class="wz-end-b">
+    <a class="btn" href="{% url 'm_find' %}"><svg><use href="{{ micons }}#m-search"/></svg>{% translate "Find a Match" %}</a>
+    {% if packages_open %}<a class="btn o" href="{% url 'm_membership' %}"><svg><use href="{{ micons }}#m-crown"/></svg>{% translate "See packages" %}</a>
+    {% else %}<a class="btn o" href="{% url 'm_setup' %}">{% translate "Continue my profile" %}</a>{% endif %}
+  </div>
+</section>
+{% endblock %}

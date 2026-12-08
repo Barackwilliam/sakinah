@@ -9,7 +9,7 @@ from django.contrib.auth.forms import PasswordChangeForm
 from django.contrib.sessions.models import Session
 from django.core.paginator import Paginator
 from django.db.models import Count, Max, Q
-from django.http import HttpResponse
+from django.http import Http404, HttpResponse
 from django.http import JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.template.loader import render_to_string
@@ -795,3 +795,84 @@ def messages_feed(request, pk):
                                                           "yesterday": today - timedelta(days=1)}, request=request) for m in msgs)
     seen_all = not Message.objects.filter(sender=request.user, to=other, read=False).exists()
     return JsonResponse({"html": html, "last": msgs[-1].pk if msgs else after, "seen": seen_all, "online": other.is_online})
+
+# ---------- guided profile set-up ----------
+@login_required
+def setup(request, key=None):
+    """One step at a time (members/setup.py). The four required steps (80%) come first, in order, and cannot be skipped;
+    the optional ones open after them and have a Skip button. Opening it without a step goes to the one to do now."""
+    from . import setup as S
+    me = me_or_create(request)
+    skipped = request.session.get("setup_skipped", [])
+    now = S.current(me, skipped)
+    if key is None and now is None: now = S.current(me)   # "Complete my profile" later: back to what was skipped
+    if key is None or S.step(key) is None or not S.reachable(key, me):
+        return redirect("m_setup_step", now) if now else redirect("m_setup_done")
+    s = S.step(key)
+    title, tip, icon, fields = s[1], s[2], s[3], s[4]
+    before = data.completion(me)["pct"]
+    form, photo_form = S.step_form(key, me, request.POST or None), None
+    if not fields:
+        photo_form = PhotoForm(request.POST or None, request.FILES or None, hide_face=me.hide_face)
+    if request.method == "POST" and request.POST.get("go") == "skip":
+        if S.optional(key):
+            request.session["setup_skipped"] = sorted(set(skipped) | {key})
+            nk = S.after(key, me, request.session["setup_skipped"])
+            return redirect("m_setup_step", nk) if nk else redirect("m_setup_done")
+        messages.error(request, _("This step is needed to use Sakinah, so it cannot be skipped."))
+    elif request.method == "POST":
+        if photo_form is not None and request.FILES:
+            if photo_form.is_valid():
+                hidden = photo_form.cleaned_data["hide_face"]
+                if not me.photo: me.photo = photo_form.cleaned_data["image"]
+                elif (1 if me.photo else 0) + me.photos.count() < 6:
+                    MemberPhoto.objects.create(member=me, image=photo_form.cleaned_data["image"], order=me.photos.count() + 2)
+                me.hide_face = hidden; me.save(update_fields=["photo", "hide_face"])
+                me.__dict__.pop("_photo_count", None)   # count the photo just added
+                if not S.done(key, me):   # more photos to add on this step
+                    return redirect("m_setup_step", key)
+                return setup_next(request, me, key, before)
+        elif photo_form is not None:
+            if S.done(key, me): return setup_next(request, me, key, before)
+            messages.error(request, _("Add your photo to continue.") if key == "photo"
+                           else _("Add at least %(n)s more photos to continue.") % {"n": S.EXTRA_PHOTOS})
+        elif form.is_valid():
+            form.save(); held_note(request, form)
+            return setup_next(request, me, key, before)
+    n = S.KEYS.index(key)
+    steps = [{"key": k, "title": t, "icon": i, "done": S.done(k, me), "on": k == key, "n": j + 1, "open": S.reachable(k, me),
+              "optional": S.optional(k)}
+             for j, (k, t, _tip, i, *_r) in enumerate(S.STEPS)]
+    comp = data.completion(me)
+    left = [k for k in S.KEYS if not S.done(k, me)]
+    return page(request, "members/setup.html", {"me": me, "form": form, "photo_form": photo_form, "key": key, "title": title, "tip": tip,
+        "icon": icon, "steps": steps, "n": n + 1, "total": len(S.STEPS), "comp": comp, "prev": S.KEYS[n - 1] if n else None,
+        "photos": me.photos.all(), "n_photos": (1 if me.photo else 0) + data.photo_count(me), "extra": data.photo_count(me),
+        "extra_need": S.EXTRA_PHOTOS, "steps_left": len(left), "minutes_left": sum(S.MINUTES[k] for k in left),
+        "live": S.live(key, me, comp["pct"]), "is_done": S.done(key, me), "last": n + 1 == len(S.STEPS),
+        "optional": S.optional(key), "required_left": sum(1 for k in S.REQUIRED if not S.done(k, me)),
+        "essential_pct": data.ESSENTIAL_PCT, "packages_pct": data.PACKAGES_PCT, "pending_changes": pending_list(me),
+        "party": request.session.pop("setup_party", None)}, "profile")
+
+def setup_next(request, me, key, before):
+    """After a step: celebrate the 80% and 85% marks when they are passed, then go on to the next step to do."""
+    from . import setup as S
+    me.refresh_from_db()
+    if data.check_complete(me):
+        request.session["profile_ok"] = True
+        messages.success(request, _("Well done! Your free trial has started: you can now search, send messages and call."))
+        request.session["setup_party"] = data.ESSENTIAL_PCT
+    after = data.completion(me)["pct"]
+    if before < data.PACKAGES_PCT <= after:
+        messages.success(request, _("Your profile is at %(pct)s%%: the packages are now open to you.") % {"pct": after})
+        request.session["setup_party"] = data.PACKAGES_PCT
+    nk = S.after(key, me, request.session.get("setup_skipped", []))
+    return redirect("m_setup_step", nk) if nk else redirect("m_setup_done")
+
+@login_required
+def setup_done(request):
+    from . import setup as S
+    me = me_or_create(request)
+    now = next((k for k in S.REQUIRED if not S.done(k, me)), None)
+    if now: return redirect("m_setup_step", now)   # the end page comes only after the required steps
+    return page(request, "members/setup_done.html", {"me": me, "comp": data.completion(me), "packages_open": data.packages_open(me)}, "profile")
