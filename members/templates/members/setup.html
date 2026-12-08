@@ -36,7 +36,7 @@
     <li class="{% if s.on %}on{% elif s.done %}done{% elif not s.open %}lock{% endif %}" style="--i:{{ forloop.counter0 }}">
       {% if s.open and not s.on %}<a href="{% url 'm_setup_step' s.key %}">{% else %}<span>{% endif %}
         <span class="wz-node">{% if s.done and not s.on %}<svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.5 4.5L19 7.5"/></svg>{% elif not s.open %}<svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5z"/></svg>{% else %}<svg><use href="{{ micons }}#m-{{ s.icon }}"/></svg>{% endif %}</span>
-        <span class="wz-lab">{{ s.title }}</span>
+        <span class="wz-lab">{{ s.title }}{% if s.optional %}<em>{% translate "Optional" %}</em>{% endif %}</span>
       {% if s.open and not s.on %}</a>{% else %}</span>{% endif %}</li>{% endfor %}
   </ol>
 
@@ -45,7 +45,7 @@
   <div class="wz-card" id="wz-card">
     <div class="wz-h">
       <span class="wz-ic"><svg><use href="{{ micons }}#m-{{ icon }}"/></svg></span>
-      <div><h2>{{ title }}</h2><p>{{ tip }}</p></div>
+      <div><h2>{{ title }}{% if optional %} <span class="wz-opt">{% translate "Optional" %}</span>{% else %} <span class="wz-req">{% translate "Required" %}</span>{% endif %}</h2><p>{{ tip }}</p></div>
       <span class="wz-num">{{ n }}<small>/{{ total }}</small></span>
     </div>
 
@@ -74,7 +74,8 @@
       <div class="fgrid wz-fields">{% for f in form %}{% include "members/_field.html" %}{% endfor %}</div>{% endif %}
       <div class="wz-btns">
         {% if prev %}<a class="wz-back" href="{% url 'm_setup_step' prev %}"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M15 6l-6 6 6 6"/></svg>{% translate "Back" %}</a>{% else %}<span></span>{% endif %}
-        <span class="wz-hint" id="wz-hint">{% if photo_form and not is_done %}{% if key == "photo" %}{% translate "Add your photo to continue." %}{% else %}{% blocktranslate with n=extra_need %}Add at least {{ n }} more photos to continue.{% endblocktranslate %}{% endif %}{% elif form %}{% translate "Fill in the parts marked * to continue." %}{% endif %}</span>
+        <span class="wz-hint" id="wz-hint">{% if photo_form and not is_done %}{% if key == "photo" %}{% translate "Add your photo to continue." %}{% else %}{% blocktranslate with n=extra_need %}Add at least {{ n }} more photos to continue.{% endblocktranslate %}{% endif %}{% elif form %}{% translate "Fill in the parts marked * to continue." %}{% endif %}{% if optional and not is_done %} {% translate "Or skip it and come back later." %}{% endif %}</span>
+        {% if optional %}<button class="wz-skip" name="go" value="skip" formnovalidate>{% translate "Skip" %}</button>{% endif %}
         <button class="wz-go" id="wz-go" name="go" value="save" {% if photo_form and not is_done %}disabled{% endif %}>
           <span>{% if last %}{% translate "Finish" %}{% else %}{% translate "Save and continue" %}{% endif %}</span>
           <svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
@@ -122,7 +123,7 @@
       p.style.setProperty('--r',(Math.random()*720-360)+'deg');p.style.setProperty('--d',(0.9+Math.random()*0.8)+'s');p.style.background=['#00831e','#d0186b','#d4a62a','#2fb34f'][i%4];box.appendChild(p)}
     (document.getElementById('wz-card')).appendChild(box);setTimeout(function(){box.remove()},2000)}
   form.addEventListener('input',update);form.addEventListener('change',update);
-  form.addEventListener('submit',function(e){if(go.disabled){e.preventDefault();return}wz.classList.add('busy')});
+  form.addEventListener('submit',function(e){var skip=e.submitter&&e.submitter.value==='skip';if(go.disabled&&!skip){e.preventDefault();return}wz.classList.add('busy')});
   if(wz.querySelector('.wz-fields'))update(); else paint(shown);
   if(wz.dataset.party)setTimeout(function(){burst(60)},350);
 })();

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Sakinah\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 10:56+0300\n"
+"POT-Creation-Date: 2026-12-08 11:00+0300\n"
 "PO-Revision-Date: 2026-11-20 00:00+0300\n"
 "Last-Translator: Sakinah\n"
 "Language-Team: Sakinah\n"
@@ -405,7 +405,8 @@ msgstr "Programmes pour femmes"
 #: members/templates/members/base.html:22
 #: members/templates/members/base.html:40
 #: members/templates/members/dashboard.html:16
-#: members/templates/members/find.html:1 members/templates/members/find.html:28
+#: members/templates/members/find.html:1
+#: members/templates/members/find.html:28
 #: members/templates/members/liked.html:19
 #: members/templates/members/matches.html:15
 #: members/templates/members/messages.html:23
@@ -552,9 +553,9 @@ msgid ""
 "Tutathibitisha malipo na tangazo lako litaanza kuonekana mara moja."
 msgstr ""
 "Payez par M-Pesa, Mixx by Yas ou Airtel Money sur notre numéro de paiement "
-"(Lipa Namba), puis saisissez ci-dessous le numéro de téléphone utilisé et la "
-"référence de la transaction. Nous confirmerons le paiement et votre annonce "
-"sera aussitôt en ligne."
+"(Lipa Namba), puis saisissez ci-dessous le numéro de téléphone utilisé et la"
+" référence de la transaction. Nous confirmerons le paiement et votre annonce"
+" sera aussitôt en ligne."
 
 #: core/content_strings.py:133
 msgid "Per Event / Day"
@@ -596,8 +597,9 @@ msgstr "Mise en avant sur la page d'accueil"
 #: dashboard/resources.py:215 dashboard/resources.py:334
 #: dashboard/resources.py:391 dashboard/resources.py:521
 #: dashboard/templates/dashboard/members.html:43 templates/advert.html:11
-#: templates/advertise/dash_detail.html:79 templates/advertise/dash_new.html:27
-#: templates/advertise/dash_new.html:65 templates/advertise/landing.html:21
+#: templates/advertise/dash_detail.html:79
+#: templates/advertise/dash_new.html:27 templates/advertise/dash_new.html:65
+#: templates/advertise/landing.html:21
 msgid "Featured"
 msgstr "Mis en avant"
 
@@ -953,8 +955,8 @@ msgstr ""
 
 #: core/content_strings.py:218
 msgid ""
-"A carefully planned honeymoon in Kilimanjaro for 4 days and 3 nights. Relax, "
-"explore and celebrate the start of your marriage with experiences made for "
+"A carefully planned honeymoon in Kilimanjaro for 4 days and 3 nights. Relax,"
+" explore and celebrate the start of your marriage with experiences made for "
 "couples."
 msgstr ""
 "Une lune de miel soigneusement préparée à Kilimandjaro pour 4 jours et 3 "
@@ -1017,8 +1019,8 @@ msgid ""
 "explore and celebrate the start of your marriage with experiences made for "
 "couples."
 msgstr ""
-"Une lune de miel soigneusement préparée à Serengeti pour 5 jours et 4 nuits. "
-"Détendez-vous, explorez et célébrez le début de votre mariage avec des "
+"Une lune de miel soigneusement préparée à Serengeti pour 5 jours et 4 nuits."
+" Détendez-vous, explorez et célébrez le début de votre mariage avec des "
 "expériences pensées pour les couples."
 
 #: core/content_strings.py:225
@@ -1027,8 +1029,8 @@ msgid ""
 "explore and celebrate the start of your marriage with experiences made for "
 "couples."
 msgstr ""
-"Une lune de miel soigneusement préparée à Serengeti pour 6 jours et 5 nuits. "
-"Détendez-vous, explorez et célébrez le début de votre mariage avec des "
+"Une lune de miel soigneusement préparée à Serengeti pour 6 jours et 5 nuits."
+" Détendez-vous, explorez et célébrez le début de votre mariage avec des "
 "expériences pensées pour les couples."
 
 #: core/content_strings.py:226
@@ -1116,8 +1118,8 @@ msgid ""
 "A couple's spa massage in the morning, free afternoon at the beach and a "
 "private candle-lit dinner."
 msgstr ""
-"Un massage en duo le matin, un après-midi libre à la plage et un dîner privé "
-"aux chandelles."
+"Un massage en duo le matin, un après-midi libre à la plage et un dîner privé"
+" aux chandelles."
 
 #: core/content_strings.py:235
 msgid "A day planned around bush dinner, with plenty of time to relax."
@@ -1176,8 +1178,8 @@ msgstr ""
 #: core/content_strings.py:244
 msgid "A day planned around private tour, with plenty of time to relax."
 msgstr ""
-"Une journée organisée autour de : visite privée, avec beaucoup de temps pour "
-"se détendre."
+"Une journée organisée autour de : visite privée, avec beaucoup de temps pour"
+" se détendre."
 
 #: core/content_strings.py:245
 msgid "A day planned around scenic tours, with plenty of time to relax."
@@ -1188,14 +1190,14 @@ msgstr ""
 #: core/content_strings.py:246
 msgid "A day planned around snorkeling, with plenty of time to relax."
 msgstr ""
-"Une journée organisée autour de : snorkeling, avec beaucoup de temps pour se "
-"détendre."
+"Une journée organisée autour de : snorkeling, avec beaucoup de temps pour se"
+" détendre."
 
 #: core/content_strings.py:247
 msgid "A day planned around spa for two, with plenty of time to relax."
 msgstr ""
-"Une journée organisée autour de : spa à deux, avec beaucoup de temps pour se "
-"détendre."
+"Une journée organisée autour de : spa à deux, avec beaucoup de temps pour se"
+" détendre."
 
 #: core/content_strings.py:248
 msgid "A day planned around water activities, with plenty of time to relax."
@@ -1287,8 +1289,8 @@ msgid ""
 "A romantic room at a 5 star hotel chosen for couples, with a private "
 "bathroom and beautiful views."
 msgstr ""
-"Une chambre romantique dans un hôtel 5 étoiles choisi pour les couples, avec "
-"salle de bain privée et belles vues."
+"Une chambre romantique dans un hôtel 5 étoiles choisi pour les couples, avec"
+" salle de bain privée et belles vues."
 
 #: core/content_strings.py:263
 msgid ""
@@ -1300,11 +1302,11 @@ msgstr ""
 
 #: core/content_strings.py:264
 msgid ""
-"A romantic room at a beach hotel chosen for couples, with a private bathroom "
-"and beautiful views."
+"A romantic room at a beach hotel chosen for couples, with a private bathroom"
+" and beautiful views."
 msgstr ""
-"Une chambre romantique dans un hôtel en bord de mer choisi pour les couples, "
-"avec salle de bain privée et belles vues."
+"Une chambre romantique dans un hôtel en bord de mer choisi pour les couples,"
+" avec salle de bain privée et belles vues."
 
 #: core/content_strings.py:265
 msgid ""
@@ -1319,8 +1321,8 @@ msgid ""
 "A romantic room at a boutique hotel chosen for couples, with a private "
 "bathroom and beautiful views."
 msgstr ""
-"Une chambre romantique dans un hôtel de charme choisi pour les couples, avec "
-"salle de bain privée et belles vues."
+"Une chambre romantique dans un hôtel de charme choisi pour les couples, avec"
+" salle de bain privée et belles vues."
 
 #: core/content_strings.py:267
 msgid ""
@@ -1391,8 +1393,8 @@ msgid ""
 "A romantic room at a safari lodge chosen for couples, with a private "
 "bathroom and beautiful views."
 msgstr ""
-"Une chambre romantique dans un lodge de safari choisi pour les couples, avec "
-"salle de bain privée et belles vues."
+"Une chambre romantique dans un lodge de safari choisi pour les couples, avec"
+" salle de bain privée et belles vues."
 
 #: core/content_strings.py:276
 msgid ""
@@ -1428,8 +1430,8 @@ msgstr ""
 #: core/content_strings.py:281
 msgid ""
 "Agree on a calm time to discuss serious matters, never in front of the "
-"children, and close every difficult conversation with a sincere dua for each "
-"other."
+"children, and close every difficult conversation with a sincere dua for each"
+" other."
 msgstr ""
 "Convenez d'un moment calme pour aborder les sujets sérieux, jamais devant "
 "les enfants, et terminez chaque conversation difficile par une invocation "
@@ -1442,8 +1444,8 @@ msgid ""
 "values."
 msgstr ""
 "Convenez tôt de la mahr et d'un budget réaliste, limitez les invités à la "
-"famille et aux amis proches, et choisissez des prestataires de confiance qui "
-"respectent les valeurs islamiques."
+"famille et aux amis proches, et choisissez des prestataires de confiance qui"
+" respectent les valeurs islamiques."
 
 #: core/content_strings.py:283
 msgid "Air Conditioning"
@@ -1470,8 +1472,8 @@ msgid ""
 "Allah created spouses so that we may find tranquillity in them, and placed "
 "love and mercy between them."
 msgstr ""
-"Allah a créé des épouses pour que nous trouvions en elles la sérénité, et Il "
-"a mis entre eux affection et miséricorde."
+"Allah a créé des épouses pour que nous trouvions en elles la sérénité, et Il"
+" a mis entre eux affection et miséricorde."
 
 #: core/content_strings.py:288
 msgid ""
@@ -1567,8 +1569,8 @@ msgstr "Meilleure vente"
 
 #: core/content_strings.py:307
 msgid ""
-"Boat trip to Mnemba Atoll for snorkeling with turtles and dolphins, followed "
-"by a sunset dhow cruise."
+"Boat trip to Mnemba Atoll for snorkeling with turtles and dolphins, followed"
+" by a sunset dhow cruise."
 msgstr ""
 "Excursion en bateau vers l'atoll de Mnemba pour nager avec les tortues et "
 "les dauphins, suivie d'une croisière en boutre au coucher du soleil."
@@ -1677,8 +1679,8 @@ msgstr "Espace de prière propre"
 
 #: core/content_strings.py:331
 msgid ""
-"Clear agreement about money removes one of the most common sources of stress "
-"at home."
+"Clear agreement about money removes one of the most common sources of stress"
+" at home."
 msgstr ""
 "Un accord clair sur l'argent supprime l'une des sources de tension les plus "
 "courantes au foyer."
@@ -1716,8 +1718,8 @@ msgstr "Résolution des conflits, Communication"
 msgid ""
 "Conflict is normal; how you handle it decides the health of your marriage."
 msgstr ""
-"Le conflit est normal ; c'est la façon de le gérer qui détermine la santé de "
-"votre mariage."
+"Le conflit est normal ; c'est la façon de le gérer qui détermine la santé de"
+" votre mariage."
 
 #: core/content_strings.py:340
 msgid ""
@@ -2034,7 +2036,8 @@ msgstr ""
 "Chaque mot gentil, chaque repas partagé et chaque sacrifice pour votre "
 "conjoint peut être un acte d'adoration s'il est fait pour Allah."
 
-#: core/content_strings.py:414 templates/about.html:36 templates/member.html:68
+#: core/content_strings.py:414 templates/about.html:36
+#: templates/member.html:68
 msgid "Family"
 msgstr "Famille"
 
@@ -2056,11 +2059,11 @@ msgstr "Planification financière, Famille"
 
 #: core/content_strings.py:419
 msgid ""
-"Five-star hotels, desert safaris, fine dining and the world's tallest tower: "
-"Dubai blends luxury and adventure, with halal food everywhere."
+"Five-star hotels, desert safaris, fine dining and the world's tallest tower:"
+" Dubai blends luxury and adventure, with halal food everywhere."
 msgstr ""
-"Hôtels cinq étoiles, safaris dans le désert, grande cuisine et la plus haute "
-"tour du monde : Dubaï allie luxe et aventure, avec de la nourriture halal "
+"Hôtels cinq étoiles, safaris dans le désert, grande cuisine et la plus haute"
+" tour du monde : Dubaï allie luxe et aventure, avec de la nourriture halal "
 "partout."
 
 #: core/content_strings.py:420
@@ -2180,10 +2183,10 @@ msgid ""
 "honeymoon. This package combines relaxation, adventure and unforgettable "
 "experiences designed for couples."
 msgstr ""
-"Offrez-vous une escapade romantique à Zanzibar, où eaux turquoise, plages de "
-"sable blanc et complexes de luxe forment le cadre idéal de votre lune de "
-"miel. Ce forfait allie détente, aventure et expériences inoubliables pensées "
-"pour les couples."
+"Offrez-vous une escapade romantique à Zanzibar, où eaux turquoise, plages de"
+" sable blanc et complexes de luxe forment le cadre idéal de votre lune de "
+"miel. Ce forfait allie détente, aventure et expériences inoubliables pensées"
+" pour les couples."
 
 #: core/content_strings.py:445
 msgid "Interactive session with qualified Islamic counsellors."
@@ -2528,8 +2531,8 @@ msgid ""
 "Pause before reacting, address the issue rather than the person, and look "
 "for a solution you can both accept."
 msgstr ""
-"Faites une pause avant de réagir, traitez le problème plutôt que la personne "
-"et cherchez une solution acceptable pour tous les deux."
+"Faites une pause avant de réagir, traitez le problème plutôt que la personne"
+" et cherchez une solution acceptable pour tous les deux."
 
 #: core/content_strings.py:516
 msgid "Personal Growth"
@@ -2581,8 +2584,8 @@ msgid ""
 "Praise good character often, correct with mercy, and pray for your children "
 "by name every day."
 msgstr ""
-"Louez souvent le bon comportement, corrigez avec miséricorde et priez chaque "
-"jour pour vos enfants en les nommant."
+"Louez souvent le bon comportement, corrigez avec miséricorde et priez chaque"
+" jour pour vos enfants en les nommant."
 
 #: core/content_strings.py:527
 msgid "Premium Featured"
@@ -2612,100 +2615,100 @@ msgstr "Villa privée"
 msgid ""
 "Private airport pickup, welcome drinks and check-in to your 5 star hotel."
 msgstr ""
-"Accueil privé à l'aéroport, boissons de bienvenue et installation dans votre "
-"hôtel 5 étoiles."
+"Accueil privé à l'aéroport, boissons de bienvenue et installation dans votre"
+" hôtel 5 étoiles."
 
 #: core/content_strings.py:534
 msgid ""
 "Private airport pickup, welcome drinks and check-in to your 5 star resort."
 msgstr ""
-"Accueil privé à l'aéroport, boissons de bienvenue et installation dans votre "
-"complexe 5 étoiles."
+"Accueil privé à l'aéroport, boissons de bienvenue et installation dans votre"
+" complexe 5 étoiles."
 
 #: core/content_strings.py:535
 msgid ""
 "Private airport pickup, welcome drinks and check-in to your beach hotel."
 msgstr ""
-"Accueil privé à l'aéroport, boissons de bienvenue et installation dans votre "
-"hôtel en bord de mer."
+"Accueil privé à l'aéroport, boissons de bienvenue et installation dans votre"
+" hôtel en bord de mer."
 
 #: core/content_strings.py:536
 msgid ""
 "Private airport pickup, welcome drinks and check-in to your beach resort."
 msgstr ""
-"Accueil privé à l'aéroport, boissons de bienvenue et installation dans votre "
-"complexe en bord de mer."
+"Accueil privé à l'aéroport, boissons de bienvenue et installation dans votre"
+" complexe en bord de mer."
 
 #: core/content_strings.py:537
 msgid ""
 "Private airport pickup, welcome drinks and check-in to your boutique hotel."
 msgstr ""
-"Accueil privé à l'aéroport, boissons de bienvenue et installation dans votre "
-"hôtel de charme."
+"Accueil privé à l'aéroport, boissons de bienvenue et installation dans votre"
+" hôtel de charme."
 
 #: core/content_strings.py:538
 msgid ""
 "Private airport pickup, welcome drinks and check-in to your boutique hotels."
 msgstr ""
-"Accueil privé à l'aéroport, boissons de bienvenue et installation dans votre "
-"hôtels de charme."
+"Accueil privé à l'aéroport, boissons de bienvenue et installation dans votre"
+" hôtels de charme."
 
 #: core/content_strings.py:539
 msgid ""
 "Private airport pickup, welcome drinks and check-in to your crater lodge."
 msgstr ""
-"Accueil privé à l'aéroport, boissons de bienvenue et installation dans votre "
-"lodge du cratère."
+"Accueil privé à l'aéroport, boissons de bienvenue et installation dans votre"
+" lodge du cratère."
 
 #: core/content_strings.py:540
 msgid ""
 "Private airport pickup, welcome drinks and check-in to your luxury hotel."
 msgstr ""
-"Accueil privé à l'aéroport, boissons de bienvenue et installation dans votre "
-"hôtel de luxe."
+"Accueil privé à l'aéroport, boissons de bienvenue et installation dans votre"
+" hôtel de luxe."
 
 #: core/content_strings.py:541
 msgid ""
 "Private airport pickup, welcome drinks and check-in to your luxury resort."
 msgstr ""
-"Accueil privé à l'aéroport, boissons de bienvenue et installation dans votre "
-"complexe de luxe."
+"Accueil privé à l'aéroport, boissons de bienvenue et installation dans votre"
+" complexe de luxe."
 
 #: core/content_strings.py:542
 msgid ""
 "Private airport pickup, welcome drinks and check-in to your luxury tented "
 "camp."
 msgstr ""
-"Accueil privé à l'aéroport, boissons de bienvenue et installation dans votre "
-"camp de tentes de luxe."
+"Accueil privé à l'aéroport, boissons de bienvenue et installation dans votre"
+" camp de tentes de luxe."
 
 #: core/content_strings.py:543
 msgid ""
 "Private airport pickup, welcome drinks and check-in to your mountain lodge."
 msgstr ""
-"Accueil privé à l'aéroport, boissons de bienvenue et installation dans votre "
-"lodge de montagne."
+"Accueil privé à l'aéroport, boissons de bienvenue et installation dans votre"
+" lodge de montagne."
 
 #: core/content_strings.py:544
 msgid ""
 "Private airport pickup, welcome drinks and check-in to your overwater villa."
 msgstr ""
-"Accueil privé à l'aéroport, boissons de bienvenue et installation dans votre "
-"villa sur pilotis."
+"Accueil privé à l'aéroport, boissons de bienvenue et installation dans votre"
+" villa sur pilotis."
 
 #: core/content_strings.py:545
 msgid ""
 "Private airport pickup, welcome drinks and check-in to your private villa."
 msgstr ""
-"Accueil privé à l'aéroport, boissons de bienvenue et installation dans votre "
-"villa privée."
+"Accueil privé à l'aéroport, boissons de bienvenue et installation dans votre"
+" villa privée."
 
 #: core/content_strings.py:546
 msgid ""
 "Private airport pickup, welcome drinks and check-in to your safari lodge."
 msgstr ""
-"Accueil privé à l'aéroport, boissons de bienvenue et installation dans votre "
-"lodge de safari."
+"Accueil privé à l'aéroport, boissons de bienvenue et installation dans votre"
+" lodge de safari."
 
 #: core/content_strings.py:547
 msgid ""
@@ -2733,8 +2736,8 @@ msgstr "Le Coran et la vie de famille"
 
 #: core/content_strings.py:552
 msgid ""
-"Raha Wedding Hall offers a beautiful, spacious and elegant venue for Islamic "
-"weddings (Nikah and Walima)."
+"Raha Wedding Hall offers a beautiful, spacious and elegant venue for Islamic"
+" weddings (Nikah and Walima)."
 msgstr ""
 "Raha Wedding Hall propose un lieu beau, spacieux et élégant pour les "
 "mariages islamiques (Nikah et Walima)."
@@ -2816,8 +2819,8 @@ msgid ""
 "Self-improvement steps to prepare mentally, spiritually and emotionally for "
 "marriage."
 msgstr ""
-"Des étapes pour se préparer mentalement, spirituellement et émotionnellement "
-"au mariage."
+"Des étapes pour se préparer mentalement, spirituellement et émotionnellement"
+" au mariage."
 
 #: core/content_strings.py:569
 msgid "Seminar"
@@ -2929,8 +2932,8 @@ msgstr "Occasions spéciales (anniversaire de mariage)"
 
 #: core/content_strings.py:595
 msgid ""
-"Spend on what will last: counselling, a home and savings for the first years "
-"of marriage."
+"Spend on what will last: counselling, a home and savings for the first years"
+" of marriage."
 msgstr ""
 "Dépensez pour ce qui dure : le conseil, un logement et une épargne pour les "
 "premières années de mariage."
@@ -2957,8 +2960,8 @@ msgstr ""
 
 #: core/content_strings.py:600
 msgid ""
-"Stay on the rim of the world's largest intact volcanic caldera and explore a "
-"crater full of lions, rhinos and flamingos."
+"Stay on the rim of the world's largest intact volcanic caldera and explore a"
+" crater full of lions, rhinos and flamingos."
 msgstr ""
 "Séjournez au bord de la plus grande caldeira volcanique intacte du monde et "
 "explorez un cratère peuplé de lions, de rhinocéros et de flamants."
@@ -2989,8 +2992,8 @@ msgid ""
 "of spouses, and build healthy habits with money, time and health."
 msgstr ""
 "Renforcez votre relation avec Allah, apprenez les droits et devoirs "
-"fondamentaux des époux et prenez de bonnes habitudes avec l'argent, le temps "
-"et la santé."
+"fondamentaux des époux et prenez de bonnes habitudes avec l'argent, le temps"
+" et la santé."
 
 #: core/content_strings.py:606
 msgid "Sunset Cruise"
@@ -3021,7 +3024,8 @@ msgid "Tables, chairs and VIP seating"
 msgstr "Tables, chaises et places VIP"
 
 #: core/content_strings.py:611
-msgid "Talk openly about income, debts and goals before and after the wedding."
+msgid ""
+"Talk openly about income, debts and goals before and after the wedding."
 msgstr ""
 "Parlez ouvertement des revenus, des dettes et des objectifs avant et après "
 "le mariage."
@@ -3106,11 +3110,11 @@ msgstr ""
 
 #: core/content_strings.py:627
 msgid ""
-"Walk the narrow streets of historic Stone Town, visit a spice farm and enjoy "
-"a Swahili lunch together."
+"Walk the narrow streets of historic Stone Town, visit a spice farm and enjoy"
+" a Swahili lunch together."
 msgstr ""
-"Flânez dans les ruelles de la vieille ville de Stone Town, visitez une ferme "
-"d'épices et savourez ensemble un déjeuner swahili."
+"Flânez dans les ruelles de la vieille ville de Stone Town, visitez une ferme"
+" d'épices et savourez ensemble un déjeuner swahili."
 
 #: core/content_strings.py:628
 msgid "Waterfall Hike"
@@ -3143,8 +3147,8 @@ msgstr "Femmes, Discussion"
 #: core/content_strings.py:634
 msgid ""
 "You stay in an ocean-view honeymoon suite with a king-size canopy bed, "
-"private terrace and outdoor shower. The resort has an infinity pool, a quiet "
-"prayer room, halal restaurants and direct access to a white-sand beach."
+"private terrace and outdoor shower. The resort has an infinity pool, a quiet"
+" prayer room, halal restaurants and direct access to a white-sand beach."
 msgstr ""
 "Vous séjournez dans une suite lune de miel vue sur l'océan avec lit king-"
 "size à baldaquin, terrasse privée et douche extérieure. Le complexe dispose "
@@ -3448,8 +3452,9 @@ msgstr "Couples"
 msgid "Currency"
 msgstr "Devise"
 
-#: core/form_labels.py:43 dashboard/resources.py:156 dashboard/resources.py:302
-#: dashboard/resources.py:558 dashboard/templates/dashboard/overview.html:28
+#: core/form_labels.py:43 dashboard/resources.py:156
+#: dashboard/resources.py:302 dashboard/resources.py:558
+#: dashboard/templates/dashboard/overview.html:28
 #: dashboard/templates/dashboard/overview.html:33
 #: dashboard/templates/dashboard/overview.html:38
 #: dashboard/templates/dashboard/overview.html:44
@@ -3460,7 +3465,8 @@ msgstr "Devise"
 msgid "Date"
 msgstr "Date"
 
-#: core/form_labels.py:44 dashboard/resources.py:388 dashboard/resources.py:450
+#: core/form_labels.py:44 dashboard/resources.py:388
+#: dashboard/resources.py:450
 msgid "Days"
 msgstr "Jours"
 
@@ -3474,8 +3480,9 @@ msgstr "Description"
 msgid "Destination"
 msgstr "Destination"
 
-#: core/form_labels.py:47 dashboard/resources.py:301 dashboard/resources.py:628
-#: templates/advert.html:50 templates/advert.html:59
+#: core/form_labels.py:47 dashboard/resources.py:301
+#: dashboard/resources.py:628 templates/advert.html:50
+#: templates/advert.html:59
 msgid "Details"
 msgstr "Détails"
 
@@ -3649,8 +3656,8 @@ msgstr "Laissez vide pour le générer à partir du titre."
 msgid "Lifestyle"
 msgstr "Mode de vie"
 
-#: core/form_labels.py:89 core/profile_changes.py:26 dashboard/resources.py:157
-#: dashboard/resources.py:332
+#: core/form_labels.py:89 core/profile_changes.py:26
+#: dashboard/resources.py:157 dashboard/resources.py:332
 #: dashboard/templates/dashboard/communications.html:37
 #: dashboard/templates/dashboard/matches.html:11
 #: dashboard/templates/dashboard/members.html:17
@@ -3690,8 +3697,9 @@ msgstr "Photos max"
 msgid "Meals detail"
 msgstr "Détail des repas"
 
-#: core/form_labels.py:97 dashboard/resources.py:176 dashboard/resources.py:557
-#: dashboard/resources.py:611 dashboard/templates/dashboard/matches_all.html:5
+#: core/form_labels.py:97 dashboard/resources.py:176
+#: dashboard/resources.py:557 dashboard/resources.py:611
+#: dashboard/templates/dashboard/matches_all.html:5
 #: dashboard/templates/dashboard/overview.html:38
 #: dashboard/templates/dashboard/overview.html:44
 #: members/templates/members/base.html:31
@@ -3788,7 +3796,8 @@ msgstr "Aperçu"
 #: dashboard/resources.py:517 dashboard/resources.py:548
 #: dashboard/resources.py:557
 #: dashboard/templates/dashboard/res_detail_ad-orders.html:8
-#: templates/advertise/dash_detail.html:85 templates/advertise/dash_new.html:71
+#: templates/advertise/dash_detail.html:85
+#: templates/advertise/dash_new.html:71
 msgid "Package"
 msgstr "Forfait"
 
@@ -4033,7 +4042,8 @@ msgstr "Prêt(e) à déménager"
 msgid "Workplace"
 msgstr "Lieu de travail"
 
-#: core/form_labels.py:163 dashboard/templates/dashboard/communications.html:36
+#: core/form_labels.py:163
+#: dashboard/templates/dashboard/communications.html:36
 #: members/templates/members/settings.html:69
 msgid "to"
 msgstr "à"
@@ -4116,7 +4126,7 @@ msgstr "Infos rapides"
 msgid "Education & career"
 msgstr "Études et carrière"
 
-#: core/forms.py:73 members/forms.py:18 members/setup.py:34
+#: core/forms.py:73 members/forms.py:18 members/setup.py:35
 msgid "Religion & values"
 msgstr "Religion et valeurs"
 
@@ -4168,7 +4178,8 @@ msgstr "Les messages vocaux peuvent durer jusqu’à 2 minutes."
 
 #: core/forms.py:118
 msgid "Write a message, attach a photo or record a voice note."
-msgstr "Écrivez un message, joignez une photo ou enregistrez un message vocal."
+msgstr ""
+"Écrivez un message, joignez une photo ou enregistrez un message vocal."
 
 #: core/forms.py:125
 msgid "Email address or username"
@@ -4214,8 +4225,8 @@ msgstr "Écrivez un commentaire respectueux"
 msgid ""
 "Special requests, e.g. flights, extra nights or a surprise for your spouse"
 msgstr ""
-"Demandes particulières, par ex. vols, nuits supplémentaires ou surprise pour "
-"votre conjoint(e)"
+"Demandes particulières, par ex. vols, nuits supplémentaires ou surprise pour"
+" votre conjoint(e)"
 
 #: core/forms.py:172
 msgid "Travel dates"
@@ -4311,7 +4322,8 @@ msgstr "ex. Maison deux chambres à louer à Mbezi"
 
 #: core/forms_ads.py:32
 msgid ""
-"What you offer, what is included, where you are and why customers choose you."
+"What you offer, what is included, where you are and why customers choose "
+"you."
 msgstr ""
 "Ce que vous proposez, ce qui est inclus, où vous êtes et pourquoi les "
 "clients vous choisissent."
@@ -4383,8 +4395,8 @@ msgid ""
 "This is a Sakinah member account. Use the member login, or create an "
 "advertiser account."
 msgstr ""
-"Ceci est un compte membre Sakinah. Utilisez la connexion membre, ou créez un "
-"compte annonceur."
+"Ceci est un compte membre Sakinah. Utilisez la connexion membre, ou créez un"
+" compte annonceur."
 
 #: core/forms_ads.py:172 templates/advertise/banner_new.html:13
 msgid "Choose a place"
@@ -4400,8 +4412,8 @@ msgstr "ex. https://votreboutique.co.tz ou 0712 345 678"
 
 #: core/forms_ads.py:185
 msgid ""
-"This place is fully booked right now. Please choose another one or try again "
-"later."
+"This place is fully booked right now. Please choose another one or try again"
+" later."
 msgstr ""
 "Cet emplacement est complet pour le moment. Choisissez-en un autre ou "
 "réessayez plus tard."
@@ -4516,7 +4528,8 @@ msgstr "Autorisez l’accès au micro pour passer des appels"
 
 #: core/js_strings.py:20
 msgid "The connection failed. Check your internet and try again."
-msgstr "La connexion a échoué. Vérifiez votre connexion internet et réessayez."
+msgstr ""
+"La connexion a échoué. Vérifiez votre connexion internet et réessayez."
 
 #: core/js_strings.py:21
 msgid "Call declined"
@@ -4581,8 +4594,8 @@ msgstr ""
 #: core/js_strings.py:35
 msgid "Allow microphone access in your browser to record a voice note."
 msgstr ""
-"Autorisez l’accès au micro dans votre navigateur pour enregistrer un message "
-"vocal."
+"Autorisez l’accès au micro dans votre navigateur pour enregistrer un message"
+" vocal."
 
 #: core/js_strings.py:36
 msgid "Ujumbe haukutumwa. Angalia mtandao wako."
@@ -4841,8 +4854,8 @@ msgstr "Ne faire pression sur personne pour accepter une demande en mariage."
 msgid ""
 "Consider involving a Wali or trusted family member in the marriage process."
 msgstr ""
-"Envisager d'impliquer un Wali ou un proche de confiance dans le processus de "
-"mariage."
+"Envisager d'impliquer un Wali ou un proche de confiance dans le processus de"
+" mariage."
 
 #: core/legal.py:35
 msgid ""
@@ -4965,11 +4978,11 @@ msgstr "Signalement et blocage"
 
 #: core/legal.py:51
 msgid ""
-"Members have the right to report suspicious profiles, inappropriate messages "
-"and misconduct."
+"Members have the right to report suspicious profiles, inappropriate messages"
+" and misconduct."
 msgstr ""
-"Les membres peuvent signaler les profils suspects, les messages inappropriés "
-"et les mauvais comportements."
+"Les membres peuvent signaler les profils suspects, les messages inappropriés"
+" et les mauvais comportements."
 
 #: core/legal.py:52
 msgid ""
@@ -5034,8 +5047,8 @@ msgid ""
 "Sakinah provides a platform for matrimonial introductions and compatibility "
 "discovery."
 msgstr ""
-"Sakinah offre une plateforme de rencontres matrimoniales et de découverte de "
-"la compatibilité."
+"Sakinah offre une plateforme de rencontres matrimoniales et de découverte de"
+" la compatibilité."
 
 #: core/legal.py:61
 msgid ""
@@ -5062,8 +5075,8 @@ msgid ""
 "Sakinah is not responsible for personal decisions, representations or "
 "agreements made between members outside the platform."
 msgstr ""
-"Sakinah n'est pas responsable des décisions, déclarations ou accords conclus "
-"entre membres en dehors de la plateforme."
+"Sakinah n'est pas responsable des décisions, déclarations ou accords conclus"
+" entre membres en dehors de la plateforme."
 
 #: core/legal.py:65
 msgid ""
@@ -5094,9 +5107,9 @@ msgstr ""
 
 #: core/legal.py:69
 msgid ""
-"Members will be notified of significant changes where appropriate. Continued "
-"use of the platform after changes take effect constitutes acceptance of the "
-"revised terms, subject to applicable law."
+"Members will be notified of significant changes where appropriate. Continued"
+" use of the platform after changes take effect constitutes acceptance of the"
+" revised terms, subject to applicable law."
 msgstr ""
 "Les membres seront informés des changements importants le cas échéant. "
 "Continuer à utiliser la plateforme après leur entrée en vigueur vaut "
@@ -5111,15 +5124,16 @@ msgid ""
 "These Terms and Conditions shall be governed by the applicable laws of the "
 "United Republic of Tanzania."
 msgstr ""
-"Ces conditions sont régies par les lois applicables de la République-Unie de "
-"Tanzanie."
+"Ces conditions sont régies par les lois applicables de la République-Unie de"
+" Tanzanie."
 
 #: core/legal.py:72
 msgid ""
 "Any disputes shall be handled through the appropriate legal procedures in "
 "Tanzania."
 msgstr ""
-"Tout litige sera traité selon les procédures légales appropriées en Tanzanie."
+"Tout litige sera traité selon les procédures légales appropriées en "
+"Tanzanie."
 
 #: core/legal.py:73
 msgid "Contact and Support"
@@ -5160,18 +5174,18 @@ msgid ""
 "process, share and protect your information when you visit or use our "
 "website and services."
 msgstr ""
-"Nous tenons à votre vie privée et nous engageons à protéger vos informations "
-"personnelles. Cette politique explique comment nous collectons, utilisons, "
-"conservons, traitons, partageons et protégeons vos informations lorsque vous "
-"visitez ou utilisez notre site et nos services."
+"Nous tenons à votre vie privée et nous engageons à protéger vos informations"
+" personnelles. Cette politique explique comment nous collectons, utilisons, "
+"conservons, traitons, partageons et protégeons vos informations lorsque vous"
+" visitez ou utilisez notre site et nos services."
 
 #: core/legal.py:85
 msgid ""
 "By registering or using Sakinah, you acknowledge that you have read this "
 "Privacy Policy."
 msgstr ""
-"En vous inscrivant ou en utilisant Sakinah, vous reconnaissez avoir lu cette "
-"politique de confidentialité."
+"En vous inscrivant ou en utilisant Sakinah, vous reconnaissez avoir lu cette"
+" politique de confidentialité."
 
 #: core/legal.py:86
 msgid "Information We Collect"
@@ -5322,7 +5336,8 @@ msgstr "Créer et gérer les comptes des membres."
 
 #: core/legal.py:102
 msgid "Build and display member profiles according to privacy settings."
-msgstr "Créer et afficher les profils selon les paramètres de confidentialité."
+msgstr ""
+"Créer et afficher les profils selon les paramètres de confidentialité."
 
 #: core/legal.py:102
 msgid "Recommend potential marriage partners."
@@ -5400,8 +5415,8 @@ msgstr "Les messages privés ne sont destinés qu'aux personnes concernées."
 msgid ""
 "Members should not disclose another member's information without permission."
 msgstr ""
-"Les membres ne doivent pas divulguer les informations d'un autre membre sans "
-"autorisation."
+"Les membres ne doivent pas divulguer les informations d'un autre membre sans"
+" autorisation."
 
 #: core/legal.py:113
 msgid ""
@@ -5462,8 +5477,8 @@ msgstr "Sécurité des données"
 
 #: core/legal.py:121
 msgid ""
-"We take reasonable technical and organisational measures to protect members' "
-"information against:"
+"We take reasonable technical and organisational measures to protect members'"
+" information against:"
 msgstr ""
 "Nous prenons des mesures techniques et organisationnelles raisonnables pour "
 "protéger les informations des membres contre :"
@@ -5491,7 +5506,8 @@ msgstr "Les activités frauduleuses."
 #: core/legal.py:123
 msgid ""
 "Security measures may include password protection, access restrictions, "
-"secure connections, system monitoring and authorised administrative controls."
+"secure connections, system monitoring and authorised administrative "
+"controls."
 msgstr ""
 "Ces mesures peuvent inclure mots de passe, restrictions d'accès, connexions "
 "sécurisées, surveillance des systèmes et contrôles administratifs autorisés."
@@ -5508,8 +5524,8 @@ msgstr "Conservation des données"
 #: core/legal.py:126
 msgid "We retain personal information only for as long as necessary to:"
 msgstr ""
-"Nous conservons les informations personnelles uniquement le temps nécessaire "
-"pour :"
+"Nous conservons les informations personnelles uniquement le temps nécessaire"
+" pour :"
 
 #: core/legal.py:127
 msgid "Provide Sakinah services."
@@ -5569,8 +5585,8 @@ msgstr "Maintenir la sécurité."
 
 #: core/legal.py:133
 msgid ""
-"Members may manage cookies through their browser settings. Disabling certain "
-"cookies may affect some website functions."
+"Members may manage cookies through their browser settings. Disabling certain"
+" cookies may affect some website functions."
 msgstr ""
 "Les membres peuvent gérer les cookies dans leur navigateur. En désactiver "
 "certains peut affecter des fonctions du site."
@@ -5619,8 +5635,8 @@ msgstr ""
 
 #: core/legal.py:138
 msgid ""
-"Sakinah is not responsible for the independent privacy practices of external "
-"websites or services. Members should review their respective privacy "
+"Sakinah is not responsible for the independent privacy practices of external"
+" websites or services. Members should review their respective privacy "
 "policies."
 msgstr ""
 "Sakinah n'est pas responsable des pratiques de confidentialité des sites ou "
@@ -5783,8 +5799,8 @@ msgstr ""
 #: core/legal.py:162
 msgid "Members may opt out of promotional communications where applicable."
 msgstr ""
-"Les membres peuvent se désinscrire des communications promotionnelles le cas "
-"échéant."
+"Les membres peuvent se désinscrire des communications promotionnelles le cas"
+" échéant."
 
 #: core/legal.py:163
 msgid "Changes to This Privacy Policy"
@@ -5847,9 +5863,9 @@ msgid ""
 "of your personal information, please contact the Sakinah Administration "
 "through the official website or our Help Centre."
 msgstr ""
-"Pour toute question, demande, réclamation ou inquiétude sur le traitement de "
-"vos informations, contactez l'administration de Sakinah via le site officiel "
-"ou notre centre d'aide."
+"Pour toute question, demande, réclamation ou inquiétude sur le traitement de"
+" vos informations, contactez l'administration de Sakinah via le site "
+"officiel ou notre centre d'aide."
 
 #: core/legal.py:179
 msgid "Our Safety Commitment"
@@ -6092,8 +6108,8 @@ msgid ""
 "Do not send photographs or videos that could expose you to blackmail, "
 "embarrassment or exploitation."
 msgstr ""
-"N'envoyez pas de photos ou vidéos qui pourraient vous exposer au chantage, à "
-"la honte ou à l'exploitation."
+"N'envoyez pas de photos ou vidéos qui pourraient vous exposer au chantage, à"
+" la honte ou à l'exploitation."
 
 #: core/legal.py:214
 msgid "Sharing another member's photographs without permission is prohibited."
@@ -6110,7 +6126,8 @@ msgstr "Lorsque vous décidez de rencontrer un partenaire potentiel :"
 
 #: core/legal.py:217
 msgid "Consider involving your Wali, family member or trusted person."
-msgstr "Pensez à impliquer votre Wali, un proche ou une personne de confiance."
+msgstr ""
+"Pensez à impliquer votre Wali, un proche ou une personne de confiance."
 
 #: core/legal.py:217
 msgid "Choose a public and familiar meeting location."
@@ -6247,7 +6264,8 @@ msgstr "Vous déconnectant après avoir utilisé un appareil partagé."
 
 #: core/legal.py:235
 msgid "Updating your password if you suspect unauthorised access."
-msgstr "Changeant votre mot de passe si vous soupçonnez un accès non autorisé."
+msgstr ""
+"Changeant votre mot de passe si vous soupçonnez un accès non autorisé."
 
 #: core/legal.py:235
 msgid "Enabling additional login security where available."
@@ -6288,7 +6306,8 @@ msgstr "Signalez les actes criminels aux autorités tanzaniennes compétentes."
 #: core/legal.py:240
 msgid ""
 "Seek assistance from a trusted family member or relevant support service."
-msgstr "Demandez l'aide d'un proche de confiance ou d'un service d'assistance."
+msgstr ""
+"Demandez l'aide d'un proche de confiance ou d'un service d'assistance."
 
 #: core/legal.py:241
 msgid ""
@@ -6419,8 +6438,8 @@ msgid ""
 "please contact the Sakinah Administration through the Help Centre: choose "
 "\"Complaint\" to report a concern."
 msgstr ""
-"Pour une plainte de sécurité, un profil suspect, un signalement de fraude ou "
-"une aide, contactez l'administration de Sakinah via le centre d'aide : "
+"Pour une plainte de sécurité, un profil suspect, un signalement de fraude ou"
+" une aide, contactez l'administration de Sakinah via le centre d'aide : "
 "choisissez « Réclamation » pour signaler un problème."
 
 #: core/middleware.py:144 templates/partials/login_fields.html:1
@@ -6462,8 +6481,8 @@ msgid ""
 "Shown to members on the Membership page when they upgrade, e.g. your Lipa "
 "Namba / till number."
 msgstr ""
-"Affiché aux membres sur la page Abonnement lors de la mise à niveau, par ex. "
-"votre Lipa Namba / numéro de caisse."
+"Affiché aux membres sur la page Abonnement lors de la mise à niveau, par ex."
+" votre Lipa Namba / numéro de caisse."
 
 #: core/models.py:29
 msgid ""
@@ -6482,8 +6501,8 @@ msgid ""
 "How many days count as one month of membership or advertising. Use a small "
 "number like 3 while testing payments, then 30."
 msgstr ""
-"Nombre de jours comptés comme un mois d’abonnement ou d’annonce. Utilisez un "
-"petit nombre comme 3 pendant les tests de paiement, puis 30."
+"Nombre de jours comptés comme un mois d’abonnement ou d’annonce. Utilisez un"
+" petit nombre comme 3 pendant les tests de paiement, puis 30."
 
 #: core/models.py:35 core/models.py:116
 msgid "WhatsApp number with country code, e.g. 255712345678"
@@ -6638,7 +6657,8 @@ msgstr "Séparés par des virgules, par ex. Mode de vie sain, Ouvert d’esprit"
 msgid "All Members"
 msgstr "Tous les membres"
 
-#: core/models.py:133 core/models.py:134 members/templates/members/find.html:20
+#: core/models.py:133 core/models.py:134
+#: members/templates/members/find.html:20
 msgid "Verified Members Only"
 msgstr "Membres vérifiés uniquement"
 
@@ -7079,8 +7099,8 @@ msgstr "Réclamation"
 #: dashboard/templates/dashboard/res_detail_banners.html:13
 #: templates/advertise/banner_detail.html:11
 #: templates/advertise/banner_new.html:8
-#: templates/advertise/dash_detail.html:11 templates/advertise/dash_new.html:10
-#: templates/payments/return.html:2
+#: templates/advertise/dash_detail.html:11
+#: templates/advertise/dash_new.html:10 templates/payments/return.html:2
 msgid "Payment"
 msgstr "Paiement"
 
@@ -7160,7 +7180,8 @@ msgstr "Nombre de jours de mise en avant sur le site, ex. 7, 15 ou 30."
 
 #: core/models_ads.py:51
 msgid ""
-"One per line. Start a line with - for something the package does not include."
+"One per line. Start a line with - for something the package does not "
+"include."
 msgstr ""
 "Un par ligne. Commencez une ligne par - pour ce que la formule n’inclut pas."
 
@@ -7301,7 +7322,8 @@ msgstr "Lien"
 
 #: core/models_banners.py:63
 msgid ""
-"Where people go when they tap the banner: your website, or a WhatsApp number."
+"Where people go when they tap the banner: your website, or a WhatsApp "
+"number."
 msgstr ""
 "Où vont les gens en touchant la bannière : votre site web ou un numéro "
 "WhatsApp."
@@ -7550,8 +7572,8 @@ msgstr ""
 
 #: core/models_honeymoon.py:66
 msgid ""
-"Icon for the extra: car, plane, map, dive, heart, villa, safari, wave, hike, "
-"gift."
+"Icon for the extra: car, plane, map, dive, heart, villa, safari, wave, hike,"
+" gift."
 msgstr ""
 "Icône de l’extra : car, plane, map, dive, heart, villa, safari, wave, hike, "
 "gift."
@@ -7581,8 +7603,8 @@ msgid ""
 "One day per line as Title|Details, e.g. Day 1 - Arrival|Airport pickup and "
 "welcome dinner."
 msgstr ""
-"Un jour par ligne sous la forme Titre|Détails, par ex. Jour 1 - Arrivée|"
-"Accueil à l’aéroport et dîner de bienvenue."
+"Un jour par ligne sous la forme Titre|Détails, par ex. Jour 1 - "
+"Arrivée|Accueil à l’aéroport et dîner de bienvenue."
 
 #: core/models_honeymoon.py:73
 msgid "What is included, one per line."
@@ -7830,8 +7852,8 @@ msgid ""
 "Umetumia dakika zote za simu za kifurushi chako. Rudia au ongeza kifurushi "
 "ili upige tena."
 msgstr ""
-"Vous avez utilisé toutes les minutes d'appel de votre formule. Renouvelez ou "
-"passez à une formule supérieure pour appeler à nouveau."
+"Vous avez utilisé toutes les minutes d'appel de votre formule. Renouvelez ou"
+" passez à une formule supérieure pour appeler à nouveau."
 
 #: core/views.py:237
 msgid "Kamilisha wasifu wako ili uweze kutuma ujumbe."
@@ -7842,16 +7864,16 @@ msgid ""
 "Kifurushi chako hakikuruhusu kuanzisha mazungumzo. Jiunge na kifurushi ili "
 "uanze; kujibu aliyekuandikia ni bure."
 msgstr ""
-"Votre offre ne permet pas de démarrer une conversation. Souscrivez une offre "
-"pour commencer ; répondre à qui vous écrit est gratuit."
+"Votre offre ne permet pas de démarrer une conversation. Souscrivez une offre"
+" pour commencer ; répondre à qui vous écrit est gratuit."
 
 #: core/views.py:246
 msgid ""
-"Umefikia kikomo cha mazungumzo mapya ya leo. Utaweza kuanzisha mengine baada "
-"ya masaa 24, au ongeza kifurushi."
+"Umefikia kikomo cha mazungumzo mapya ya leo. Utaweza kuanzisha mengine baada"
+" ya masaa 24, au ongeza kifurushi."
 msgstr ""
-"Vous avez atteint la limite de nouvelles conversations du jour. Vous pourrez "
-"en démarrer d’autres dans 24 heures, ou passez à une offre supérieure."
+"Vous avez atteint la limite de nouvelles conversations du jour. Vous pourrez"
+" en démarrer d’autres dans 24 heures, ou passez à une offre supérieure."
 
 #: core/views.py:292 templates/messages.html:93
 msgid "Huwezi kumtumia ujumbe mwanachama huyu."
@@ -7905,8 +7927,8 @@ msgid ""
 "Asante! We received your payment details. Your advert goes live as soon as "
 "our team confirms the payment."
 msgstr ""
-"Merci ! Nous avons reçu les détails de votre paiement. Votre annonce sera en "
-"ligne dès que notre équipe aura confirmé le paiement."
+"Merci ! Nous avons reçu les détails de votre paiement. Votre annonce sera en"
+" ligne dès que notre équipe aura confirmé le paiement."
 
 #: core/views_ads.py:210 core/views_banners.py:81
 msgid "Please check the payment details."
@@ -7919,7 +7941,8 @@ msgstr "Les emplacements de bannières sont en préparation. Revenez bientôt."
 #: core/views_banners.py:38
 msgid "Your banner is ready. One last step: pay to book the place."
 msgstr ""
-"Votre bannière est prête. Dernière étape : payez pour réserver l'emplacement."
+"Votre bannière est prête. Dernière étape : payez pour réserver "
+"l'emplacement."
 
 #: core/views_banners.py:79
 msgid ""
@@ -8032,9 +8055,9 @@ msgstr "Offres spéciales couples"
 
 #: core/views_honeymoon.py:129 core/views_honeymoon.py:156
 #: members/templates/members/base.html:21 templates/advert.html:5
-#: templates/advertise/dash_base.html:6 templates/honeymoon/destinations.html:5
-#: templates/partials/crumbs.html:2 templates/partials/navbar.html:5
-#: templates/partials/tabbar.html:2
+#: templates/advertise/dash_base.html:6
+#: templates/honeymoon/destinations.html:5 templates/partials/crumbs.html:2
+#: templates/partials/navbar.html:5 templates/partials/tabbar.html:2
 msgid "Home"
 msgstr "Accueil"
 
@@ -8057,8 +8080,8 @@ msgid ""
 "Asante! Your request for %(title)s was sent. Our travel team will contact "
 "you on %(phone)s very soon."
 msgstr ""
-"Merci ! Votre demande pour %(title)s a été envoyée. Notre équipe voyage vous "
-"contactera au %(phone)s très bientôt."
+"Merci ! Votre demande pour %(title)s a été envoyée. Notre équipe voyage vous"
+" contactera au %(phone)s très bientôt."
 
 #: core/views_honeymoon.py:176
 #, python-format
@@ -8093,8 +8116,8 @@ msgstr ""
 
 #: core/views_legal.py:12
 msgid ""
-"By registering, signing in or using Sakinah you agree to these terms. Please "
-"read them carefully."
+"By registering, signing in or using Sakinah you agree to these terms. Please"
+" read them carefully."
 msgstr ""
 "En vous inscrivant, en vous connectant ou en utilisant Sakinah, vous "
 "acceptez ces conditions. Lisez-les attentivement."
@@ -8131,7 +8154,8 @@ msgstr ""
 
 #: core/views_legal.py:22
 msgid "Your privacy, dignity and trust matter to us."
-msgstr "Votre vie privée, votre dignité et votre confiance comptent pour nous."
+msgstr ""
+"Votre vie privée, votre dignité et votre confiance comptent pour nous."
 
 #: core/views_legal.py:22
 msgid "Meaningful Connections. Marriage. Family. Trust."
@@ -8239,8 +8263,8 @@ msgstr ""
 #: core/views_support.py:34
 #, python-format
 msgid ""
-"Thank you! Your ticket number is %(number)s. Keep this page's link to follow "
-"it."
+"Thank you! Your ticket number is %(number)s. Keep this page's link to follow"
+" it."
 msgstr ""
 "Merci ! Votre numéro de ticket est %(number)s. Gardez le lien de cette page "
 "pour le suivre."
@@ -8475,7 +8499,8 @@ msgstr ""
 #: dashboard/resources.py:187
 msgid "Messages this plan may send in 24 hours. 0 = none, -1 = unlimited."
 msgstr ""
-"Messages que cette offre peut envoyer en 24 heures. 0 = aucun, -1 = illimité."
+"Messages que cette offre peut envoyer en 24 heures. 0 = aucun, -1 = "
+"illimité."
 
 #: dashboard/resources.py:188
 msgid ""
@@ -8542,7 +8567,8 @@ msgstr "Points forts de la page d’accueil"
 
 #: dashboard/resources.py:230
 msgid "The short feature boxes shown on the home page."
-msgstr "Les petits encadrés de fonctionnalités affichés sur la page d’accueil."
+msgstr ""
+"Les petits encadrés de fonctionnalités affichés sur la page d’accueil."
 
 #: dashboard/resources.py:236
 #: dashboard/templates/dashboard/communications.html:32
@@ -8833,8 +8859,8 @@ msgstr "Catégories de services"
 
 #: dashboard/resources.py:477
 msgid ""
-"Hongera! Your honeymoon booking is confirmed. Our team will share the travel "
-"details with you."
+"Hongera! Your honeymoon booking is confirmed. Our team will share the travel"
+" details with you."
 msgstr ""
 "Félicitations ! Votre réservation de lune de miel est confirmée. Notre "
 "équipe vous communiquera les détails du voyage."
@@ -9028,7 +9054,8 @@ msgstr "Premium :"
 
 #: dashboard/templates/dashboard/base.html:3
 #: dashboard/templates/dashboard/base.html:36
-#: members/templates/members/base.html:4 members/templates/members/base.html:39
+#: members/templates/members/base.html:4
+#: members/templates/members/base.html:39
 #: members/templates/members/dashboard.html:1
 #: templates/advertise/dash_base.html:19 templates/partials/auth_links.html:6
 msgid "Dashboard"
@@ -9095,8 +9122,9 @@ msgid "Change password"
 msgstr "Changer le mot de passe"
 
 #: dashboard/templates/dashboard/base.html:31
-#: members/templates/members/base.html:33 templates/advertise/dash_base.html:16
-#: templates/partials/auth_links.html:4 templates/partials/auth_links.html:11
+#: members/templates/members/base.html:33
+#: templates/advertise/dash_base.html:16 templates/partials/auth_links.html:4
+#: templates/partials/auth_links.html:11
 msgid "Logout"
 msgstr "Déconnexion"
 
@@ -9380,9 +9408,9 @@ msgid ""
 "Add BREVO_API_KEY (or RESEND_API_KEY) on Render to send real email. In-app "
 "messages and notifications work now."
 msgstr ""
-"L’e-mail n’est pas encore configuré : les e-mails sont seulement écrits dans "
-"le journal du serveur. Ajoutez BREVO_API_KEY (ou RESEND_API_KEY) sur Render "
-"pour envoyer de vrais e-mails. Les messages dans l’application et les "
+"L’e-mail n’est pas encore configuré : les e-mails sont seulement écrits dans"
+" le journal du serveur. Ajoutez BREVO_API_KEY (ou RESEND_API_KEY) sur Render"
+" pour envoyer de vrais e-mails. Les messages dans l’application et les "
 "notifications fonctionnent déjà."
 
 #: dashboard/templates/dashboard/communications.html:24
@@ -9518,8 +9546,8 @@ msgid ""
 "Manage members, payments, adverts, events and the content of the site from "
 "one place."
 msgstr ""
-"Gérez les membres, les paiements, les annonces, les événements et le contenu "
-"du site depuis un seul endroit."
+"Gérez les membres, les paiements, les annonces, les événements et le contenu"
+" du site depuis un seul endroit."
 
 #: dashboard/templates/dashboard/login.html:11
 msgid "Approve, verify and support members."
@@ -9561,7 +9589,8 @@ msgstr "Aller à la connexion membre"
 
 #: dashboard/templates/dashboard/matches.html:3
 msgid ""
-"Manage member matches, activities and events to build meaningful connections."
+"Manage member matches, activities and events to build meaningful "
+"connections."
 msgstr ""
 "Gérez les correspondances, activités et événements des membres pour créer "
 "des liens sincères."
@@ -9628,7 +9657,8 @@ msgstr "Premium"
 #: dashboard/templates/dashboard/members.html:20
 #: dashboard/templates/dashboard/res_list.html:10
 #: members/templates/members/find.html:5
-#: templates/honeymoon/destinations.html:10 templates/honeymoon/packages.html:8
+#: templates/honeymoon/destinations.html:10
+#: templates/honeymoon/packages.html:8
 msgid "Reset"
 msgstr "Réinitialiser"
 
@@ -10015,7 +10045,8 @@ msgstr "Affichage de %(start_index)s à %(end_index)s sur %(v_count)s membres"
 
 #: dashboard/templates/dashboard/members.html:77
 msgid ""
-"Exports the selected members, or everyone in this list when none are selected"
+"Exports the selected members, or everyone in this list when none are "
+"selected"
 msgstr ""
 "Exporte les membres sélectionnés, ou toute la liste si aucun n’est "
 "sélectionné"
@@ -10035,8 +10066,8 @@ msgstr "Envoyer un message aux membres sélectionnés"
 #: dashboard/templates/dashboard/members.html:88
 #, python-brace-format
 msgid ""
-"It arrives as a notification in their member dashboard. Use <code>{name}</"
-"code> for the member's first name."
+"It arrives as a notification in their member dashboard. Use "
+"<code>{name}</code> for the member's first name."
 msgstr ""
 "Il arrive comme notification dans leur tableau de bord membre. Utilisez "
 "<code>{name}</code> pour le prénom du membre."
@@ -10066,8 +10097,8 @@ msgid ""
 msgstr ""
 "La première ligne doit contenir les noms de colonnes : <code>name, age, "
 "gender, city, occupation</code> et éventuellement <code>phone, education, "
-"bio</code>. Le genre est M ou F. Les membres importés n’ont pas de connexion "
-"tant qu’ils ne s’inscrivent pas."
+"bio</code>. Le genre est M ou F. Les membres importés n’ont pas de connexion"
+" tant qu’ils ne s’inscrivent pas."
 
 #: dashboard/templates/dashboard/members.html:96
 msgid "Import"
@@ -10092,7 +10123,8 @@ msgid "Welcome, Super Admin"
 msgstr "Bienvenue, super administrateur"
 
 #: dashboard/templates/dashboard/overview.html:4
-msgid "Manage Sakinah platform, members, content, payments and all activities."
+msgid ""
+"Manage Sakinah platform, members, content, payments and all activities."
 msgstr ""
 "Gérez la plateforme Sakinah, les membres, le contenu, les paiements et "
 "toutes les activités."
@@ -10332,7 +10364,8 @@ msgid ""
 "pays by mobile money, bank or cash."
 msgstr ""
 "Aucun paiement enregistré pour l’instant. Utilisez <b>Enregistrer un "
-"paiement manuel</b> quand un membre paie par mobile money, banque ou espèces."
+"paiement manuel</b> quand un membre paie par mobile money, banque ou "
+"espèces."
 
 #: dashboard/templates/dashboard/payments.html:23
 msgid "Subscription Plans Revenue"
@@ -10367,8 +10400,8 @@ msgstr "Enregistrer le paiement"
 #: dashboard/templates/dashboard/payments.html:34
 msgid ""
 "Online gateways (Selcom, Pesapal, AzamPay) are not connected yet, so record "
-"mobile money, bank and cash payments here. A completed Premium payment for a "
-"member activates their plan immediately."
+"mobile money, bank and cash payments here. A completed Premium payment for a"
+" member activates their plan immediately."
 msgstr ""
 "Les passerelles en ligne (Selcom, Pesapal, AzamPay) ne sont pas encore "
 "connectées : enregistrez ici les paiements mobile money, bancaires et en "
@@ -10479,8 +10512,8 @@ msgstr "Imprimer / Enregistrer en PDF"
 #: templates/advertise/banner_detail.html:51
 #: templates/advertise/banner_new.html:17
 #: templates/advertise/banner_new.html:20
-#: templates/advertise/dash_detail.html:50 templates/advertise/dash_new.html:23
-#: templates/advertise/dash_new.html:27
+#: templates/advertise/dash_detail.html:50
+#: templates/advertise/dash_new.html:23 templates/advertise/dash_new.html:27
 #, python-format
 msgid "%(days)s day"
 msgid_plural "%(days)s days"
@@ -10516,8 +10549,8 @@ msgid ""
 "Changes to the live advert are made on the advert itself; the form below is "
 "the vendor's original request."
 msgstr ""
-"Les modifications de l’annonce en ligne se font sur l’annonce elle-même ; le "
-"formulaire ci-dessous est la demande d’origine du prestataire."
+"Les modifications de l’annonce en ligne se font sur l’annonce elle-même ; le"
+" formulaire ci-dessous est la demande d’origine du prestataire."
 
 #: dashboard/templates/dashboard/res_detail_banners.html:9
 #, python-format
@@ -10573,8 +10606,8 @@ msgstr "Sans compte"
 msgid ""
 "Phone only: call or WhatsApp them, the answer will not reach them by itself"
 msgstr ""
-"Téléphone uniquement : appelez-le ou écrivez-lui sur WhatsApp, la réponse ne "
-"lui parviendra pas seule"
+"Téléphone uniquement : appelez-le ou écrivez-lui sur WhatsApp, la réponse ne"
+" lui parviendra pas seule"
 
 #: dashboard/templates/dashboard/res_detail_tickets.html:9
 msgid "Open the visitor's page"
@@ -10694,8 +10727,8 @@ msgstr "Paramètres du site"
 #: dashboard/templates/dashboard/settings.html:3
 msgid "Business details, payment instructions and home page content."
 msgstr ""
-"Informations de l’entreprise, instructions de paiement et contenu de la page "
-"d’accueil."
+"Informations de l’entreprise, instructions de paiement et contenu de la page"
+" d’accueil."
 
 #: dashboard/templates/dashboard/settings.html:7
 msgid "Save Settings"
@@ -10958,8 +10991,8 @@ msgstr[0] ""
 "%(n)d membre ignoré (les comptes du personnel ne peuvent pas être modifiés "
 "ici)."
 msgstr[1] ""
-"%(n)d membres ignorés (les comptes du personnel ne peuvent pas être modifiés "
-"ici)."
+"%(n)d membres ignorés (les comptes du personnel ne peuvent pas être modifiés"
+" ici)."
 
 #: dashboard/views.py:425
 msgid "Member ID"
@@ -11129,9 +11162,9 @@ msgstr "Messages dans l’application"
 #: members/templates/members/notifications.html:3
 #: templates/advertise/dash_base.html:10 templates/advertise/dash_base.html:22
 #: templates/advertise/dash_notifications.html:1
-#: templates/advertise/dash_notifications.html:3 templates/notifications.html:3
-#: templates/notifications.html:5 templates/partials/auth_links.html:3
-#: templates/partials/auth_links.html:8
+#: templates/advertise/dash_notifications.html:3
+#: templates/notifications.html:3 templates/notifications.html:5
+#: templates/partials/auth_links.html:3 templates/partials/auth_links.html:8
 msgid "Notifications"
 msgstr "Notifications"
 
@@ -11185,8 +11218,8 @@ msgstr ""
 #: dashboard/views.py:642
 msgid "Check the error above in your email provider's dashboard."
 msgstr ""
-"Vérifiez l'erreur ci-dessus dans le tableau de bord de votre fournisseur d'e-"
-"mail."
+"Vérifiez l'erreur ci-dessus dans le tableau de bord de votre fournisseur "
+"d'e-mail."
 
 #: dashboard/views.py:651
 msgid "Type the email address to send the test to."
@@ -11335,8 +11368,8 @@ msgstr "Décochez pour empêcher cette personne de se connecter."
 #: dashboard/views_manage.py:123
 msgid "Required for a new account. Leave empty to keep the current password."
 msgstr ""
-"Obligatoire pour un nouveau compte. Laissez vide pour garder le mot de passe "
-"actuel."
+"Obligatoire pour un nouveau compte. Laissez vide pour garder le mot de passe"
+" actuel."
 
 #: dashboard/views_manage.py:130
 msgid "This username is taken."
@@ -11426,8 +11459,8 @@ msgstr "Vous avez utilisé toutes vos minutes d'appel"
 #: members/calls.py:63
 #, python-format
 msgid ""
-"All the voice and video call minutes on your %(plan)s are used. Messages and "
-"everything else on your plan keep working. Renew or upgrade to call again."
+"All the voice and video call minutes on your %(plan)s are used. Messages and"
+" everything else on your plan keep working. Renew or upgrade to call again."
 msgstr ""
 "Toutes les minutes d'appel vocal et vidéo de votre formule %(plan)s sont "
 "utilisées. Les messages et le reste de votre formule continuent de "
@@ -11455,8 +11488,8 @@ msgid ""
 "You have used all the call minutes on your plan. Renew or upgrade to call "
 "again."
 msgstr ""
-"Vous avez utilisé toutes les minutes d'appel de votre formule. Renouvelez ou "
-"passez à une formule supérieure pour appeler à nouveau."
+"Vous avez utilisé toutes les minutes d'appel de votre formule. Renouvelez ou"
+" passez à une formule supérieure pour appeler à nouveau."
 
 #: members/calls.py:94
 #, python-format
@@ -11586,11 +11619,11 @@ msgstr "6 mois"
 msgid "12 months"
 msgstr "12 mois"
 
-#: members/setup.py:32
+#: members/setup.py:33
 msgid "Your profile photo"
 msgstr "Votre photo de profil"
 
-#: members/setup.py:32
+#: members/setup.py:33
 msgid ""
 "A clear, recent photo of you. You can cover your eyes with a mask if you "
 "prefer."
@@ -11598,7 +11631,7 @@ msgstr ""
 "Une photo récente et nette de vous. Vous pouvez masquer vos yeux si vous "
 "préférez."
 
-#: members/setup.py:34
+#: members/setup.py:35
 msgid ""
 "Your faith and how you practise it matter most to people looking for a "
 "spouse here."
@@ -11606,54 +11639,56 @@ msgstr ""
 "Votre foi et votre pratique comptent le plus pour ceux qui cherchent un "
 "conjoint ici."
 
-#: members/setup.py:36
+#: members/setup.py:37
 msgid "About you"
 msgstr "À propos de vous"
 
-#: members/setup.py:36
+#: members/setup.py:37
 msgid "A few sentences about who you are and the marriage you hope for."
 msgstr "Quelques phrases sur qui vous êtes et le mariage que vous espérez."
 
-#: members/setup.py:38
+#: members/setup.py:39
 msgid "Who you are looking for"
 msgstr "Qui vous cherchez"
 
-#: members/setup.py:38
-msgid "The age and place you are looking for let us show you the right people."
+#: members/setup.py:39
+msgid ""
+"The age and place you are looking for let us show you the right people."
 msgstr ""
 "L'âge et le lieu que vous recherchez nous aident à vous montrer les bonnes "
 "personnes."
 
-#: members/setup.py:41
+#: members/setup.py:42
 msgid "Education & work"
 msgstr "Études et travail"
 
-#: members/setup.py:41
+#: members/setup.py:42
 msgid "This step takes your profile to 85%, which opens the packages."
 msgstr "Cette étape amène votre profil à 85 %, ce qui ouvre les forfaits."
 
-#: members/setup.py:43
+#: members/setup.py:44
 msgid "Your lifestyle"
 msgstr "Votre mode de vie"
 
-#: members/setup.py:43
-msgid "Height, languages and what you enjoy help others find things in common."
+#: members/setup.py:44
+msgid ""
+"Height, languages and what you enjoy help others find things in common."
 msgstr ""
 "Taille, langues et loisirs aident les autres à trouver des points communs."
 
-#: members/setup.py:46
+#: members/setup.py:47
 msgid "Your family"
 msgstr "Votre famille"
 
-#: members/setup.py:46
+#: members/setup.py:47
 msgid "Families matter in a nikah: share a little about yours."
 msgstr "La famille compte dans un nikah : parlez un peu de la vôtre."
 
-#: members/setup.py:49
+#: members/setup.py:50
 msgid "More photos"
 msgstr "Plus de photos"
 
-#: members/setup.py:49
+#: members/setup.py:50
 msgid ""
 "Add at least 3 more photos. Profiles with several photos get far more "
 "interest."
@@ -11661,15 +11696,15 @@ msgstr ""
 "Ajoutez au moins 3 autres photos. Les profils avec plusieurs photos "
 "suscitent bien plus d'intérêt."
 
-#: members/setup.py:90
+#: members/setup.py:113
 msgid "Do you pray? How often?"
 msgstr "Priez-vous ? À quelle fréquence ?"
 
-#: members/setup.py:91
+#: members/setup.py:114
 msgid "e.g. Five times a day"
 msgstr "ex. Cinq fois par jour"
 
-#: members/setup.py:93
+#: members/setup.py:116
 msgid "Write at least 40 characters, about two short sentences."
 msgstr "Écrivez au moins 40 caractères, environ deux phrases courtes."
 
@@ -11782,8 +11817,8 @@ msgid ""
 "Others keep seeing your old details until our team approves these changes. "
 "We will notify you."
 msgstr ""
-"Les autres verront vos anciennes informations jusqu’à l’approbation de notre "
-"équipe. Nous vous préviendrons."
+"Les autres verront vos anciennes informations jusqu’à l’approbation de notre"
+" équipe. Nous vous préviendrons."
 
 #: members/templates/members/_ptabs.html:3
 #: members/templates/members/profile.html:9
@@ -11997,12 +12032,13 @@ msgstr "Mon profil"
 msgid "Settings"
 msgstr "Paramètres"
 
-#: members/templates/members/base.html:32 templates/advertise/dash_base.html:15
+#: members/templates/members/base.html:32
+#: templates/advertise/dash_base.html:15
 msgid "Main website"
 msgstr "Site principal"
 
-#: members/templates/members/base.html:32 templates/advertise/dash_base.html:15
-#: templates/partials/auth_links.html:6
+#: members/templates/members/base.html:32
+#: templates/advertise/dash_base.html:15 templates/partials/auth_links.html:6
 msgid "Admin dashboard"
 msgstr "Tableau de bord admin"
 
@@ -12041,8 +12077,8 @@ msgstr "Abonnement"
 msgid "Safety &amp; Privacy"
 msgstr "Sécurité et confidentialité"
 
-#: members/templates/members/base.html:51 members/templates/members/help.html:1
-#: templates/advertise/dash_base.html:27
+#: members/templates/members/base.html:51
+#: members/templates/members/help.html:1 templates/advertise/dash_base.html:27
 msgid "Help &amp; Support"
 msgstr "Aide et support"
 
@@ -12091,8 +12127,8 @@ msgstr[1] "Essai gratuit : %(n)s jours restants"
 
 #: members/templates/members/base.html:63
 msgid ""
-"Unlimited messages with up to 5 people, and an hour of voice and video calls "
-"every day."
+"Unlimited messages with up to 5 people, and an hour of voice and video calls"
+" every day."
 msgstr ""
 "Messages illimités avec jusqu’à 5 personnes, et une heure d’appels audio et "
 "vidéo chaque jour."
@@ -12149,8 +12185,8 @@ msgstr ""
 #: members/templates/members/blocked_account.html:6
 msgid "If you think this is a mistake, please contact our support team."
 msgstr ""
-"Si vous pensez qu’il s’agit d’une erreur, veuillez contacter notre équipe de "
-"support."
+"Si vous pensez qu’il s’agit d’une erreur, veuillez contacter notre équipe de"
+" support."
 
 #: members/templates/members/blocked_account.html:7
 #: members/templates/members/help.html:6
@@ -12552,10 +12588,11 @@ msgstr "Rechercher des membres"
 
 #: members/templates/members/find.html:28
 msgid ""
-"Search and connect with genuine members for a serious and halal relationship."
+"Search and connect with genuine members for a serious and halal "
+"relationship."
 msgstr ""
-"Recherchez et rencontrez des membres authentiques pour une relation sérieuse "
-"et halal."
+"Recherchez et rencontrez des membres authentiques pour une relation sérieuse"
+" et halal."
 
 #: members/templates/members/find.html:32
 msgid "Search by name, keyword, or location..."
@@ -12603,10 +12640,11 @@ msgstr[0] "%(v_count)s membre trouvé"
 msgstr[1] "%(v_count)s membres trouvés"
 
 #: members/templates/members/find.html:43
-msgid "No members match these filters. Try widening the age range or location."
+msgid ""
+"No members match these filters. Try widening the age range or location."
 msgstr ""
-"Aucun membre ne correspond à ces filtres. Essayez d’élargir la tranche d’âge "
-"ou le lieu."
+"Aucun membre ne correspond à ces filtres. Essayez d’élargir la tranche d’âge"
+" ou le lieu."
 
 #: members/templates/members/help.html:3 templates/advertise/dash_base.html:25
 msgid "Help & Support"
@@ -12617,8 +12655,8 @@ msgid ""
 "We are here to help you. Find answers, contact our support team, or get "
 "guidance on using Sakinah."
 msgstr ""
-"Nous sommes là pour vous aider. Trouvez des réponses, contactez notre équipe "
-"de support ou obtenez de l’aide pour utiliser Sakinah."
+"Nous sommes là pour vous aider. Trouvez des réponses, contactez notre équipe"
+" de support ou obtenez de l’aide pour utiliser Sakinah."
 
 #: members/templates/members/help.html:5
 msgid "Knowledge Base"
@@ -12636,15 +12674,18 @@ msgstr "Parcourir les articles"
 msgid "Get help from our support team."
 msgstr "Obtenez de l’aide de notre équipe de support."
 
-#: members/templates/members/help.html:6 members/templates/members/help.html:36
+#: members/templates/members/help.html:6
+#: members/templates/members/help.html:36
 msgid "Send a Message"
 msgstr "Envoyer un message"
 
-#: members/templates/members/help.html:7 members/templates/members/help.html:37
+#: members/templates/members/help.html:7
+#: members/templates/members/help.html:37
 msgid "Live Chat"
 msgstr "Chat en direct"
 
-#: members/templates/members/help.html:7 members/templates/members/help.html:37
+#: members/templates/members/help.html:7
+#: members/templates/members/help.html:37
 msgid "Chat with our support agent (when online)."
 msgstr "Discutez avec notre agent de support (quand il est en ligne)."
 
@@ -12660,7 +12701,8 @@ msgstr "Signaler un problème"
 msgid "Report problems or suspicious behaviour."
 msgstr "Signalez des problèmes ou des comportements suspects."
 
-#: members/templates/members/help.html:8 members/templates/members/help.html:45
+#: members/templates/members/help.html:8
+#: members/templates/members/help.html:45
 msgid "Report Now"
 msgstr "Signaler maintenant"
 
@@ -13042,7 +13084,8 @@ msgstr "Votre profil est prêt : choisissez votre forfait"
 
 #: members/templates/members/membership.html:7
 msgid ""
-"Pick a package now, or start with your 7-day free trial and upgrade any time."
+"Pick a package now, or start with your 7-day free trial and upgrade any "
+"time."
 msgstr ""
 "Choisissez un forfait maintenant, ou commencez par l’essai gratuit de 7 "
 "jours et passez à un forfait quand vous voulez."
@@ -13106,7 +13149,8 @@ msgstr "Comment payer"
 
 #: members/templates/members/membership.html:30
 msgid "Pay the amount for your plan by mobile money or bank."
-msgstr "Payez le montant de votre offre par mobile money ou virement bancaire."
+msgstr ""
+"Payez le montant de votre offre par mobile money ou virement bancaire."
 
 #: members/templates/members/membership.html:30
 msgid "Enter the phone number and the transaction reference below."
@@ -13465,8 +13509,8 @@ msgstr[0] ""
 "Essai gratuit : vous pouvez lancer une conversation avec %(n)s personne de "
 "plus."
 msgstr[1] ""
-"Essai gratuit : vous pouvez lancer des conversations avec %(n)s personnes de "
-"plus."
+"Essai gratuit : vous pouvez lancer des conversations avec %(n)s personnes de"
+" plus."
 
 #: members/templates/members/messages.html:70
 #, python-format
@@ -13616,8 +13660,8 @@ msgstr "Mes photos (%(n_photos)s/6)"
 #: members/templates/members/photos.html:9
 #: members/templates/members/setup.html:66
 msgid ""
-"Turn this on before adding a photo: your eyes are covered with a mask so you "
-"are harder to recognise. You decide."
+"Turn this on before adding a photo: your eyes are covered with a mask so you"
+" are harder to recognise. You decide."
 msgstr ""
 "Activez ceci avant d’ajouter une photo : vos yeux sont couverts d’un masque "
 "pour que l’on vous reconnaisse moins facilement. C’est vous qui décidez."
@@ -13625,11 +13669,11 @@ msgstr ""
 #: members/templates/members/photos.html:13
 #: members/templates/members/photos.html:18
 msgid ""
-"Cover your eyes on this photo? This cannot be undone; upload the photo again "
-"to show your eyes."
+"Cover your eyes on this photo? This cannot be undone; upload the photo again"
+" to show your eyes."
 msgstr ""
-"Couvrir vos yeux sur cette photo ? Cette action est irréversible ; envoyez à "
-"nouveau la photo pour montrer vos yeux."
+"Couvrir vos yeux sur cette photo ? Cette action est irréversible ; envoyez à"
+" nouveau la photo pour montrer vos yeux."
 
 #: members/templates/members/photos.html:13
 #: members/templates/members/photos.html:18
@@ -13709,11 +13753,11 @@ msgstr "Modifier dans les paramètres de confidentialité"
 
 #: members/templates/members/preferences.html:8
 msgid ""
-"These settings decide who appears in your suggested matches on the dashboard "
-"and the default filters in Find a Match."
+"These settings decide who appears in your suggested matches on the dashboard"
+" and the default filters in Find a Match."
 msgstr ""
-"Ces réglages déterminent qui apparaît dans vos suggestions sur le tableau de "
-"bord et les filtres par défaut de « Trouver un partenaire »."
+"Ces réglages déterminent qui apparaît dans vos suggestions sur le tableau de"
+" bord et les filtres par défaut de « Trouver un partenaire »."
 
 #: members/templates/members/preferences.html:10
 msgid "Save Preferences"
@@ -13940,7 +13984,8 @@ msgstr "Signalez, bloquez ou obtenez de l’aide à tout moment"
 
 #: members/templates/members/safety.html:28
 msgid "Control who can see your information and how you interact."
-msgstr "Contrôlez qui peut voir vos informations et comment vous interagissez."
+msgstr ""
+"Contrôlez qui peut voir vos informations et comment vous interagissez."
 
 #: members/templates/members/safety.html:29
 msgid "Please check the highlighted settings."
@@ -14029,7 +14074,8 @@ msgstr "Signaler et bloquer"
 #: members/templates/members/safety.html:46
 msgid "Report suspicious behaviour and block unwanted users."
 msgstr ""
-"Signalez les comportements suspects et bloquez les utilisateurs indésirables."
+"Signalez les comportements suspects et bloquez les utilisateurs "
+"indésirables."
 
 #: members/templates/members/safety.html:47
 msgid "Content Monitoring"
@@ -14089,7 +14135,8 @@ msgstr "Communauté de confiance"
 #: members/templates/members/safety.html:61
 msgid "Building sincere and respectful connections within Islamic values."
 msgstr ""
-"Créer des liens sincères et respectueux dans le cadre des valeurs islamiques."
+"Créer des liens sincères et respectueux dans le cadre des valeurs "
+"islamiques."
 
 #: members/templates/members/safety.html:67
 msgid "Members see the green verified badge on your profile."
@@ -14103,8 +14150,8 @@ msgstr "Votre profil n’est pas encore vérifié"
 msgid ""
 "Verified members get more trust and more responses. It only takes a minute."
 msgstr ""
-"Les membres vérifiés inspirent plus confiance et reçoivent plus de réponses. "
-"Cela ne prend qu’une minute."
+"Les membres vérifiés inspirent plus confiance et reçoivent plus de réponses."
+" Cela ne prend qu’une minute."
 
 #: members/templates/members/safety.html:68
 msgid "Verify my profile"
@@ -14112,8 +14159,8 @@ msgstr "Vérifier mon profil"
 
 #: members/templates/members/safety.html:73
 msgid ""
-"Blocked members cannot see your profile or message you, and you will not see "
-"them."
+"Blocked members cannot see your profile or message you, and you will not see"
+" them."
 msgstr ""
 "Les membres bloqués ne peuvent ni voir votre profil ni vous écrire, et vous "
 "ne les verrez pas."
@@ -14138,8 +14185,8 @@ msgstr "Signaler un membre ou un problème"
 #: members/templates/members/safety.html:80
 msgid "Reports are private. Our team reviews every report and takes action."
 msgstr ""
-"Les signalements sont confidentiels. Notre équipe examine chaque signalement "
-"et agit."
+"Les signalements sont confidentiels. Notre équipe examine chaque signalement"
+" et agit."
 
 #: members/templates/members/safety.html:83 templates/member.html:139
 msgid "Send Report"
@@ -14205,7 +14252,8 @@ msgstr "Partager trop tôt ses coordonnées personnelles"
 msgid "Any illegal activities"
 msgstr "Toute activité illégale"
 
-#: members/templates/members/safety.html:93 templates/honeymoon/package.html:90
+#: members/templates/members/safety.html:93
+#: templates/honeymoon/package.html:90
 msgid "Need Help?"
 msgstr "Besoin d’aide ?"
 
@@ -14399,7 +14447,8 @@ msgstr "Réactiver votre compte et afficher à nouveau votre profil ?"
 
 #: members/templates/members/settings.html:91
 msgid ""
-"Deactivate your account? Your profile will be hidden until you reactivate it."
+"Deactivate your account? Your profile will be hidden until you reactivate "
+"it."
 msgstr ""
 "Désactiver votre compte ? Votre profil sera masqué jusqu’à sa réactivation."
 
@@ -14429,10 +14478,11 @@ msgstr "Supprimer définitivement votre compte"
 
 #: members/templates/members/settings.html:93
 msgid ""
-"This permanently deletes your account, profile, messages and likes. Continue?"
+"This permanently deletes your account, profile, messages and likes. "
+"Continue?"
 msgstr ""
-"Cela supprime définitivement votre compte, votre profil, vos messages et vos "
-"j’aime. Continuer ?"
+"Cela supprime définitivement votre compte, votre profil, vos messages et vos"
+" j’aime. Continuer ?"
 
 #: members/templates/members/settings.html:93
 msgid "Enter your password to confirm. This cannot be undone."
@@ -14456,7 +14506,8 @@ msgstr "Créez votre profil"
 #: members/templates/members/setup.html:4
 #, python-format
 msgid ""
-"Save this step to reach %(essential_pct)s%%: search, messages and calls open!"
+"Save this step to reach %(essential_pct)s%%: search, messages and calls "
+"open!"
 msgstr ""
 "Enregistrez cette étape pour atteindre %(essential_pct)s%% : recherche, "
 "messages et appels s'ouvrent !"
@@ -14500,6 +14551,15 @@ msgstr "complété"
 msgid "Search, messages & calls"
 msgstr "Recherche, messages et appels"
 
+#: members/templates/members/setup.html:39
+#: members/templates/members/setup.html:48
+msgid "Optional"
+msgstr "Facultatif"
+
+#: members/templates/members/setup.html:48
+msgid "Required"
+msgstr "Obligatoire"
+
 #: members/templates/members/setup.html:54
 #, python-format
 msgid "%(extra)s of %(extra_need)s extra photos"
@@ -14513,11 +14573,11 @@ msgstr "Choisir une photo"
 msgid "Selfie or back camera"
 msgstr "Selfie ou caméra arrière"
 
-#: members/templates/members/setup.html:77 members/views.py:829
+#: members/templates/members/setup.html:77 members/views.py:837
 msgid "Add your photo to continue."
 msgstr "Ajoutez votre photo pour continuer."
 
-#: members/templates/members/setup.html:77 members/views.py:830
+#: members/templates/members/setup.html:77 members/views.py:838
 #, python-format
 msgid "Add at least %(n)s more photos to continue."
 msgstr "Ajoutez au moins %(n)s autres photos pour continuer."
@@ -14526,11 +14586,19 @@ msgstr "Ajoutez au moins %(n)s autres photos pour continuer."
 msgid "Fill in the parts marked * to continue."
 msgstr "Remplissez les champs marqués * pour continuer."
 
-#: members/templates/members/setup.html:79
+#: members/templates/members/setup.html:77
+msgid "Or skip it and come back later."
+msgstr "Ou passez-la et revenez plus tard."
+
+#: members/templates/members/setup.html:78
+msgid "Skip"
+msgstr "Passer"
+
+#: members/templates/members/setup.html:80
 msgid "Finish"
 msgstr "Terminer"
 
-#: members/templates/members/setup.html:79
+#: members/templates/members/setup.html:80
 msgid "Save and continue"
 msgstr "Enregistrer et continuer"
 
@@ -14573,18 +14641,19 @@ msgid ""
 "You sent a verification request on %(created)s. Our team will review it and "
 "update your profile."
 msgstr ""
-"Vous avez envoyé une demande de vérification le %(created)s. Notre équipe va "
-"l’examiner et mettre à jour votre profil."
+"Vous avez envoyé une demande de vérification le %(created)s. Notre équipe va"
+" l’examiner et mettre à jour votre profil."
 
 #: members/templates/members/verification.html:13
 msgid ""
 "Verified members get more trust and more responses. Upload a clear photo of "
-"your National ID (NIDA), passport or driving licence. It is only seen by our "
-"admin team."
+"your National ID (NIDA), passport or driving licence. It is only seen by our"
+" admin team."
 msgstr ""
-"Les membres vérifiés inspirent plus confiance et reçoivent plus de réponses. "
-"Envoyez une photo nette de votre carte d’identité nationale (NIDA), "
-"passeport ou permis de conduire. Seule notre équipe d’administration la voit."
+"Les membres vérifiés inspirent plus confiance et reçoivent plus de réponses."
+" Envoyez une photo nette de votre carte d’identité nationale (NIDA), "
+"passeport ou permis de conduire. Seule notre équipe d’administration la "
+"voit."
 
 #: members/templates/members/verification.html:16
 msgid "Send for Verification"
@@ -14600,7 +14669,8 @@ msgstr "Badge vérifié sur votre profil"
 
 #: members/templates/members/verification.html:21
 msgid "Appear to members who only accept verified profiles"
-msgstr "Apparaître auprès des membres qui n’acceptent que les profils vérifiés"
+msgstr ""
+"Apparaître auprès des membres qui n’acceptent que les profils vérifiés"
 
 #: members/templates/members/verification.html:21
 msgid "Message members who only accept verified members"
@@ -14724,8 +14794,8 @@ msgid ""
 "You have started all of today's conversations. More in 24 hours, or upgrade "
 "for a bigger plan."
 msgstr ""
-"Vous avez démarré toutes vos conversations du jour. D’autres dans 24 heures, "
-"ou passez à une offre plus grande."
+"Vous avez démarré toutes vos conversations du jour. D’autres dans 24 heures,"
+" ou passez à une offre plus grande."
 
 #: members/views.py:209
 msgid "This member is no longer on Sakinah."
@@ -15001,7 +15071,8 @@ msgstr "Paramètres de confidentialité enregistrés."
 #, python-format
 msgid "%(name)s blocked. They can no longer see or message you."
 msgstr ""
-"%(name)s est bloqué(e). Cette personne ne peut plus vous voir ni vous écrire."
+"%(name)s est bloqué(e). Cette personne ne peut plus vous voir ni vous "
+"écrire."
 
 #: members/views.py:648
 #, python-format
@@ -15070,8 +15141,8 @@ msgstr "Sakinah est-il gratuit ?"
 
 #: members/views.py:740
 msgid ""
-"Yes. Creating a profile, searching and sending likes are free. Premium plans "
-"add more features."
+"Yes. Creating a profile, searching and sending likes are free. Premium plans"
+" add more features."
 msgstr ""
 "Oui. Créer un profil, rechercher et envoyer des j’aime est gratuit. Les "
 "offres Premium ajoutent des fonctionnalités."
@@ -15157,8 +15228,8 @@ msgid ""
 "Open Membership, choose a plan, pay by mobile money and enter the "
 "transaction reference."
 msgstr ""
-"Ouvrez Abonnement, choisissez une offre, payez par mobile money et saisissez "
-"la référence de la transaction."
+"Ouvrez Abonnement, choisissez une offre, payez par mobile money et saisissez"
+" la référence de la transaction."
 
 #: members/views.py:749
 msgid "Do plans renew automatically?"
@@ -15180,11 +15251,11 @@ msgstr "Qui peut voir mon profil ?"
 
 #: members/views.py:751
 msgid ""
-"You decide in Safety & Privacy: everyone, verified members, premium members, "
-"or hidden."
+"You decide in Safety & Privacy: everyone, verified members, premium members,"
+" or hidden."
 msgstr ""
-"C’est vous qui décidez dans Sécurité et confidentialité : tout le monde, les "
-"membres vérifiés, les membres premium ou personne."
+"C’est vous qui décidez dans Sécurité et confidentialité : tout le monde, les"
+" membres vérifiés, les membres premium ou personne."
 
 #: members/views.py:752
 msgid "How do I block someone?"
@@ -15192,8 +15263,8 @@ msgstr "Comment bloquer quelqu’un ?"
 
 #: members/views.py:752
 msgid ""
-"Open their profile or conversation and choose Block. Manage blocked users in "
-"Safety & Privacy."
+"Open their profile or conversation and choose Block. Manage blocked users in"
+" Safety & Privacy."
 msgstr ""
 "Ouvrez son profil ou la conversation et choisissez Bloquer. Gérez les "
 "utilisateurs bloqués dans Sécurité et confidentialité."
@@ -15215,8 +15286,8 @@ msgstr "J’ai oublié mon mot de passe"
 #: members/views.py:754
 msgid "Use 'Forgot password?' on the login page to get a reset link by email."
 msgstr ""
-"Utilisez « Mot de passe oublié ? » sur la page de connexion pour recevoir un "
-"lien par e-mail."
+"Utilisez « Mot de passe oublié ? » sur la page de connexion pour recevoir un"
+" lien par e-mail."
 
 #: members/views.py:755
 msgid "The site is not working"
@@ -15262,14 +15333,20 @@ msgid ""
 "Asante! Our support team received your message and will reply by email or "
 "notification."
 msgstr ""
-"Merci ! Notre équipe de support a reçu votre message et vous répondra par e-"
-"mail ou par notification."
+"Merci ! Notre équipe de support a reçu votre message et vous répondra par "
+"e-mail ou par notification."
 
 #: members/views.py:773
 msgid "Search members, topics, or help articles..."
 msgstr "Rechercher des membres, sujets ou articles d’aide..."
 
-#: members/views.py:853
+#: members/views.py:822
+msgid "This step is needed to use Sakinah, so it cannot be skipped."
+msgstr ""
+"Cette étape est nécessaire pour utiliser Sakinah, elle ne peut donc pas être"
+" passée."
+
+#: members/views.py:863
 msgid ""
 "Well done! Your free trial has started: you can now search, send messages "
 "and call."
@@ -15277,7 +15354,7 @@ msgstr ""
 "Bravo ! Votre essai gratuit a commencé : vous pouvez chercher, écrire et "
 "appeler."
 
-#: members/views.py:857
+#: members/views.py:867
 #, python-format
 msgid "Your profile is at %(pct)s%%: the packages are now open to you."
 msgstr "Votre profil est à %(pct)s%% : les forfaits vous sont ouverts."
@@ -15318,8 +15395,8 @@ msgstr ""
 #: templates/about.html:18
 msgid ""
 "Our platform provides a welcoming and secure environment where individuals "
-"can discover potential partners, connect, communicate and explore meaningful "
-"relationships with marriage as the ultimate goal."
+"can discover potential partners, connect, communicate and explore meaningful"
+" relationships with marriage as the ultimate goal."
 msgstr ""
 "Notre plateforme offre un cadre accueillant et sûr pour découvrir des "
 "partenaires potentiels, se connecter, échanger et construire des relations "
@@ -15462,10 +15539,11 @@ msgid "Our Commitment"
 msgstr "Notre engagement"
 
 #: templates/about.html:56
-msgid "Choosing a life partner is one of the most important decisions in life."
+msgid ""
+"Choosing a life partner is one of the most important decisions in life."
 msgstr ""
-"Choisir un partenaire de vie est l'une des décisions les plus importantes de "
-"la vie."
+"Choisir un partenaire de vie est l'une des décisions les plus importantes de"
+" la vie."
 
 #: templates/about.html:57
 msgid ""
@@ -15658,8 +15736,8 @@ msgid ""
 "Your own advertiser account: create adverts, pay with M-Pesa, Airtel Money, "
 "Mixx by Yas or card, and follow your views and inquiries."
 msgstr ""
-"Votre propre compte annonceur : créez des annonces, payez par M-Pesa, Airtel "
-"Money, Mixx by Yas ou carte, et suivez vos vues et demandes."
+"Votre propre compte annonceur : créez des annonces, payez par M-Pesa, Airtel"
+" Money, Mixx by Yas ou carte, et suivez vos vues et demandes."
 
 #: templates/advertise/_auth_art.html:7
 msgid "Reach thousands of Tanzanians"
@@ -15750,8 +15828,8 @@ msgstr "Paiement reçu, nous le vérifions"
 
 #: templates/advertise/banner_detail.html:30
 msgid ""
-"It goes live as soon as it is approved, usually within a few hours. You will "
-"get a notification."
+"It goes live as soon as it is approved, usually within a few hours. You will"
+" get a notification."
 msgstr ""
 "Elle sera publiée dès sa validation, généralement en quelques heures. Vous "
 "recevrez une notification."
@@ -15844,7 +15922,8 @@ msgid "I have paid - submit"
 msgstr "J’ai payé - envoyer"
 
 #: templates/advertise/banner_detail.html:76
-#: templates/advertise/banner_new.html:8 templates/advertise/banner_new.html:25
+#: templates/advertise/banner_new.html:8
+#: templates/advertise/banner_new.html:25
 msgid "Your banner"
 msgstr "Votre bannière"
 
@@ -15876,8 +15955,8 @@ msgstr "Téléchargez l'image de votre bannière"
 #: templates/advertise/banner_new.html:32
 msgid "We review every banner. Pictures must suit a family, halal platform."
 msgstr ""
-"Nous vérifions chaque bannière. Les images doivent convenir à une plateforme "
-"familiale et halal."
+"Nous vérifions chaque bannière. Les images doivent convenir à une plateforme"
+" familiale et halal."
 
 #: templates/advertise/banner_new.html:35 templates/advertise/dash_new.html:63
 msgid "Live preview"
@@ -16000,8 +16079,8 @@ msgstr "Votre annonce n’a pas été approuvée"
 #: templates/advertise/dash_detail.html:20
 msgid "Our team could not publish this advert. Please contact us for details."
 msgstr ""
-"Notre équipe n’a pas pu publier cette annonce. Contactez-nous pour en savoir "
-"plus."
+"Notre équipe n’a pas pu publier cette annonce. Contactez-nous pour en savoir"
+" plus."
 
 #: templates/advertise/dash_detail.html:22
 msgid "One last step: pay to publish"
@@ -16019,16 +16098,16 @@ msgstr[0] ""
 "Payez %(currency)s %(amount)s pour %(days)s jour sur le site. Votre annonce "
 "est publiée dès la confirmation du paiement."
 msgstr[1] ""
-"Payez %(currency)s %(amount)s pour %(days)s jours sur le site. Votre annonce "
-"est publiée dès la confirmation du paiement."
+"Payez %(currency)s %(amount)s pour %(days)s jours sur le site. Votre annonce"
+" est publiée dès la confirmation du paiement."
 
 #: templates/advertise/dash_detail.html:26
 msgid ""
-"Your advert goes live as soon as the payment is confirmed. This page updates "
-"on its own."
+"Your advert goes live as soon as the payment is confirmed. This page updates"
+" on its own."
 msgstr ""
-"Votre annonce est publiée dès la confirmation du paiement. Cette page se met "
-"à jour toute seule."
+"Votre annonce est publiée dès la confirmation du paiement. Cette page se met"
+" à jour toute seule."
 
 #: templates/advertise/dash_detail.html:28
 msgid "Your advert has ended"
@@ -16212,13 +16291,13 @@ msgstr "Montrez votre activité à <em>des milliers de Tanzaniens</em>"
 #, python-format
 msgid ""
 "%(brand)s is visited every day by serious, active people from all over "
-"Tanzania. Advertise your shop, service, property, vehicle, job or event, and "
-"let customers reach you directly."
+"Tanzania. Advertise your shop, service, property, vehicle, job or event, and"
+" let customers reach you directly."
 msgstr ""
 "%(brand)s est visité chaque jour par des personnes sérieuses et actives de "
 "toute la Tanzanie. Annoncez votre boutique, service, bien immobilier, "
-"véhicule, offre d'emploi ou événement, et laissez les clients vous contacter "
-"directement."
+"véhicule, offre d'emploi ou événement, et laissez les clients vous contacter"
+" directement."
 
 #: templates/advertise/landing.html:11 templates/advertise/landing.html:139
 msgid "Start my advert"
@@ -16353,7 +16432,8 @@ msgstr ""
 
 #: templates/advertise/landing.html:62
 msgid ""
-"Your advert page shows how many people viewed it and how many sent inquiries."
+"Your advert page shows how many people viewed it and how many sent "
+"inquiries."
 msgstr ""
 "La page de votre annonce indique combien de personnes l’ont vue et combien "
 "ont envoyé une demande."
@@ -16406,7 +16486,8 @@ msgstr "En ligne"
 msgid ""
 "As soon as Pesapal confirms the payment your advert appears, automatically."
 msgstr ""
-"Dès que Pesapal confirme le paiement, votre annonce apparaît automatiquement."
+"Dès que Pesapal confirme le paiement, votre annonce apparaît "
+"automatiquement."
 
 #: templates/advertise/landing.html:80
 msgid "Featured adverts"
@@ -16418,8 +16499,8 @@ msgstr "Des prix simples, sans surprise"
 
 #: templates/advertise/landing.html:81
 msgid ""
-"Your advert with photos, price and contacts, at the top of its category. Pay "
-"once for the whole period and renew any time."
+"Your advert with photos, price and contacts, at the top of its category. Pay"
+" once for the whole period and renew any time."
 msgstr ""
 "Votre annonce avec photos, prix et contacts, en tête de sa catégorie. Payez "
 "une fois pour toute la période et renouvelez quand vous voulez."
@@ -16433,8 +16514,8 @@ msgid ""
 "A picture with your link in a fixed place on Sakinah. Our team checks it, "
 "then it runs for the whole period."
 msgstr ""
-"Une image avec votre lien à un emplacement fixe sur Sakinah. Notre équipe la "
-"vérifie, puis elle s'affiche toute la période."
+"Une image avec votre lien à un emplacement fixe sur Sakinah. Notre équipe la"
+" vérifie, puis elle s'affiche toute la période."
 
 #: templates/advertise/landing.html:114 templates/services.html:14
 msgid "Categories"
@@ -16466,8 +16547,8 @@ msgstr "Quand mon annonce apparaît-elle ?"
 
 #: templates/advertise/landing.html:127
 msgid ""
-"Straight after you pay. Pesapal confirms the payment within moments and your "
-"advert is published automatically. You can follow it under My Adverts in "
+"Straight after you pay. Pesapal confirms the payment within moments and your"
+" advert is published automatically. You can follow it under My Adverts in "
 "your account."
 msgstr ""
 "Juste après votre paiement. Pesapal le confirme en quelques instants et "
@@ -16480,8 +16561,8 @@ msgid ""
 "Mastercard. You are taken to Pesapal's secure page and brought back to your "
 "account."
 msgstr ""
-"En ligne avec Pesapal : M-Pesa, Airtel Money, Mixx by Yas, HaloPesa, Visa ou "
-"Mastercard. Vous passez par la page sécurisée de Pesapal puis revenez à "
+"En ligne avec Pesapal : M-Pesa, Airtel Money, Mixx by Yas, HaloPesa, Visa ou"
+" Mastercard. Vous passez par la page sécurisée de Pesapal puis revenez à "
 "votre compte."
 
 #: templates/advertise/landing.html:129
@@ -16506,8 +16587,8 @@ msgid ""
 "Your advert is hidden automatically on its last day. Renew from your advert "
 "page before or after it ends, and the new days are added on."
 msgstr ""
-"Votre annonce est masquée automatiquement le dernier jour. Renouvelez depuis "
-"sa page avant ou après la fin, et les nouveaux jours s’ajoutent."
+"Votre annonce est masquée automatiquement le dernier jour. Renouvelez depuis"
+" sa page avant ou après la fin, et les nouveaux jours s’ajoutent."
 
 #: templates/advertise/landing.html:131
 msgid "Can I change my advert later?"
@@ -16529,8 +16610,8 @@ msgid ""
 "publish yours, we tell you why on your advert page and refund the payment."
 msgstr ""
 "Nous ne publions que des services adaptés à une plateforme familiale et "
-"halal. Si nous ne pouvons pas publier la vôtre, nous en expliquons la raison "
-"sur sa page et remboursons le paiement."
+"halal. Si nous ne pouvons pas publier la vôtre, nous en expliquons la raison"
+" sur sa page et remboursons le paiement."
 
 #: templates/advertise/landing.html:137
 msgid "Ready to meet your next customers?"
@@ -16613,12 +16694,13 @@ msgstr ""
 #: templates/advertise/register.html:20
 msgid "Names, prices, photos and contacts must be true and your own."
 msgstr ""
-"Les noms, prix, photos et coordonnées doivent être exacts et vous appartenir."
+"Les noms, prix, photos et coordonnées doivent être exacts et vous "
+"appartenir."
 
 #: templates/advertise/register.html:21
 msgid ""
-"Our team reviews every advert and may refuse or remove one that breaks these "
-"rules."
+"Our team reviews every advert and may refuse or remove one that breaks these"
+" rules."
 msgstr ""
 "Notre équipe vérifie chaque annonce et peut refuser ou retirer celle qui "
 "enfreint ces règles."
@@ -16643,8 +16725,8 @@ msgid ""
 "I have read and agree to the advertising policy, and the information I give "
 "is true."
 msgstr ""
-"J'ai lu et j'accepte la politique publicitaire, et les informations fournies "
-"sont exactes."
+"J'ai lu et j'accepte la politique publicitaire, et les informations fournies"
+" sont exactes."
 
 #: templates/advertise/register.html:26 templates/registration/signup.html:7
 msgid "Create my account"
@@ -16667,8 +16749,8 @@ msgid ""
 "Advertiser accounts are separate from member accounts. Log out, then create "
 "an advertiser account or log in to one."
 msgstr ""
-"Les comptes annonceurs sont distincts des comptes membres. Déconnectez-vous, "
-"puis créez un compte annonceur ou connectez-vous au vôtre."
+"Les comptes annonceurs sont distincts des comptes membres. Déconnectez-vous,"
+" puis créez un compte annonceur ou connectez-vous au vôtre."
 
 #: templates/advertise/register.html:33
 msgid "Log out and continue"
@@ -16809,8 +16891,8 @@ msgstr "Rencontrer, apprendre et créer des liens"
 
 #: templates/events.html:7
 msgid ""
-"Join our events, workshops and seminars designed to guide, support and bring "
-"people together for meaningful relationships and successful marriages."
+"Join our events, workshops and seminars designed to guide, support and bring"
+" people together for meaningful relationships and successful marriages."
 msgstr ""
 "Participez à nos événements, ateliers et séminaires conçus pour guider, "
 "accompagner et rassembler les personnes vers des relations sincères et des "
@@ -16834,11 +16916,11 @@ msgstr "Créer des liens"
 
 #: templates/events.html:10
 msgid ""
-"&ldquo;Good events create better opportunities for righteous connections."
-"&rdquo;"
+"&ldquo;Good events create better opportunities for righteous "
+"connections.&rdquo;"
 msgstr ""
-"&ldquo;De bons événements créent de meilleures occasions de liens vertueux."
-"&rdquo;"
+"&ldquo;De bons événements créent de meilleures occasions de liens "
+"vertueux.&rdquo;"
 
 #: templates/events.html:17
 msgid "Search events..."
@@ -16851,7 +16933,8 @@ msgstr "Rechercher des événements"
 #: templates/events.html:23
 msgid "Join our upcoming seminars, workshops and community events."
 msgstr ""
-"Participez à nos prochains séminaires, ateliers et événements communautaires."
+"Participez à nos prochains séminaires, ateliers et événements "
+"communautaires."
 
 #: templates/events.html:24
 msgid "View All Events"
@@ -16892,8 +16975,8 @@ msgstr "Organiser un événement"
 #: templates/events.html:52
 #, python-format
 msgid ""
-"Are you a vendor, expert or organization? You can host your marriage-related "
-"event on %(brand)s."
+"Are you a vendor, expert or organization? You can host your marriage-related"
+" event on %(brand)s."
 msgstr ""
 "Vous êtes prestataire, expert ou organisation ? Vous pouvez organiser votre "
 "événement autour du mariage sur %(brand)s."
@@ -16997,7 +17080,8 @@ msgid "Everything you need for your Nikah"
 msgstr "Tout ce dont vous avez besoin pour votre Nikah"
 
 #: templates/home.html:52
-msgid "Discover trusted vendors and services to make your special day perfect."
+msgid ""
+"Discover trusted vendors and services to make your special day perfect."
 msgstr ""
 "Découvrez des prestataires et services de confiance pour que votre grand "
 "jour soit parfait."
@@ -17016,7 +17100,8 @@ msgstr "De confiance pour votre grand jour"
 
 #: templates/home.html:64
 msgid "Hand-picked wedding services from our advertising partners."
-msgstr "Des services de mariage sélectionnés parmi nos partenaires annonceurs."
+msgstr ""
+"Des services de mariage sélectionnés parmi nos partenaires annonceurs."
 
 #: templates/home.html:70 templates/honeymoon/destinations.html:4
 msgid "Romantic getaways for a beautiful start to your new journey together."
@@ -17093,8 +17178,9 @@ msgstr "%(days)s jours %(nights)s nuits"
 msgid "From %(currency)s %(from_price)s"
 msgstr "À partir de %(from_price)s %(currency)s"
 
-#: templates/honeymoon/_dest_card.html:10 templates/honeymoon/_pkg_card.html:10
-#: templates/honeymoon/package.html:72 templates/honeymoon/package.html:98
+#: templates/honeymoon/_dest_card.html:10
+#: templates/honeymoon/_pkg_card.html:10 templates/honeymoon/package.html:72
+#: templates/honeymoon/package.html:98
 msgid "per couple"
 msgstr "par couple"
 
@@ -17716,7 +17802,8 @@ msgstr "Signaler %(name)s"
 #: templates/member.html:137
 msgid "Reports are private. Our team reviews every report."
 msgstr ""
-"Les signalements sont confidentiels. Notre équipe examine chaque signalement."
+"Les signalements sont confidentiels. Notre équipe examine chaque "
+"signalement."
 
 #: templates/messages.html:1
 #, python-format
@@ -17921,8 +18008,8 @@ msgstr "Vos conversations"
 msgid ""
 "Chagua mazungumzo upande wa kushoto, au tafuta mtu mpya wa kuzungumza naye."
 msgstr ""
-"Choisissez une conversation dans la liste, ou trouvez quelqu’un de nouveau à "
-"qui parler."
+"Choisissez une conversation dans la liste, ou trouvez quelqu’un de nouveau à"
+" qui parler."
 
 #: templates/notifications.html:1
 #, python-format
@@ -17993,8 +18080,8 @@ msgid ""
 "Ili kutazama profaili au kuwasiliana na mwanachama, jisajili bure au ingia "
 "kwenye akaunti yako."
 msgstr ""
-"Pour voir les profils ou contacter un membre, inscrivez-vous gratuitement ou "
-"connectez-vous."
+"Pour voir les profils ou contacter un membre, inscrivez-vous gratuitement ou"
+" connectez-vous."
 
 #: templates/partials/auth_modal.html:6
 msgid "Jisajili"
@@ -18043,7 +18130,8 @@ msgstr "Commencez votre chemin vers le mariage aujourd’hui"
 #: templates/partials/footer.html:4
 #, python-format
 msgid ""
-"Join %(brand)s free and meet verified people who share your faith and values."
+"Join %(brand)s free and meet verified people who share your faith and "
+"values."
 msgstr ""
 "Rejoignez %(brand)s gratuitement et rencontrez des personnes vérifiées qui "
 "partagent votre foi et vos valeurs."
@@ -18059,9 +18147,9 @@ msgid ""
 "Nikah, with verified profiles, respectful messaging and trusted wedding "
 "vendors."
 msgstr ""
-"%(brand)s aide les Tanzaniens à trouver un partenaire vertueux et à préparer "
-"un Nikah béni, avec des profils vérifiés, une messagerie respectueuse et des "
-"prestataires de mariage de confiance."
+"%(brand)s aide les Tanzaniens à trouver un partenaire vertueux et à préparer"
+" un Nikah béni, avec des profils vérifiés, une messagerie respectueuse et "
+"des prestataires de mariage de confiance."
 
 #: templates/partials/footer.html:10
 msgid "Facebook"
@@ -18130,8 +18218,8 @@ msgstr "Êtes-vous toujours là ?"
 
 #: templates/partials/idle.html:5
 msgid ""
-"You have been inactive for 5 minutes. For your safety you will be signed out "
-"when the countdown ends."
+"You have been inactive for 5 minutes. For your safety you will be signed out"
+" when the countdown ends."
 msgstr ""
 "Vous êtes inactif depuis 5 minutes. Pour votre sécurité, vous serez "
 "déconnecté à la fin du compte à rebours."
@@ -18340,8 +18428,8 @@ msgid ""
 "The payment is handled by Pesapal. Sakinah never sees your PIN or card "
 "number."
 msgstr ""
-"Le paiement est géré par Pesapal. Sakinah ne voit jamais votre code ni votre "
-"numéro de carte."
+"Le paiement est géré par Pesapal. Sakinah ne voit jamais votre code ni votre"
+" numéro de carte."
 
 #: templates/payments/checkout.html:37
 msgid "Waiting for your payment"
@@ -18393,8 +18481,8 @@ msgid ""
 "the right partner."
 msgstr ""
 "Passez à Premium et débloquez des fonctionnalités avancées pour rencontrer "
-"des membres sérieux et vérifiés, échanger librement et augmenter vos chances "
-"de trouver la bonne personne."
+"des membres sérieux et vérifiés, échanger librement et augmenter vos chances"
+" de trouver la bonne personne."
 
 #: templates/premium.html:8
 msgid "Unlimited Messaging"
@@ -18409,7 +18497,8 @@ msgid "Priority Support"
 msgstr "Support prioritaire"
 
 #: templates/premium.html:11
-msgid "&ldquo;Invest in your future. Find a partner with shared values.&rdquo;"
+msgid ""
+"&ldquo;Invest in your future. Find a partner with shared values.&rdquo;"
 msgstr ""
 "&ldquo;Investissez dans votre avenir. Trouvez un partenaire qui partage vos "
 "valeurs.&rdquo;"
@@ -18453,8 +18542,8 @@ msgstr "Taux de réussite plus élevé"
 msgid ""
 "Premium members get more views, more likes and better match recommendations."
 msgstr ""
-"Les membres Premium obtiennent plus de vues, plus de j’aime et de meilleures "
-"suggestions."
+"Les membres Premium obtiennent plus de vues, plus de j’aime et de meilleures"
+" suggestions."
 
 #: templates/premium.html:39
 msgid "Special Offer"
@@ -18490,8 +18579,8 @@ msgid ""
 "A complete profile with a clear photo gets far more interest. Everything "
 "except the basics is optional."
 msgstr ""
-"Un profil complet avec une photo nette suscite bien plus d’intérêt. Tout est "
-"facultatif sauf l’essentiel."
+"Un profil complet avec une photo nette suscite bien plus d’intérêt. Tout est"
+" facultatif sauf l’essentiel."
 
 #: templates/registration/login.html:1
 #, python-format
@@ -18544,8 +18633,8 @@ msgstr "Pas encore de compte ?"
 #: templates/registration/login.html:21
 #, python-format
 msgid ""
-"Login to your %(brand)s account and continue your journey towards a brighter "
-"future."
+"Login to your %(brand)s account and continue your journey towards a brighter"
+" future."
 msgstr ""
 "Connectez-vous à votre compte %(brand)s et poursuivez votre chemin vers un "
 "avenir radieux."
@@ -18597,19 +18686,19 @@ msgstr "Consultez vos e-mails"
 
 #: templates/registration/password_reset_done.html:3
 msgid ""
-"If we found an account, a link to choose a new password is on its way to the "
-"email on that account. It can take a few minutes, so check your <b>spam</b> "
-"or <b>promotions</b> folder too. The link works for 3 days."
+"If we found an account, a link to choose a new password is on its way to the"
+" email on that account. It can take a few minutes, so check your <b>spam</b>"
+" or <b>promotions</b> folder too. The link works for 3 days."
 msgstr ""
-"Si nous avons trouvé un compte, un lien pour choisir un nouveau mot de passe "
-"est en route vers l’e-mail de ce compte. Cela peut prendre quelques "
-"minutes : vérifiez aussi le dossier <b>spam</b> ou <b>promotions</b>. Le "
-"lien est valable 3 jours."
+"Si nous avons trouvé un compte, un lien pour choisir un nouveau mot de passe"
+" est en route vers l’e-mail de ce compte. Cela peut prendre quelques minutes"
+" : vérifiez aussi le dossier <b>spam</b> ou <b>promotions</b>. Le lien est "
+"valable 3 jours."
 
 #: templates/registration/password_reset_done.html:4
 msgid ""
-"No email after 10 minutes, or no email on your account? Our support team can "
-"send you a reset link directly"
+"No email after 10 minutes, or no email on your account? Our support team can"
+" send you a reset link directly"
 msgstr ""
 "Pas d’e-mail après 10 minutes, ou pas d’e-mail sur votre compte ? Notre "
 "équipe de support peut vous envoyer directement un lien"
@@ -18650,8 +18739,8 @@ msgstr "Le bouton ne fonctionne pas ? Copiez ce lien dans votre navigateur :"
 
 #: templates/registration/password_reset_email.html:12
 msgid ""
-"The link works for 3 days and only once. If you did not ask for this, ignore "
-"this email; your password stays the same."
+"The link works for 3 days and only once. If you did not ask for this, ignore"
+" this email; your password stays the same."
 msgstr ""
 "Le lien est valable 3 jours et une seule fois. Si vous n’êtes pas à "
 "l’origine de cette demande, ignorez cet e-mail ; votre mot de passe reste "
@@ -18671,8 +18760,8 @@ msgid ""
 "Enter the <b>email, username or phone number</b> on your account. We will "
 "email you a link to choose a new password."
 msgstr ""
-"Saisissez l’<b>e-mail, le nom d’utilisateur ou le numéro de téléphone</b> de "
-"votre compte. Nous vous enverrons un lien pour choisir un nouveau mot de "
+"Saisissez l’<b>e-mail, le nom d’utilisateur ou le numéro de téléphone</b> de"
+" votre compte. Nous vous enverrons un lien pour choisir un nouveau mot de "
 "passe."
 
 #: templates/registration/password_reset_form.html:4
@@ -18697,8 +18786,8 @@ msgid ""
 "Create your free profile and meet verified people who are serious about "
 "marriage."
 msgstr ""
-"Créez votre profil gratuit et rencontrez des personnes vérifiées qui pensent "
-"sérieusement au mariage."
+"Créez votre profil gratuit et rencontrez des personnes vérifiées qui pensent"
+" sérieusement au mariage."
 
 #: templates/registration/signup.html:5
 msgid "Jisajili &middot; Join free"
@@ -18742,8 +18831,8 @@ msgid ""
 "Can't find it? Check your spam or promotions folder. The code works for 24 "
 "hours."
 msgstr ""
-"Vous ne le trouvez pas ? Vérifiez le dossier spam ou promotions. Le code est "
-"valable 24 heures."
+"Vous ne le trouvez pas ? Vérifiez le dossier spam ou promotions. Le code est"
+" valable 24 heures."
 
 #: templates/registration/verify.html:12
 msgid "Send a new code"
@@ -18865,8 +18954,8 @@ msgid ""
 "Report a problem, ask a question or share an idea. You don't need an "
 "account: you get a ticket number and a private link to follow the answer."
 msgstr ""
-"Signalez un problème, posez une question ou partagez une idée. Pas besoin de "
-"compte : vous recevez un numéro de ticket et un lien privé pour suivre la "
+"Signalez un problème, posez une question ou partagez une idée. Pas besoin de"
+" compte : vous recevez un numéro de ticket et un lien privé pour suivre la "
 "réponse."
 
 #: templates/support/support.html:11
@@ -18901,8 +18990,8 @@ msgstr "Comment vous joindre ?"
 #, python-format
 msgid "Signed in as %(name)s: we will answer you by notification and email."
 msgstr ""
-"Connecté en tant que %(name)s : nous vous répondrons par notification et e-"
-"mail."
+"Connecté en tant que %(name)s : nous vous répondrons par notification et "
+"e-mail."
 
 #: templates/support/support.html:37
 msgid "Tell us more"
@@ -19012,8 +19101,8 @@ msgstr "Dernière mise à jour"
 
 #: templates/support/ticket.html:59
 msgid ""
-"Keep this page's link private: anyone with it can read this ticket. Bookmark "
-"it to come back."
+"Keep this page's link private: anyone with it can read this ticket. Bookmark"
+" it to come back."
 msgstr ""
 "Gardez le lien de cette page privé : toute personne qui l'a peut lire ce "
 "ticket. Ajoutez-le à vos favoris pour revenir."
@@ -19031,12 +19120,6 @@ msgstr "Copier le lien"
 #, fuzzy, python-format
 #~ msgid "~%%s min left"
 #~ msgstr "%(n)s restante"
-
-#~ msgid "Required"
-#~ msgstr "Obligatoire"
-
-#~ msgid "Optional"
-#~ msgstr "Facultatif"
 
 #, python-format
 #~ msgid "%(n)s photo so far."
@@ -19064,8 +19147,7 @@ msgstr "Copier le lien"
 
 #~ msgid "The member gets this answer as a notification in their dashboard."
 #~ msgstr ""
-#~ "Le membre reçoit cette réponse comme notification dans son tableau de "
-#~ "bord."
+#~ "Le membre reçoit cette réponse comme notification dans son tableau de bord."
 
 #, python-format
 #~ msgid "%(get_kind_display)s from"

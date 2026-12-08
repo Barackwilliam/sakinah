@@ -1716,7 +1716,7 @@ class LockedProfileTests(TestCase):
 
 
 class ProfileSetupWizardTests(TestCase):
-    """The guided set-up asks one step at a time, in order: no step can be skipped or jumped over."""
+    """The guided set-up: the four required (80%) steps come first, in order, and cannot be skipped; the rest can."""
     def test_step_by_step(self):
         import io
         from PIL import Image
@@ -1732,13 +1732,14 @@ class ProfileSetupWizardTests(TestCase):
         self.assertRedirects(self.client.get(step("career")), step("photo"))               # later steps are locked
         self.assertRedirects(self.client.get(reverse("m_setup_done")), step("photo"))
         self.assertContains(self.client.post(step("photo"), {"go": "save"}), "Add your photo to continue")
+        self.assertContains(self.client.post(step("photo"), {"go": "skip"}), "cannot be skipped")
         self.assertRedirects(self.client.post(step("photo"), {"image": jpg()}), step("faith"), fetch_redirect_response=False)
         self.assertEqual(self.client.post(step("faith"), {"religion": "Islam", "practice": "practising", "prayer": ""}).status_code, 200)
         self.assertRedirects(self.client.post(step("faith"), {"religion": "Islam", "practice": "practising", "prayer": "Five times a day"}),
                              step("about"), fetch_redirect_response=False)
         self.assertEqual(self.client.post(step("about"), {"bio": "Too short"}).status_code, 200)
         self.client.post(step("about"), {"bio": "A calm and honest man who loves his family and his faith.", "goal": ""})
-        self.assertEqual(self.client.post(step("partner"), {"pref_age_min": 22, "pref_age_max": 32}).status_code, 200)   # place too
+        self.assertEqual(self.client.post(step("partner"), {"pref_age_min": 22}).status_code, 200)
         r = self.client.post(step("partner"), {"pref_age_min": 22, "pref_age_max": 32, "pref_location": "Dodoma"}, follow=True)
         self.assertRedirects(r, step("career"))
         self.assertContains(r, "Your free trial has started")
@@ -1747,8 +1748,8 @@ class ProfileSetupWizardTests(TestCase):
         r = self.client.post(step("career"), {"education": "Degree", "occupation": "Engineer"}, follow=True)
         self.assertContains(r, "the packages are now open")
         self.assertRedirects(r, step("life"))
-        self.assertEqual(self.client.post(step("life"), {"go": "skip"}).status_code, 200)    # there is no skipping
-        self.client.post(step("life"), {"height_cm": 175, "languages": "Swahili", "interests": "Reading", "marital_status": "single"})
+        self.assertRedirects(self.client.post(step("life"), {"go": "skip"}), step("family"), fetch_redirect_response=False)  # optional
+        self.assertRedirects(self.client.get(reverse("m_setup")), step("family"))
         self.client.post(step("family"), {"father_status": "Alive", "mother_status": "Alive", "family_type": "Nuclear"})
         r = self.client.post(step("gallery"), {"image": jpg()})
         self.assertRedirects(r, step("gallery"), fetch_redirect_response=False)               # 1 of 3: stay
@@ -1756,3 +1757,13 @@ class ProfileSetupWizardTests(TestCase):
         self.client.post(step("gallery"), {"image": jpg()})
         self.assertRedirects(self.client.post(step("gallery"), {"image": jpg()}), reverse("m_setup_done"), fetch_redirect_response=False)
         self.assertContains(self.client.get(reverse("m_setup_done")), "Your profile is ready")
+        self.assertRedirects(self.client.get(reverse("m_setup")), step("life"))       # later: back to the skipped step
+        self.assertEqual(self.client.get(step("life")).status_code, 200)
+
+    def test_optional_steps_wait_for_the_required_ones(self):
+        u = User.objects.create_user("wiz2")
+        Member.objects.create(user=u, name="Asha", age=25, gender="F", city="Arusha", occupation="Nurse")
+        self.client.force_login(u)
+        self.assertRedirects(self.client.get(reverse("m_setup_step", args=["family"])), reverse("m_setup_step", args=["photo"]))
+        r = self.client.post(reverse("m_setup_step", args=["family"]), {"go": "skip"})
+        self.assertRedirects(r, reverse("m_setup_step", args=["photo"]), fetch_redirect_response=False)

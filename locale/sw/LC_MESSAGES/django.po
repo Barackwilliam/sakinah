@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Sakinah\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 10:56+0300\n"
+"POT-Creation-Date: 2026-12-08 11:00+0300\n"
 "PO-Revision-Date: 2026-11-20 00:00+0300\n"
 "Last-Translator: Sakinah\n"
 "Language-Team: Sakinah\n"
@@ -403,7 +403,8 @@ msgstr "Programu za Wanawake"
 #: members/templates/members/base.html:22
 #: members/templates/members/base.html:40
 #: members/templates/members/dashboard.html:16
-#: members/templates/members/find.html:1 members/templates/members/find.html:28
+#: members/templates/members/find.html:1
+#: members/templates/members/find.html:28
 #: members/templates/members/liked.html:19
 #: members/templates/members/matches.html:15
 #: members/templates/members/messages.html:23
@@ -594,8 +595,9 @@ msgstr "Kuangaziwa kwenye ukurasa wa nyumbani"
 #: dashboard/resources.py:215 dashboard/resources.py:334
 #: dashboard/resources.py:391 dashboard/resources.py:521
 #: dashboard/templates/dashboard/members.html:43 templates/advert.html:11
-#: templates/advertise/dash_detail.html:79 templates/advertise/dash_new.html:27
-#: templates/advertise/dash_new.html:65 templates/advertise/landing.html:21
+#: templates/advertise/dash_detail.html:79
+#: templates/advertise/dash_new.html:27 templates/advertise/dash_new.html:65
+#: templates/advertise/landing.html:21
 msgid "Featured"
 msgstr "Ameangaziwa"
 
@@ -936,8 +938,8 @@ msgid ""
 "explore and celebrate the start of your marriage with experiences made for "
 "couples."
 msgstr ""
-"Fungate iliyopangwa kwa umakini huko Dubai kwa siku 5 na usiku 4. Pumzikeni, "
-"gundueni na sherehekeeni mwanzo wa ndoa yenu kwa uzoefu ulioandaliwa kwa "
+"Fungate iliyopangwa kwa umakini huko Dubai kwa siku 5 na usiku 4. Pumzikeni,"
+" gundueni na sherehekeeni mwanzo wa ndoa yenu kwa uzoefu ulioandaliwa kwa "
 "ajili ya wanandoa."
 
 #: core/content_strings.py:217
@@ -946,14 +948,14 @@ msgid ""
 "explore and celebrate the start of your marriage with experiences made for "
 "couples."
 msgstr ""
-"Fungate iliyopangwa kwa umakini huko Dubai kwa siku 6 na usiku 5. Pumzikeni, "
-"gundueni na sherehekeeni mwanzo wa ndoa yenu kwa uzoefu ulioandaliwa kwa "
+"Fungate iliyopangwa kwa umakini huko Dubai kwa siku 6 na usiku 5. Pumzikeni,"
+" gundueni na sherehekeeni mwanzo wa ndoa yenu kwa uzoefu ulioandaliwa kwa "
 "ajili ya wanandoa."
 
 #: core/content_strings.py:218
 msgid ""
-"A carefully planned honeymoon in Kilimanjaro for 4 days and 3 nights. Relax, "
-"explore and celebrate the start of your marriage with experiences made for "
+"A carefully planned honeymoon in Kilimanjaro for 4 days and 3 nights. Relax,"
+" explore and celebrate the start of your marriage with experiences made for "
 "couples."
 msgstr ""
 "Fungate iliyopangwa kwa umakini huko Kilimanjaro kwa siku 4 na usiku 3. "
@@ -966,8 +968,8 @@ msgid ""
 "Relax, explore and celebrate the start of your marriage with experiences "
 "made for couples."
 msgstr ""
-"Fungate iliyopangwa kwa umakini huko Kisiwa cha Mafia kwa siku 5 na usiku 4. "
-"Pumzikeni, gundueni na sherehekeeni mwanzo wa ndoa yenu kwa uzoefu "
+"Fungate iliyopangwa kwa umakini huko Kisiwa cha Mafia kwa siku 5 na usiku 4."
+" Pumzikeni, gundueni na sherehekeeni mwanzo wa ndoa yenu kwa uzoefu "
 "ulioandaliwa kwa ajili ya wanandoa."
 
 #: core/content_strings.py:220
@@ -1162,8 +1164,8 @@ msgstr ""
 #: core/content_strings.py:242
 msgid "A day planned around game drives, with plenty of time to relax."
 msgstr ""
-"Siku iliyopangwa kuzunguka safari za kuona wanyama, pamoja na muda mwingi wa "
-"kupumzika."
+"Siku iliyopangwa kuzunguka safari za kuona wanyama, pamoja na muda mwingi wa"
+" kupumzika."
 
 #: core/content_strings.py:243
 msgid "A day planned around island tours, with plenty of time to relax."
@@ -1174,13 +1176,14 @@ msgstr ""
 #: core/content_strings.py:244
 msgid "A day planned around private tour, with plenty of time to relax."
 msgstr ""
-"Siku iliyopangwa kuzunguka ziara binafsi, pamoja na muda mwingi wa kupumzika."
+"Siku iliyopangwa kuzunguka ziara binafsi, pamoja na muda mwingi wa "
+"kupumzika."
 
 #: core/content_strings.py:245
 msgid "A day planned around scenic tours, with plenty of time to relax."
 msgstr ""
-"Siku iliyopangwa kuzunguka ziara za mandhari nzuri, pamoja na muda mwingi wa "
-"kupumzika."
+"Siku iliyopangwa kuzunguka ziara za mandhari nzuri, pamoja na muda mwingi wa"
+" kupumzika."
 
 #: core/content_strings.py:246
 msgid "A day planned around snorkeling, with plenty of time to relax."
@@ -1243,14 +1246,14 @@ msgstr ""
 #: core/content_strings.py:256
 msgid "A guided tour of the best places in Mauritius, with lunch together."
 msgstr ""
-"Ziara ya kuongozwa kwenye maeneo bora zaidi ya Morisi, pamoja na chakula cha "
-"mchana pamoja."
+"Ziara ya kuongozwa kwenye maeneo bora zaidi ya Morisi, pamoja na chakula cha"
+" mchana pamoja."
 
 #: core/content_strings.py:257
 msgid "A guided tour of the best places in Ngorongoro, with lunch together."
 msgstr ""
-"Ziara ya kuongozwa kwenye maeneo bora zaidi ya Ngorongoro, pamoja na chakula "
-"cha mchana pamoja."
+"Ziara ya kuongozwa kwenye maeneo bora zaidi ya Ngorongoro, pamoja na chakula"
+" cha mchana pamoja."
 
 #: core/content_strings.py:258
 msgid "A guided tour of the best places in Serengeti, with lunch together."
@@ -1261,8 +1264,8 @@ msgstr ""
 #: core/content_strings.py:259
 msgid "A guided tour of the best places in Seychelles, with lunch together."
 msgstr ""
-"Ziara ya kuongozwa kwenye maeneo bora zaidi ya Shelisheli, pamoja na chakula "
-"cha mchana pamoja."
+"Ziara ya kuongozwa kwenye maeneo bora zaidi ya Shelisheli, pamoja na chakula"
+" cha mchana pamoja."
 
 #: core/content_strings.py:260
 msgid "A guided tour of the best places in Zanzibar, with lunch together."
@@ -1296,11 +1299,11 @@ msgstr ""
 
 #: core/content_strings.py:264
 msgid ""
-"A romantic room at a beach hotel chosen for couples, with a private bathroom "
-"and beautiful views."
+"A romantic room at a beach hotel chosen for couples, with a private bathroom"
+" and beautiful views."
 msgstr ""
-"Chumba cha kimapenzi kwenye hoteli ya ufukweni kilichochaguliwa kwa ajili ya "
-"wanandoa, chenye bafu binafsi na mandhari nzuri."
+"Chumba cha kimapenzi kwenye hoteli ya ufukweni kilichochaguliwa kwa ajili ya"
+" wanandoa, chenye bafu binafsi na mandhari nzuri."
 
 #: core/content_strings.py:265
 msgid ""
@@ -1339,8 +1342,8 @@ msgid ""
 "A romantic room at a luxury hotel chosen for couples, with a private "
 "bathroom and beautiful views."
 msgstr ""
-"Chumba cha kimapenzi kwenye hoteli ya kifahari kilichochaguliwa kwa ajili ya "
-"wanandoa, chenye bafu binafsi na mandhari nzuri."
+"Chumba cha kimapenzi kwenye hoteli ya kifahari kilichochaguliwa kwa ajili ya"
+" wanandoa, chenye bafu binafsi na mandhari nzuri."
 
 #: core/content_strings.py:270
 msgid ""
@@ -1355,8 +1358,8 @@ msgid ""
 "A romantic room at a luxury tented camp chosen for couples, with a private "
 "bathroom and beautiful views."
 msgstr ""
-"Chumba cha kimapenzi kwenye kambi ya mahema ya kifahari kilichochaguliwa kwa "
-"ajili ya wanandoa, chenye bafu binafsi na mandhari nzuri."
+"Chumba cha kimapenzi kwenye kambi ya mahema ya kifahari kilichochaguliwa kwa"
+" ajili ya wanandoa, chenye bafu binafsi na mandhari nzuri."
 
 #: core/content_strings.py:272
 msgid ""
@@ -1402,7 +1405,8 @@ msgstr "Mkutano wa nje unaosimamiwa kwa wanachama waliothibitishwa."
 
 #: core/content_strings.py:278
 msgid "A supportive spouse believes in your goals and helps you reach them."
-msgstr "Mwenzi anayekuunga mkono huamini malengo yako na hukusaidia kuyafikia."
+msgstr ""
+"Mwenzi anayekuunga mkono huamini malengo yako na hukusaidia kuyafikia."
 
 #: core/content_strings.py:279
 msgid "Adventure & exploration"
@@ -1415,14 +1419,14 @@ msgid ""
 "than grand gestures."
 msgstr ""
 "Baada ya nikah, dumisheni uhusiano kwa wema, kushauriana (shura) na kuswali "
-"pamoja mara kwa mara. Matendo madogo ya kujali kila siku yana thamani kuliko "
-"mambo makubwa."
+"pamoja mara kwa mara. Matendo madogo ya kujali kila siku yana thamani kuliko"
+" mambo makubwa."
 
 #: core/content_strings.py:281
 msgid ""
 "Agree on a calm time to discuss serious matters, never in front of the "
-"children, and close every difficult conversation with a sincere dua for each "
-"other."
+"children, and close every difficult conversation with a sincere dua for each"
+" other."
 msgstr ""
 "Kubalianeni muda wa utulivu wa kujadili mambo mazito, kamwe si mbele ya "
 "watoto, na malizeni kila mazungumzo magumu kwa dua ya dhati kwa kila mmoja."
@@ -1450,8 +1454,8 @@ msgid ""
 "Al-Noor Wedding Hall offers a beautiful, spacious and elegant venue for "
 "Islamic weddings (Nikah and Walima)."
 msgstr ""
-"Al-Noor Wedding Hall inatoa ukumbi mzuri, mpana na wa kifahari kwa harusi za "
-"Kiislamu (Nikah na Walima)."
+"Al-Noor Wedding Hall inatoa ukumbi mzuri, mpana na wa kifahari kwa harusi za"
+" Kiislamu (Nikah na Walima)."
 
 #: core/content_strings.py:286
 msgid "Al-Noor Wedding Hall, Dar es Salaam"
@@ -1559,8 +1563,8 @@ msgstr "Inayouzwa Zaidi"
 
 #: core/content_strings.py:307
 msgid ""
-"Boat trip to Mnemba Atoll for snorkeling with turtles and dolphins, followed "
-"by a sunset dhow cruise."
+"Boat trip to Mnemba Atoll for snorkeling with turtles and dolphins, followed"
+" by a sunset dhow cruise."
 msgstr ""
 "Safari ya boti kwenda Mnemba kuogelea na kasa na pomboo, ikifuatiwa na "
 "safari ya jahazi wakati wa machweo."
@@ -1668,8 +1672,8 @@ msgstr "Sehemu safi ya kuswali"
 
 #: core/content_strings.py:331
 msgid ""
-"Clear agreement about money removes one of the most common sources of stress "
-"at home."
+"Clear agreement about money removes one of the most common sources of stress"
+" at home."
 msgstr ""
 "Makubaliano ya wazi kuhusu pesa huondoa moja ya vyanzo vikuu vya msongo "
 "nyumbani."
@@ -1978,7 +1982,8 @@ msgstr "Maendeleo"
 msgid ""
 "Discover the rewards and wisdom behind marriage in the light of Islamic "
 "teachings."
-msgstr "Gundua thawabu na hekima za ndoa kwa mwanga wa mafundisho ya Kiislamu."
+msgstr ""
+"Gundua thawabu na hekima za ndoa kwa mwanga wa mafundisho ya Kiislamu."
 
 #: core/content_strings.py:405
 msgid "Discussion"
@@ -2023,7 +2028,8 @@ msgstr ""
 "Kila neno jema, kila mlo mnaoshiriki na kila dhabihu kwa ajili ya mwenzi "
 "wako inaweza kuwa ibada ikifanywa kwa ajili ya Allah."
 
-#: core/content_strings.py:414 templates/about.html:36 templates/member.html:68
+#: core/content_strings.py:414 templates/about.html:36
+#: templates/member.html:68
 msgid "Family"
 msgstr "Familia"
 
@@ -2045,8 +2051,8 @@ msgstr "Mipango ya Kifedha, Familia"
 
 #: core/content_strings.py:419
 msgid ""
-"Five-star hotels, desert safaris, fine dining and the world's tallest tower: "
-"Dubai blends luxury and adventure, with halal food everywhere."
+"Five-star hotels, desert safaris, fine dining and the world's tallest tower:"
+" Dubai blends luxury and adventure, with halal food everywhere."
 msgstr ""
 "Hoteli za nyota tano, safari za jangwani, migahawa ya hadhi na mnara mrefu "
 "zaidi duniani: Dubai inachanganya anasa na matukio, na chakula halali kila "
@@ -2261,7 +2267,8 @@ msgstr ""
 
 #: core/content_strings.py:465
 msgid "Learn the fundamentals of a blessed Islamic marriage and family life."
-msgstr "Jifunze misingi ya ndoa ya Kiislamu yenye baraka na maisha ya familia."
+msgstr ""
+"Jifunze misingi ya ndoa ya Kiislamu yenye baraka na maisha ya familia."
 
 #: core/content_strings.py:466
 msgid ""
@@ -2358,9 +2365,9 @@ msgid ""
 "Qur'an describes spouses as garments for one another: they protect, comfort "
 "and beautify each other."
 msgstr ""
-"Ndoa katika Uislamu imejengwa juu ya rehema, utulivu na kuheshimiana. Qur'an "
-"inawaeleza wanandoa kuwa ni nguo kwa kila mmoja: wanalindana, wanafarijiana "
-"na wanapambana."
+"Ndoa katika Uislamu imejengwa juu ya rehema, utulivu na kuheshimiana. Qur'an"
+" inawaeleza wanandoa kuwa ni nguo kwa kila mmoja: wanalindana, wanafarijiana"
+" na wanapambana."
 
 #: core/content_strings.py:486
 msgid ""
@@ -2425,8 +2432,8 @@ msgid ""
 "Most disagreements in marriage come from misunderstanding rather than bad "
 "intentions."
 msgstr ""
-"Mengi ya kutokuelewana katika ndoa hutokana na kutoeleweka vizuri kuliko nia "
-"mbaya."
+"Mengi ya kutokuelewana katika ndoa hutokana na kutoeleweka vizuri kuliko nia"
+" mbaya."
 
 #: core/content_strings.py:499
 msgid "Mountain Lodge"
@@ -2713,8 +2720,8 @@ msgstr "Qur'an na Maisha ya Familia"
 
 #: core/content_strings.py:552
 msgid ""
-"Raha Wedding Hall offers a beautiful, spacious and elegant venue for Islamic "
-"weddings (Nikah and Walima)."
+"Raha Wedding Hall offers a beautiful, spacious and elegant venue for Islamic"
+" weddings (Nikah and Walima)."
 msgstr ""
 "Raha Wedding Hall inatoa ukumbi mzuri, mpana na wa kifahari kwa harusi za "
 "Kiislamu (Nikah na Walima)."
@@ -2744,7 +2751,8 @@ msgid ""
 "Remember that you are a team working towards the same goal: pleasing Allah "
 "together."
 msgstr ""
-"Kumbukeni kuwa ninyi ni timu moja yenye lengo moja: kumridhisha Allah pamoja."
+"Kumbukeni kuwa ninyi ni timu moja yenye lengo moja: kumridhisha Allah "
+"pamoja."
 
 #: core/content_strings.py:558
 msgid ""
@@ -2904,8 +2912,8 @@ msgstr "Matukio maalum (Kumbukumbu ya ndoa)"
 
 #: core/content_strings.py:595
 msgid ""
-"Spend on what will last: counselling, a home and savings for the first years "
-"of marriage."
+"Spend on what will last: counselling, a home and savings for the first years"
+" of marriage."
 msgstr ""
 "Tumieni pesa kwa vitu vya kudumu: ushauri, makazi na akiba kwa miaka ya "
 "kwanza ya ndoa."
@@ -2932,8 +2940,8 @@ msgstr ""
 
 #: core/content_strings.py:600
 msgid ""
-"Stay on the rim of the world's largest intact volcanic caldera and explore a "
-"crater full of lions, rhinos and flamingos."
+"Stay on the rim of the world's largest intact volcanic caldera and explore a"
+" crater full of lions, rhinos and flamingos."
 msgstr ""
 "Kaeni ukingoni mwa kasoko kubwa zaidi duniani ya volkano iliyo kamili na "
 "gundueni kreta iliyojaa simba, vifaru na heroe."
@@ -2987,15 +2995,16 @@ msgid ""
 "Table Mountain, scenic coastal drives and the Cape Winelands: a romantic "
 "city break with endless views."
 msgstr ""
-"Mlima Table, safari za pwani zenye mandhari nzuri na mashamba ya mizabibu ya "
-"Cape: mapumziko ya kimapenzi mjini yenye mandhari isiyoisha."
+"Mlima Table, safari za pwani zenye mandhari nzuri na mashamba ya mizabibu ya"
+" Cape: mapumziko ya kimapenzi mjini yenye mandhari isiyoisha."
 
 #: core/content_strings.py:610
 msgid "Tables, chairs and VIP seating"
 msgstr "Meza, viti na viti vya VIP"
 
 #: core/content_strings.py:611
-msgid "Talk openly about income, debts and goals before and after the wedding."
+msgid ""
+"Talk openly about income, debts and goals before and after the wedding."
 msgstr ""
 "Zungumzeni wazi kuhusu kipato, madeni na malengo kabla na baada ya harusi."
 
@@ -3079,8 +3088,8 @@ msgstr ""
 
 #: core/content_strings.py:627
 msgid ""
-"Walk the narrow streets of historic Stone Town, visit a spice farm and enjoy "
-"a Swahili lunch together."
+"Walk the narrow streets of historic Stone Town, visit a spice farm and enjoy"
+" a Swahili lunch together."
 msgstr ""
 "Tembeeni mitaa myembamba ya Mji Mkongwe wa kihistoria, tembeleeni shamba la "
 "viungo na furahieni chakula cha mchana cha Kiswahili pamoja."
@@ -3116,8 +3125,8 @@ msgstr "Wanawake, Majadiliano"
 #: core/content_strings.py:634
 msgid ""
 "You stay in an ocean-view honeymoon suite with a king-size canopy bed, "
-"private terrace and outdoor shower. The resort has an infinity pool, a quiet "
-"prayer room, halal restaurants and direct access to a white-sand beach."
+"private terrace and outdoor shower. The resort has an infinity pool, a quiet"
+" prayer room, halal restaurants and direct access to a white-sand beach."
 msgstr ""
 "Mnakaa kwenye chumba cha fungate chenye mandhari ya bahari, kitanda kikubwa "
 "chenye chandarua cha mapambo, roshani binafsi na bafu la nje. Hoteli ina "
@@ -3244,8 +3253,8 @@ msgid ""
 "We could not find a face in this photo, so it was not saved. Use a clear "
 "photo of your face, or switch off \"Hide my eyes\"."
 msgstr ""
-"Hatukuweza kupata uso kwenye picha hii, kwa hiyo haijahifadhiwa. Tumia picha "
-"inayoonyesha uso wako vizuri, au zima \"Ficha macho yangu\"."
+"Hatukuweza kupata uso kwenye picha hii, kwa hiyo haijahifadhiwa. Tumia picha"
+" inayoonyesha uso wako vizuri, au zima \"Ficha macho yangu\"."
 
 #: core/faces.py:85 members/templates/members/photos.html:9
 #: members/templates/members/settings.html:28
@@ -3418,8 +3427,9 @@ msgstr "Wanandoa"
 msgid "Currency"
 msgstr "Sarafu"
 
-#: core/form_labels.py:43 dashboard/resources.py:156 dashboard/resources.py:302
-#: dashboard/resources.py:558 dashboard/templates/dashboard/overview.html:28
+#: core/form_labels.py:43 dashboard/resources.py:156
+#: dashboard/resources.py:302 dashboard/resources.py:558
+#: dashboard/templates/dashboard/overview.html:28
 #: dashboard/templates/dashboard/overview.html:33
 #: dashboard/templates/dashboard/overview.html:38
 #: dashboard/templates/dashboard/overview.html:44
@@ -3430,7 +3440,8 @@ msgstr "Sarafu"
 msgid "Date"
 msgstr "Tarehe"
 
-#: core/form_labels.py:44 dashboard/resources.py:388 dashboard/resources.py:450
+#: core/form_labels.py:44 dashboard/resources.py:388
+#: dashboard/resources.py:450
 msgid "Days"
 msgstr "Siku"
 
@@ -3444,8 +3455,9 @@ msgstr "Maelezo"
 msgid "Destination"
 msgstr "Kivutio"
 
-#: core/form_labels.py:47 dashboard/resources.py:301 dashboard/resources.py:628
-#: templates/advert.html:50 templates/advert.html:59
+#: core/form_labels.py:47 dashboard/resources.py:301
+#: dashboard/resources.py:628 templates/advert.html:50
+#: templates/advert.html:59
 msgid "Details"
 msgstr "Maelezo"
 
@@ -3619,8 +3631,8 @@ msgstr "Acha wazi ili litengenezwe kutoka kwa kichwa."
 msgid "Lifestyle"
 msgstr "Mtindo wa Maisha"
 
-#: core/form_labels.py:89 core/profile_changes.py:26 dashboard/resources.py:157
-#: dashboard/resources.py:332
+#: core/form_labels.py:89 core/profile_changes.py:26
+#: dashboard/resources.py:157 dashboard/resources.py:332
 #: dashboard/templates/dashboard/communications.html:37
 #: dashboard/templates/dashboard/matches.html:11
 #: dashboard/templates/dashboard/members.html:17
@@ -3660,8 +3672,9 @@ msgstr "Idadi ya picha"
 msgid "Meals detail"
 msgstr "Maelezo ya milo"
 
-#: core/form_labels.py:97 dashboard/resources.py:176 dashboard/resources.py:557
-#: dashboard/resources.py:611 dashboard/templates/dashboard/matches_all.html:5
+#: core/form_labels.py:97 dashboard/resources.py:176
+#: dashboard/resources.py:557 dashboard/resources.py:611
+#: dashboard/templates/dashboard/matches_all.html:5
 #: dashboard/templates/dashboard/overview.html:38
 #: dashboard/templates/dashboard/overview.html:44
 #: members/templates/members/base.html:31
@@ -3758,7 +3771,8 @@ msgstr "Muhtasari"
 #: dashboard/resources.py:517 dashboard/resources.py:548
 #: dashboard/resources.py:557
 #: dashboard/templates/dashboard/res_detail_ad-orders.html:8
-#: templates/advertise/dash_detail.html:85 templates/advertise/dash_new.html:71
+#: templates/advertise/dash_detail.html:85
+#: templates/advertise/dash_new.html:71
 msgid "Package"
 msgstr "Kifurushi"
 
@@ -4003,7 +4017,8 @@ msgstr "Yuko tayari kuhamia"
 msgid "Workplace"
 msgstr "Mahali pa kazi"
 
-#: core/form_labels.py:163 dashboard/templates/dashboard/communications.html:36
+#: core/form_labels.py:163
+#: dashboard/templates/dashboard/communications.html:36
 #: members/templates/members/settings.html:69
 msgid "to"
 msgstr "hadi"
@@ -4086,7 +4101,7 @@ msgstr "Taarifa za haraka"
 msgid "Education & career"
 msgstr "Elimu na kazi"
 
-#: core/forms.py:73 members/forms.py:18 members/setup.py:34
+#: core/forms.py:73 members/forms.py:18 members/setup.py:35
 msgid "Religion & values"
 msgstr "Dini na maadili"
 
@@ -4281,7 +4296,8 @@ msgstr "mfano Nyumba ya vyumba viwili inapangishwa Mbezi"
 
 #: core/forms_ads.py:32
 msgid ""
-"What you offer, what is included, where you are and why customers choose you."
+"What you offer, what is included, where you are and why customers choose "
+"you."
 msgstr ""
 "Unachotoa, kilichojumuishwa, mahali ulipo na kwa nini wateja wanakuchagua."
 
@@ -4352,8 +4368,8 @@ msgid ""
 "This is a Sakinah member account. Use the member login, or create an "
 "advertiser account."
 msgstr ""
-"Hii ni akaunti ya mwanachama wa Sakinah. Tumia login ya wanachama, au fungua "
-"akaunti ya mtangazaji."
+"Hii ni akaunti ya mwanachama wa Sakinah. Tumia login ya wanachama, au fungua"
+" akaunti ya mtangazaji."
 
 #: core/forms_ads.py:172 templates/advertise/banner_new.html:13
 msgid "Choose a place"
@@ -4369,10 +4385,11 @@ msgstr "mfano https://dukalako.co.tz au 0712 345 678"
 
 #: core/forms_ads.py:185
 msgid ""
-"This place is fully booked right now. Please choose another one or try again "
-"later."
+"This place is fully booked right now. Please choose another one or try again"
+" later."
 msgstr ""
-"Nafasi hii imejaa kwa sasa. Tafadhali chagua nyingine au jaribu tena baadaye."
+"Nafasi hii imejaa kwa sasa. Tafadhali chagua nyingine au jaribu tena "
+"baadaye."
 
 #: core/forms_ads.py:193
 msgid "Enter a website address or a WhatsApp number."
@@ -4651,7 +4668,8 @@ msgid ""
 "Islamic values."
 msgstr ""
 "Sakinah ni jukwaa la mtandaoni la ndoa lililoundwa kuwasaidia watu kupata "
-"wenzi wanaofaa wa ndoa kwa nia ya dhati, heshima, utu na maadili ya Kiislamu."
+"wenzi wanaofaa wa ndoa kwa nia ya dhati, heshima, utu na maadili ya "
+"Kiislamu."
 
 #: core/legal.py:15
 msgid ""
@@ -4816,7 +4834,8 @@ msgstr "Wanachama wanakubali kutofanya yafuatayo:"
 msgid ""
 "Share another member's photographs or personal information without "
 "permission."
-msgstr "Kusambaza picha au taarifa binafsi za mwanachama mwingine bila ruhusa."
+msgstr ""
+"Kusambaza picha au taarifa binafsi za mwanachama mwingine bila ruhusa."
 
 #: core/legal.py:38
 msgid "Distribute private messages or conversations."
@@ -4837,8 +4856,8 @@ msgid ""
 "Sakinah will handle personal information in accordance with its Privacy "
 "Policy and applicable data protection laws."
 msgstr ""
-"Sakinah itashughulikia taarifa binafsi kwa mujibu wa Sera yake ya Faragha na "
-"sheria husika za ulinzi wa taarifa."
+"Sakinah itashughulikia taarifa binafsi kwa mujibu wa Sera yake ya Faragha na"
+" sheria husika za ulinzi wa taarifa."
 
 #: core/legal.py:41
 msgid "Profile Verification and Matching"
@@ -4915,19 +4934,19 @@ msgstr "Kuripoti na Kuzuia"
 
 #: core/legal.py:51
 msgid ""
-"Members have the right to report suspicious profiles, inappropriate messages "
-"and misconduct."
+"Members have the right to report suspicious profiles, inappropriate messages"
+" and misconduct."
 msgstr ""
-"Wanachama wana haki ya kuripoti wasifu wa kutiliwa shaka, jumbe zisizofaa na "
-"mienendo mibaya."
+"Wanachama wana haki ya kuripoti wasifu wa kutiliwa shaka, jumbe zisizofaa na"
+" mienendo mibaya."
 
 #: core/legal.py:52
 msgid ""
 "Sakinah may investigate reported incidents and take appropriate action, "
 "including warnings, suspension or permanent account termination."
 msgstr ""
-"Sakinah inaweza kuchunguza matukio yaliyoripotiwa na kuchukua hatua stahiki, "
-"zikiwemo onyo, kusimamishwa au kufutwa kabisa kwa akaunti."
+"Sakinah inaweza kuchunguza matukio yaliyoripotiwa na kuchukua hatua stahiki,"
+" zikiwemo onyo, kusimamishwa au kufutwa kabisa kwa akaunti."
 
 #: core/legal.py:53
 msgid "Members may also block other members to prevent unwanted interactions."
@@ -4971,8 +4990,8 @@ msgid ""
 "Members may request account closure or deletion in accordance with the "
 "Privacy Policy."
 msgstr ""
-"Wanachama wanaweza kuomba kufungwa au kufutwa kwa akaunti kwa mujibu wa Sera "
-"ya Faragha."
+"Wanachama wanaweza kuomba kufungwa au kufutwa kwa akaunti kwa mujibu wa Sera"
+" ya Faragha."
 
 #: core/legal.py:59
 msgid "No Guarantee of Marriage"
@@ -5018,8 +5037,8 @@ msgid ""
 "Members are responsible for their own interactions, verification and safety "
 "when communicating or meeting other members."
 msgstr ""
-"Wanachama wanawajibika kwa mawasiliano yao, uthibitishaji wao na usalama wao "
-"wanapowasiliana au kukutana na wanachama wengine."
+"Wanachama wanawajibika kwa mawasiliano yao, uthibitishaji wao na usalama wao"
+" wanapowasiliana au kukutana na wanachama wengine."
 
 #: core/legal.py:66
 msgid ""
@@ -5041,12 +5060,12 @@ msgstr "Sakinah ina haki ya kusasisha Masharti na Vigezo hivi inapobidi."
 
 #: core/legal.py:69
 msgid ""
-"Members will be notified of significant changes where appropriate. Continued "
-"use of the platform after changes take effect constitutes acceptance of the "
-"revised terms, subject to applicable law."
+"Members will be notified of significant changes where appropriate. Continued"
+" use of the platform after changes take effect constitutes acceptance of the"
+" revised terms, subject to applicable law."
 msgstr ""
-"Wanachama watajulishwa kuhusu mabadiliko makubwa inapofaa. Kuendelea kutumia "
-"jukwaa baada ya mabadiliko kuanza kutumika ni kukubali masharti "
+"Wanachama watajulishwa kuhusu mabadiliko makubwa inapofaa. Kuendelea kutumia"
+" jukwaa baada ya mabadiliko kuanza kutumika ni kukubali masharti "
 "yaliyorekebishwa, kwa kuzingatia sheria husika."
 
 #: core/legal.py:70
@@ -5109,9 +5128,9 @@ msgid ""
 "website and services."
 msgstr ""
 "Tunathamini faragha yako na tumejitolea kulinda taarifa zako binafsi. Sera "
-"hii ya Faragha inaeleza jinsi tunavyokusanya, kutumia, kuhifadhi, kuchakata, "
-"kushiriki na kulinda taarifa zako unapotembelea au kutumia tovuti na huduma "
-"zetu."
+"hii ya Faragha inaeleza jinsi tunavyokusanya, kutumia, kuhifadhi, kuchakata,"
+" kushiriki na kulinda taarifa zako unapotembelea au kutumia tovuti na huduma"
+" zetu."
 
 #: core/legal.py:85
 msgid ""
@@ -5352,16 +5371,16 @@ msgid ""
 "Sakinah will not sell members' personal information to third parties for "
 "their independent marketing purposes."
 msgstr ""
-"Sakinah haitauza taarifa binafsi za wanachama kwa wahusika wengine kwa ajili "
-"ya matangazo yao binafsi."
+"Sakinah haitauza taarifa binafsi za wanachama kwa wahusika wengine kwa ajili"
+" ya matangazo yao binafsi."
 
 #: core/legal.py:114
 msgid ""
 "We may disclose information to authorised service providers, regulators or "
 "other parties where necessary and legally permitted."
 msgstr ""
-"Tunaweza kutoa taarifa kwa watoa huduma walioidhinishwa, mamlaka za udhibiti "
-"au wahusika wengine pale inapohitajika na kuruhusiwa kisheria."
+"Tunaweza kutoa taarifa kwa watoa huduma walioidhinishwa, mamlaka za udhibiti"
+" au wahusika wengine pale inapohitajika na kuruhusiwa kisheria."
 
 #: core/legal.py:115
 msgid "Sensitive Personal Information"
@@ -5373,9 +5392,9 @@ msgid ""
 "sensitive, including religious beliefs, marital status, family information "
 "and other personal details."
 msgstr ""
-"Baadhi ya taarifa zinazokusanywa kupitia jukwaa la ndoa zinaweza kuwa nyeti, "
-"zikiwemo imani ya dini, hali ya ndoa, taarifa za familia na maelezo mengine "
-"binafsi."
+"Baadhi ya taarifa zinazokusanywa kupitia jukwaa la ndoa zinaweza kuwa nyeti,"
+" zikiwemo imani ya dini, hali ya ndoa, taarifa za familia na maelezo mengine"
+" binafsi."
 
 #: core/legal.py:117
 msgid ""
@@ -5394,8 +5413,8 @@ msgid ""
 "Members are encouraged not to disclose unnecessary sensitive information in "
 "public profile descriptions or private communications."
 msgstr ""
-"Wanachama wanahimizwa kutoweka taarifa nyeti zisizo za lazima kwenye maelezo "
-"ya wasifu au mawasiliano ya faragha."
+"Wanachama wanahimizwa kutoweka taarifa nyeti zisizo za lazima kwenye maelezo"
+" ya wasifu au mawasiliano ya faragha."
 
 #: core/legal.py:120
 msgid "Data Security"
@@ -5403,8 +5422,8 @@ msgstr "Usalama wa Taarifa"
 
 #: core/legal.py:121
 msgid ""
-"We take reasonable technical and organisational measures to protect members' "
-"information against:"
+"We take reasonable technical and organisational measures to protect members'"
+" information against:"
 msgstr ""
 "Tunachukua hatua za kiufundi na za kiutawala zinazostahili kulinda taarifa "
 "za wanachama dhidi ya:"
@@ -5432,7 +5451,8 @@ msgstr "Vitendo vya udanganyifu."
 #: core/legal.py:123
 msgid ""
 "Security measures may include password protection, access restrictions, "
-"secure connections, system monitoring and authorised administrative controls."
+"secure connections, system monitoring and authorised administrative "
+"controls."
 msgstr ""
 "Hatua za usalama zinaweza kujumuisha ulinzi wa nenosiri, vizuizi vya "
 "ufikiaji, miunganisho salama, ufuatiliaji wa mfumo na udhibiti wa kiutawala "
@@ -5476,8 +5496,8 @@ msgid ""
 "When information is no longer required, it will be securely deleted, "
 "anonymised or otherwise handled in accordance with applicable laws."
 msgstr ""
-"Taarifa zisipohitajika tena, zitafutwa kwa usalama, zitaondolewa utambulisho "
-"au zitashughulikiwa vinginevyo kwa mujibu wa sheria husika."
+"Taarifa zisipohitajika tena, zitafutwa kwa usalama, zitaondolewa utambulisho"
+" au zitashughulikiwa vinginevyo kwa mujibu wa sheria husika."
 
 #: core/legal.py:130
 msgid "Cookies and Tracking Technologies"
@@ -5509,8 +5529,8 @@ msgstr "Kudumisha usalama."
 
 #: core/legal.py:133
 msgid ""
-"Members may manage cookies through their browser settings. Disabling certain "
-"cookies may affect some website functions."
+"Members may manage cookies through their browser settings. Disabling certain"
+" cookies may affect some website functions."
 msgstr ""
 "Wanachama wanaweza kudhibiti vidakuzi kupitia mipangilio ya kivinjari. "
 "Kuzima baadhi ya vidakuzi kunaweza kuathiri baadhi ya huduma za tovuti."
@@ -5558,8 +5578,8 @@ msgstr ""
 
 #: core/legal.py:138
 msgid ""
-"Sakinah is not responsible for the independent privacy practices of external "
-"websites or services. Members should review their respective privacy "
+"Sakinah is not responsible for the independent privacy practices of external"
+" websites or services. Members should review their respective privacy "
 "policies."
 msgstr ""
 "Sakinah haiwajibiki kwa taratibu za faragha za tovuti au huduma za nje. "
@@ -5718,7 +5738,8 @@ msgstr ""
 
 #: core/legal.py:162
 msgid "Members may opt out of promotional communications where applicable."
-msgstr "Wanachama wanaweza kujiondoa kwenye mawasiliano ya matangazo inapofaa."
+msgstr ""
+"Wanachama wanaweza kujiondoa kwenye mawasiliano ya matangazo inapofaa."
 
 #: core/legal.py:163
 msgid "Changes to This Privacy Policy"
@@ -5853,7 +5874,8 @@ msgstr "Kuwa makini unapotuma picha zako binafsi."
 
 #: core/legal.py:189
 msgid "Use available privacy settings to control profile visibility."
-msgstr "Tumia mipangilio ya faragha iliyopo kudhibiti nani anaona wasifu wako."
+msgstr ""
+"Tumia mipangilio ya faragha iliyopo kudhibiti nani anaona wasifu wako."
 
 #: core/legal.py:190
 msgid ""
@@ -5946,8 +5968,8 @@ msgid ""
 "Remember that a verified photograph does not automatically prove someone's "
 "identity, marital status or intentions."
 msgstr ""
-"Kumbuka kuwa picha iliyothibitishwa haithibitishi moja kwa moja utambulisho, "
-"hali ya ndoa au nia za mtu."
+"Kumbuka kuwa picha iliyothibitishwa haithibitishi moja kwa moja utambulisho,"
+" hali ya ndoa au nia za mtu."
 
 #: core/legal.py:204
 msgid "Safe Communication"
@@ -6071,7 +6093,8 @@ msgid ""
 "If you encounter a suspicious profile or inappropriate behaviour, report it "
 "to Sakinah."
 msgstr ""
-"Ukikutana na wasifu wa kutiliwa shaka au tabia isiyofaa, iripoti kwa Sakinah."
+"Ukikutana na wasifu wa kutiliwa shaka au tabia isiyofaa, iripoti kwa "
+"Sakinah."
 
 #: core/legal.py:223
 msgid "You should report:"
@@ -6253,7 +6276,8 @@ msgstr "Kufuta akaunti kabisa."
 
 #: core/legal.py:246
 msgid "Preserve relevant information where legally permitted and necessary."
-msgstr "Kuhifadhi taarifa husika pale inaporuhusiwa kisheria na inapohitajika."
+msgstr ""
+"Kuhifadhi taarifa husika pale inaporuhusiwa kisheria na inapohitajika."
 
 #: core/legal.py:246
 msgid ""
@@ -6442,9 +6466,9 @@ msgid ""
 "unlimited. When they are used up the member cannot call until the plan is "
 "renewed; everything else keeps working."
 msgstr ""
-"Dakika za simu za sauti na video kwa kila mwezi wa kifurushi. 0 = hakuna, -1 "
-"= bila kikomo. Zikiisha mwanachama hawezi kupiga simu hadi arudie kifurushi; "
-"huduma nyingine zote zinaendelea."
+"Dakika za simu za sauti na video kwa kila mwezi wa kifurushi. 0 = hakuna, -1"
+" = bila kikomo. Zikiisha mwanachama hawezi kupiga simu hadi arudie "
+"kifurushi; huduma nyingine zote zinaendelea."
 
 #: core/models.py:78
 msgid "Start as many chats as you like"
@@ -6555,7 +6579,8 @@ msgstr "Tenganisha kwa koma, mfano Maisha yenye afya, Mwenye mawazo wazi"
 msgid "All Members"
 msgstr "Wanachama Wote"
 
-#: core/models.py:133 core/models.py:134 members/templates/members/find.html:20
+#: core/models.py:133 core/models.py:134
+#: members/templates/members/find.html:20
 msgid "Verified Members Only"
 msgstr "Wanachama Waliothibitishwa Pekee"
 
@@ -6642,8 +6667,8 @@ msgid ""
 "Rejected and suspended members are hidden from everyone and cannot use the "
 "member area."
 msgstr ""
-"Wanachama waliokataliwa na waliosimamishwa hufichwa kwa kila mtu na hawawezi "
-"kutumia eneo la wanachama."
+"Wanachama waliokataliwa na waliosimamishwa hufichwa kwa kila mtu na hawawezi"
+" kutumia eneo la wanachama."
 
 #: core/models.py:171
 msgid "Height (cm)"
@@ -6991,8 +7016,8 @@ msgstr "Malalamiko"
 #: dashboard/templates/dashboard/res_detail_banners.html:13
 #: templates/advertise/banner_detail.html:11
 #: templates/advertise/banner_new.html:8
-#: templates/advertise/dash_detail.html:11 templates/advertise/dash_new.html:10
-#: templates/payments/return.html:2
+#: templates/advertise/dash_detail.html:11
+#: templates/advertise/dash_new.html:10 templates/payments/return.html:2
 msgid "Payment"
 msgstr "Malipo"
 
@@ -7073,7 +7098,8 @@ msgstr ""
 
 #: core/models_ads.py:51
 msgid ""
-"One per line. Start a line with - for something the package does not include."
+"One per line. Start a line with - for something the package does not "
+"include."
 msgstr ""
 "Moja kwa kila mstari. Anza mstari kwa - kwa kitu ambacho kifurushi hakina."
 
@@ -7215,7 +7241,8 @@ msgstr "Kiungo"
 
 #: core/models_banners.py:63
 msgid ""
-"Where people go when they tap the banner: your website, or a WhatsApp number."
+"Where people go when they tap the banner: your website, or a WhatsApp "
+"number."
 msgstr ""
 "Mahali watu wanapoenda wakigusa bango: tovuti yako, au namba ya WhatsApp."
 
@@ -7345,8 +7372,8 @@ msgid ""
 "One line on the card, e.g. White sandy beaches, turquoise waters and luxury "
 "resorts."
 msgstr ""
-"Mstari mmoja kwenye kadi, mfano Fukwe za mchanga mweupe, maji ya samawati na "
-"hoteli za kifahari."
+"Mstari mmoja kwenye kadi, mfano Fukwe za mchanga mweupe, maji ya samawati na"
+" hoteli za kifahari."
 
 #: core/models_honeymoon.py:31
 msgid "From price (per couple)"
@@ -7365,8 +7392,9 @@ msgid ""
 "Up to three short features on the card, one per line as icon|text. Icons: "
 "bed, food, map, safari, wave, city, dive, hike, villa."
 msgstr ""
-"Hadi vipengele vitatu vifupi kwenye kadi, kimoja kwa kila mstari kama ikoni|"
-"maandishi. Ikoni: bed, food, map, safari, wave, city, dive, hike, villa."
+"Hadi vipengele vitatu vifupi kwenye kadi, kimoja kwa kila mstari kama "
+"ikoni|maandishi. Ikoni: bed, food, map, safari, wave, city, dive, hike, "
+"villa."
 
 #: core/models_honeymoon.py:37 core/models_honeymoon.py:81
 msgid "Number of reviews"
@@ -7466,8 +7494,8 @@ msgstr ""
 
 #: core/models_honeymoon.py:66
 msgid ""
-"Icon for the extra: car, plane, map, dive, heart, villa, safari, wave, hike, "
-"gift."
+"Icon for the extra: car, plane, map, dive, heart, villa, safari, wave, hike,"
+" gift."
 msgstr ""
 "Ikoni ya ziada: car, plane, map, dive, heart, villa, safari, wave, hike, "
 "gift."
@@ -7489,16 +7517,16 @@ msgid ""
 "Package highlights, one per line as icon|text. Icons: palm, heart, dive, "
 "boat, camera, gift, safari, wine, spa, hike, city, star."
 msgstr ""
-"Mambo muhimu ya kifurushi, moja kwa kila mstari kama ikoni|maandishi. Ikoni: "
-"palm, heart, dive, boat, camera, gift, safari, wine, spa, hike, city, star."
+"Mambo muhimu ya kifurushi, moja kwa kila mstari kama ikoni|maandishi. Ikoni:"
+" palm, heart, dive, boat, camera, gift, safari, wine, spa, hike, city, star."
 
 #: core/models_honeymoon.py:72
 msgid ""
 "One day per line as Title|Details, e.g. Day 1 - Arrival|Airport pickup and "
 "welcome dinner."
 msgstr ""
-"Siku moja kwa kila mstari kama Kichwa|Maelezo, mfano Siku 1 - Kuwasili|"
-"Kupokelewa uwanja wa ndege na chakula cha jioni cha makaribisho."
+"Siku moja kwa kila mstari kama Kichwa|Maelezo, mfano Siku 1 - "
+"Kuwasili|Kupokelewa uwanja wa ndege na chakula cha jioni cha makaribisho."
 
 #: core/models_honeymoon.py:73
 msgid "What is included, one per line."
@@ -7576,8 +7604,8 @@ msgid ""
 "Changes to name, age, gender, city, religion, marital status, work, "
 "education, phone or photo are checked by our team before others see them."
 msgstr ""
-"Mabadiliko ya jina, umri, jinsia, mji, dini, hali ya ndoa, kazi, elimu, simu "
-"au picha yanakaguliwa na timu yetu kabla wengine hawajayaona."
+"Mabadiliko ya jina, umri, jinsia, mji, dini, hali ya ndoa, kazi, elimu, simu"
+" au picha yanakaguliwa na timu yetu kabla wengine hawajayaona."
 
 #: core/profile_changes.py:76
 msgid "Changes need admin approval."
@@ -7643,8 +7671,7 @@ msgstr ""
 "Timu yetu itakujibu haraka iwezekanavyo. Ifuatilie na ujibu hapa:\n"
 "%(link)s\n"
 "\n"
-"Tunza kiungo hiki kwa siri: yeyote mwenye kiungo hiki anaweza kusoma "
-"tiketi.\n"
+"Tunza kiungo hiki kwa siri: yeyote mwenye kiungo hiki anaweza kusoma tiketi.\n"
 "\n"
 "%(brand)s"
 
@@ -7761,11 +7788,11 @@ msgstr ""
 
 #: core/views.py:246
 msgid ""
-"Umefikia kikomo cha mazungumzo mapya ya leo. Utaweza kuanzisha mengine baada "
-"ya masaa 24, au ongeza kifurushi."
+"Umefikia kikomo cha mazungumzo mapya ya leo. Utaweza kuanzisha mengine baada"
+" ya masaa 24, au ongeza kifurushi."
 msgstr ""
-"Umefikia kikomo cha mazungumzo mapya ya leo. Utaweza kuanzisha mengine baada "
-"ya masaa 24, au ongeza kifurushi."
+"Umefikia kikomo cha mazungumzo mapya ya leo. Utaweza kuanzisha mengine baada"
+" ya masaa 24, au ongeza kifurushi."
 
 #: core/views.py:292 templates/messages.html:93
 msgid "Huwezi kumtumia ujumbe mwanachama huyu."
@@ -7805,7 +7832,8 @@ msgstr ""
 
 #: core/views_ads.py:167
 msgid "Your advert is ready. One last step: pay to publish it."
-msgstr "Tangazo lako liko tayari. Hatua moja ya mwisho: lipia ili lichapishwe."
+msgstr ""
+"Tangazo lako liko tayari. Hatua moja ya mwisho: lipia ili lichapishwe."
 
 #: core/views_ads.py:195 core/views_banners.py:68 members/views.py:596
 msgid ""
@@ -7946,9 +7974,9 @@ msgstr "Ofa Maalum kwa Wanandoa"
 
 #: core/views_honeymoon.py:129 core/views_honeymoon.py:156
 #: members/templates/members/base.html:21 templates/advert.html:5
-#: templates/advertise/dash_base.html:6 templates/honeymoon/destinations.html:5
-#: templates/partials/crumbs.html:2 templates/partials/navbar.html:5
-#: templates/partials/tabbar.html:2
+#: templates/advertise/dash_base.html:6
+#: templates/honeymoon/destinations.html:5 templates/partials/crumbs.html:2
+#: templates/partials/navbar.html:5 templates/partials/tabbar.html:2
 msgid "Home"
 msgstr "Mwanzo"
 
@@ -8007,8 +8035,8 @@ msgstr ""
 
 #: core/views_legal.py:12
 msgid ""
-"By registering, signing in or using Sakinah you agree to these terms. Please "
-"read them carefully."
+"By registering, signing in or using Sakinah you agree to these terms. Please"
+" read them carefully."
 msgstr ""
 "Kwa kujisajili, kuingia au kutumia Sakinah unakubali masharti haya. "
 "Tafadhali yasome kwa makini."
@@ -8018,8 +8046,8 @@ msgid ""
 "A platform dedicated to meaningful matrimonial connections, trust, respect "
 "and family values."
 msgstr ""
-"Jukwaa lililojitolea kwa mahusiano ya ndoa yenye maana, uaminifu, heshima na "
-"maadili ya familia."
+"Jukwaa lililojitolea kwa mahusiano ya ndoa yenye maana, uaminifu, heshima na"
+" maadili ya familia."
 
 #: core/views_legal.py:19 templates/legal/page.html:14
 #: templates/partials/signup_fields.html:20
@@ -8074,8 +8102,8 @@ msgid ""
 "place for adults seeking a spouse."
 msgstr ""
 "Karibu kwenye Kituo cha Usalama cha Sakinah. Usalama na ustawi wako ni "
-"muhimu kwetu: tumejitolea kuwa mahali pa heshima, salama na pa kuaminika kwa "
-"watu wazima wanaotafuta mwenza."
+"muhimu kwetu: tumejitolea kuwa mahali pa heshima, salama na pa kuaminika kwa"
+" watu wazima wanaotafuta mwenza."
 
 #: core/views_legal.py:31
 msgid "Building Trust. Protecting Dignity. Supporting Meaningful Marriages."
@@ -8149,8 +8177,8 @@ msgstr ""
 #: core/views_support.py:34
 #, python-format
 msgid ""
-"Thank you! Your ticket number is %(number)s. Keep this page's link to follow "
-"it."
+"Thank you! Your ticket number is %(number)s. Keep this page's link to follow"
+" it."
 msgstr ""
 "Asante! Namba ya tiketi yako ni %(number)s. Hifadhi kiungo cha ukurasa huu "
 "ili uifuatilie."
@@ -8289,8 +8317,8 @@ msgstr "Matukio"
 #: dashboard/resources.py:149
 msgid "People already going before online registration (walk-ins)."
 msgstr ""
-"Watu ambao tayari wanakuja kabla ya usajili wa mtandaoni (wanaofika moja kwa "
-"moja)."
+"Watu ambao tayari wanakuja kabla ya usajili wa mtandaoni (wanaofika moja kwa"
+" moja)."
 
 #: dashboard/resources.py:149
 msgid "Leave empty for no limit."
@@ -8393,8 +8421,8 @@ msgid ""
 "Voice and video call minutes for each month of the plan. 0 = none, -1 = "
 "unlimited."
 msgstr ""
-"Dakika za simu za sauti na video kwa kila mwezi wa kifurushi. 0 = hakuna, -1 "
-"= bila kikomo."
+"Dakika za simu za sauti na video kwa kila mwezi wa kifurushi. 0 = hakuna, -1"
+" = bila kikomo."
 
 #: dashboard/resources.py:191
 msgid "Allowance"
@@ -8422,7 +8450,8 @@ msgstr "Makala"
 #: dashboard/resources.py:209
 msgid ""
 "Separate paragraphs with an empty line. Start a line with ## for a heading."
-msgstr "Tenganisha aya kwa mstari mtupu. Anza mstari kwa ## kwa kichwa kidogo."
+msgstr ""
+"Tenganisha aya kwa mstari mtupu. Anza mstari kwa ## kwa kichwa kidogo."
 
 #: dashboard/resources.py:214
 msgid "Article"
@@ -8740,8 +8769,8 @@ msgstr "Aina za Huduma"
 
 #: dashboard/resources.py:477
 msgid ""
-"Hongera! Your honeymoon booking is confirmed. Our team will share the travel "
-"details with you."
+"Hongera! Your honeymoon booking is confirmed. Our team will share the travel"
+" details with you."
 msgstr ""
 "Hongera! Safari yako ya fungate imethibitishwa. Timu yetu itakushirikisha "
 "maelezo ya safari."
@@ -8935,7 +8964,8 @@ msgstr "Premium:"
 
 #: dashboard/templates/dashboard/base.html:3
 #: dashboard/templates/dashboard/base.html:36
-#: members/templates/members/base.html:4 members/templates/members/base.html:39
+#: members/templates/members/base.html:4
+#: members/templates/members/base.html:39
 #: members/templates/members/dashboard.html:1
 #: templates/advertise/dash_base.html:19 templates/partials/auth_links.html:6
 msgid "Dashboard"
@@ -9001,8 +9031,9 @@ msgid "Change password"
 msgstr "Badilisha nenosiri"
 
 #: dashboard/templates/dashboard/base.html:31
-#: members/templates/members/base.html:33 templates/advertise/dash_base.html:16
-#: templates/partials/auth_links.html:4 templates/partials/auth_links.html:11
+#: members/templates/members/base.html:33
+#: templates/advertise/dash_base.html:16 templates/partials/auth_links.html:4
+#: templates/partials/auth_links.html:11
 msgid "Logout"
 msgstr "Toka"
 
@@ -9286,7 +9317,8 @@ msgid ""
 msgstr ""
 "Barua pepe bado haijawekwa, kwa hiyo barua pepe huandikwa tu kwenye "
 "kumbukumbu za seva. Ongeza BREVO_API_KEY (au RESEND_API_KEY) kwenye Render "
-"ili kutuma barua pepe halisi. Ujumbe wa ndani na taarifa vinafanya kazi sasa."
+"ili kutuma barua pepe halisi. Ujumbe wa ndani na taarifa vinafanya kazi "
+"sasa."
 
 #: dashboard/templates/dashboard/communications.html:24
 msgid "Only Males"
@@ -9464,7 +9496,8 @@ msgstr "Nenda kwenye login ya wanachama"
 
 #: dashboard/templates/dashboard/matches.html:3
 msgid ""
-"Manage member matches, activities and events to build meaningful connections."
+"Manage member matches, activities and events to build meaningful "
+"connections."
 msgstr ""
 "Simamia ulinganisho, shughuli na matukio ya wanachama ili kujenga mahusiano "
 "yenye maana."
@@ -9531,7 +9564,8 @@ msgstr "Premium"
 #: dashboard/templates/dashboard/members.html:20
 #: dashboard/templates/dashboard/res_list.html:10
 #: members/templates/members/find.html:5
-#: templates/honeymoon/destinations.html:10 templates/honeymoon/packages.html:8
+#: templates/honeymoon/destinations.html:10
+#: templates/honeymoon/packages.html:8
 msgid "Reset"
 msgstr "Weka upya"
 
@@ -9681,7 +9715,8 @@ msgstr "Bado hakuna wanaopendana."
 
 #: dashboard/templates/dashboard/matches_messages.html:3
 msgid "Review member conversations to keep the community safe and respectful."
-msgstr "Kagua mazungumzo ya wanachama ili jamii ibaki salama na yenye heshima."
+msgstr ""
+"Kagua mazungumzo ya wanachama ili jamii ibaki salama na yenye heshima."
 
 #: dashboard/templates/dashboard/matches_messages.html:4
 #, python-format
@@ -9774,9 +9809,9 @@ msgid ""
 "stopped half way. They are not in the list below, but they still hold the "
 "email, so signing up with it again is refused. Delete one to free its email."
 msgstr ""
-"Akaunti hizi hazina profile ya mwanachama wala ya mtangazaji, mara nyingi ni "
-"usajili uliokwama njiani. Hazionekani kwenye orodha iliyo chini, lakini bado "
-"zinashikilia email, kwa hiyo mtu akijisajili tena kwa email hiyo "
+"Akaunti hizi hazina profile ya mwanachama wala ya mtangazaji, mara nyingi ni"
+" usajili uliokwama njiani. Hazionekani kwenye orodha iliyo chini, lakini "
+"bado zinashikilia email, kwa hiyo mtu akijisajili tena kwa email hiyo "
 "anakataliwa. Ifute ili email itumike tena."
 
 #: dashboard/templates/dashboard/members.html:29
@@ -9915,7 +9950,8 @@ msgstr ""
 
 #: dashboard/templates/dashboard/members.html:77
 msgid ""
-"Exports the selected members, or everyone in this list when none are selected"
+"Exports the selected members, or everyone in this list when none are "
+"selected"
 msgstr ""
 "Inahamisha wanachama uliowachagua, au kila mtu kwenye orodha hii kama "
 "hujachagua yeyote"
@@ -9935,8 +9971,8 @@ msgstr "Tuma ujumbe kwa wanachama uliowachagua"
 #: dashboard/templates/dashboard/members.html:88
 #, python-brace-format
 msgid ""
-"It arrives as a notification in their member dashboard. Use <code>{name}</"
-"code> for the member's first name."
+"It arrives as a notification in their member dashboard. Use "
+"<code>{name}</code> for the member's first name."
 msgstr ""
 "Unawafikia kama taarifa kwenye dashibodi yao ya mwanachama. Tumia "
 "<code>{name}</code> kwa jina la kwanza la mwanachama."
@@ -9965,8 +10001,8 @@ msgid ""
 "is M or F. Imported members have no login until they sign up."
 msgstr ""
 "Mstari wa kwanza lazima uwe majina ya safu: <code>name, age, gender, city, "
-"occupation</code> na kwa hiari <code>phone, education, bio</code>. Jinsia ni "
-"M au F. Wanachama walioingizwa hawana akaunti ya kuingia hadi wajisajili."
+"occupation</code> na kwa hiari <code>phone, education, bio</code>. Jinsia ni"
+" M au F. Wanachama walioingizwa hawana akaunti ya kuingia hadi wajisajili."
 
 #: dashboard/templates/dashboard/members.html:96
 msgid "Import"
@@ -9991,7 +10027,8 @@ msgid "Welcome, Super Admin"
 msgstr "Karibu, Msimamizi Mkuu"
 
 #: dashboard/templates/dashboard/overview.html:4
-msgid "Manage Sakinah platform, members, content, payments and all activities."
+msgid ""
+"Manage Sakinah platform, members, content, payments and all activities."
 msgstr ""
 "Simamia jukwaa la Sakinah, wanachama, maudhui, malipo na shughuli zote."
 
@@ -10150,7 +10187,8 @@ msgstr "Malipo na Fedha"
 msgid ""
 "Manage all payments, subscriptions and financial transactions of %(brand)s."
 msgstr ""
-"Simamia malipo yote, usajili wa vifurushi na miamala ya kifedha ya %(brand)s."
+"Simamia malipo yote, usajili wa vifurushi na miamala ya kifedha ya "
+"%(brand)s."
 
 #: dashboard/templates/dashboard/payments.html:4
 msgid "Download Report"
@@ -10263,13 +10301,13 @@ msgstr "Hifadhi Malipo"
 #: dashboard/templates/dashboard/payments.html:34
 msgid ""
 "Online gateways (Selcom, Pesapal, AzamPay) are not connected yet, so record "
-"mobile money, bank and cash payments here. A completed Premium payment for a "
-"member activates their plan immediately."
+"mobile money, bank and cash payments here. A completed Premium payment for a"
+" member activates their plan immediately."
 msgstr ""
 "Njia za malipo za mtandaoni (Selcom, Pesapal, AzamPay) bado "
 "hazijaunganishwa, kwa hiyo rekodi malipo ya pesa ya simu, benki na taslimu "
-"hapa. Malipo ya Premium yaliyokamilika ya mwanachama huwasha kifurushi chake "
-"mara moja."
+"hapa. Malipo ya Premium yaliyokamilika ya mwanachama huwasha kifurushi chake"
+" mara moja."
 
 #: dashboard/templates/dashboard/payments.html:35
 msgid "Account Summary"
@@ -10290,8 +10328,8 @@ msgid ""
 "approve."
 msgstr ""
 "Wanachama hawawezi kubadilisha jina, umri, picha na taarifa nyingine muhimu "
-"wenyewe. Kagua kila badiliko hapa; profile inaonyesha taarifa za zamani hadi "
-"uidhinishe."
+"wenyewe. Kagua kila badiliko hapa; profile inaonyesha taarifa za zamani hadi"
+" uidhinishe."
 
 #: dashboard/templates/dashboard/profile_changes.html:5
 msgid "Waiting"
@@ -10376,8 +10414,8 @@ msgstr "Chapisha / Hifadhi kama PDF"
 #: templates/advertise/banner_detail.html:51
 #: templates/advertise/banner_new.html:17
 #: templates/advertise/banner_new.html:20
-#: templates/advertise/dash_detail.html:50 templates/advertise/dash_new.html:23
-#: templates/advertise/dash_new.html:27
+#: templates/advertise/dash_detail.html:50
+#: templates/advertise/dash_new.html:23 templates/advertise/dash_new.html:27
 #, python-format
 msgid "%(days)s day"
 msgid_plural "%(days)s days"
@@ -10763,7 +10801,8 @@ msgid ""
 "The account %(email)s was deleted. That email can now be used to sign up "
 "again."
 msgstr ""
-"Akaunti %(email)s imefutwa. Email hiyo sasa inaweza kutumika kujisajili upya."
+"Akaunti %(email)s imefutwa. Email hiyo sasa inaweza kutumika kujisajili "
+"upya."
 
 #: dashboard/views.py:333
 #, python-format
@@ -11022,9 +11061,9 @@ msgstr "Ujumbe wa Ndani"
 #: members/templates/members/notifications.html:3
 #: templates/advertise/dash_base.html:10 templates/advertise/dash_base.html:22
 #: templates/advertise/dash_notifications.html:1
-#: templates/advertise/dash_notifications.html:3 templates/notifications.html:3
-#: templates/notifications.html:5 templates/partials/auth_links.html:3
-#: templates/partials/auth_links.html:8
+#: templates/advertise/dash_notifications.html:3
+#: templates/notifications.html:3 templates/notifications.html:5
+#: templates/partials/auth_links.html:3 templates/partials/auth_links.html:8
 msgid "Notifications"
 msgstr "Taarifa"
 
@@ -11064,8 +11103,8 @@ msgid ""
 "The API key was rejected. Create a new key in Brevo (SMTP & API > API Keys) "
 "and paste it again as BREVO_API_KEY on Render."
 msgstr ""
-"API key imekataliwa. Tengeneza key mpya kwenye Brevo (SMTP & API > API Keys) "
-"na uiweke upya kama BREVO_API_KEY kwenye Render."
+"API key imekataliwa. Tengeneza key mpya kwenye Brevo (SMTP & API > API Keys)"
+" na uiweke upya kama BREVO_API_KEY kwenye Render."
 
 #: dashboard/views.py:641
 msgid ""
@@ -11315,8 +11354,8 @@ msgstr "Umetumia dakika zako zote za simu"
 #: members/calls.py:63
 #, python-format
 msgid ""
-"All the voice and video call minutes on your %(plan)s are used. Messages and "
-"everything else on your plan keep working. Renew or upgrade to call again."
+"All the voice and video call minutes on your %(plan)s are used. Messages and"
+" everything else on your plan keep working. Renew or upgrade to call again."
 msgstr ""
 "Dakika zote za simu za sauti na video za kifurushi chako cha %(plan)s "
 "zimekwisha. Ujumbe na huduma nyingine zote za kifurushi chako zinaendelea. "
@@ -11329,14 +11368,14 @@ msgstr "Kamilisha wasifu wako kwanza."
 #: members/calls.py:86 members/views.py:187
 msgid "Your 7-day free trial has ended. Choose a package to keep calling."
 msgstr ""
-"Siku 7 zako za majaribio bure zimeisha. Chagua kifurushi ili uendelee kupiga "
-"simu."
+"Siku 7 zako za majaribio bure zimeisha. Chagua kifurushi ili uendelee kupiga"
+" simu."
 
 #: members/calls.py:87 members/views.py:188
 msgid "Your plan does not include calls. Upgrade to call other members."
 msgstr ""
-"Kifurushi chako hakina simu. Pandisha kifurushi ili upige simu kwa wanachama "
-"wengine."
+"Kifurushi chako hakina simu. Pandisha kifurushi ili upige simu kwa wanachama"
+" wengine."
 
 #: members/calls.py:90 members/views.py:192
 msgid ""
@@ -11350,7 +11389,8 @@ msgstr ""
 #, python-format
 msgid "%(first_name)s is on another call. Try again in a few minutes."
 msgstr ""
-"%(first_name)s yuko kwenye simu nyingine. Jaribu tena baada ya dakika chache."
+"%(first_name)s yuko kwenye simu nyingine. Jaribu tena baada ya dakika "
+"chache."
 
 #: members/data.py:62 members/data.py:63 members/data.py:64 members/data.py:65
 msgid "Basic Information"
@@ -11473,11 +11513,11 @@ msgstr "Miezi 6"
 msgid "12 months"
 msgstr "Miezi 12"
 
-#: members/setup.py:32
+#: members/setup.py:33
 msgid "Your profile photo"
 msgstr "Picha yako ya profile"
 
-#: members/setup.py:32
+#: members/setup.py:33
 msgid ""
 "A clear, recent photo of you. You can cover your eyes with a mask if you "
 "prefer."
@@ -11485,7 +11525,7 @@ msgstr ""
 "Picha yako ya karibuni inayoonekana vizuri. Ukipenda unaweza kufunika macho "
 "kwa barakoa."
 
-#: members/setup.py:34
+#: members/setup.py:35
 msgid ""
 "Your faith and how you practise it matter most to people looking for a "
 "spouse here."
@@ -11493,52 +11533,54 @@ msgstr ""
 "Imani yako na jinsi unavyoitekeleza ni muhimu zaidi kwa wanaotafuta mwenza "
 "hapa."
 
-#: members/setup.py:36
+#: members/setup.py:37
 msgid "About you"
 msgstr "Kuhusu wewe"
 
-#: members/setup.py:36
+#: members/setup.py:37
 msgid "A few sentences about who you are and the marriage you hope for."
 msgstr "Sentensi chache kuhusu wewe ni nani na ndoa unayoitarajia."
 
-#: members/setup.py:38
+#: members/setup.py:39
 msgid "Who you are looking for"
 msgstr "Unamtafuta nani"
 
-#: members/setup.py:38
-msgid "The age and place you are looking for let us show you the right people."
+#: members/setup.py:39
+msgid ""
+"The age and place you are looking for let us show you the right people."
 msgstr "Umri na mahali unapotafuta vinatusaidia kukuonyesha watu sahihi."
 
-#: members/setup.py:41
+#: members/setup.py:42
 msgid "Education & work"
 msgstr "Elimu na kazi"
 
-#: members/setup.py:41
+#: members/setup.py:42
 msgid "This step takes your profile to 85%, which opens the packages."
 msgstr "Hatua hii inafikisha profile yako 85%, na kufungua vifurushi."
 
-#: members/setup.py:43
+#: members/setup.py:44
 msgid "Your lifestyle"
 msgstr "Maisha yako"
 
-#: members/setup.py:43
-msgid "Height, languages and what you enjoy help others find things in common."
+#: members/setup.py:44
+msgid ""
+"Height, languages and what you enjoy help others find things in common."
 msgstr ""
 "Urefu, lugha na mambo unayopenda huwasaidia wengine kuona mnachofanana."
 
-#: members/setup.py:46
+#: members/setup.py:47
 msgid "Your family"
 msgstr "Familia yako"
 
-#: members/setup.py:46
+#: members/setup.py:47
 msgid "Families matter in a nikah: share a little about yours."
 msgstr "Familia ni muhimu katika nikah: eleza kidogo kuhusu yako."
 
-#: members/setup.py:49
+#: members/setup.py:50
 msgid "More photos"
 msgstr "Picha zaidi"
 
-#: members/setup.py:49
+#: members/setup.py:50
 msgid ""
 "Add at least 3 more photos. Profiles with several photos get far more "
 "interest."
@@ -11546,15 +11588,15 @@ msgstr ""
 "Ongeza angalau picha 3 zaidi. Wasifu wenye picha kadhaa hupata watu wengi "
 "zaidi wanaovutiwa."
 
-#: members/setup.py:90
+#: members/setup.py:113
 msgid "Do you pray? How often?"
 msgstr "Unaswali? Mara ngapi?"
 
-#: members/setup.py:91
+#: members/setup.py:114
 msgid "e.g. Five times a day"
 msgstr "mf. Mara tano kwa siku"
 
-#: members/setup.py:93
+#: members/setup.py:116
 msgid "Write at least 40 characters, about two short sentences."
 msgstr "Andika angalau herufi 40, takriban sentensi mbili fupi."
 
@@ -11882,12 +11924,13 @@ msgstr "Wasifu Wangu"
 msgid "Settings"
 msgstr "Mipangilio"
 
-#: members/templates/members/base.html:32 templates/advertise/dash_base.html:15
+#: members/templates/members/base.html:32
+#: templates/advertise/dash_base.html:15
 msgid "Main website"
 msgstr "Tovuti kuu"
 
-#: members/templates/members/base.html:32 templates/advertise/dash_base.html:15
-#: templates/partials/auth_links.html:6
+#: members/templates/members/base.html:32
+#: templates/advertise/dash_base.html:15 templates/partials/auth_links.html:6
 msgid "Admin dashboard"
 msgstr "Dashibodi ya msimamizi"
 
@@ -11926,8 +11969,8 @@ msgstr "Uanachama"
 msgid "Safety &amp; Privacy"
 msgstr "Usalama na Faragha"
 
-#: members/templates/members/base.html:51 members/templates/members/help.html:1
-#: templates/advertise/dash_base.html:27
+#: members/templates/members/base.html:51
+#: members/templates/members/help.html:1 templates/advertise/dash_base.html:27
 msgid "Help &amp; Support"
 msgstr "Msaada"
 
@@ -11975,8 +12018,8 @@ msgstr[1] "Majaribio bure: siku %(n)s zimebaki"
 
 #: members/templates/members/base.html:63
 msgid ""
-"Unlimited messages with up to 5 people, and an hour of voice and video calls "
-"every day."
+"Unlimited messages with up to 5 people, and an hour of voice and video calls"
+" every day."
 msgstr ""
 "Ujumbe bila kikomo na hadi watu 5, na saa moja ya simu za sauti na video "
 "kila siku."
@@ -12434,8 +12477,10 @@ msgstr "Tafuta Wanachama"
 
 #: members/templates/members/find.html:28
 msgid ""
-"Search and connect with genuine members for a serious and halal relationship."
-msgstr "Tafuta na uungane na wanachama halisi kwa uhusiano wa dhati na halali."
+"Search and connect with genuine members for a serious and halal "
+"relationship."
+msgstr ""
+"Tafuta na uungane na wanachama halisi kwa uhusiano wa dhati na halali."
 
 #: members/templates/members/find.html:32
 msgid "Search by name, keyword, or location..."
@@ -12483,7 +12528,8 @@ msgstr[0] "Mwanachama %(v_count)s amepatikana"
 msgstr[1] "Wanachama %(v_count)s wamepatikana"
 
 #: members/templates/members/find.html:43
-msgid "No members match these filters. Try widening the age range or location."
+msgid ""
+"No members match these filters. Try widening the age range or location."
 msgstr ""
 "Hakuna wanachama wanaolingana na vichujio hivi. Jaribu kupanua umri au "
 "mahali."
@@ -12497,8 +12543,8 @@ msgid ""
 "We are here to help you. Find answers, contact our support team, or get "
 "guidance on using Sakinah."
 msgstr ""
-"Tuko hapa kukusaidia. Pata majibu, wasiliana na timu yetu ya msaada, au pata "
-"mwongozo wa kutumia Sakinah."
+"Tuko hapa kukusaidia. Pata majibu, wasiliana na timu yetu ya msaada, au pata"
+" mwongozo wa kutumia Sakinah."
 
 #: members/templates/members/help.html:5
 msgid "Knowledge Base"
@@ -12516,15 +12562,18 @@ msgstr "Pitia Makala"
 msgid "Get help from our support team."
 msgstr "Pata msaada kutoka timu yetu."
 
-#: members/templates/members/help.html:6 members/templates/members/help.html:36
+#: members/templates/members/help.html:6
+#: members/templates/members/help.html:36
 msgid "Send a Message"
 msgstr "Tuma Ujumbe"
 
-#: members/templates/members/help.html:7 members/templates/members/help.html:37
+#: members/templates/members/help.html:7
+#: members/templates/members/help.html:37
 msgid "Live Chat"
 msgstr "Mazungumzo ya Moja kwa Moja"
 
-#: members/templates/members/help.html:7 members/templates/members/help.html:37
+#: members/templates/members/help.html:7
+#: members/templates/members/help.html:37
 msgid "Chat with our support agent (when online)."
 msgstr "Ongea na wakala wetu wa msaada (akiwa mtandaoni)."
 
@@ -12540,7 +12589,8 @@ msgstr "Ripoti Tatizo"
 msgid "Report problems or suspicious behaviour."
 msgstr "Ripoti matatizo au tabia za kutiliwa shaka."
 
-#: members/templates/members/help.html:8 members/templates/members/help.html:45
+#: members/templates/members/help.html:8
+#: members/templates/members/help.html:45
 msgid "Report Now"
 msgstr "Ripoti Sasa"
 
@@ -12636,8 +12686,8 @@ msgid ""
 "If you notice suspicious activity, inappropriate content or feel unsafe, "
 "please report immediately."
 msgstr ""
-"Ukiona shughuli za kutiliwa shaka, maudhui yasiyofaa au ukijihisi si salama, "
-"tafadhali ripoti mara moja."
+"Ukiona shughuli za kutiliwa shaka, maudhui yasiyofaa au ukijihisi si salama,"
+" tafadhali ripoti mara moja."
 
 #: members/templates/members/help.html:50
 msgid "Help Topics"
@@ -12918,7 +12968,8 @@ msgstr "Wasifu wako uko tayari: chagua kifurushi chako"
 
 #: members/templates/members/membership.html:7
 msgid ""
-"Pick a package now, or start with your 7-day free trial and upgrade any time."
+"Pick a package now, or start with your 7-day free trial and upgrade any "
+"time."
 msgstr ""
 "Chagua kifurushi sasa, au anza na siku 7 za majaribio bure kisha upandishe "
 "wakati wowote."
@@ -12967,8 +13018,8 @@ msgid ""
 "Pay on Pesapal's secure page with M-Pesa, Airtel Money, Mixx by Yas, "
 "HaloPesa or card."
 msgstr ""
-"Lipa kwenye ukurasa salama wa Pesapal kwa M-Pesa, Airtel Money, Mixx by Yas, "
-"HaloPesa au kadi."
+"Lipa kwenye ukurasa salama wa Pesapal kwa M-Pesa, Airtel Money, Mixx by Yas,"
+" HaloPesa au kadi."
 
 #: members/templates/members/membership.html:27
 msgid ""
@@ -13235,7 +13286,8 @@ msgstr "Ongeza chochote kati ya hivi ili kufika hapo:"
 #: members/templates/members/messages.html:3
 msgid ""
 "Chat and get to know your potential partner in a respectful and halal way."
-msgstr "Ongea na umfahamu mwenza wako mtarajiwa kwa njia ya heshima na halali."
+msgstr ""
+"Ongea na umfahamu mwenza wako mtarajiwa kwa njia ya heshima na halali."
 
 #: members/templates/members/messages.html:7
 msgid "All Messages"
@@ -13477,8 +13529,8 @@ msgstr "Picha Zangu (%(n_photos)s/6)"
 #: members/templates/members/photos.html:9
 #: members/templates/members/setup.html:66
 msgid ""
-"Turn this on before adding a photo: your eyes are covered with a mask so you "
-"are harder to recognise. You decide."
+"Turn this on before adding a photo: your eyes are covered with a mask so you"
+" are harder to recognise. You decide."
 msgstr ""
 "Washa hiki kabla ya kuongeza picha: macho yako yanafunikwa kwa barakoa ili "
 "iwe vigumu kukutambua. Uamuzi ni wako."
@@ -13486,8 +13538,8 @@ msgstr ""
 #: members/templates/members/photos.html:13
 #: members/templates/members/photos.html:18
 msgid ""
-"Cover your eyes on this photo? This cannot be undone; upload the photo again "
-"to show your eyes."
+"Cover your eyes on this photo? This cannot be undone; upload the photo again"
+" to show your eyes."
 msgstr ""
 "Funika macho yako kwenye picha hii? Hili haliwezi kutenduliwa; pakia picha "
 "tena ili kuonyesha macho yako."
@@ -13569,8 +13621,8 @@ msgstr "Badilisha kwenye Mipangilio ya Faragha"
 
 #: members/templates/members/preferences.html:8
 msgid ""
-"These settings decide who appears in your suggested matches on the dashboard "
-"and the default filters in Find a Match."
+"These settings decide who appears in your suggested matches on the dashboard"
+" and the default filters in Find a Match."
 msgstr ""
 "Mipangilio hii huamua nani anaonekana kwenye mapendekezo yako kwenye "
 "dashibodi na vichujio vya kawaida kwenye Tafuta Mwenza."
@@ -13938,7 +13990,8 @@ msgstr "Jamii ya Kuaminika"
 
 #: members/templates/members/safety.html:61
 msgid "Building sincere and respectful connections within Islamic values."
-msgstr "Kujenga mahusiano ya dhati na ya heshima ndani ya maadili ya Kiislamu."
+msgstr ""
+"Kujenga mahusiano ya dhati na ya heshima ndani ya maadili ya Kiislamu."
 
 #: members/templates/members/safety.html:67
 msgid "Members see the green verified badge on your profile."
@@ -13952,8 +14005,8 @@ msgstr "Wasifu wako bado haujathibitishwa"
 msgid ""
 "Verified members get more trust and more responses. It only takes a minute."
 msgstr ""
-"Wanachama waliothibitishwa huaminika zaidi na hupata majibu zaidi. Inachukua "
-"dakika moja tu."
+"Wanachama waliothibitishwa huaminika zaidi na hupata majibu zaidi. Inachukua"
+" dakika moja tu."
 
 #: members/templates/members/safety.html:68
 msgid "Verify my profile"
@@ -13961,8 +14014,8 @@ msgstr "Thibitisha wasifu wangu"
 
 #: members/templates/members/safety.html:73
 msgid ""
-"Blocked members cannot see your profile or message you, and you will not see "
-"them."
+"Blocked members cannot see your profile or message you, and you will not see"
+" them."
 msgstr ""
 "Wanachama waliozuiwa hawawezi kuona wasifu wako wala kukutumia ujumbe, na "
 "wewe hutawaona."
@@ -14052,7 +14105,8 @@ msgstr "Kutoa mawasiliano binafsi mapema"
 msgid "Any illegal activities"
 msgstr "Shughuli zozote haramu"
 
-#: members/templates/members/safety.html:93 templates/honeymoon/package.html:90
+#: members/templates/members/safety.html:93
+#: templates/honeymoon/package.html:90
 msgid "Need Help?"
 msgstr "Unahitaji Msaada?"
 
@@ -14245,7 +14299,8 @@ msgstr "Rudisha akaunti yako na uonyeshe wasifu wako tena?"
 
 #: members/templates/members/settings.html:91
 msgid ""
-"Deactivate your account? Your profile will be hidden until you reactivate it."
+"Deactivate your account? Your profile will be hidden until you reactivate "
+"it."
 msgstr "Zima akaunti yako? Wasifu wako utafichwa hadi utakapoirudisha."
 
 #: members/templates/members/settings.html:91
@@ -14274,7 +14329,8 @@ msgstr "Futa akaunti yako kabisa"
 
 #: members/templates/members/settings.html:93
 msgid ""
-"This permanently deletes your account, profile, messages and likes. Continue?"
+"This permanently deletes your account, profile, messages and likes. "
+"Continue?"
 msgstr ""
 "Hii inafuta kabisa akaunti yako, wasifu, ujumbe na waliokupenda. Endelea?"
 
@@ -14299,7 +14355,8 @@ msgstr "Tengeneza profile yako"
 #: members/templates/members/setup.html:4
 #, python-format
 msgid ""
-"Save this step to reach %(essential_pct)s%%: search, messages and calls open!"
+"Save this step to reach %(essential_pct)s%%: search, messages and calls "
+"open!"
 msgstr ""
 "Hifadhi hatua hii ufikie %(essential_pct)s%%: utafutaji, ujumbe na simu "
 "vinafunguka!"
@@ -14322,7 +14379,8 @@ msgstr "Hatua %(n)s kati ya %(total)s"
 
 #: members/templates/members/setup.html:13
 msgid "One short step at a time. Finish each step to open the next one."
-msgstr "Hatua moja fupi kwa wakati. Maliza kila hatua ili kufungua inayofuata."
+msgstr ""
+"Hatua moja fupi kwa wakati. Maliza kila hatua ili kufungua inayofuata."
 
 #: members/templates/members/setup.html:16
 #, python-format
@@ -14340,6 +14398,15 @@ msgstr "imekamilika"
 msgid "Search, messages & calls"
 msgstr "Kutafuta, ujumbe na simu"
 
+#: members/templates/members/setup.html:39
+#: members/templates/members/setup.html:48
+msgid "Optional"
+msgstr "Hiari"
+
+#: members/templates/members/setup.html:48
+msgid "Required"
+msgstr "Lazima"
+
 #: members/templates/members/setup.html:54
 #, python-format
 msgid "%(extra)s of %(extra_need)s extra photos"
@@ -14353,11 +14420,11 @@ msgstr "Chagua picha"
 msgid "Selfie or back camera"
 msgstr "Selfie au kamera ya nyuma"
 
-#: members/templates/members/setup.html:77 members/views.py:829
+#: members/templates/members/setup.html:77 members/views.py:837
 msgid "Add your photo to continue."
 msgstr "Weka picha yako ili kuendelea."
 
-#: members/templates/members/setup.html:77 members/views.py:830
+#: members/templates/members/setup.html:77 members/views.py:838
 #, python-format
 msgid "Add at least %(n)s more photos to continue."
 msgstr "Ongeza angalau picha %(n)s zaidi ili kuendelea."
@@ -14366,11 +14433,19 @@ msgstr "Ongeza angalau picha %(n)s zaidi ili kuendelea."
 msgid "Fill in the parts marked * to continue."
 msgstr "Jaza sehemu zenye alama * ili kuendelea."
 
-#: members/templates/members/setup.html:79
+#: members/templates/members/setup.html:77
+msgid "Or skip it and come back later."
+msgstr "Au iruke, utarudi baadaye."
+
+#: members/templates/members/setup.html:78
+msgid "Skip"
+msgstr "Ruka"
+
+#: members/templates/members/setup.html:80
 msgid "Finish"
 msgstr "Maliza"
 
-#: members/templates/members/setup.html:79
+#: members/templates/members/setup.html:80
 msgid "Save and continue"
 msgstr "Hifadhi na endelea"
 
@@ -14419,8 +14494,8 @@ msgstr ""
 #: members/templates/members/verification.html:13
 msgid ""
 "Verified members get more trust and more responses. Upload a clear photo of "
-"your National ID (NIDA), passport or driving licence. It is only seen by our "
-"admin team."
+"your National ID (NIDA), passport or driving licence. It is only seen by our"
+" admin team."
 msgstr ""
 "Wanachama waliothibitishwa huaminika zaidi na hupata majibu zaidi. Pakia "
 "picha iliyo wazi ya Kitambulisho cha Taifa (NIDA), pasipoti au leseni ya "
@@ -14623,7 +14698,8 @@ msgstr "Picha imeongezwa."
 
 #: members/views.py:320
 msgid "We could not find a face in this photo, so it was left as it is."
-msgstr "Hatukuweza kupata uso kwenye picha hii, kwa hiyo imeachwa kama ilivyo."
+msgstr ""
+"Hatukuweza kupata uso kwenye picha hii, kwa hiyo imeachwa kama ilivyo."
 
 #: members/views.py:324
 msgid "Your face is now hidden on this photo."
@@ -14847,7 +14923,8 @@ msgstr "Kizuizi cha %(name)s kimeondolewa."
 msgid ""
 "We sent a code to your new email address. Enter it to confirm the change."
 msgstr ""
-"Tumetuma code kwenye barua pepe yako mpya. Iweke ili kuthibitisha mabadiliko."
+"Tumetuma code kwenye barua pepe yako mpya. Iweke ili kuthibitisha "
+"mabadiliko."
 
 #: members/views.py:698
 #, python-format
@@ -14901,11 +14978,11 @@ msgstr "Je, Sakinah ni bure?"
 
 #: members/views.py:740
 msgid ""
-"Yes. Creating a profile, searching and sending likes are free. Premium plans "
-"add more features."
+"Yes. Creating a profile, searching and sending likes are free. Premium plans"
+" add more features."
 msgstr ""
-"Ndiyo. Kutengeneza wasifu, kutafuta na kutuma kupenda ni bure. Vifurushi vya "
-"Premium vinaongeza vipengele zaidi."
+"Ndiyo. Kutengeneza wasifu, kutafuta na kutuma kupenda ni bure. Vifurushi vya"
+" Premium vinaongeza vipengele zaidi."
 
 #: members/views.py:741
 msgid "Profile & Verification"
@@ -15004,8 +15081,8 @@ msgstr "Nani anaweza kuona wasifu wangu?"
 
 #: members/views.py:751
 msgid ""
-"You decide in Safety & Privacy: everyone, verified members, premium members, "
-"or hidden."
+"You decide in Safety & Privacy: everyone, verified members, premium members,"
+" or hidden."
 msgstr ""
 "Unaamua kwenye Usalama na Faragha: kila mtu, waliothibitishwa, wa premium, "
 "au kufichwa."
@@ -15016,8 +15093,8 @@ msgstr "Namzuiaje mtu?"
 
 #: members/views.py:752
 msgid ""
-"Open their profile or conversation and choose Block. Manage blocked users in "
-"Safety & Privacy."
+"Open their profile or conversation and choose Block. Manage blocked users in"
+" Safety & Privacy."
 msgstr ""
 "Fungua wasifu au mazungumzo yake na uchague Zuia. Simamia waliozuiwa kwenye "
 "Usalama na Faragha."
@@ -15028,7 +15105,8 @@ msgstr "Msaada wa Kiufundi"
 
 #: members/views.py:753
 msgid "Help with login, password, errors and other technical issues."
-msgstr "Msaada wa kuingia, nenosiri, hitilafu na matatizo mengine ya kiufundi."
+msgstr ""
+"Msaada wa kuingia, nenosiri, hitilafu na matatizo mengine ya kiufundi."
 
 #: members/views.py:754
 msgid "I forgot my password"
@@ -15091,7 +15169,11 @@ msgstr ""
 msgid "Search members, topics, or help articles..."
 msgstr "Tafuta wanachama, mada au makala za msaada..."
 
-#: members/views.py:853
+#: members/views.py:822
+msgid "This step is needed to use Sakinah, so it cannot be skipped."
+msgstr "Hatua hii inahitajika ili kutumia Sakinah, kwa hiyo haiwezi kurukwa."
+
+#: members/views.py:863
 msgid ""
 "Well done! Your free trial has started: you can now search, send messages "
 "and call."
@@ -15099,7 +15181,7 @@ msgstr ""
 "Hongera! Majaribio yako ya bure yameanza: sasa unaweza kutafuta, kutuma "
 "ujumbe na kupiga simu."
 
-#: members/views.py:857
+#: members/views.py:867
 #, python-format
 msgid "Your profile is at %(pct)s%%: the packages are now open to you."
 msgstr "Profile yako imefika %(pct)s%%: vifurushi sasa vimefunguka kwako."
@@ -15133,14 +15215,14 @@ msgid ""
 "finding a companion with whom you can build a peaceful, respectful, loving "
 "and lasting family."
 msgstr ""
-"Tunaamini kwamba ndoa ni zaidi ya kumpata mtu wa kumpenda; ni kumpata mwenzi "
-"ambaye mtajenga naye familia yenye amani, heshima, upendo na ya kudumu."
+"Tunaamini kwamba ndoa ni zaidi ya kumpata mtu wa kumpenda; ni kumpata mwenzi"
+" ambaye mtajenga naye familia yenye amani, heshima, upendo na ya kudumu."
 
 #: templates/about.html:18
 msgid ""
 "Our platform provides a welcoming and secure environment where individuals "
-"can discover potential partners, connect, communicate and explore meaningful "
-"relationships with marriage as the ultimate goal."
+"can discover potential partners, connect, communicate and explore meaningful"
+" relationships with marriage as the ultimate goal."
 msgstr ""
 "Jukwaa letu linatoa mazingira ya kukaribisha na salama ambapo watu wanaweza "
 "kugundua wenzi watarajiwa, kuunganishwa, kuwasiliana na kujenga mahusiano "
@@ -15284,7 +15366,8 @@ msgid "Our Commitment"
 msgstr "Ahadi Yetu"
 
 #: templates/about.html:56
-msgid "Choosing a life partner is one of the most important decisions in life."
+msgid ""
+"Choosing a life partner is one of the most important decisions in life."
 msgstr "Kuchagua mwenza wa maisha ni moja ya maamuzi muhimu zaidi maishani."
 
 #: templates/about.html:57
@@ -15313,8 +15396,8 @@ msgid ""
 "Your journey towards finding a suitable life partner starts here. Register "
 "today and take the first step towards building a meaningful future together."
 msgstr ""
-"Safari yako ya kumpata mwenza anayefaa wa maisha inaanzia hapa. Jisajili leo "
-"na uchukue hatua ya kwanza kujenga maisha ya baadaye yenye maana pamoja."
+"Safari yako ya kumpata mwenza anayefaa wa maisha inaanzia hapa. Jisajili leo"
+" na uchukue hatua ya kwanza kujenga maisha ya baadaye yenye maana pamoja."
 
 #: templates/about.html:65
 #, python-format
@@ -15567,11 +15650,11 @@ msgstr "Malipo yamepokelewa, tunayathibitisha"
 
 #: templates/advertise/banner_detail.html:30
 msgid ""
-"It goes live as soon as it is approved, usually within a few hours. You will "
-"get a notification."
+"It goes live as soon as it is approved, usually within a few hours. You will"
+" get a notification."
 msgstr ""
-"Litaonekana mara tu likiidhinishwa, kwa kawaida ndani ya saa chache. Utapata "
-"taarifa."
+"Litaonekana mara tu likiidhinishwa, kwa kawaida ndani ya saa chache. Utapata"
+" taarifa."
 
 #: templates/advertise/banner_detail.html:32
 msgid "Your banner has ended"
@@ -15658,7 +15741,8 @@ msgid "I have paid - submit"
 msgstr "Nimelipa - wasilisha"
 
 #: templates/advertise/banner_detail.html:76
-#: templates/advertise/banner_new.html:8 templates/advertise/banner_new.html:25
+#: templates/advertise/banner_new.html:8
+#: templates/advertise/banner_new.html:25
 msgid "Your banner"
 msgstr "Bango lako"
 
@@ -15836,8 +15920,8 @@ msgstr[1] ""
 
 #: templates/advertise/dash_detail.html:26
 msgid ""
-"Your advert goes live as soon as the payment is confirmed. This page updates "
-"on its own."
+"Your advert goes live as soon as the payment is confirmed. This page updates"
+" on its own."
 msgstr ""
 "Tangazo lako litaonekana mara malipo yatakapothibitishwa. Ukurasa huu "
 "unajisasisha wenyewe."
@@ -15882,8 +15966,8 @@ msgid ""
 "You will be taken to Pesapal's secure page, then brought back here. Your "
 "advert goes live automatically once the payment is complete."
 msgstr ""
-"Utapelekwa kwenye ukurasa salama wa Pesapal, kisha utarudishwa hapa. Tangazo "
-"lako litaonekana lenyewe malipo yakikamilika."
+"Utapelekwa kwenye ukurasa salama wa Pesapal, kisha utarudishwa hapa. Tangazo"
+" lako litaonekana lenyewe malipo yakikamilika."
 
 #: templates/advertise/dash_detail.html:62
 msgid ""
@@ -16019,8 +16103,8 @@ msgstr "Weka biashara yako mbele ya <em>maelfu ya Watanzania</em>"
 #, python-format
 msgid ""
 "%(brand)s is visited every day by serious, active people from all over "
-"Tanzania. Advertise your shop, service, property, vehicle, job or event, and "
-"let customers reach you directly."
+"Tanzania. Advertise your shop, service, property, vehicle, job or event, and"
+" let customers reach you directly."
 msgstr ""
 "%(brand)s inatembelewa kila siku na watu makini na hai kutoka kila kona ya "
 "Tanzania. Tangaza duka, huduma, nyumba, gari, kazi au tukio lako, na wateja "
@@ -16157,7 +16241,8 @@ msgstr ""
 
 #: templates/advertise/landing.html:62
 msgid ""
-"Your advert page shows how many people viewed it and how many sent inquiries."
+"Your advert page shows how many people viewed it and how many sent "
+"inquiries."
 msgstr ""
 "Ukurasa wa tangazo lako unaonyesha watu wangapi wamelitazama na wangapi "
 "wametuma maulizo."
@@ -16209,7 +16294,8 @@ msgstr "Kuwa hewani"
 #: templates/advertise/landing.html:74
 msgid ""
 "As soon as Pesapal confirms the payment your advert appears, automatically."
-msgstr "Mara Pesapal inapothibitisha malipo, tangazo lako linaonekana lenyewe."
+msgstr ""
+"Mara Pesapal inapothibitisha malipo, tangazo lako linaonekana lenyewe."
 
 #: templates/advertise/landing.html:80
 msgid "Featured adverts"
@@ -16221,8 +16307,8 @@ msgstr "Bei rahisi, bila mshangao"
 
 #: templates/advertise/landing.html:81
 msgid ""
-"Your advert with photos, price and contacts, at the top of its category. Pay "
-"once for the whole period and renew any time."
+"Your advert with photos, price and contacts, at the top of its category. Pay"
+" once for the whole period and renew any time."
 msgstr ""
 "Tangazo lako lenye picha, bei na mawasiliano, juu kabisa ya aina yake. Lipa "
 "mara moja kwa muda wote na uhuishe wakati wowote."
@@ -16269,12 +16355,12 @@ msgstr "Tangazo langu litaonekana baada ya muda gani?"
 
 #: templates/advertise/landing.html:127
 msgid ""
-"Straight after you pay. Pesapal confirms the payment within moments and your "
-"advert is published automatically. You can follow it under My Adverts in "
+"Straight after you pay. Pesapal confirms the payment within moments and your"
+" advert is published automatically. You can follow it under My Adverts in "
 "your account."
 msgstr ""
-"Mara tu baada ya kulipa. Pesapal inathibitisha malipo ndani ya muda mfupi na "
-"tangazo lako linachapishwa lenyewe. Unaweza kulifuatilia kwenye Matangazo "
+"Mara tu baada ya kulipa. Pesapal inathibitisha malipo ndani ya muda mfupi na"
+" tangazo lako linachapishwa lenyewe. Unaweza kulifuatilia kwenye Matangazo "
 "Yangu ndani ya akaunti yako."
 
 #: templates/advertise/landing.html:128
@@ -16283,9 +16369,9 @@ msgid ""
 "Mastercard. You are taken to Pesapal's secure page and brought back to your "
 "account."
 msgstr ""
-"Mtandaoni kupitia Pesapal: M-Pesa, Airtel Money, Mixx by Yas, HaloPesa, Visa "
-"au Mastercard. Unapelekwa kwenye ukurasa salama wa Pesapal kisha unarudishwa "
-"kwenye akaunti yako."
+"Mtandaoni kupitia Pesapal: M-Pesa, Airtel Money, Mixx by Yas, HaloPesa, Visa"
+" au Mastercard. Unapelekwa kwenye ukurasa salama wa Pesapal kisha "
+"unarudishwa kwenye akaunti yako."
 
 #: templates/advertise/landing.html:129
 msgid "Do I need an account?"
@@ -16296,8 +16382,8 @@ msgid ""
 "Yes, a free Sakinah account. Your adverts, payments and results are kept "
 "together under My Adverts, so you can renew any time from any device."
 msgstr ""
-"Ndiyo, akaunti ya bure ya Sakinah. Matangazo yako, malipo na matokeo yanakaa "
-"pamoja kwenye Matangazo Yangu, kwa hiyo unaweza kuhuisha wakati wowote "
+"Ndiyo, akaunti ya bure ya Sakinah. Matangazo yako, malipo na matokeo yanakaa"
+" pamoja kwenye Matangazo Yangu, kwa hiyo unaweza kuhuisha wakati wowote "
 "kutoka kifaa chochote."
 
 #: templates/advertise/landing.html:130
@@ -16410,8 +16496,8 @@ msgid ""
 "Services must suit a family, halal platform: no alcohol, gambling or "
 "indecent content."
 msgstr ""
-"Huduma lazima zifae jukwaa la kifamilia na halali: hakuna pombe, kamari wala "
-"maudhui yasiyo ya heshima."
+"Huduma lazima zifae jukwaa la kifamilia na halali: hakuna pombe, kamari wala"
+" maudhui yasiyo ya heshima."
 
 #: templates/advertise/register.html:20
 msgid "Names, prices, photos and contacts must be true and your own."
@@ -16420,8 +16506,8 @@ msgstr ""
 
 #: templates/advertise/register.html:21
 msgid ""
-"Our team reviews every advert and may refuse or remove one that breaks these "
-"rules."
+"Our team reviews every advert and may refuse or remove one that breaks these"
+" rules."
 msgstr ""
 "Timu yetu hukagua kila tangazo na inaweza kukataa au kuondoa linalovunja "
 "kanuni hizi."
@@ -16469,8 +16555,8 @@ msgid ""
 "Advertiser accounts are separate from member accounts. Log out, then create "
 "an advertiser account or log in to one."
 msgstr ""
-"Akaunti za watangazaji ni tofauti na za wanachama. Toka kwanza, kisha fungua "
-"akaunti ya mtangazaji au ingia kwenye uliyonayo."
+"Akaunti za watangazaji ni tofauti na za wanachama. Toka kwanza, kisha fungua"
+" akaunti ya mtangazaji au ingia kwenye uliyonayo."
 
 #: templates/advertise/register.html:33
 msgid "Log out and continue"
@@ -16609,8 +16695,8 @@ msgstr "Kutana, Jifunze na Ungana"
 
 #: templates/events.html:7
 msgid ""
-"Join our events, workshops and seminars designed to guide, support and bring "
-"people together for meaningful relationships and successful marriages."
+"Join our events, workshops and seminars designed to guide, support and bring"
+" people together for meaningful relationships and successful marriages."
 msgstr ""
 "Jiunge na matukio, warsha na semina zetu zilizoandaliwa kuongoza, kusaidia "
 "na kuwaleta watu pamoja kwa mahusiano yenye maana na ndoa zenye mafanikio."
@@ -16633,8 +16719,8 @@ msgstr "Jenga mahusiano"
 
 #: templates/events.html:10
 msgid ""
-"&ldquo;Good events create better opportunities for righteous connections."
-"&rdquo;"
+"&ldquo;Good events create better opportunities for righteous "
+"connections.&rdquo;"
 msgstr "&ldquo;Matukio mazuri hujenga fursa bora za mahusiano mema.&rdquo;"
 
 #: templates/events.html:17
@@ -16688,8 +16774,8 @@ msgstr "Andaa Tukio"
 #: templates/events.html:52
 #, python-format
 msgid ""
-"Are you a vendor, expert or organization? You can host your marriage-related "
-"event on %(brand)s."
+"Are you a vendor, expert or organization? You can host your marriage-related"
+" event on %(brand)s."
 msgstr ""
 "Je, wewe ni mtoa huduma, mtaalamu au taasisi? Unaweza kuandaa tukio lako "
 "linalohusu ndoa kwenye %(brand)s."
@@ -16793,7 +16879,8 @@ msgid "Everything you need for your Nikah"
 msgstr "Kila unachohitaji kwa Nikah yako"
 
 #: templates/home.html:52
-msgid "Discover trusted vendors and services to make your special day perfect."
+msgid ""
+"Discover trusted vendors and services to make your special day perfect."
 msgstr "Gundua watoa huduma wa kuaminika ili siku yako maalum iwe kamili."
 
 #: templates/home.html:52
@@ -16844,7 +16931,8 @@ msgstr "Tangaza Huduma Yako ya Ndoa"
 
 #: templates/home.html:96
 msgid "Reach thousands of members looking for trusted wedding services."
-msgstr "Wafikie maelfu ya wanachama wanaotafuta huduma za harusi za kuaminika."
+msgstr ""
+"Wafikie maelfu ya wanachama wanaotafuta huduma za harusi za kuaminika."
 
 #: templates/home.html:97
 msgid "Advertise Now"
@@ -16885,8 +16973,9 @@ msgstr "Siku %(days)s Usiku %(nights)s"
 msgid "From %(currency)s %(from_price)s"
 msgstr "Kuanzia %(currency)s %(from_price)s"
 
-#: templates/honeymoon/_dest_card.html:10 templates/honeymoon/_pkg_card.html:10
-#: templates/honeymoon/package.html:72 templates/honeymoon/package.html:98
+#: templates/honeymoon/_dest_card.html:10
+#: templates/honeymoon/_pkg_card.html:10 templates/honeymoon/package.html:72
+#: templates/honeymoon/package.html:98
 msgid "per couple"
 msgstr "kwa wanandoa"
 
@@ -17828,10 +17917,11 @@ msgstr "Anza safari yako ya ndoa leo"
 #: templates/partials/footer.html:4
 #, python-format
 msgid ""
-"Join %(brand)s free and meet verified people who share your faith and values."
+"Join %(brand)s free and meet verified people who share your faith and "
+"values."
 msgstr ""
-"Jiunge na %(brand)s bure ukutane na watu waliothibitishwa wanaoshiriki imani "
-"na maadili yako."
+"Jiunge na %(brand)s bure ukutane na watu waliothibitishwa wanaoshiriki imani"
+" na maadili yako."
 
 #: templates/partials/footer.html:5
 msgid "Browse Matches"
@@ -17844,8 +17934,8 @@ msgid ""
 "Nikah, with verified profiles, respectful messaging and trusted wedding "
 "vendors."
 msgstr ""
-"%(brand)s inawasaidia Watanzania kumpata mwenza mwema na kupanga Nikah yenye "
-"baraka, kwa wasifu uliothibitishwa, ujumbe wa heshima na watoa huduma za "
+"%(brand)s inawasaidia Watanzania kumpata mwenza mwema na kupanga Nikah yenye"
+" baraka, kwa wasifu uliothibitishwa, ujumbe wa heshima na watoa huduma za "
 "harusi wa kuaminika."
 
 #: templates/partials/footer.html:10
@@ -17915,8 +18005,8 @@ msgstr "Bado upo?"
 
 #: templates/partials/idle.html:5
 msgid ""
-"You have been inactive for 5 minutes. For your safety you will be signed out "
-"when the countdown ends."
+"You have been inactive for 5 minutes. For your safety you will be signed out"
+" when the countdown ends."
 msgstr ""
 "Hujafanya chochote kwa dakika 5. Kwa usalama wako utatolewa hesabu hii "
 "ikiisha."
@@ -18176,9 +18266,9 @@ msgid ""
 "verified members, communicate freely and increase your chances of finding "
 "the right partner."
 msgstr ""
-"Pandisha kwenda Premium ufungue vipengele vya kina vya kuungana na wanachama "
-"wa dhati waliothibitishwa, kuwasiliana kwa uhuru na kuongeza nafasi zako za "
-"kumpata mwenza sahihi."
+"Pandisha kwenda Premium ufungue vipengele vya kina vya kuungana na wanachama"
+" wa dhati waliothibitishwa, kuwasiliana kwa uhuru na kuongeza nafasi zako za"
+" kumpata mwenza sahihi."
 
 #: templates/premium.html:8
 msgid "Unlimited Messaging"
@@ -18193,10 +18283,11 @@ msgid "Priority Support"
 msgstr "Msaada wa Kipaumbele"
 
 #: templates/premium.html:11
-msgid "&ldquo;Invest in your future. Find a partner with shared values.&rdquo;"
+msgid ""
+"&ldquo;Invest in your future. Find a partner with shared values.&rdquo;"
 msgstr ""
-"&ldquo;Wekeza katika mustakabali wako. Mpate mwenza mwenye maadili kama yako."
-"&rdquo;"
+"&ldquo;Wekeza katika mustakabali wako. Mpate mwenza mwenye maadili kama "
+"yako.&rdquo;"
 
 #: templates/premium.html:23
 msgid "Your current plan"
@@ -18292,8 +18383,8 @@ msgid ""
 "%(brand)s is a trusted platform for halal and meaningful marriage "
 "connections, built on faith, values and respect."
 msgstr ""
-"%(brand)s ni jukwaa la kuaminika la mahusiano ya ndoa halali na yenye maana, "
-"lililojengwa juu ya imani, maadili na heshima."
+"%(brand)s ni jukwaa la kuaminika la mahusiano ya ndoa halali na yenye maana,"
+" lililojengwa juu ya imani, maadili na heshima."
 
 #: templates/registration/login.html:9
 msgid "Meet compatible and verified members."
@@ -18318,7 +18409,8 @@ msgid ""
 "affection and mercy.&rdquo;"
 msgstr ""
 "&ldquo;Na katika Ishara Zake ni kwamba Amekuumbieni wake kutokana na nafsi "
-"zenu ili mpate utulivu kwao, na Akajaalia kati yenu mapenzi na rehema.&rdquo;"
+"zenu ili mpate utulivu kwao, na Akajaalia kati yenu mapenzi na "
+"rehema.&rdquo;"
 
 #: templates/registration/login.html:18
 msgid "Don't have an account?"
@@ -18327,8 +18419,8 @@ msgstr "Huna akaunti?"
 #: templates/registration/login.html:21
 #, python-format
 msgid ""
-"Login to your %(brand)s account and continue your journey towards a brighter "
-"future."
+"Login to your %(brand)s account and continue your journey towards a brighter"
+" future."
 msgstr ""
 "Ingia kwenye akaunti yako ya %(brand)s na uendelee na safari yako kuelekea "
 "mustakabali mzuri."
@@ -18380,18 +18472,19 @@ msgstr "Angalia barua pepe yako"
 
 #: templates/registration/password_reset_done.html:3
 msgid ""
-"If we found an account, a link to choose a new password is on its way to the "
-"email on that account. It can take a few minutes, so check your <b>spam</b> "
-"or <b>promotions</b> folder too. The link works for 3 days."
+"If we found an account, a link to choose a new password is on its way to the"
+" email on that account. It can take a few minutes, so check your <b>spam</b>"
+" or <b>promotions</b> folder too. The link works for 3 days."
 msgstr ""
 "Kama tumepata akaunti, kiungo cha kuchagua nenosiri jipya kinakuja kwenye "
-"barua pepe ya akaunti hiyo. Inaweza kuchukua dakika chache, kwa hiyo angalia "
-"pia folda ya <b>spam</b> au <b>promotions</b>. Kiungo kinatumika kwa siku 3."
+"barua pepe ya akaunti hiyo. Inaweza kuchukua dakika chache, kwa hiyo angalia"
+" pia folda ya <b>spam</b> au <b>promotions</b>. Kiungo kinatumika kwa siku "
+"3."
 
 #: templates/registration/password_reset_done.html:4
 msgid ""
-"No email after 10 minutes, or no email on your account? Our support team can "
-"send you a reset link directly"
+"No email after 10 minutes, or no email on your account? Our support team can"
+" send you a reset link directly"
 msgstr ""
 "Hujapata barua pepe baada ya dakika 10, au akaunti yako haina barua pepe? "
 "Timu yetu ya msaada inaweza kukutumia kiungo moja kwa moja"
@@ -18421,8 +18514,8 @@ msgid ""
 "We received a request to reset the password for your account "
 "<b>%(username)s</b>. Tap the button below to choose a new password."
 msgstr ""
-"Tumepokea ombi la kuweka nenosiri jipya kwa akaunti yako <b>%(username)s</"
-"b>. Bofya kitufe hapa chini kuchagua nenosiri jipya."
+"Tumepokea ombi la kuweka nenosiri jipya kwa akaunti yako "
+"<b>%(username)s</b>. Bofya kitufe hapa chini kuchagua nenosiri jipya."
 
 #: templates/registration/password_reset_email.html:10
 #: templates/registration/verify_email.html:12
@@ -18431,8 +18524,8 @@ msgstr "Kitufe hakifanyi kazi? Nakili kiungo hiki kwenye kivinjari chako:"
 
 #: templates/registration/password_reset_email.html:12
 msgid ""
-"The link works for 3 days and only once. If you did not ask for this, ignore "
-"this email; your password stays the same."
+"The link works for 3 days and only once. If you did not ask for this, ignore"
+" this email; your password stays the same."
 msgstr ""
 "Kiungo kinatumika kwa siku 3 na mara moja tu. Kama hukuomba hili, puuza "
 "barua pepe hii; nenosiri lako litabaki vilevile."
@@ -18505,8 +18598,8 @@ msgid ""
 "We sent a 6-digit code to <b>%(email)s</b>. Enter it below, or tap the "
 "button in the email."
 msgstr ""
-"Tumetuma code ya tarakimu 6 kwa <b>%(email)s</b>. Iweke hapa chini, au bofya "
-"kitufe kilicho kwenye barua pepe."
+"Tumetuma code ya tarakimu 6 kwa <b>%(email)s</b>. Iweke hapa chini, au bofya"
+" kitufe kilicho kwenye barua pepe."
 
 #: templates/registration/verify.html:8
 msgid "6-digit code"
@@ -18788,8 +18881,8 @@ msgstr "Ilisasishwa mwisho"
 
 #: templates/support/ticket.html:59
 msgid ""
-"Keep this page's link private: anyone with it can read this ticket. Bookmark "
-"it to come back."
+"Keep this page's link private: anyone with it can read this ticket. Bookmark"
+" it to come back."
 msgstr ""
 "Tunza kiungo cha ukurasa huu kwa siri: yeyote mwenye kiungo anaweza kusoma "
 "tiketi hii. Kihifadhi ili urudi baadaye."
@@ -18807,12 +18900,6 @@ msgstr "Nakili kiungo"
 #, fuzzy, python-format
 #~ msgid "~%%s min left"
 #~ msgstr "Imebaki %(n)s"
-
-#~ msgid "Required"
-#~ msgstr "Lazima"
-
-#~ msgid "Optional"
-#~ msgstr "Hiari"
 
 #, python-format
 #~ msgid "%(n)s photo so far."

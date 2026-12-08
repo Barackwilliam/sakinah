@@ -737,6 +737,12 @@ html[lang=ar] *{letter-spacing:0!important}
 .wz-btns{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:22px;padding-top:18px;border-top:1px dashed #eadfb8}
 .wz-back{display:inline-flex;align-items:center;gap:6px;padding:11px 16px;border-radius:12px;color:#555;text-decoration:none;font-weight:600;transition:background .2s}
 .wz-back:hover{background:#f6f2e4}.wz-back svg{width:18px;height:18px}
+.wz-skip{margin-left:auto;padding:11px 18px;border-radius:12px;border:1.5px dashed #d4a62a;background:#fffdf5;color:#7a5d0c;font:inherit;font-weight:600;cursor:pointer;transition:background .2s,transform .15s}
+.wz-skip:hover{background:#fbf3d9}.wz-skip:active{transform:scale(.96)}
+.wz-skip+.wz-go{margin-left:0}
+.wz-opt,.wz-req{display:inline-block;vertical-align:middle;margin-left:6px;padding:2px 9px;border-radius:99px;font-size:11px;font-weight:700;letter-spacing:.02em}
+.wz-opt{background:#fbf3d9;color:#7a5d0c;border:1px solid #ecd9a0}.wz-req{background:#fde7f1;color:#b0135a;border:1px solid #f5bcd5}
+.wz-lab em{display:block;font-style:normal;font-size:10px;color:#a8892e;font-weight:500;margin-top:1px}
 .wz-hint{flex:1;text-align:center;font-size:12.5px;color:#a08a4a;transition:opacity .3s}.wz-hint.hide{opacity:0}
 .wz-go{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border:1.5px solid var(--au);border-radius:14px;cursor:pointer;
   font:inherit;font-weight:700;font-size:15px;color:#fff;background:linear-gradient(135deg,#d0186b,#a80f54);box-shadow:0 10px 22px rgba(208,24,107,.3);transition:transform .15s,filter .2s,box-shadow .2s,opacity .2s}
@@ -766,6 +772,6 @@ html[lang=ar] *{letter-spacing:0!important}
   .wz-flag small{display:none}.wz-track{margin-bottom:40px}
   .wz-card{padding:18px}.wz-num{display:none}.wz-h h2{font-size:19px}
   .wz-up,.wz-photos figure{width:calc(50% - 7px)}
-  .wz-btns{flex-wrap:wrap}.wz-hint{order:-1;flex-basis:100%}.wz-go{flex:1;justify-content:center}
+  .wz-btns{flex-wrap:wrap}.wz-hint{order:-1;flex-basis:100%}.wz-go{flex:1;justify-content:center;white-space:nowrap}.wz-back,.wz-skip{padding-left:12px;padding-right:12px}
 }
 @media (prefers-reduced-motion:reduce){.wz *,.wz *::before,.wz *::after{animation:none!important;transition:none!important}}

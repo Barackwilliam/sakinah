@@ -1,7 +1,8 @@
-"""Guided profile set-up: one short step at a time, in order, and no step can be skipped.
+"""Guided profile set-up: one short step at a time, in order.
 
-The four first steps bring the profile to 80% (search, messages and calls open, and the free trial starts); the
-education step takes it to 85% (packages open); the last three finish it. Each step says when it is done from the same
+The four first steps are required and cannot be skipped: together they bring the profile to 80% (search, messages and
+calls open, and the free trial starts). The other four open after them and can be skipped: education (85%, packages
+open), lifestyle, family and more photos. Each step says when it is done from the same
 tests as the profile meter (members/data.py COMPLETION), and tells the page how much each part is worth, so the
 percentage can climb live while the member types."""
 from django.core.validators import MinLengthValidator
@@ -36,7 +37,7 @@ STEPS = [
     ("about", _l("About you"), _l("A few sentences about who you are and the marriage you hope for."),
      "doc", ["bio", "goal"], ["bio"], [("about me", ["min", "bio", 40])]),
     ("partner", _l("Who you are looking for"), _l("The age and place you are looking for let us show you the right people."),
-     "heart", ["pref_age_min", "pref_age_max", "pref_location", "pref_marital"], ["pref_age_min", "pref_age_max", "pref_location"],
+     "heart", ["pref_age_min", "pref_age_max", "pref_location", "pref_marital"], ["pref_age_min", "pref_age_max"],
      [("preferred age", ["all", ["pref_age_min", "pref_age_max"]]), ("preferred location", ["all", ["pref_location"]])]),
     ("career", _l("Education & work"), _l("This step takes your profile to 85%, which opens the packages."),
      "cap", ["education", "occupation", "workplace"], ["education", "occupation"], [("education", ["all", ["education"]])]),
@@ -50,6 +51,7 @@ STEPS = [
      "image", [], [], [("at least 3 more photos", ["photos", 3])]),
 ]
 KEYS = [s[0] for s in STEPS]
+REQUIRED = ("photo", "faith", "about", "partner")   # the 80% steps: no skipping
 MINUTES = {"photo": 1, "faith": 1, "about": 2, "partner": 1, "career": 1, "life": 1, "family": 1, "gallery": 2}
 EXTRA_PHOTOS = 3
 
@@ -58,18 +60,39 @@ def step(key):
     return next((s for s in STEPS if s[0] == key), None)
 
 
+def optional(key):
+    return key not in REQUIRED
+
+
 def done(key, member):
-    return all(_item(label)[1](member) for label, _rule in step(key)[6])
+    """A required step is done when its essential parts are filled; an optional one when all its parts are."""
+    parts = [label for label, _rule in step(key)[6]]
+    if not optional(key): parts = [label for label in parts if _item(label)[2]]
+    return all(_item(label)[1](member) for label in parts)
 
 
-def current(member):
-    """The first step not done yet: the member has to finish it before going further (None when all are done)."""
-    return next((k for k in KEYS if not done(k, member)), None)
+def essentials_done(member):
+    return all(done(k, member) for k in REQUIRED)
+
+
+def current(member, skipped=()):
+    """The step to do now: the first required one not done; after those, the first optional one neither done nor
+    skipped (None when there is nothing left)."""
+    return (next((k for k in REQUIRED if not done(k, member)), None)
+            or next((k for k in KEYS if optional(k) and not done(k, member) and k not in skipped), None))
 
 
 def reachable(key, member):
-    """A step can be opened when it is done already, or it is the one to do now."""
+    """Required steps open in order; the optional ones open once the required ones are done."""
+    if optional(key): return essentials_done(member)
     return done(key, member) or key == current(member)
+
+
+def after(key, member, skipped=()):
+    """Where to go after saving or skipping a step: the next optional step still to do, or the end."""
+    if not essentials_done(member): return current(member)
+    rest = KEYS[KEYS.index(key) + 1:]
+    return next((k for k in rest if optional(k) and not done(k, member) and k not in skipped), None) or current(member, skipped)
 
 
 def live(key, member, pct):
