@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Sakinah\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 04:41+0300\n"
+"POT-Creation-Date: 2026-12-08 10:46+0300\n"
 "PO-Revision-Date: 2026-11-20 00:00+0300\n"
 "Last-Translator: Sakinah\n"
 "Language-Team: Sakinah\n"
@@ -411,7 +411,8 @@ msgstr "Programmes pour femmes"
 #: members/templates/members/matches.html:15
 #: members/templates/members/messages.html:23
 #: members/templates/members/messages.html:86
-#: members/templates/members/preferences.html:16 templates/about.html:10
+#: members/templates/members/preferences.html:16
+#: members/templates/members/setup_done.html:8 templates/about.html:10
 #: templates/about.html:43 templates/likes.html:3 templates/matches.html:3
 #: templates/member.html:4 templates/partials/footer.html:11
 #: templates/partials/navbar.html:6 templates/profile_edit.html:3
@@ -3282,6 +3283,7 @@ msgstr ""
 
 #: core/faces.py:85 members/templates/members/photos.html:9
 #: members/templates/members/settings.html:28
+#: members/templates/members/setup.html:41
 msgid "Hide my eyes"
 msgstr "Masquer mes yeux"
 
@@ -4124,7 +4126,7 @@ msgstr "Infos rapides"
 msgid "Education & career"
 msgstr "Études et carrière"
 
-#: core/forms.py:73 members/forms.py:18
+#: core/forms.py:73 members/forms.py:18 members/setup.py:24
 msgid "Religion & values"
 msgstr "Religion et valeurs"
 
@@ -4468,6 +4470,7 @@ msgstr "Votre réponse"
 
 #: core/js_strings.py:7 members/templates/members/photos.html:22
 #: members/templates/members/settings.html:21
+#: members/templates/members/setup.html:37
 msgid "Take a photo"
 msgstr "Prendre une photo"
 
@@ -7239,6 +7242,7 @@ msgid "Price is negotiable"
 msgstr "Prix négociable"
 
 #: core/models_ads.py:95 members/templates/members/photos.html:12
+#: members/templates/members/setup.html:31
 msgid "Main photo"
 msgstr "Photo principale"
 
@@ -8911,6 +8915,7 @@ msgid "All regions"
 msgstr "Toutes les régions"
 
 #: dashboard/resources.py:535 dashboard/templates/dashboard/base.html:67
+#: members/templates/members/setup.html:13
 #: templates/advertise/dash_base.html:23 templates/advertise/dash_list.html:32
 #: templates/honeymoon/packages.html:3 templates/partials/footer.html:11
 #: templates/partials/navbar.html:15
@@ -11614,6 +11619,90 @@ msgstr "6 mois"
 msgid "12 months"
 msgstr "12 mois"
 
+#: members/setup.py:22
+msgid "Your profile photo"
+msgstr "Votre photo de profil"
+
+#: members/setup.py:22
+msgid ""
+"A clear, recent photo of you. You can cover your eyes with a mask if you "
+"prefer."
+msgstr ""
+"Une photo récente et nette de vous. Vous pouvez masquer vos yeux si vous "
+"préférez."
+
+#: members/setup.py:24
+msgid ""
+"Your faith and how you practise it matter most to people looking for a "
+"spouse here."
+msgstr ""
+"Votre foi et votre pratique comptent le plus pour ceux qui cherchent un "
+"conjoint ici."
+
+#: members/setup.py:26
+msgid "About you"
+msgstr "À propos de vous"
+
+#: members/setup.py:26
+msgid "A few sentences about who you are and the marriage you hope for."
+msgstr "Quelques phrases sur qui vous êtes et le mariage que vous espérez."
+
+#: members/setup.py:28
+msgid "Who you are looking for"
+msgstr "Qui vous cherchez"
+
+#: members/setup.py:28
+msgid "The age you are looking for lets us show you the right people."
+msgstr "L’âge recherché nous aide à vous montrer les bonnes personnes."
+
+#: members/setup.py:30
+msgid "Education & work"
+msgstr "Études et travail"
+
+#: members/setup.py:30
+msgid "This step takes your profile to 85%, which opens the packages."
+msgstr "Cette étape amène votre profil à 85 %, ce qui ouvre les forfaits."
+
+#: members/setup.py:32
+msgid "Your lifestyle"
+msgstr "Votre mode de vie"
+
+#: members/setup.py:32
+msgid ""
+"Height, languages and what you enjoy help others find things in common."
+msgstr ""
+"Taille, langues et loisirs aident les autres à trouver des points communs."
+
+#: members/setup.py:35
+msgid "Your family"
+msgstr "Votre famille"
+
+#: members/setup.py:35
+msgid "Families matter in a nikah: share a little about yours."
+msgstr "La famille compte dans un nikah : parlez un peu de la vôtre."
+
+#: members/setup.py:37
+msgid "More photos"
+msgstr "Plus de photos"
+
+#: members/setup.py:37
+msgid "Profiles with 3 or more extra photos get far more interest."
+msgstr ""
+"Les profils avec 3 photos de plus ou davantage suscitent bien plus "
+"d’intérêt."
+
+#: members/setup.py:68
+msgid "Do you pray? How often?"
+msgstr "Priez-vous ? À quelle fréquence ?"
+
+#: members/setup.py:69
+msgid "e.g. Five times a day"
+msgstr "ex. Cinq fois par jour"
+
+#: members/setup.py:71
+msgid "Write at least 40 characters, about two short sentences."
+msgstr "Écrivez au moins 40 caractères, environ deux phrases courtes."
+
 #: members/templates/members/_agefilters.html:1
 #: members/templates/members/matches.html:8
 msgid "Verified Only"
@@ -12041,6 +12130,7 @@ msgstr ""
 
 #: members/templates/members/base.html:63
 #: members/templates/members/messages.html:69
+#: members/templates/members/setup_done.html:9
 #: templates/advertise/landing.html:12 templates/messages.html:78
 msgid "See packages"
 msgstr "Voir les formules"
@@ -13345,6 +13435,7 @@ msgid "No conversations here yet."
 msgstr "Aucune conversation ici pour l’instant."
 
 #: members/templates/members/messages.html:30
+#: members/templates/members/setup.html:52
 msgid "Back"
 msgstr "Retour"
 
@@ -13562,6 +13653,7 @@ msgid "My Photos (%(n_photos)s/6)"
 msgstr "Mes photos (%(n_photos)s/6)"
 
 #: members/templates/members/photos.html:9
+#: members/templates/members/setup.html:41
 msgid ""
 "Turn this on before adding a photo: your eyes are covered with a mask so you"
 " are harder to recognise. You decide."
@@ -13608,6 +13700,7 @@ msgid "Add Photo"
 msgstr "Ajouter une photo"
 
 #: members/templates/members/photos.html:21
+#: members/templates/members/setup.html:35
 msgid "From your gallery"
 msgstr "Depuis votre galerie"
 
@@ -14399,6 +14492,102 @@ msgstr "Votre mot de passe"
 msgid "Delete my account"
 msgstr "Supprimer mon compte"
 
+#: members/templates/members/setup.html:1
+#: members/templates/members/setup.html:6
+#: members/templates/members/setup_done.html:1
+msgid "Set up your profile"
+msgstr "Créez votre profil"
+
+#: members/templates/members/setup.html:5
+#, python-format
+msgid "Step %(n)s of %(total)s"
+msgstr "Étape %(n)s sur %(total)s"
+
+#: members/templates/members/setup.html:7
+msgid ""
+"One short step at a time. Start with the required ones; we will take you to "
+"the next."
+msgstr ""
+"Une courte étape à la fois. Commencez par les obligatoires ; nous vous "
+"guidons vers la suivante."
+
+#: members/templates/members/setup.html:8
+#: members/templates/members/setup_done.html:4
+msgid "complete"
+msgstr "complété"
+
+#: members/templates/members/setup.html:12
+msgid "Search, messages & calls"
+msgstr "Recherche, messages et appels"
+
+#: members/templates/members/setup.html:19
+#: members/templates/members/setup.html:26
+msgid "Required"
+msgstr "Obligatoire"
+
+#: members/templates/members/setup.html:26
+msgid "Optional"
+msgstr "Facultatif"
+
+#: members/templates/members/setup.html:35
+msgid "Choose a photo"
+msgstr "Choisir une photo"
+
+#: members/templates/members/setup.html:37
+msgid "Selfie or back camera"
+msgstr "Selfie ou caméra arrière"
+
+#: members/templates/members/setup.html:44
+#, python-format
+msgid "%(n)s photo so far."
+msgid_plural "%(n)s photos so far."
+msgstr[0] "%(n)s photo pour l’instant."
+msgstr[1] "%(n)s photos pour l’instant."
+
+#: members/templates/members/setup.html:44
+msgid "You can manage them any time under My Profile > Photos."
+msgstr "Vous pouvez les gérer à tout moment dans Mon profil > Photos."
+
+#: members/templates/members/setup.html:53
+msgid "Skip for now"
+msgstr "Passer pour l’instant"
+
+#: members/templates/members/setup.html:54
+msgid "Finish"
+msgstr "Terminer"
+
+#: members/templates/members/setup.html:54
+msgid "Save and continue"
+msgstr "Enregistrer et continuer"
+
+#: members/templates/members/setup.html:58
+msgid "Prefer to see everything at once?"
+msgstr "Vous préférez tout voir d’un coup ?"
+
+#: members/templates/members/setup.html:58
+msgid "Open the full profile form"
+msgstr "Ouvrir le formulaire complet"
+
+#: members/templates/members/setup_done.html:5
+msgid "Your profile is ready"
+msgstr "Votre profil est prêt"
+
+#: members/templates/members/setup_done.html:6
+msgid ""
+"You can add the parts you skipped any time from Edit Profile. A fuller "
+"profile gets more interest."
+msgstr ""
+"Vous pouvez ajouter ce que vous avez passé depuis Modifier le profil. Un "
+"profil plus complet attire plus d’intérêt."
+
+#: members/templates/members/setup_done.html:6
+msgid "Every part is filled in. May Allah bless your search."
+msgstr "Tout est rempli. Qu’Allah bénisse votre recherche."
+
+#: members/templates/members/setup_done.html:10
+msgid "Continue my profile"
+msgstr "Continuer mon profil"
+
 #: members/templates/members/verification.html:9
 #, python-format
 msgid ""
@@ -15116,6 +15305,23 @@ msgstr ""
 #: members/views.py:773
 msgid "Search members, topics, or help articles..."
 msgstr "Rechercher des membres, sujets ou articles d’aide..."
+
+#: members/views.py:831
+msgid "Add your photo to continue."
+msgstr "Ajoutez votre photo pour continuer."
+
+#: members/views.py:850
+msgid ""
+"Well done! Your free trial has started: you can now search, send messages "
+"and call."
+msgstr ""
+"Bravo ! Votre essai gratuit a commencé : vous pouvez chercher, écrire et "
+"appeler."
+
+#: members/views.py:853
+#, python-format
+msgid "Your profile is at %(pct)s%%: the packages are now open to you."
+msgstr "Votre profil est à %(pct)s%% : les forfaits vous sont ouverts."
 
 #: templates/about.html:2 templates/about.html:7
 #, python-format

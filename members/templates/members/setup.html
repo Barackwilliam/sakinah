@@ -1,0 +1,60 @@
+{% extends "members/base.html" %}{% load i18n %}{% block title %}{% translate "Set up your profile" %}{% endblock %}
+{% block content %}
+<section class="wz">
+  <header class="wz-top">
+    <div><span class="wz-kick">{% blocktranslate %}Step {{ n }} of {{ total }}{% endblocktranslate %}</span>
+      <h1>{% translate "Set up your profile" %}</h1>
+      <p>{% translate "One short step at a time. Start with the required ones; we will take you to the next." %}</p></div>
+    <div class="wz-pct"><b>{{ comp.pct }}%</b><small>{% translate "complete" %}</small></div>
+  </header>
+  <div class="wz-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ comp.pct }}">
+    <i style="width:{{ comp.pct }}%"></i>
+    <span class="wz-mark{% if comp.pct >= essential_pct %} hit{% endif %}" style="left:{{ essential_pct }}%"><em>{{ essential_pct }}%</em><small>{% translate "Search, messages & calls" %}</small></span>
+    <span class="wz-mark r{% if comp.pct >= packages_pct %} hit{% endif %}" style="left:{{ packages_pct }}%"><em>{{ packages_pct }}%</em><small>{% translate "Packages" %}</small></span>
+  </div>
+
+  <ol class="wz-steps">{% for s in steps %}
+    <li class="{% if s.on %}on{% elif s.done %}done{% endif %}"><a href="{% url 'm_setup_step' s.key %}">
+      <span class="wz-n">{% if s.done and not s.on %}<svg><use href="{{ micons }}#m-check-c"/></svg>{% else %}{{ s.n }}{% endif %}</span>
+      <span class="wz-t">{{ s.title }}{% if s.essential %}<b>{% translate "Required" %}</b>{% endif %}</span></a></li>{% endfor %}
+  </ol>
+
+  {% include "members/_pending.html" %}
+
+  <div class="wz-card">
+    <div class="wz-h"><span class="wz-ic"><svg><use href="{{ micons }}#m-{{ icon }}"/></svg></span>
+      <div><h2>{{ title }} {% if essential %}<b class="wz-req">{% translate "Required" %}</b>{% else %}<b class="wz-opt">{% translate "Optional" %}</b>{% endif %}</h2><p>{{ tip }}</p></div></div>
+
+    {% if photo_form %}
+      <form method="post" enctype="multipart/form-data" id="wzph">{% csrf_token %}
+        <div class="wz-photos">
+          {% if me.photo %}<figure class="main"><img src="{{ me.card_photo.url }}" alt=""><figcaption>{% translate "Main photo" %}</figcaption></figure>{% endif %}
+          {% if key == "gallery" %}{% for p in photos %}<figure><img loading="lazy" src="{{ p.image.url }}" alt=""></figure>{% endfor %}{% endif %}
+          {% if key == "gallery" and n_photos < 6 or key == "photo" and not me.photo %}
+          <div class="wz-add">
+            <label class="wz-up"><svg><use href="{{ micons }}#m-image"/></svg><b>{% translate "Choose a photo" %}</b><small>{% translate "From your gallery" %}</small>
+              <input type="file" name="image" id="wzimg" accept="image/*" onchange="this.form.submit()" hidden></label>
+            <button type="button" class="wz-up wz-cam" data-camera="#wzimg"><svg><use href="{{ micons }}#m-camera"/></svg><b>{% translate "Take a photo" %}</b><small>{% translate "Selfie or back camera" %}</small></button>
+          </div>{% endif %}
+        </div>
+        {% if key == "photo" and not me.photo or key == "gallery" and n_photos < 6 %}
+        <label class="prow hideface"><svg><use href="{{ micons }}#m-eye-off"/></svg><span><b>{% translate "Hide my eyes" %}</b><small>{% translate "Turn this on before adding a photo: your eyes are covered with a mask so you are harder to recognise. You decide." %}</small></span>
+          <input type="checkbox" name="hide_face" {% if photo_form.hide_face.value %}checked{% endif %}><i class="sw"></i></label>{% endif %}
+        {% for e in photo_form.image.errors %}<p class="ferr">{{ e }}</p>{% endfor %}
+        {% if key == "gallery" %}<p class="wz-note">{% blocktranslate count n=n_photos %}{{ n }} photo so far.{% plural %}{{ n }} photos so far.{% endblocktranslate %} {% translate "You can manage them any time under My Profile > Photos." %}</p>{% endif %}
+      </form>
+    {% endif %}
+
+    <form method="post" class="fform" id="wzf">{% csrf_token %}
+      {% if form %}{% if form.non_field_errors %}<p class="ferr">{{ form.non_field_errors|join:" " }}</p>{% endif %}
+      <div class="fgrid">{% for f in form %}{% include "members/_field.html" %}{% endfor %}</div>{% endif %}
+      <div class="wz-btns">
+        {% if prev %}<a class="btn o" href="{% url 'm_setup_step' prev %}"><svg class="flip"><use href="{{ micons }}#m-arrow"/></svg>{% translate "Back" %}</a>{% else %}<span></span>{% endif %}
+        <div>{% if not essential %}<button class="btn lt" name="go" value="skip" formnovalidate>{% translate "Skip for now" %}</button>{% endif %}
+          <button class="btn" name="go" value="save">{% if n == total %}{% translate "Finish" %}{% else %}{% translate "Save and continue" %}{% endif %}<svg><use href="{{ micons }}#m-arrow"/></svg></button></div>
+      </div>
+    </form>
+  </div>
+  <p class="wz-foot">{% translate "Prefer to see everything at once?" %} <a href="{% url 'm_profile_edit' %}">{% translate "Open the full profile form" %}</a></p>
+</section>
+{% endblock %}

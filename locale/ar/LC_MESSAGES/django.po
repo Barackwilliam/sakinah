@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Sakinah\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 04:41+0300\n"
+"POT-Creation-Date: 2026-12-08 10:46+0300\n"
 "PO-Revision-Date: 2026-11-20 00:00+0300\n"
 "Last-Translator: Sakinah\n"
 "Language-Team: Sakinah\n"
@@ -407,7 +407,8 @@ msgstr "برامج النساء"
 #: members/templates/members/matches.html:15
 #: members/templates/members/messages.html:23
 #: members/templates/members/messages.html:86
-#: members/templates/members/preferences.html:16 templates/about.html:10
+#: members/templates/members/preferences.html:16
+#: members/templates/members/setup_done.html:8 templates/about.html:10
 #: templates/about.html:43 templates/likes.html:3 templates/matches.html:3
 #: templates/member.html:4 templates/partials/footer.html:11
 #: templates/partials/navbar.html:6 templates/profile_edit.html:3
@@ -3120,6 +3121,7 @@ msgstr ""
 
 #: core/faces.py:85 members/templates/members/photos.html:9
 #: members/templates/members/settings.html:28
+#: members/templates/members/setup.html:41
 msgid "Hide my eyes"
 msgstr "أخفِ عينيّ"
 
@@ -3962,7 +3964,7 @@ msgstr "معلومات سريعة"
 msgid "Education & career"
 msgstr "التعليم والعمل"
 
-#: core/forms.py:73 members/forms.py:18
+#: core/forms.py:73 members/forms.py:18 members/setup.py:24
 msgid "Religion & values"
 msgstr "الدين والقيم"
 
@@ -4293,6 +4295,7 @@ msgstr "ردك"
 
 #: core/js_strings.py:7 members/templates/members/photos.html:22
 #: members/templates/members/settings.html:21
+#: members/templates/members/setup.html:37
 msgid "Take a photo"
 msgstr "التقط صورة"
 
@@ -6933,6 +6936,7 @@ msgid "Price is negotiable"
 msgstr "السعر قابل للتفاوض"
 
 #: core/models_ads.py:95 members/templates/members/photos.html:12
+#: members/templates/members/setup.html:31
 msgid "Main photo"
 msgstr "الصورة الرئيسية"
 
@@ -8560,6 +8564,7 @@ msgid "All regions"
 msgstr "جميع المناطق"
 
 #: dashboard/resources.py:535 dashboard/templates/dashboard/base.html:67
+#: members/templates/members/setup.html:13
 #: templates/advertise/dash_base.html:23 templates/advertise/dash_list.html:32
 #: templates/honeymoon/packages.html:3 templates/partials/footer.html:11
 #: templates/partials/navbar.html:15
@@ -11271,6 +11276,83 @@ msgstr "6 أشهر"
 msgid "12 months"
 msgstr "12 شهرًا"
 
+#: members/setup.py:22
+msgid "Your profile photo"
+msgstr "صورتك الشخصية"
+
+#: members/setup.py:22
+msgid ""
+"A clear, recent photo of you. You can cover your eyes with a mask if you "
+"prefer."
+msgstr "صورة حديثة وواضحة لك. يمكنك تغطية عينيك بقناع إن أردت."
+
+#: members/setup.py:24
+msgid ""
+"Your faith and how you practise it matter most to people looking for a "
+"spouse here."
+msgstr "إيمانك وطريقة ممارستك له هما الأهم لمن يبحث عن شريك هنا."
+
+#: members/setup.py:26
+msgid "About you"
+msgstr "عنك"
+
+#: members/setup.py:26
+msgid "A few sentences about who you are and the marriage you hope for."
+msgstr "بضع جمل عن نفسك والزواج الذي تأمله."
+
+#: members/setup.py:28
+msgid "Who you are looking for"
+msgstr "من تبحث عنه"
+
+#: members/setup.py:28
+msgid "The age you are looking for lets us show you the right people."
+msgstr "العمر الذي تبحث عنه يساعدنا على إظهار الأشخاص المناسبين لك."
+
+#: members/setup.py:30
+msgid "Education & work"
+msgstr "التعليم والعمل"
+
+#: members/setup.py:30
+msgid "This step takes your profile to 85%, which opens the packages."
+msgstr "هذه الخطوة توصل ملفك إلى 85%، فتُفتح الباقات."
+
+#: members/setup.py:32
+msgid "Your lifestyle"
+msgstr "نمط حياتك"
+
+#: members/setup.py:32
+msgid ""
+"Height, languages and what you enjoy help others find things in common."
+msgstr "الطول واللغات وما تحبه يساعد الآخرين على إيجاد ما يجمعكم."
+
+#: members/setup.py:35
+msgid "Your family"
+msgstr "عائلتك"
+
+#: members/setup.py:35
+msgid "Families matter in a nikah: share a little about yours."
+msgstr "للعائلة مكانة في النكاح: شارك القليل عن عائلتك."
+
+#: members/setup.py:37
+msgid "More photos"
+msgstr "صور إضافية"
+
+#: members/setup.py:37
+msgid "Profiles with 3 or more extra photos get far more interest."
+msgstr "الملفات التي تحوي 3 صور إضافية أو أكثر تحظى باهتمام أكبر بكثير."
+
+#: members/setup.py:68
+msgid "Do you pray? How often?"
+msgstr "هل تصلي؟ كم مرة؟"
+
+#: members/setup.py:69
+msgid "e.g. Five times a day"
+msgstr "مثال: خمس مرات في اليوم"
+
+#: members/setup.py:71
+msgid "Write at least 40 characters, about two short sentences."
+msgstr "اكتب 40 حرفًا على الأقل، أي جملتين قصيرتين تقريبًا."
+
 #: members/templates/members/_agefilters.html:1
 #: members/templates/members/matches.html:8
 msgid "Verified Only"
@@ -11705,6 +11787,7 @@ msgstr ""
 
 #: members/templates/members/base.html:63
 #: members/templates/members/messages.html:69
+#: members/templates/members/setup_done.html:9
 #: templates/advertise/landing.html:12 templates/messages.html:78
 msgid "See packages"
 msgstr "عرض الباقات"
@@ -12995,6 +13078,7 @@ msgid "No conversations here yet."
 msgstr "لا توجد محادثات هنا بعد."
 
 #: members/templates/members/messages.html:30
+#: members/templates/members/setup.html:52
 msgid "Back"
 msgstr "رجوع"
 
@@ -13202,6 +13286,7 @@ msgid "My Photos (%(n_photos)s/6)"
 msgstr "صوري (%(n_photos)s/6)"
 
 #: members/templates/members/photos.html:9
+#: members/templates/members/setup.html:41
 msgid ""
 "Turn this on before adding a photo: your eyes are covered with a mask so you"
 " are harder to recognise. You decide."
@@ -13247,6 +13332,7 @@ msgid "Add Photo"
 msgstr "إضافة صورة"
 
 #: members/templates/members/photos.html:21
+#: members/templates/members/setup.html:35
 msgid "From your gallery"
 msgstr "من معرض الصور"
 
@@ -14014,6 +14100,104 @@ msgstr "كلمة المرور"
 msgid "Delete my account"
 msgstr "احذف حسابي"
 
+#: members/templates/members/setup.html:1
+#: members/templates/members/setup.html:6
+#: members/templates/members/setup_done.html:1
+msgid "Set up your profile"
+msgstr "أنشئ ملفك الشخصي"
+
+#: members/templates/members/setup.html:5
+#, python-format
+msgid "Step %(n)s of %(total)s"
+msgstr "الخطوة %(n)s من %(total)s"
+
+#: members/templates/members/setup.html:7
+msgid ""
+"One short step at a time. Start with the required ones; we will take you to "
+"the next."
+msgstr "خطوة قصيرة تلو الأخرى. ابدأ بالمطلوب وسننقلك إلى التالية."
+
+#: members/templates/members/setup.html:8
+#: members/templates/members/setup_done.html:4
+msgid "complete"
+msgstr "مكتمل"
+
+#: members/templates/members/setup.html:12
+msgid "Search, messages & calls"
+msgstr "البحث والرسائل والمكالمات"
+
+#: members/templates/members/setup.html:19
+#: members/templates/members/setup.html:26
+msgid "Required"
+msgstr "مطلوب"
+
+#: members/templates/members/setup.html:26
+msgid "Optional"
+msgstr "اختياري"
+
+#: members/templates/members/setup.html:35
+msgid "Choose a photo"
+msgstr "اختر صورة"
+
+#: members/templates/members/setup.html:37
+msgid "Selfie or back camera"
+msgstr "سيلفي أو الكاميرا الخلفية"
+
+#: members/templates/members/setup.html:44
+#, python-format
+msgid "%(n)s photo so far."
+msgid_plural "%(n)s photos so far."
+msgstr[0] "%(n)s صورة حتى الآن."
+msgstr[1] "%(n)s صورة حتى الآن."
+msgstr[2] "%(n)s صورة حتى الآن."
+msgstr[3] "%(n)s صورة حتى الآن."
+msgstr[4] "%(n)s صورة حتى الآن."
+msgstr[5] "%(n)s صورة حتى الآن."
+
+#: members/templates/members/setup.html:44
+msgid "You can manage them any time under My Profile > Photos."
+msgstr "يمكنك إدارتها في أي وقت من ملفي > الصور."
+
+#: members/templates/members/setup.html:53
+msgid "Skip for now"
+msgstr "تخطَّ الآن"
+
+#: members/templates/members/setup.html:54
+msgid "Finish"
+msgstr "إنهاء"
+
+#: members/templates/members/setup.html:54
+msgid "Save and continue"
+msgstr "احفظ وتابع"
+
+#: members/templates/members/setup.html:58
+msgid "Prefer to see everything at once?"
+msgstr "تفضّل رؤية كل شيء مرة واحدة؟"
+
+#: members/templates/members/setup.html:58
+msgid "Open the full profile form"
+msgstr "افتح نموذج الملف الكامل"
+
+#: members/templates/members/setup_done.html:5
+msgid "Your profile is ready"
+msgstr "ملفك جاهز"
+
+#: members/templates/members/setup_done.html:6
+msgid ""
+"You can add the parts you skipped any time from Edit Profile. A fuller "
+"profile gets more interest."
+msgstr ""
+"يمكنك إضافة ما تخطيته في أي وقت من تعديل الملف. الملف الأكمل يجذب اهتمامًا "
+"أكبر."
+
+#: members/templates/members/setup_done.html:6
+msgid "Every part is filled in. May Allah bless your search."
+msgstr "اكتملت كل الأقسام. بارك الله في بحثك."
+
+#: members/templates/members/setup_done.html:10
+msgid "Continue my profile"
+msgstr "تابع ملفي"
+
 #: members/templates/members/verification.html:9
 #, python-format
 msgid ""
@@ -14697,6 +14881,22 @@ msgstr ""
 #: members/views.py:773
 msgid "Search members, topics, or help articles..."
 msgstr "ابحث عن الأعضاء أو المواضيع أو مقالات المساعدة..."
+
+#: members/views.py:831
+msgid "Add your photo to continue."
+msgstr "أضف صورتك للمتابعة."
+
+#: members/views.py:850
+msgid ""
+"Well done! Your free trial has started: you can now search, send messages "
+"and call."
+msgstr ""
+"أحسنت! بدأت تجربتك المجانية: يمكنك الآن البحث وإرسال الرسائل والاتصال."
+
+#: members/views.py:853
+#, python-format
+msgid "Your profile is at %(pct)s%%: the packages are now open to you."
+msgstr "وصل ملفك إلى %(pct)s%%: الباقات متاحة لك الآن."
 
 #: templates/about.html:2 templates/about.html:7
 #, python-format

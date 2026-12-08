@@ -23,7 +23,7 @@
     <div class="pc-row">
       <div class="ring" style="--p:{{ comp.pct }}"><b>{{ comp.pct }}%</b></div>
       <div><ul class="chk">{% for s in comp.sections %}<li class="{% if s.done %}y{% endif %}"><svg><use href="{{ micons }}#m-{% if s.done %}check-c{% else %}circle{% endif %}"/></svg>{{ s.name|tr }}</li>{% endfor %}</ul>
-        <a class="btn" href="{% if comp.pct < 100 %}{% url 'm_profile_edit' %}{% else %}{% url 'm_verify' %}{% endif %}">{% translate "Complete Profile" %}<svg><use href="{{ micons }}#m-arrow"/></svg></a></div>
+        <a class="btn" href="{% if comp.pct < 100 %}{% url 'm_setup' %}{% else %}{% url 'm_verify' %}{% endif %}">{% translate "Complete Profile" %}<svg><use href="{{ micons }}#m-arrow"/></svg></a></div>
     </div>
   </section>
   <section class="sumbox grn qact">

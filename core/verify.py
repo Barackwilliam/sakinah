@@ -37,7 +37,7 @@ def mark(user, verified):
 def home_for(user):
     """Where an account goes once its email is verified: advertisers to their dashboard, members to their profile."""
     from .models_ads import is_advertiser
-    return "ad_dashboard" if is_advertiser(user) else "m_profile_edit"
+    return "ad_dashboard" if is_advertiser(user) else "m_setup"
 
 
 def start(request, user, email=None):

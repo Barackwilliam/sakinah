@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Sakinah\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 04:41+0300\n"
+"POT-Creation-Date: 2026-12-08 10:46+0300\n"
 "PO-Revision-Date: 2026-11-20 00:00+0300\n"
 "Last-Translator: Sakinah\n"
 "Language-Team: Sakinah\n"
@@ -409,7 +409,8 @@ msgstr "Programu za Wanawake"
 #: members/templates/members/matches.html:15
 #: members/templates/members/messages.html:23
 #: members/templates/members/messages.html:86
-#: members/templates/members/preferences.html:16 templates/about.html:10
+#: members/templates/members/preferences.html:16
+#: members/templates/members/setup_done.html:8 templates/about.html:10
 #: templates/about.html:43 templates/likes.html:3 templates/matches.html:3
 #: templates/member.html:4 templates/partials/footer.html:11
 #: templates/partials/navbar.html:6 templates/profile_edit.html:3
@@ -3257,6 +3258,7 @@ msgstr ""
 
 #: core/faces.py:85 members/templates/members/photos.html:9
 #: members/templates/members/settings.html:28
+#: members/templates/members/setup.html:41
 msgid "Hide my eyes"
 msgstr "Ficha macho yangu"
 
@@ -4099,7 +4101,7 @@ msgstr "Taarifa za haraka"
 msgid "Education & career"
 msgstr "Elimu na kazi"
 
-#: core/forms.py:73 members/forms.py:18
+#: core/forms.py:73 members/forms.py:18 members/setup.py:24
 msgid "Religion & values"
 msgstr "Dini na maadili"
 
@@ -4436,6 +4438,7 @@ msgstr "Jibu lako"
 
 #: core/js_strings.py:7 members/templates/members/photos.html:22
 #: members/templates/members/settings.html:21
+#: members/templates/members/setup.html:37
 msgid "Take a photo"
 msgstr "Piga picha"
 
@@ -7157,6 +7160,7 @@ msgid "Price is negotiable"
 msgstr "Bei inajadilika"
 
 #: core/models_ads.py:95 members/templates/members/photos.html:12
+#: members/templates/members/setup.html:31
 msgid "Main photo"
 msgstr "Picha kuu"
 
@@ -8821,6 +8825,7 @@ msgid "All regions"
 msgstr "Kanda zote"
 
 #: dashboard/resources.py:535 dashboard/templates/dashboard/base.html:67
+#: members/templates/members/setup.html:13
 #: templates/advertise/dash_base.html:23 templates/advertise/dash_list.html:32
 #: templates/honeymoon/packages.html:3 templates/partials/footer.html:11
 #: templates/partials/navbar.html:15
@@ -11508,6 +11513,89 @@ msgstr "Miezi 6"
 msgid "12 months"
 msgstr "Miezi 12"
 
+#: members/setup.py:22
+msgid "Your profile photo"
+msgstr "Picha yako ya profile"
+
+#: members/setup.py:22
+msgid ""
+"A clear, recent photo of you. You can cover your eyes with a mask if you "
+"prefer."
+msgstr ""
+"Picha yako ya karibuni inayoonekana vizuri. Ukipenda unaweza kufunika macho "
+"kwa barakoa."
+
+#: members/setup.py:24
+msgid ""
+"Your faith and how you practise it matter most to people looking for a "
+"spouse here."
+msgstr ""
+"Imani yako na jinsi unavyoitekeleza ni muhimu zaidi kwa wanaotafuta mwenza "
+"hapa."
+
+#: members/setup.py:26
+msgid "About you"
+msgstr "Kuhusu wewe"
+
+#: members/setup.py:26
+msgid "A few sentences about who you are and the marriage you hope for."
+msgstr "Sentensi chache kuhusu wewe ni nani na ndoa unayoitarajia."
+
+#: members/setup.py:28
+msgid "Who you are looking for"
+msgstr "Unamtafuta nani"
+
+#: members/setup.py:28
+msgid "The age you are looking for lets us show you the right people."
+msgstr "Umri unaoutafuta unatusaidia kukuonyesha watu wanaokufaa."
+
+#: members/setup.py:30
+msgid "Education & work"
+msgstr "Elimu na kazi"
+
+#: members/setup.py:30
+msgid "This step takes your profile to 85%, which opens the packages."
+msgstr "Hatua hii inafikisha profile yako 85%, na kufungua vifurushi."
+
+#: members/setup.py:32
+msgid "Your lifestyle"
+msgstr "Maisha yako"
+
+#: members/setup.py:32
+msgid ""
+"Height, languages and what you enjoy help others find things in common."
+msgstr ""
+"Urefu, lugha na mambo unayopenda huwasaidia wengine kuona mnachofanana."
+
+#: members/setup.py:35
+msgid "Your family"
+msgstr "Familia yako"
+
+#: members/setup.py:35
+msgid "Families matter in a nikah: share a little about yours."
+msgstr "Familia ni muhimu katika nikah: eleza kidogo kuhusu yako."
+
+#: members/setup.py:37
+msgid "More photos"
+msgstr "Picha zaidi"
+
+#: members/setup.py:37
+msgid "Profiles with 3 or more extra photos get far more interest."
+msgstr ""
+"Profile zenye picha 3 au zaidi za ziada hupata watu wengi zaidi wanaovutiwa."
+
+#: members/setup.py:68
+msgid "Do you pray? How often?"
+msgstr "Unaswali? Mara ngapi?"
+
+#: members/setup.py:69
+msgid "e.g. Five times a day"
+msgstr "mf. Mara tano kwa siku"
+
+#: members/setup.py:71
+msgid "Write at least 40 characters, about two short sentences."
+msgstr "Andika angalau herufi 40, takriban sentensi mbili fupi."
+
 #: members/templates/members/_agefilters.html:1
 #: members/templates/members/matches.html:8
 msgid "Verified Only"
@@ -11934,6 +12022,7 @@ msgstr ""
 
 #: members/templates/members/base.html:63
 #: members/templates/members/messages.html:69
+#: members/templates/members/setup_done.html:9
 #: templates/advertise/landing.html:12 templates/messages.html:78
 msgid "See packages"
 msgstr "Tazama vifurushi"
@@ -13226,6 +13315,7 @@ msgid "No conversations here yet."
 msgstr "Bado hakuna mazungumzo hapa."
 
 #: members/templates/members/messages.html:30
+#: members/templates/members/setup.html:52
 msgid "Back"
 msgstr "Rudi"
 
@@ -13433,6 +13523,7 @@ msgid "My Photos (%(n_photos)s/6)"
 msgstr "Picha Zangu (%(n_photos)s/6)"
 
 #: members/templates/members/photos.html:9
+#: members/templates/members/setup.html:41
 msgid ""
 "Turn this on before adding a photo: your eyes are covered with a mask so you"
 " are harder to recognise. You decide."
@@ -13479,6 +13570,7 @@ msgid "Add Photo"
 msgstr "Ongeza Picha"
 
 #: members/templates/members/photos.html:21
+#: members/templates/members/setup.html:35
 msgid "From your gallery"
 msgstr "Kutoka kwenye picha zako"
 
@@ -14250,6 +14342,102 @@ msgstr "Nenosiri lako"
 msgid "Delete my account"
 msgstr "Futa akaunti yangu"
 
+#: members/templates/members/setup.html:1
+#: members/templates/members/setup.html:6
+#: members/templates/members/setup_done.html:1
+msgid "Set up your profile"
+msgstr "Tengeneza profile yako"
+
+#: members/templates/members/setup.html:5
+#, python-format
+msgid "Step %(n)s of %(total)s"
+msgstr "Hatua %(n)s kati ya %(total)s"
+
+#: members/templates/members/setup.html:7
+msgid ""
+"One short step at a time. Start with the required ones; we will take you to "
+"the next."
+msgstr ""
+"Hatua fupi moja baada ya nyingine. Anza na za lazima; tutakupeleka kwenye "
+"inayofuata."
+
+#: members/templates/members/setup.html:8
+#: members/templates/members/setup_done.html:4
+msgid "complete"
+msgstr "imekamilika"
+
+#: members/templates/members/setup.html:12
+msgid "Search, messages & calls"
+msgstr "Kutafuta, ujumbe na simu"
+
+#: members/templates/members/setup.html:19
+#: members/templates/members/setup.html:26
+msgid "Required"
+msgstr "Lazima"
+
+#: members/templates/members/setup.html:26
+msgid "Optional"
+msgstr "Hiari"
+
+#: members/templates/members/setup.html:35
+msgid "Choose a photo"
+msgstr "Chagua picha"
+
+#: members/templates/members/setup.html:37
+msgid "Selfie or back camera"
+msgstr "Selfie au kamera ya nyuma"
+
+#: members/templates/members/setup.html:44
+#, python-format
+msgid "%(n)s photo so far."
+msgid_plural "%(n)s photos so far."
+msgstr[0] "Picha %(n)s hadi sasa."
+msgstr[1] "Picha %(n)s hadi sasa."
+
+#: members/templates/members/setup.html:44
+msgid "You can manage them any time under My Profile > Photos."
+msgstr "Unaweza kuzisimamia wakati wowote kwenye Wasifu Wangu > Picha."
+
+#: members/templates/members/setup.html:53
+msgid "Skip for now"
+msgstr "Ruka kwa sasa"
+
+#: members/templates/members/setup.html:54
+msgid "Finish"
+msgstr "Maliza"
+
+#: members/templates/members/setup.html:54
+msgid "Save and continue"
+msgstr "Hifadhi na endelea"
+
+#: members/templates/members/setup.html:58
+msgid "Prefer to see everything at once?"
+msgstr "Unapenda kuona kila kitu kwa pamoja?"
+
+#: members/templates/members/setup.html:58
+msgid "Open the full profile form"
+msgstr "Fungua fomu kamili ya profile"
+
+#: members/templates/members/setup_done.html:5
+msgid "Your profile is ready"
+msgstr "Profile yako iko tayari"
+
+#: members/templates/members/setup_done.html:6
+msgid ""
+"You can add the parts you skipped any time from Edit Profile. A fuller "
+"profile gets more interest."
+msgstr ""
+"Unaweza kuongeza sehemu ulizoruka wakati wowote kupitia Hariri Wasifu. "
+"Profile kamili zaidi huvutia watu wengi zaidi."
+
+#: members/templates/members/setup_done.html:6
+msgid "Every part is filled in. May Allah bless your search."
+msgstr "Kila sehemu imejazwa. Allah aibariki safari yako ya kutafuta mwenza."
+
+#: members/templates/members/setup_done.html:10
+msgid "Continue my profile"
+msgstr "Endelea na profile yangu"
+
 #: members/templates/members/verification.html:9
 #, python-format
 msgid ""
@@ -14949,6 +15137,23 @@ msgstr ""
 #: members/views.py:773
 msgid "Search members, topics, or help articles..."
 msgstr "Tafuta wanachama, mada au makala za msaada..."
+
+#: members/views.py:831
+msgid "Add your photo to continue."
+msgstr "Weka picha yako ili kuendelea."
+
+#: members/views.py:850
+msgid ""
+"Well done! Your free trial has started: you can now search, send messages "
+"and call."
+msgstr ""
+"Hongera! Majaribio yako ya bure yameanza: sasa unaweza kutafuta, kutuma "
+"ujumbe na kupiga simu."
+
+#: members/views.py:853
+#, python-format
+msgid "Your profile is at %(pct)s%%: the packages are now open to you."
+msgstr "Profile yako imefika %(pct)s%%: vifurushi sasa vimefunguka kwako."
 
 #: templates/about.html:2 templates/about.html:7
 #, python-format

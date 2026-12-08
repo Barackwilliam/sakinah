@@ -196,6 +196,6 @@ class ProfileGateMiddleware:
         if not ((request.method == "GET" and name in self.SEARCH) or (request.method == "POST" and name in self.CONTACT)): return None
         why = _("Complete your profile first: then you can search, send messages and call.")
         if request.headers.get("x-requested-with"):   # sent by a script (chat, voice notes, calls): answer in JSON
-            return JsonResponse({"ok": False, "error": why, "url": reverse("m_profile_edit")}, status=403)
+            return JsonResponse({"ok": False, "error": why, "url": reverse("m_setup")}, status=403)
         messages.info(request, why)
-        return redirect("m_profile_edit")
+        return redirect("m_setup")
