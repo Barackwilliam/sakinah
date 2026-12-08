@@ -1767,3 +1767,25 @@ class ProfileSetupWizardTests(TestCase):
         self.assertRedirects(self.client.get(reverse("m_setup_step", args=["family"])), reverse("m_setup_step", args=["photo"]))
         r = self.client.post(reverse("m_setup_step", args=["family"]), {"go": "skip"})
         self.assertRedirects(r, reverse("m_setup_step", args=["photo"]), fetch_redirect_response=False)
+
+    def test_fast_steps(self):
+        """The page's script asks with X-Wizard: the next step comes back in the same response, the end page as X-Wz-Go."""
+        u = User.objects.create_user("wiz3")
+        me = Member.objects.create(user=u, name="Juma", age=30, gender="M", city="Mwanza", occupation="Driver", prayer="Five times a day")
+        self.client.force_login(u)
+        step = lambda k: reverse("m_setup_step", args=[k])
+        ax = {"HTTP_X_WIZARD": "1"}
+        r = self.client.get(step("career"), **ax)                       # a locked step: the current one comes back instead
+        self.assertEqual((r.status_code, r["X-Wz-Url"]), (200, step("photo")))
+        Member.objects.filter(pk=me.pk).update(photo="members/x.jpg")
+        r = self.client.post(step("about"), {"bio": "A calm and honest man who loves his family and his faith."}, **ax)
+        self.assertEqual((r.status_code, r["X-Wz-Url"]), (200, step("partner")))
+        self.assertContains(r, 'id="wz"')
+        r = self.client.post(step("partner"), {"pref_age_min": 20, "pref_age_max": 30}, **ax)
+        self.assertEqual(r["X-Wz-Url"], step("career"))
+        self.assertContains(r, "Your free trial has started")
+        r = self.client.post(step("about"), {"bio": "short"}, **ax)      # an error stays on the same step
+        self.assertEqual(r["X-Wz-Url"], step("about"))
+        for k in ("career", "life", "family"): r = self.client.post(step(k), {"go": "skip"}, **ax)
+        r = self.client.post(step("gallery"), {"go": "skip"}, **ax)
+        self.assertEqual(r["X-Wz-Go"], reverse("m_setup_done"))

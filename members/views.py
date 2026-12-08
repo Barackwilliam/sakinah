@@ -9,11 +9,12 @@ from django.contrib.auth.forms import PasswordChangeForm
 from django.contrib.sessions.models import Session
 from django.core.paginator import Paginator
 from django.db.models import Count, Max, Q
-from django.http import Http404, HttpResponse
-from django.http import JsonResponse
+from django.http import Http404, HttpResponse, JsonResponse, QueryDict
+from django.utils.datastructures import MultiValueDict
+from urllib.parse import urlsplit
 from django.shortcuts import get_object_or_404, redirect, render
 from django.template.loader import render_to_string
-from django.urls import reverse
+from django.urls import resolve, reverse
 from django.utils import timezone
 from django.views.decorators.http import require_POST
 from core.forms import ConversationForm, LOCATIONS
@@ -799,6 +800,25 @@ def messages_feed(request, pk):
 # ---------- guided profile set-up ----------
 @login_required
 def setup(request, key=None):
+    """The wizard page. The page's own script sends Next, Skip, Back and the photo uploads with fetch (header X-Wizard):
+    then a move to another step is answered in the same request with that step's page (X-Wz-Url says where it is), so
+    each tap costs one round trip and no full page load. Any other move (the end page) is answered with X-Wz-Go."""
+    resp = _setup(request, key)
+    if request.headers.get("X-Wizard") != "1": return resp
+    if resp.status_code in (301, 302):
+        to = resp["Location"]
+        try: match = resolve(urlsplit(to).path)
+        except Http404: match = None
+        if not match or match.url_name != "m_setup_step":
+            out = HttpResponse(status=200); out["X-Wz-Go"] = to; return out
+        request.method = "GET"; request.POST = QueryDict(); request._files = MultiValueDict()
+        resp = _setup(request, match.kwargs["key"])
+        resp["X-Wz-Url"] = to
+    else:
+        resp["X-Wz-Url"] = request.path
+    return resp
+
+def _setup(request, key=None):
     """One step at a time (members/setup.py). The four required steps (80%) come first, in order, and cannot be skipped;
     the optional ones open after them and have a Skip button. Opening it without a step goes to the one to do now."""
     from . import setup as S
