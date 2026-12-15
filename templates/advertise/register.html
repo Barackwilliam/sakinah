@@ -20,7 +20,8 @@
             <li>{% translate "Names, prices, photos and contacts must be true and your own." %}</li>
             <li>{% translate "Our team reviews every advert and may refuse or remove one that breaks these rules." %}</li>
             <li>{% translate "An advert runs for the package you paid for and stops on its own when it ends." %}</li>
-            <li>{% translate "We use your details only to run your adverts and contact you about them." %}</li></ul></details>
+            <li>{% translate "We use your details only to run your adverts and contact you about them." %}</li></ul>
+          <a href="{% url 'ad_privacy' %}" target="_blank" rel="noopener">{% translate "Privacy Policy for Advertisers" %}</a></details>
         <label class="agree{% if form.agree.errors %} bad{% endif %}">{{ form.agree }}<span>{% translate "I have read and agree to the advertising policy, and the information I give is true." %}</span></label>
         {% for e in form.agree.errors %}<p class="ada-err">{{ e }}</p>{% endfor %}
         <button class="btn btn-s btn-lg block">{% translate "Create my account" %} <svg><use href="{{ icons }}#i-arrow"/></svg></button>

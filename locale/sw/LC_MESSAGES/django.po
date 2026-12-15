@@ -18960,3 +18960,471 @@ msgstr "Nakili kiungo"
 #, python-format
 #~ msgid "Replied %(replied_at)s"
 #~ msgstr "Imejibiwa %(replied_at)s"
+
+#: core/legal.py:265
+msgid "Sakinah is committed to protecting the privacy and personal information of advertisers who use its advertising and promotional services."
+msgstr "Sakinah imejitolea kulinda faragha na taarifa binafsi za watangazaji wanaotumia huduma zake za matangazo na promosheni."
+
+#: core/legal.py:266
+msgid "This Privacy Policy explains how Sakinah collects, uses, stores, processes, shares and protects information relating to advertisers, business owners, advertising agencies and their authorised representatives."
+msgstr "Sera hii ya Faragha inaeleza jinsi Sakinah inavyokusanya, kutumia, kuhifadhi, kuchakata, kushirikisha na kulinda taarifa zinazohusu watangazaji, wamiliki wa biashara, mawakala wa matangazo na wawakilishi wao walioidhinishwa."
+
+#: core/legal.py:267
+msgid "By registering as an advertiser or using Sakinah's advertising services, you acknowledge that you have read and understood this Privacy Policy."
+msgstr "Kwa kujisajili kama mtangazaji au kutumia huduma za matangazo za Sakinah, unakiri kwamba umesoma na kuelewa Sera hii ya Faragha."
+
+#: core/legal.py:269
+msgid "Sakinah may collect the following categories of information:"
+msgstr "Sakinah inaweza kukusanya aina zifuatazo za taarifa:"
+
+#: core/legal.py:270
+msgid "Personal Information"
+msgstr "Taarifa Binafsi"
+
+#: core/legal.py:271
+msgid "Telephone number, where provided."
+msgstr "Namba ya simu, pale inapotolewa."
+
+#: core/legal.py:271
+msgid "Business or residential address, where required."
+msgstr "Anwani ya biashara au ya makazi, pale inapohitajika."
+
+#: core/legal.py:272
+msgid "Identification information where necessary for verification."
+msgstr "Taarifa za utambulisho pale zinapohitajika kwa ajili ya uthibitishaji."
+
+#: core/legal.py:272
+msgid "Account login and authentication information."
+msgstr "Taarifa za kuingia kwenye akaunti na za uthibitishaji."
+
+#: core/legal.py:273
+msgid "Business Information"
+msgstr "Taarifa za Biashara"
+
+#: core/legal.py:274
+msgid "Registered business or company name."
+msgstr "Jina la biashara au la kampuni lililosajiliwa."
+
+#: core/legal.py:274
+msgid "Business registration number, where applicable."
+msgstr "Namba ya usajili wa biashara, pale inapohusika."
+
+#: core/legal.py:274
+msgid "Tax identification details, where required."
+msgstr "Taarifa za utambulisho wa mlipakodi, pale zinapohitajika."
+
+#: core/legal.py:275
+msgid "Business address and location."
+msgstr "Anwani na mahali ilipo biashara."
+
+#: core/legal.py:275
+msgid "Business website and social media links."
+msgstr "Tovuti ya biashara na viungo vya mitandao ya kijamii."
+
+#: core/legal.py:275
+msgid "Business category and description."
+msgstr "Kundi la biashara na maelezo yake."
+
+#: core/legal.py:276
+msgid "Relevant licences and permits, where applicable."
+msgstr "Leseni na vibali husika, pale vinapohusika."
+
+#: core/legal.py:277
+msgid "Advertising Information"
+msgstr "Taarifa za Matangazo"
+
+#: core/legal.py:278
+msgid "Advertisement titles and descriptions."
+msgstr "Vichwa na maelezo ya matangazo."
+
+#: core/legal.py:278
+msgid "Images, videos, banners and promotional materials."
+msgstr "Picha, video, mabango na vifaa vya promosheni."
+
+#: core/legal.py:278
+msgid "Advertising preferences and selected packages."
+msgstr "Mapendeleo ya matangazo na vifurushi vilivyochaguliwa."
+
+#: core/legal.py:279
+msgid "Advertising schedules and publication periods."
+msgstr "Ratiba za matangazo na vipindi vya kuchapishwa."
+
+#: core/legal.py:279
+msgid "Target audience preferences."
+msgstr "Mapendeleo kuhusu hadhira lengwa."
+
+#: core/legal.py:279
+msgid "Advertisement views, clicks and engagement statistics."
+msgstr "Takwimu za kutazamwa, kubofywa na ushiriki wa matangazo."
+
+#: core/legal.py:280
+msgid "Payment Information"
+msgstr "Taarifa za Malipo"
+
+#: core/legal.py:281
+msgid "Sakinah may collect payment references, transaction identifiers, payment status, amounts and payment dates."
+msgstr "Sakinah inaweza kukusanya kumbukumbu za malipo, namba za miamala, hali ya malipo, kiasi na tarehe za malipo."
+
+#: core/legal.py:282
+msgid "Payment card details and other sensitive payment credentials are handled by the relevant payment service providers where applicable."
+msgstr "Taarifa za kadi za malipo na taarifa nyingine nyeti za malipo hushughulikiwa na watoa huduma husika wa malipo pale inapohusika."
+
+#: core/legal.py:284
+msgid "Browser and device information."
+msgstr "Taarifa za kivinjari na kifaa."
+
+#: core/legal.py:284
+msgid "Login dates and account activity."
+msgstr "Tarehe za kuingia na shughuli za akaunti."
+
+#: core/legal.py:284
+msgid "Website usage and advertising performance data."
+msgstr "Matumizi ya tovuti na takwimu za utendaji wa matangazo."
+
+#: core/legal.py:285
+msgid "Cookies and similar tracking technologies, where applicable."
+msgstr "Vidakuzi na teknolojia zinazofanana za ufuatiliaji, pale zinapohusika."
+
+#: core/legal.py:286
+msgid "How We Collect Information"
+msgstr "Jinsi Tunavyokusanya Taarifa"
+
+#: core/legal.py:287
+msgid "We may collect information through:"
+msgstr "Tunaweza kukusanya taarifa kupitia:"
+
+#: core/legal.py:288
+msgid "Advertiser registration forms."
+msgstr "Fomu za usajili wa watangazaji."
+
+#: core/legal.py:288
+msgid "Business verification procedures."
+msgstr "Taratibu za uthibitishaji wa biashara."
+
+#: core/legal.py:288
+msgid "Advertising submission forms."
+msgstr "Fomu za kuwasilisha matangazo."
+
+#: core/legal.py:288
+msgid "Payment transactions."
+msgstr "Miamala ya malipo."
+
+#: core/legal.py:289
+msgid "Communication with our support team."
+msgstr "Mawasiliano na timu yetu ya huduma kwa wateja."
+
+#: core/legal.py:289
+msgid "Cookies and website technologies."
+msgstr "Vidakuzi na teknolojia za tovuti."
+
+#: core/legal.py:289
+msgid "Approved third-party service providers."
+msgstr "Watoa huduma wengine walioidhinishwa."
+
+#: core/legal.py:290
+msgid "Information lawfully available from relevant public or official sources."
+msgstr "Taarifa zinazopatikana kihalali kutoka vyanzo husika vya umma au rasmi."
+
+#: core/legal.py:291
+msgid "How We Use Advertiser Information"
+msgstr "Jinsi Tunavyotumia Taarifa za Watangazaji"
+
+#: core/legal.py:292
+msgid "Sakinah may use collected information to:"
+msgstr "Sakinah inaweza kutumia taarifa zilizokusanywa ili:"
+
+#: core/legal.py:293
+msgid "Create and manage advertiser accounts."
+msgstr "Kufungua na kusimamia akaunti za watangazaji."
+
+#: core/legal.py:293
+msgid "Verify advertiser identity and business details."
+msgstr "Kuthibitisha utambulisho wa mtangazaji na taarifa za biashara."
+
+#: core/legal.py:293
+msgid "Review and approve advertisements."
+msgstr "Kukagua na kuidhinisha matangazo."
+
+#: core/legal.py:294
+msgid "Publish and manage advertising campaigns."
+msgstr "Kuchapisha na kusimamia kampeni za matangazo."
+
+#: core/legal.py:294
+msgid "Process advertising payments."
+msgstr "Kuchakata malipo ya matangazo."
+
+#: core/legal.py:294
+msgid "Communicate about advertising services."
+msgstr "Kuwasiliana kuhusu huduma za matangazo."
+
+#: core/legal.py:295
+msgid "Provide advertising performance reports."
+msgstr "Kutoa ripoti za utendaji wa matangazo."
+
+#: core/legal.py:295
+msgid "Improve our advertising platform."
+msgstr "Kuboresha jukwaa letu la matangazo."
+
+#: core/legal.py:296
+msgid "Respond to complaints and enquiries."
+msgstr "Kujibu malalamiko na maswali."
+
+#: core/legal.py:296
+msgid "Comply with legal and regulatory obligations."
+msgstr "Kutimiza wajibu wa kisheria na wa kikanuni."
+
+#: core/legal.py:297
+msgid "Publication of Advertiser Information"
+msgstr "Kuchapishwa kwa Taarifa za Watangazaji"
+
+#: core/legal.py:298
+msgid "Information submitted for advertising purposes may be displayed publicly on Sakinah."
+msgstr "Taarifa zinazowasilishwa kwa madhumuni ya matangazo zinaweza kuonyeshwa hadharani kwenye Sakinah."
+
+#: core/legal.py:299
+msgid "Depending on the advertising service selected, published information may include:"
+msgstr "Kulingana na huduma ya matangazo iliyochaguliwa, taarifa zinazochapishwa zinaweza kujumuisha:"
+
+#: core/legal.py:300
+msgid "Business or brand name."
+msgstr "Jina la biashara au la chapa."
+
+#: core/legal.py:300
+msgid "Advertisement content."
+msgstr "Maudhui ya tangazo."
+
+#: core/legal.py:300
+msgid "Business logo and promotional images."
+msgstr "Nembo ya biashara na picha za promosheni."
+
+#: core/legal.py:300
+msgid "Business location or address."
+msgstr "Mahali au anwani ya biashara."
+
+#: core/legal.py:301
+msgid "Contact information specifically approved for public display."
+msgstr "Taarifa za mawasiliano zilizoidhinishwa mahsusi kuonyeshwa hadharani."
+
+#: core/legal.py:302
+msgid "Advertisers should not submit private or confidential information for public publication."
+msgstr "Watangazaji hawapaswi kuwasilisha taarifa binafsi au za siri kwa ajili ya kuchapishwa hadharani."
+
+#: core/legal.py:303
+msgid "Sakinah will not intentionally publish confidential verification documents or private payment credentials as part of an advertisement."
+msgstr "Sakinah haitachapisha kwa makusudi nyaraka za siri za uthibitishaji au taarifa binafsi za malipo kama sehemu ya tangazo."
+
+#: core/legal.py:304
+msgid "Sharing of Information"
+msgstr "Kushirikisha Taarifa"
+
+#: core/legal.py:305
+msgid "Sakinah may share advertiser information with:"
+msgstr "Sakinah inaweza kushirikisha taarifa za watangazaji na:"
+
+#: core/legal.py:306
+msgid "Payment service providers for transaction processing."
+msgstr "Watoa huduma za malipo kwa ajili ya kuchakata miamala."
+
+#: core/legal.py:306
+msgid "Technology and hosting providers."
+msgstr "Watoa huduma za teknolojia na uhifadhi wa tovuti."
+
+#: core/legal.py:306
+msgid "Identity and business verification providers."
+msgstr "Watoa huduma za uthibitishaji wa utambulisho na wa biashara."
+
+#: core/legal.py:307
+msgid "Advertising and analytics service providers."
+msgstr "Watoa huduma za matangazo na uchambuzi wa takwimu."
+
+#: core/legal.py:307
+msgid "Professional advisers where necessary."
+msgstr "Washauri wa kitaaluma pale inapohitajika."
+
+#: core/legal.py:308
+msgid "Government authorities and law enforcement agencies where legally required."
+msgstr "Mamlaka za serikali na vyombo vya kusimamia sheria pale sheria inapotaka."
+
+#: core/legal.py:309
+msgid "Information will only be shared where there is an appropriate lawful basis and subject to applicable privacy and data protection requirements."
+msgstr "Taarifa zitashirikishwa tu pale kuna msingi halali unaofaa na kwa kuzingatia matakwa husika ya faragha na ulinzi wa taarifa."
+
+#: core/legal.py:310
+msgid "Sakinah does not sell advertisers' personal information to third parties for their independent marketing purposes."
+msgstr "Sakinah haiuzi taarifa binafsi za watangazaji kwa wahusika wengine kwa ajili ya shughuli zao binafsi za masoko."
+
+#: core/legal.py:312
+msgid "Sakinah takes reasonable technical and organisational measures to protect advertiser information against:"
+msgstr "Sakinah huchukua hatua za kiufundi na za kiutawala zinazofaa ili kulinda taarifa za watangazaji dhidi ya:"
+
+#: core/legal.py:313
+msgid "Accidental loss or destruction."
+msgstr "Kupotea au kuharibika kwa bahati mbaya."
+
+#: core/legal.py:313
+msgid "Fraudulent account access."
+msgstr "Kuingiliwa kwa akaunti kwa njia ya udanganyifu."
+
+#: core/legal.py:314
+msgid "Advertisers are responsible for protecting their login credentials and notifying Sakinah if they suspect unauthorised access to their accounts."
+msgstr "Watangazaji wanawajibika kulinda taarifa zao za kuingia na kuijulisha Sakinah iwapo wanashuku akaunti zao zimeingiliwa bila ruhusa."
+
+#: core/legal.py:316
+msgid "Sakinah retains advertiser information only for as long as reasonably necessary for the purposes described in this Policy, including account administration, advertising services, legal compliance, dispute resolution and security."
+msgstr "Sakinah huhifadhi taarifa za watangazaji kwa muda unaohitajika kwa kiasi kinachofaa kwa madhumuni yaliyoelezwa katika Sera hii, ikiwemo usimamizi wa akaunti, huduma za matangazo, kufuata sheria, utatuzi wa migogoro na usalama."
+
+#: core/legal.py:317
+msgid "Some transaction and business records may be retained for periods required by applicable laws."
+msgstr "Baadhi ya kumbukumbu za miamala na za biashara zinaweza kuhifadhiwa kwa vipindi vinavyotakiwa na sheria husika."
+
+#: core/legal.py:318
+msgid "When information is no longer required, Sakinah will take appropriate steps to securely delete, anonymise or otherwise dispose of it, subject to legal retention obligations."
+msgstr "Pale taarifa hazihitajiki tena, Sakinah itachukua hatua zinazofaa kuzifuta kwa usalama, kuziondolea utambulisho au kuziondoa kwa njia nyingine, kwa kuzingatia wajibu wa kisheria wa kuhifadhi."
+
+#: core/legal.py:321
+msgid "Maintain user sessions."
+msgstr "Kudumisha vipindi vya watumiaji."
+
+#: core/legal.py:321
+msgid "Improve website functionality."
+msgstr "Kuboresha utendaji wa tovuti."
+
+#: core/legal.py:321
+msgid "Remember preferences."
+msgstr "Kukumbuka mapendeleo."
+
+#: core/legal.py:321
+msgid "Analyse website performance."
+msgstr "Kuchambua utendaji wa tovuti."
+
+#: core/legal.py:322
+msgid "Measure advertising engagement."
+msgstr "Kupima ushiriki kwenye matangazo."
+
+#: core/legal.py:323
+msgid "Advertisers may manage cookies through their browser settings and any cookie preference tools made available by Sakinah."
+msgstr "Watangazaji wanaweza kusimamia vidakuzi kupitia mipangilio ya kivinjari chao na zana zozote za kuchagua vidakuzi ambazo Sakinah inaweka."
+
+#: core/legal.py:324
+msgid "Third-Party Services"
+msgstr "Huduma za Wahusika Wengine"
+
+#: core/legal.py:325
+msgid "Sakinah may integrate with external platforms and service providers, including payment gateways, analytics services, hosting providers and communication platforms."
+msgstr "Sakinah inaweza kuunganishwa na majukwaa na watoa huduma wa nje, wakiwemo watoa huduma za malipo, huduma za uchambuzi wa takwimu, watoa huduma za uhifadhi wa tovuti na majukwaa ya mawasiliano."
+
+#: core/legal.py:326
+msgid "Such providers may process information under their own privacy policies and applicable contractual arrangements."
+msgstr "Watoa huduma hao wanaweza kuchakata taarifa chini ya sera zao za faragha na makubaliano ya kimkataba yanayohusika."
+
+#: core/legal.py:327
+msgid "Advertisers are encouraged to review the privacy policies of relevant third-party services."
+msgstr "Watangazaji wanahimizwa kusoma sera za faragha za huduma husika za wahusika wengine."
+
+#: core/legal.py:329
+msgid "Where advertiser information is transferred or accessed outside Tanzania, Sakinah will take appropriate measures to ensure that such processing complies with applicable data protection laws and any required transfer safeguards."
+msgstr "Pale taarifa za mtangazaji zinapohamishwa au kufikiwa nje ya Tanzania, Sakinah itachukua hatua zinazofaa kuhakikisha kwamba uchakataji huo unafuata sheria husika za ulinzi wa taarifa na kinga zozote zinazohitajika kwa uhamishaji."
+
+#: core/legal.py:330
+msgid "Advertiser Privacy Rights"
+msgstr "Haki za Faragha za Watangazaji"
+
+#: core/legal.py:331
+msgid "Subject to applicable laws, advertisers may have the right to:"
+msgstr "Kwa kuzingatia sheria husika, watangazaji wanaweza kuwa na haki ya:"
+
+#: core/legal.py:333
+msgid "Request deletion of personal information where legally permissible."
+msgstr "Kuomba kufutwa kwa taarifa binafsi pale sheria inaporuhusu."
+
+#: core/legal.py:333
+msgid "Object to or restrict certain processing."
+msgstr "Kupinga au kuzuia baadhi ya uchakataji."
+
+#: core/legal.py:334
+msgid "Request information about how their data is processed."
+msgstr "Kuomba maelezo kuhusu jinsi taarifa zao zinavyochakatwa."
+
+#: core/legal.py:336
+msgid "Requests may be submitted through Sakinah's official support channels."
+msgstr "Maombi yanaweza kuwasilishwa kupitia njia rasmi za huduma kwa wateja za Sakinah."
+
+#: core/legal.py:337
+msgid "Marketing Communications"
+msgstr "Mawasiliano ya Masoko"
+
+#: core/legal.py:338
+msgid "Sakinah may send advertisers service-related communications concerning account registration, advertisement approvals, payments, renewals, expiry dates and policy updates."
+msgstr "Sakinah inaweza kuwatumia watangazaji mawasiliano yanayohusu huduma kuhusu usajili wa akaunti, kuidhinishwa kwa matangazo, malipo, kuhuisha, tarehe za kuisha na mabadiliko ya sera."
+
+#: core/legal.py:339
+msgid "Promotional communications will be handled in accordance with applicable laws and consent or opt-out requirements."
+msgstr "Mawasiliano ya promosheni yatashughulikiwa kwa mujibu wa sheria husika na matakwa ya ridhaa au ya kujiondoa."
+
+#: core/legal.py:340
+msgid "Advertisers may unsubscribe from promotional communications where applicable. Essential service and security notifications may still be sent."
+msgstr "Watangazaji wanaweza kujiondoa kwenye mawasiliano ya promosheni pale inapohusika. Taarifa muhimu za huduma na za usalama bado zinaweza kutumwa."
+
+#: core/legal.py:341
+msgid "Children's Information"
+msgstr "Taarifa za Watoto"
+
+#: core/legal.py:342
+msgid "Sakinah's advertising services are not intended to encourage the collection of personal information from children."
+msgstr "Huduma za matangazo za Sakinah hazikusudii kuhimiza ukusanyaji wa taarifa binafsi za watoto."
+
+#: core/legal.py:343
+msgid "Advertisers must not submit advertisements that exploit children or unlawfully use children's photographs or personal information."
+msgstr "Watangazaji hawaruhusiwi kuwasilisha matangazo yanayowanyonya watoto au yanayotumia picha au taarifa binafsi za watoto kinyume cha sheria."
+
+#: core/legal.py:345
+msgid "Sakinah may update this Privacy Policy from time to time to reflect changes in our services, technology, business practices or applicable laws."
+msgstr "Sakinah inaweza kubadilisha Sera hii ya Faragha mara kwa mara ili kuendana na mabadiliko ya huduma zetu, teknolojia, taratibu za biashara au sheria husika."
+
+#: core/legal.py:346
+msgid "Updated versions will be published on the Sakinah website with the relevant effective date."
+msgstr "Matoleo mapya yatachapishwa kwenye tovuti ya Sakinah pamoja na tarehe husika ya kuanza kutumika."
+
+#: core/legal.py:348
+msgid "For privacy-related enquiries, requests or complaints, advertisers may contact:"
+msgstr "Kwa maswali, maombi au malalamiko yanayohusu faragha, watangazaji wanaweza kuwasiliana na:"
+
+#: core/legal.py:349
+msgid "Sakinah – Privacy and Data Protection Support"
+msgstr "Sakinah – Huduma ya Faragha na Ulinzi wa Taarifa"
+
+#: core/legal.py:350
+msgid "Website: www.sakinah.co.tz"
+msgstr "Tovuti: www.sakinah.co.tz"
+
+#: core/legal.py:350
+msgid "Email: support@sakinah.co.tz"
+msgstr "Barua pepe: support@sakinah.co.tz"
+
+#: core/legal.py:351
+msgid "Please include sufficient information to help us identify your account and respond to your request. Do not send passwords or full payment card details."
+msgstr "Tafadhali weka taarifa za kutosha ili kutusaidia kutambua akaunti yako na kujibu ombi lako. Usitume nywila au taarifa kamili za kadi ya malipo."
+
+#: core/legal.py:353
+msgid "This Privacy Policy shall be interpreted in accordance with the applicable laws of the United Republic of Tanzania, including the Personal Data Protection Act, 2022, and its applicable regulations."
+msgstr "Sera hii ya Faragha itatafsiriwa kwa mujibu wa sheria husika za Jamhuri ya Muungano wa Tanzania, ikiwemo Sheria ya Ulinzi wa Taarifa Binafsi ya mwaka 2022 na kanuni zake husika."
+
+#: core/views_legal.py:28
+msgid "Privacy Policy for Advertisers"
+msgstr "Sera ya Faragha kwa Watangazaji"
+
+#: core/views_legal.py:29
+msgid "How Sakinah collects, uses, protects and shares the information of advertisers, business owners and agencies, and the rights you have over it."
+msgstr "Jinsi Sakinah inavyokusanya, kutumia, kulinda na kushirikisha taarifa za watangazaji, wamiliki wa biashara na mawakala, na haki ulizonazo juu yake."
+
+#: core/views_legal.py:30
+msgid "Information you submit for an advert may be shown publicly. Confidential verification documents and private payment credentials are not published."
+msgstr "Taarifa unazowasilisha kwa ajili ya tangazo zinaweza kuonyeshwa hadharani. Nyaraka za siri za uthibitishaji na taarifa binafsi za malipo hazichapishwi."
+
+#: core/views_legal.py:31
+msgid "Your privacy and trust matter to us."
+msgstr "Faragha na imani yako ni muhimu kwetu."
+
+#: templates/partials/footer.html:13
+msgid "Advertiser Privacy"
+msgstr "Faragha ya Watangazaji"

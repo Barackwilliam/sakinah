@@ -1,4 +1,4 @@
-"""Legal and safety pages: Terms, Privacy and the Safety Center share one template (templates/legal/page.html)."""
+"""Legal and safety pages: Terms, Privacy, the advertisers' Privacy Policy and the Safety Center share one template (templates/legal/page.html)."""
 from django.shortcuts import render
 from django.utils.translation import gettext_lazy as _
 from . import legal
@@ -20,6 +20,15 @@ def privacy(request):
         "lead": _("How Sakinah collects, uses, protects and shares your personal information, and the rights you have over it."),
         "note": _("Matrimonial information is personal. We collect only what we need, never sell it, and protect it under Tanzania's Personal Data Protection Act, 2022."),
         "closing": _("Your privacy, dignity and trust matter to us."), "closing2": _("Meaningful Connections. Marriage. Family. Trust.")})
+
+
+def advertiser_privacy(request):
+    return render(request, "legal/page.html", {
+        "sections": legal.ADVERTISER_PRIVACY, "effective": legal.ADVERTISER_PRIVACY_EFFECTIVE, "icon": "shield-c", "here": "ad_privacy",
+        "eyebrow": _("Advertisers"), "title": _("Privacy Policy for Advertisers"),
+        "lead": _("How Sakinah collects, uses, protects and shares the information of advertisers, business owners and agencies, and the rights you have over it."),
+        "note": _("Information you submit for an advert may be shown publicly. Confidential verification documents and private payment credentials are not published."),
+        "closing": _("Your privacy and trust matter to us."), "closing2": ""})
 
 
 def safety(request):

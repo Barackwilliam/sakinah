@@ -262,7 +262,7 @@
 .ada-tag{display:inline-flex;align-items:center;gap:7px;background:#fff4dc;color:#8a5a00;border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:700}
 .ada-tag svg{width:15px;height:15px}
 .ada-policy{margin:4px 0 12px;border:1px solid #e8ecea;border-radius:12px;padding:10px 14px;font-size:13px;background:#fffafb}
-.ada-policy summary{cursor:pointer;font-weight:700;color:var(--mag)}.ada-policy ul{margin:10px 0 2px;padding-inline-start:18px;color:#4a4f5c;line-height:1.55}
+.ada-policy summary{cursor:pointer;font-weight:700;color:var(--mag)}.ada-policy a{display:inline-block;margin-top:6px;font-weight:700;color:var(--mag)}.ada-policy ul{margin:10px 0 2px;padding-inline-start:18px;color:#4a4f5c;line-height:1.55}
 .ada .agree{margin:6px 0 14px}.ada .agree.bad span{color:#c0392b}.ada-err{color:#c0392b;font-size:12.5px;margin:-8px 0 12px}
 .ada-alt{text-align:center;margin-top:18px;font-size:14px}.ada-alt a,.ada-member a{color:var(--mag);font-weight:700}
 .ada-member{margin-top:18px;font-size:13.5px;color:#4a4f5c}

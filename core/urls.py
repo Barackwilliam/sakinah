@@ -33,6 +33,7 @@ urlpatterns = [
     path("payments/pay/<str:invoice>/", views_pay.pay, name="pay"),
     path("payments/pay/<str:invoice>/status/", views_pay.pay_status, name="pay_status"),
     path("advertise/", views_ads.advertise, name="advertise"),
+    path("advertise/privacy/", views_legal.advertiser_privacy, name="ad_privacy"),
     path("advertise/start/", views_ads.advertise_start, name="advertise_start"),
     path("advertise/register/", views_ads.register, name="ad_register"),
     path("advertise/login/", views_ads.LoginView.as_view(), name="ad_login"),

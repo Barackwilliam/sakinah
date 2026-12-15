@@ -19183,3 +19183,471 @@ msgstr "Copier le lien"
 #, python-format
 #~ msgid "Replied %(replied_at)s"
 #~ msgstr "Répondu le %(replied_at)s"
+
+#: core/legal.py:265
+msgid "Sakinah is committed to protecting the privacy and personal information of advertisers who use its advertising and promotional services."
+msgstr "Sakinah s'engage à protéger la vie privée et les informations personnelles des annonceurs qui utilisent ses services publicitaires et promotionnels."
+
+#: core/legal.py:266
+msgid "This Privacy Policy explains how Sakinah collects, uses, stores, processes, shares and protects information relating to advertisers, business owners, advertising agencies and their authorised representatives."
+msgstr "La présente Politique de confidentialité explique comment Sakinah collecte, utilise, conserve, traite, partage et protège les informations relatives aux annonceurs, aux propriétaires d'entreprise, aux agences de publicité et à leurs représentants autorisés."
+
+#: core/legal.py:267
+msgid "By registering as an advertiser or using Sakinah's advertising services, you acknowledge that you have read and understood this Privacy Policy."
+msgstr "En vous inscrivant comme annonceur ou en utilisant les services publicitaires de Sakinah, vous reconnaissez avoir lu et compris la présente Politique de confidentialité."
+
+#: core/legal.py:269
+msgid "Sakinah may collect the following categories of information:"
+msgstr "Sakinah peut collecter les catégories d'informations suivantes :"
+
+#: core/legal.py:270
+msgid "Personal Information"
+msgstr "Informations personnelles"
+
+#: core/legal.py:271
+msgid "Telephone number, where provided."
+msgstr "Le numéro de téléphone, lorsqu'il est fourni."
+
+#: core/legal.py:271
+msgid "Business or residential address, where required."
+msgstr "L'adresse professionnelle ou personnelle, lorsqu'elle est requise."
+
+#: core/legal.py:272
+msgid "Identification information where necessary for verification."
+msgstr "Les informations d'identité lorsqu'elles sont nécessaires à la vérification."
+
+#: core/legal.py:272
+msgid "Account login and authentication information."
+msgstr "Les informations de connexion et d'authentification du compte."
+
+#: core/legal.py:273
+msgid "Business Information"
+msgstr "Informations sur l'entreprise"
+
+#: core/legal.py:274
+msgid "Registered business or company name."
+msgstr "Le nom enregistré de l'entreprise ou de la société."
+
+#: core/legal.py:274
+msgid "Business registration number, where applicable."
+msgstr "Le numéro d'immatriculation de l'entreprise, le cas échéant."
+
+#: core/legal.py:274
+msgid "Tax identification details, where required."
+msgstr "Les informations d'identification fiscale, lorsqu'elles sont requises."
+
+#: core/legal.py:275
+msgid "Business address and location."
+msgstr "L'adresse et l'emplacement de l'entreprise."
+
+#: core/legal.py:275
+msgid "Business website and social media links."
+msgstr "Le site web de l'entreprise et ses liens vers les réseaux sociaux."
+
+#: core/legal.py:275
+msgid "Business category and description."
+msgstr "La catégorie et la description de l'entreprise."
+
+#: core/legal.py:276
+msgid "Relevant licences and permits, where applicable."
+msgstr "Les licences et permis pertinents, le cas échéant."
+
+#: core/legal.py:277
+msgid "Advertising Information"
+msgstr "Informations publicitaires"
+
+#: core/legal.py:278
+msgid "Advertisement titles and descriptions."
+msgstr "Les titres et descriptions des annonces."
+
+#: core/legal.py:278
+msgid "Images, videos, banners and promotional materials."
+msgstr "Les images, vidéos, bannières et supports promotionnels."
+
+#: core/legal.py:278
+msgid "Advertising preferences and selected packages."
+msgstr "Les préférences publicitaires et les forfaits choisis."
+
+#: core/legal.py:279
+msgid "Advertising schedules and publication periods."
+msgstr "Les calendriers publicitaires et les périodes de publication."
+
+#: core/legal.py:279
+msgid "Target audience preferences."
+msgstr "Les préférences de public cible."
+
+#: core/legal.py:279
+msgid "Advertisement views, clicks and engagement statistics."
+msgstr "Les statistiques de vues, de clics et d'engagement des annonces."
+
+#: core/legal.py:280
+msgid "Payment Information"
+msgstr "Informations de paiement"
+
+#: core/legal.py:281
+msgid "Sakinah may collect payment references, transaction identifiers, payment status, amounts and payment dates."
+msgstr "Sakinah peut collecter les références de paiement, les identifiants de transaction, le statut des paiements, les montants et les dates de paiement."
+
+#: core/legal.py:282
+msgid "Payment card details and other sensitive payment credentials are handled by the relevant payment service providers where applicable."
+msgstr "Les données de carte de paiement et autres identifiants de paiement sensibles sont traités par les prestataires de services de paiement concernés, le cas échéant."
+
+#: core/legal.py:284
+msgid "Browser and device information."
+msgstr "Les informations sur le navigateur et l'appareil."
+
+#: core/legal.py:284
+msgid "Login dates and account activity."
+msgstr "Les dates de connexion et l'activité du compte."
+
+#: core/legal.py:284
+msgid "Website usage and advertising performance data."
+msgstr "L'utilisation du site et les données de performance des annonces."
+
+#: core/legal.py:285
+msgid "Cookies and similar tracking technologies, where applicable."
+msgstr "Les cookies et technologies de suivi similaires, le cas échéant."
+
+#: core/legal.py:286
+msgid "How We Collect Information"
+msgstr "Comment nous collectons les informations"
+
+#: core/legal.py:287
+msgid "We may collect information through:"
+msgstr "Nous pouvons collecter des informations par le biais :"
+
+#: core/legal.py:288
+msgid "Advertiser registration forms."
+msgstr "Des formulaires d'inscription des annonceurs."
+
+#: core/legal.py:288
+msgid "Business verification procedures."
+msgstr "Des procédures de vérification des entreprises."
+
+#: core/legal.py:288
+msgid "Advertising submission forms."
+msgstr "Des formulaires de soumission d'annonces."
+
+#: core/legal.py:288
+msgid "Payment transactions."
+msgstr "Des transactions de paiement."
+
+#: core/legal.py:289
+msgid "Communication with our support team."
+msgstr "Des échanges avec notre équipe d'assistance."
+
+#: core/legal.py:289
+msgid "Cookies and website technologies."
+msgstr "Des cookies et technologies du site web."
+
+#: core/legal.py:289
+msgid "Approved third-party service providers."
+msgstr "De prestataires tiers agréés."
+
+#: core/legal.py:290
+msgid "Information lawfully available from relevant public or official sources."
+msgstr "D'informations légalement accessibles auprès de sources publiques ou officielles pertinentes."
+
+#: core/legal.py:291
+msgid "How We Use Advertiser Information"
+msgstr "Comment nous utilisons les informations des annonceurs"
+
+#: core/legal.py:292
+msgid "Sakinah may use collected information to:"
+msgstr "Sakinah peut utiliser les informations collectées pour :"
+
+#: core/legal.py:293
+msgid "Create and manage advertiser accounts."
+msgstr "Créer et gérer les comptes des annonceurs."
+
+#: core/legal.py:293
+msgid "Verify advertiser identity and business details."
+msgstr "Vérifier l'identité de l'annonceur et les informations sur son entreprise."
+
+#: core/legal.py:293
+msgid "Review and approve advertisements."
+msgstr "Examiner et approuver les annonces."
+
+#: core/legal.py:294
+msgid "Publish and manage advertising campaigns."
+msgstr "Publier et gérer les campagnes publicitaires."
+
+#: core/legal.py:294
+msgid "Process advertising payments."
+msgstr "Traiter les paiements publicitaires."
+
+#: core/legal.py:294
+msgid "Communicate about advertising services."
+msgstr "Communiquer au sujet des services publicitaires."
+
+#: core/legal.py:295
+msgid "Provide advertising performance reports."
+msgstr "Fournir des rapports de performance publicitaire."
+
+#: core/legal.py:295
+msgid "Improve our advertising platform."
+msgstr "Améliorer notre plateforme publicitaire."
+
+#: core/legal.py:296
+msgid "Respond to complaints and enquiries."
+msgstr "Répondre aux réclamations et aux demandes."
+
+#: core/legal.py:296
+msgid "Comply with legal and regulatory obligations."
+msgstr "Respecter les obligations légales et réglementaires."
+
+#: core/legal.py:297
+msgid "Publication of Advertiser Information"
+msgstr "Publication des informations des annonceurs"
+
+#: core/legal.py:298
+msgid "Information submitted for advertising purposes may be displayed publicly on Sakinah."
+msgstr "Les informations soumises à des fins publicitaires peuvent être affichées publiquement sur Sakinah."
+
+#: core/legal.py:299
+msgid "Depending on the advertising service selected, published information may include:"
+msgstr "Selon le service publicitaire choisi, les informations publiées peuvent inclure :"
+
+#: core/legal.py:300
+msgid "Business or brand name."
+msgstr "Le nom de l'entreprise ou de la marque."
+
+#: core/legal.py:300
+msgid "Advertisement content."
+msgstr "Le contenu de l'annonce."
+
+#: core/legal.py:300
+msgid "Business logo and promotional images."
+msgstr "Le logo de l'entreprise et les images promotionnelles."
+
+#: core/legal.py:300
+msgid "Business location or address."
+msgstr "L'emplacement ou l'adresse de l'entreprise."
+
+#: core/legal.py:301
+msgid "Contact information specifically approved for public display."
+msgstr "Les coordonnées expressément approuvées pour un affichage public."
+
+#: core/legal.py:302
+msgid "Advertisers should not submit private or confidential information for public publication."
+msgstr "Les annonceurs ne doivent pas soumettre d'informations privées ou confidentielles destinées à être publiées."
+
+#: core/legal.py:303
+msgid "Sakinah will not intentionally publish confidential verification documents or private payment credentials as part of an advertisement."
+msgstr "Sakinah ne publiera pas intentionnellement de documents de vérification confidentiels ni d'identifiants de paiement privés dans le cadre d'une annonce."
+
+#: core/legal.py:304
+msgid "Sharing of Information"
+msgstr "Partage des informations"
+
+#: core/legal.py:305
+msgid "Sakinah may share advertiser information with:"
+msgstr "Sakinah peut partager les informations des annonceurs avec :"
+
+#: core/legal.py:306
+msgid "Payment service providers for transaction processing."
+msgstr "Les prestataires de services de paiement, pour le traitement des transactions."
+
+#: core/legal.py:306
+msgid "Technology and hosting providers."
+msgstr "Les prestataires de technologie et d'hébergement."
+
+#: core/legal.py:306
+msgid "Identity and business verification providers."
+msgstr "Les prestataires de vérification d'identité et d'entreprise."
+
+#: core/legal.py:307
+msgid "Advertising and analytics service providers."
+msgstr "Les prestataires de services publicitaires et d'analyse."
+
+#: core/legal.py:307
+msgid "Professional advisers where necessary."
+msgstr "Les conseillers professionnels, si nécessaire."
+
+#: core/legal.py:308
+msgid "Government authorities and law enforcement agencies where legally required."
+msgstr "Les autorités publiques et les forces de l'ordre lorsque la loi l'exige."
+
+#: core/legal.py:309
+msgid "Information will only be shared where there is an appropriate lawful basis and subject to applicable privacy and data protection requirements."
+msgstr "Les informations ne seront partagées que sur une base légale appropriée et dans le respect des exigences applicables en matière de vie privée et de protection des données."
+
+#: core/legal.py:310
+msgid "Sakinah does not sell advertisers' personal information to third parties for their independent marketing purposes."
+msgstr "Sakinah ne vend pas les informations personnelles des annonceurs à des tiers pour leurs propres fins de marketing."
+
+#: core/legal.py:312
+msgid "Sakinah takes reasonable technical and organisational measures to protect advertiser information against:"
+msgstr "Sakinah prend des mesures techniques et organisationnelles raisonnables pour protéger les informations des annonceurs contre :"
+
+#: core/legal.py:313
+msgid "Accidental loss or destruction."
+msgstr "La perte ou la destruction accidentelle."
+
+#: core/legal.py:313
+msgid "Fraudulent account access."
+msgstr "L'accès frauduleux aux comptes."
+
+#: core/legal.py:314
+msgid "Advertisers are responsible for protecting their login credentials and notifying Sakinah if they suspect unauthorised access to their accounts."
+msgstr "Les annonceurs sont responsables de la protection de leurs identifiants de connexion et doivent informer Sakinah s'ils soupçonnent un accès non autorisé à leur compte."
+
+#: core/legal.py:316
+msgid "Sakinah retains advertiser information only for as long as reasonably necessary for the purposes described in this Policy, including account administration, advertising services, legal compliance, dispute resolution and security."
+msgstr "Sakinah ne conserve les informations des annonceurs que le temps raisonnablement nécessaire aux finalités décrites dans la présente Politique, notamment la gestion des comptes, les services publicitaires, la conformité légale, le règlement des litiges et la sécurité."
+
+#: core/legal.py:317
+msgid "Some transaction and business records may be retained for periods required by applicable laws."
+msgstr "Certains registres de transactions et documents commerciaux peuvent être conservés pendant les durées exigées par la loi applicable."
+
+#: core/legal.py:318
+msgid "When information is no longer required, Sakinah will take appropriate steps to securely delete, anonymise or otherwise dispose of it, subject to legal retention obligations."
+msgstr "Lorsque les informations ne sont plus nécessaires, Sakinah prendra les mesures appropriées pour les supprimer de manière sécurisée, les anonymiser ou les éliminer autrement, sous réserve des obligations légales de conservation."
+
+#: core/legal.py:321
+msgid "Maintain user sessions."
+msgstr "Maintenir les sessions des utilisateurs."
+
+#: core/legal.py:321
+msgid "Improve website functionality."
+msgstr "Améliorer le fonctionnement du site."
+
+#: core/legal.py:321
+msgid "Remember preferences."
+msgstr "Mémoriser les préférences."
+
+#: core/legal.py:321
+msgid "Analyse website performance."
+msgstr "Analyser les performances du site."
+
+#: core/legal.py:322
+msgid "Measure advertising engagement."
+msgstr "Mesurer l'engagement publicitaire."
+
+#: core/legal.py:323
+msgid "Advertisers may manage cookies through their browser settings and any cookie preference tools made available by Sakinah."
+msgstr "Les annonceurs peuvent gérer les cookies via les paramètres de leur navigateur et tout outil de préférences de cookies mis à disposition par Sakinah."
+
+#: core/legal.py:324
+msgid "Third-Party Services"
+msgstr "Services tiers"
+
+#: core/legal.py:325
+msgid "Sakinah may integrate with external platforms and service providers, including payment gateways, analytics services, hosting providers and communication platforms."
+msgstr "Sakinah peut s'intégrer à des plateformes et prestataires externes, notamment des passerelles de paiement, des services d'analyse, des hébergeurs et des plateformes de communication."
+
+#: core/legal.py:326
+msgid "Such providers may process information under their own privacy policies and applicable contractual arrangements."
+msgstr "Ces prestataires peuvent traiter les informations conformément à leurs propres politiques de confidentialité et aux dispositions contractuelles applicables."
+
+#: core/legal.py:327
+msgid "Advertisers are encouraged to review the privacy policies of relevant third-party services."
+msgstr "Nous encourageons les annonceurs à consulter les politiques de confidentialité des services tiers concernés."
+
+#: core/legal.py:329
+msgid "Where advertiser information is transferred or accessed outside Tanzania, Sakinah will take appropriate measures to ensure that such processing complies with applicable data protection laws and any required transfer safeguards."
+msgstr "Lorsque des informations d'annonceurs sont transférées ou consultées hors de Tanzanie, Sakinah prendra les mesures appropriées pour que ce traitement respecte les lois applicables en matière de protection des données et les garanties de transfert requises."
+
+#: core/legal.py:330
+msgid "Advertiser Privacy Rights"
+msgstr "Droits des annonceurs en matière de vie privée"
+
+#: core/legal.py:331
+msgid "Subject to applicable laws, advertisers may have the right to:"
+msgstr "Sous réserve des lois applicables, les annonceurs peuvent avoir le droit de :"
+
+#: core/legal.py:333
+msgid "Request deletion of personal information where legally permissible."
+msgstr "Demander la suppression de leurs informations personnelles lorsque la loi le permet."
+
+#: core/legal.py:333
+msgid "Object to or restrict certain processing."
+msgstr "S'opposer à certains traitements ou les limiter."
+
+#: core/legal.py:334
+msgid "Request information about how their data is processed."
+msgstr "Demander des informations sur la manière dont leurs données sont traitées."
+
+#: core/legal.py:336
+msgid "Requests may be submitted through Sakinah's official support channels."
+msgstr "Les demandes peuvent être adressées via les canaux d'assistance officiels de Sakinah."
+
+#: core/legal.py:337
+msgid "Marketing Communications"
+msgstr "Communications marketing"
+
+#: core/legal.py:338
+msgid "Sakinah may send advertisers service-related communications concerning account registration, advertisement approvals, payments, renewals, expiry dates and policy updates."
+msgstr "Sakinah peut envoyer aux annonceurs des communications liées au service concernant l'inscription du compte, l'approbation des annonces, les paiements, les renouvellements, les dates d'expiration et les mises à jour des politiques."
+
+#: core/legal.py:339
+msgid "Promotional communications will be handled in accordance with applicable laws and consent or opt-out requirements."
+msgstr "Les communications promotionnelles seront gérées conformément aux lois applicables et aux exigences de consentement ou de désinscription."
+
+#: core/legal.py:340
+msgid "Advertisers may unsubscribe from promotional communications where applicable. Essential service and security notifications may still be sent."
+msgstr "Les annonceurs peuvent se désabonner des communications promotionnelles le cas échéant. Les notifications essentielles de service et de sécurité peuvent continuer à être envoyées."
+
+#: core/legal.py:341
+msgid "Children's Information"
+msgstr "Informations concernant les enfants"
+
+#: core/legal.py:342
+msgid "Sakinah's advertising services are not intended to encourage the collection of personal information from children."
+msgstr "Les services publicitaires de Sakinah n'ont pas pour but d'encourager la collecte d'informations personnelles concernant des enfants."
+
+#: core/legal.py:343
+msgid "Advertisers must not submit advertisements that exploit children or unlawfully use children's photographs or personal information."
+msgstr "Les annonceurs ne doivent pas soumettre d'annonces qui exploitent des enfants ou utilisent illégalement leurs photographies ou leurs informations personnelles."
+
+#: core/legal.py:345
+msgid "Sakinah may update this Privacy Policy from time to time to reflect changes in our services, technology, business practices or applicable laws."
+msgstr "Sakinah peut mettre à jour la présente Politique de confidentialité de temps à autre pour tenir compte de l'évolution de ses services, de la technologie, de ses pratiques commerciales ou des lois applicables."
+
+#: core/legal.py:346
+msgid "Updated versions will be published on the Sakinah website with the relevant effective date."
+msgstr "Les versions mises à jour seront publiées sur le site de Sakinah avec leur date d'entrée en vigueur."
+
+#: core/legal.py:348
+msgid "For privacy-related enquiries, requests or complaints, advertisers may contact:"
+msgstr "Pour toute question, demande ou réclamation relative à la vie privée, les annonceurs peuvent contacter :"
+
+#: core/legal.py:349
+msgid "Sakinah – Privacy and Data Protection Support"
+msgstr "Sakinah – Assistance vie privée et protection des données"
+
+#: core/legal.py:350
+msgid "Website: www.sakinah.co.tz"
+msgstr "Site web : www.sakinah.co.tz"
+
+#: core/legal.py:350
+msgid "Email: support@sakinah.co.tz"
+msgstr "E-mail : support@sakinah.co.tz"
+
+#: core/legal.py:351
+msgid "Please include sufficient information to help us identify your account and respond to your request. Do not send passwords or full payment card details."
+msgstr "Veuillez fournir suffisamment d'informations pour nous permettre d'identifier votre compte et de répondre à votre demande. N'envoyez ni mot de passe ni numéro complet de carte de paiement."
+
+#: core/legal.py:353
+msgid "This Privacy Policy shall be interpreted in accordance with the applicable laws of the United Republic of Tanzania, including the Personal Data Protection Act, 2022, and its applicable regulations."
+msgstr "La présente Politique de confidentialité est interprétée conformément aux lois applicables de la République-Unie de Tanzanie, y compris la loi de 2022 sur la protection des données personnelles et ses règlements d'application."
+
+#: core/views_legal.py:28
+msgid "Privacy Policy for Advertisers"
+msgstr "Politique de confidentialité des annonceurs"
+
+#: core/views_legal.py:29
+msgid "How Sakinah collects, uses, protects and shares the information of advertisers, business owners and agencies, and the rights you have over it."
+msgstr "Comment Sakinah collecte, utilise, protège et partage les informations des annonceurs, des propriétaires d'entreprise et des agences, et les droits dont vous disposez à leur égard."
+
+#: core/views_legal.py:30
+msgid "Information you submit for an advert may be shown publicly. Confidential verification documents and private payment credentials are not published."
+msgstr "Les informations que vous soumettez pour une annonce peuvent être affichées publiquement. Les documents de vérification confidentiels et les identifiants de paiement privés ne sont pas publiés."
+
+#: core/views_legal.py:31
+msgid "Your privacy and trust matter to us."
+msgstr "Votre vie privée et votre confiance comptent pour nous."
+
+#: templates/partials/footer.html:13
+msgid "Advertiser Privacy"
+msgstr "Confidentialité des annonceurs"

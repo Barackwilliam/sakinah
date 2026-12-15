@@ -1468,6 +1468,18 @@ class InfoPagesTests(TestCase):
         self.client.cookies["django_language"] = "fr"
         self.assertContains(self.client.get(reverse("about")), "Notre mission")
 
+    def test_advertiser_privacy_policy_opens_in_every_language_and_is_linked_from_the_footer_and_advertiser_signup(self):
+        url = reverse("ad_privacy")
+        self.assertContains(self.client.get(reverse("home")), f'href="{url}"')
+        self.assertContains(self.client.get(reverse("ad_register")), f'<a href="{url}" target="_blank" rel="noopener">')
+        expected = {"en": "Publication of Advertiser Information", "sw": "Kuchapishwa kwa Taarifa za Watangazaji",
+                    "ar": "نشر معلومات المعلنين", "fr": "Publication des informations des annonceurs"}
+        for lang, text in expected.items():
+            self.client.cookies["django_language"] = lang
+            r = self.client.get(url)
+            self.assertContains(r, text)
+            self.assertContains(r, "support@sakinah.co.tz")
+
     def test_signup_agreement_links_open_terms_and_privacy(self):
         r = self.client.get(reverse("signup"))
         self.assertContains(r, f'<a href="{reverse("terms")}" target="_blank" rel="noopener">')
