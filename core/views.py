@@ -14,6 +14,7 @@ from django.utils import timezone
 from django.urls import reverse
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.http import require_POST
+from .places import country_choices, filter_place
 from .forms import LOCATIONS, LoginForm, MemberLoginForm, SignupForm, ProfileForm, ConversationForm, ReportForm
 from .models import *
 from .models_ads import is_advertiser
@@ -60,13 +61,13 @@ def matches(request):
     if seek in ("F", "M"): qs = qs.filter(gender=seek)
     if q.get("age") in AGES:
         lo, hi = AGES[q["age"]]; qs = qs.filter(age__gte=lo, age__lte=hi)
-    if q.get("city"): qs = qs.filter(city=q["city"])
+    qs = filter_place(qs, q)
     if q.get("religion"): qs = qs.filter(religion=q["religion"])
     if q.get("verified"): qs = qs.filter(verified=True)
     qs = qs.annotate(extra_photos=Count("photos")).order_by(*Member._meta.ordering, "pk")
     page = Paginator(qs, 12).get_page(q.get("page"))
     params = q.copy(); params.pop("page", None)
-    return render(request, "matches.html", {"page": page, "locations": LOCATIONS, "ages": AGES, "f": q, "seek": seek, "religions": Member.RELIGION,
+    return render(request, "matches.html", {"page": page, "locations": LOCATIONS, "countries": country_choices(), "ages": AGES, "f": q, "seek": seek, "religions": Member.RELIGION,
                                             "qs": params.urlencode(), "liked": liked_ids(request), "call_why": call_block(mine)})
 
 @login_required

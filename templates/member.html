@@ -16,7 +16,7 @@
       <dl class="box-b irows icon-rows">
         <div><dt><svg><use href="{{ icons }}#i-user"/></svg>{% translate "Age" %}</dt><dd>{% blocktranslate with age=m.age %}{{ age }} years{% endblocktranslate %}</dd></div>
         <div><dt><svg><use href="{{ icons }}#i-people"/></svg>{% translate "Gender" %}</dt><dd>{{ m.get_gender_display }}</dd></div>
-        <div><dt><svg><use href="{{ icons }}#i-pin"/></svg>{% translate "Location" %}</dt><dd>{% blocktranslate with city=m.city %}{{ city }}, Tanzania{% endblocktranslate %}</dd></div>
+        <div><dt><svg><use href="{{ icons }}#i-pin"/></svg>{% translate "Location" %}</dt><dd>{{ m.place }}</dd></div>
         <div><dt><svg><use href="{{ icons }}#i-moon"/></svg>{% translate "Religion" %}</dt><dd>{{ m.get_religion_display }}</dd></div>
         <div><dt><svg><use href="{{ icons }}#i-heart-f"/></svg>{% translate "Marital Status" %}</dt><dd>{{ m.get_marital_status_display }}</dd></div>
         {% if m.height_cm %}<div><dt><svg><use href="{{ icons }}#i-ruler"/></svg>{% translate "Height" %}</dt><dd>{% blocktranslate with height_cm=m.height_cm %}{{ height_cm }} cm{% endblocktranslate %}</dd></div>{% endif %}
@@ -34,7 +34,7 @@
   <div class="pf-main">
     <div class="pf-head">
       <div><h1>{{ m.name|tr }}, {{ m.age }} {% if m.is_online %}<span class="pc-on">{% translate "Online Now" %}</span>{% endif %}</h1>
-        <ul class="pf-facts"><li><svg><use href="{{ icons }}#i-pin"/></svg>{% blocktranslate with city=m.city %}{{ city }}, Tanzania{% endblocktranslate %}</li><li><svg><use href="{{ icons }}#i-heart-f"/></svg>{% translate "Looking for: Marriage" %}</li>
+        <ul class="pf-facts"><li><svg><use href="{{ icons }}#i-pin"/></svg>{{ m.place }}</li><li><svg><use href="{{ icons }}#i-heart-f"/></svg>{% translate "Looking for: Marriage" %}</li>
           <li><svg><use href="{{ icons }}#i-cal-f"/></svg>{% blocktranslate with joined=m.joined|date:"M Y" %}Member since: {{ joined }}{% endblocktranslate %}</li></ul></div>
       <div class="pf-tools">{% if m.whatsapp_url and not is_me %}<a class="ibtn wa" href="{{ m.whatsapp_url }}" target="_blank" rel="noopener" aria-label="{% blocktranslate with name=m.name|tr %}WhatsApp {{ name }}{% endblocktranslate %}"><svg><use href="{{ icons }}#i-wa-f"/></svg></a>{% endif %}<button type="button" class="ibtn" data-share="{{ m.name|tr }} on {{ site.brand }}" aria-label="{% translate 'Share' %}"><svg><use href="{{ icons }}#i-share"/></svg></button>
         {% if not is_me %}<details class="menu"><summary class="ibtn" aria-label="{% translate 'More' %}"><svg><use href="{{ icons }}#i-dots"/></svg></summary>
@@ -82,7 +82,7 @@
               <div><dt><svg><use href="{{ icons }}#i-chart"/></svg>{% translate "Income Range" %}</dt><dd>{{ m.income_range|default:"&mdash;" }}</dd></div></dl></section>
           <section class="box" id="lifestyle"><div class="box-h"><svg><use href="{{ icons }}#i-heart-f"/></svg><h3>{% translate "Lifestyle" %}</h3></div>
             <dl class="box-b irows sm-rows">
-              <div><dt><svg><use href="{{ icons }}#i-home"/></svg>{% translate "Lives in" %}</dt><dd>{{ m.city }}</dd></div>
+              <div><dt><svg><use href="{{ icons }}#i-home"/></svg>{% translate "Lives in" %}</dt><dd>{{ m.place }}</dd></div>
               <div><dt><svg><use href="{{ icons }}#i-plane"/></svg>{% translate "Willing to Relocate" %}</dt><dd>{{ m.willing_to_relocate|default:"&mdash;" }}</dd></div>
               <div><dt><svg><use href="{{ icons }}#i-food"/></svg>{% translate "Food Preference" %}</dt><dd>{{ m.food_preference|default:"&mdash;" }}</dd></div>
               <div><dt><svg><use href="{{ icons }}#i-book"/></svg>{% translate "Hobbies" %}</dt><dd>{{ m.hobbies|default:"&mdash;" }}</dd></div>

@@ -7,6 +7,7 @@
     <form class="fbar" method="get"><input type="hidden" name="tab" value="{{ tab }}">
       <div class="fsel"><select name="show" onchange="this.form.submit()"><option value="">{% translate "All Matches" %}</option><option value="online" {% if f.show == 'online' %}selected{% endif %}>{% translate "Online Now" %}</option><option value="verified" {% if f.show == 'verified' %}selected{% endif %}>{% translate "Verified Only" %}</option></select></div>
       <div class="fsel"><select name="sort" onchange="this.form.submit()"><option value="">{% translate "Newest First" %}</option><option value="oldest" {% if f.sort == 'oldest' %}selected{% endif %}>{% translate "Oldest First" %}</option></select></div>
+      <div class="fsel"><select name="country" onchange="this.form.submit()"><option value="">{% translate "All countries" %}</option>{% include "partials/country_options.html" with sel=f.country %}</select></div>
       <div class="fsel"><select name="city" onchange="this.form.submit()"><option value="">{% translate "All Locations" %}</option>{% for l in locations %}<option {% if f.city == l %}selected{% endif %}>{{ l }}</option>{% endfor %}</select></div>
       <button class="btn-filter"><svg><use href="{{ micons }}#m-filter"/></svg>{% translate "Filter" %}</button>
       <div class="search"><input name="q" value="{{ f.q|default:'' }}" placeholder="{% translate 'Search in my matches...' %}"><button aria-label="{% translate 'Search' %}"><svg><use href="{{ micons }}#m-search"/></svg></button></div>

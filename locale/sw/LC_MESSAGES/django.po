@@ -18912,6 +18912,177 @@ msgstr ""
 msgid "Copy link"
 msgstr "Nakili kiungo"
 
+msgid "Gulf"
+msgstr "Ghuba"
+
+msgid "Europe"
+msgstr "Ulaya"
+
+msgid "America"
+msgstr "Amerika"
+
+msgid "Other countries"
+msgstr "Nchi nyingine"
+
+msgid "Another country"
+msgstr "Nchi nyingine"
+
+msgid "Kenya"
+msgstr "Kenya"
+
+msgid "Uganda"
+msgstr "Uganda"
+
+msgid "Rwanda"
+msgstr "Rwanda"
+
+msgid "Burundi"
+msgstr "Burundi"
+
+msgid "DR Congo"
+msgstr "DR Congo"
+
+msgid "South Sudan"
+msgstr "Sudan Kusini"
+
+msgid "Ethiopia"
+msgstr "Ethiopia"
+
+msgid "Somalia"
+msgstr "Somalia"
+
+msgid "Mozambique"
+msgstr "Msumbiji"
+
+msgid "Malawi"
+msgstr "Malawi"
+
+msgid "Zambia"
+msgstr "Zambia"
+
+msgid "Comoros"
+msgstr "Komoro"
+
+msgid "Oman"
+msgstr "Oman"
+
+msgid "United Arab Emirates"
+msgstr "Falme za Kiarabu"
+
+msgid "Saudi Arabia"
+msgstr "Saudi Arabia"
+
+msgid "Qatar"
+msgstr "Qatar"
+
+msgid "Kuwait"
+msgstr "Kuwait"
+
+msgid "Bahrain"
+msgstr "Bahrain"
+
+msgid "United Kingdom"
+msgstr "Uingereza"
+
+msgid "Germany"
+msgstr "Ujerumani"
+
+msgid "France"
+msgstr "Ufaransa"
+
+msgid "Netherlands"
+msgstr "Uholanzi"
+
+msgid "Belgium"
+msgstr "Ubelgiji"
+
+msgid "Sweden"
+msgstr "Uswidi"
+
+msgid "Norway"
+msgstr "Norwe"
+
+msgid "Denmark"
+msgstr "Denmark"
+
+msgid "Italy"
+msgstr "Italia"
+
+msgid "Turkey"
+msgstr "Uturuki"
+
+msgid "United States"
+msgstr "Marekani"
+
+msgid "Canada"
+msgstr "Kanada"
+
+msgid "Egypt"
+msgstr "Misri"
+
+msgid "Nigeria"
+msgstr "Nigeria"
+
+msgid "India"
+msgstr "India"
+
+msgid "Pakistan"
+msgstr "Pakistani"
+
+msgid "Malaysia"
+msgstr "Malaysia"
+
+msgid "China"
+msgstr "China"
+
+msgid "Australia"
+msgstr "Australia"
+
+msgctxt "region of Tanzania"
+msgid "Region"
+msgstr "Mkoa"
+
+msgctxt "member place"
+msgid "Region"
+msgstr "Eneo"
+
+msgctxt "member place"
+msgid "County"
+msgstr "Kaunti"
+
+msgctxt "member place"
+msgid "State"
+msgstr "Jimbo"
+
+msgctxt "member place"
+msgid "Governorate"
+msgstr "Mkoa"
+
+msgctxt "member place"
+msgid "Emirate"
+msgstr "Imarati"
+
+#, python-format
+msgid "e.g. %(examples)s. Only the region, not your street or house."
+msgstr "mfano %(examples)s. Andika eneo tu, si mtaa wala nyumba yako."
+
+#, python-format
+msgid "e.g. %(examples)s"
+msgstr "mfano %(examples)s"
+
+msgid "Choose your region from the list."
+msgstr "Chagua mkoa wako kwenye orodha."
+
+#, python-format
+msgid "Write your %(region)s."
+msgstr "Andika jina la %(region)s."
+
+msgid "All countries"
+msgstr "Nchi zote"
+
+msgid "Region in Tanzania"
+msgstr "Mkoa (Tanzania)"
+
 #~ msgid "Prefer to see everything at once?"
 #~ msgstr "Unapenda kuona kila kitu kwa pamoja?"
 

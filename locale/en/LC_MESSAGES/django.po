@@ -17856,6 +17856,177 @@ msgstr ""
 msgid "Copy link"
 msgstr ""
 
+msgid "Gulf"
+msgstr ""
+
+msgid "Europe"
+msgstr ""
+
+msgid "America"
+msgstr ""
+
+msgid "Other countries"
+msgstr ""
+
+msgid "Another country"
+msgstr ""
+
+msgid "Kenya"
+msgstr ""
+
+msgid "Uganda"
+msgstr ""
+
+msgid "Rwanda"
+msgstr ""
+
+msgid "Burundi"
+msgstr ""
+
+msgid "DR Congo"
+msgstr ""
+
+msgid "South Sudan"
+msgstr ""
+
+msgid "Ethiopia"
+msgstr ""
+
+msgid "Somalia"
+msgstr ""
+
+msgid "Mozambique"
+msgstr ""
+
+msgid "Malawi"
+msgstr ""
+
+msgid "Zambia"
+msgstr ""
+
+msgid "Comoros"
+msgstr ""
+
+msgid "Oman"
+msgstr ""
+
+msgid "United Arab Emirates"
+msgstr ""
+
+msgid "Saudi Arabia"
+msgstr ""
+
+msgid "Qatar"
+msgstr ""
+
+msgid "Kuwait"
+msgstr ""
+
+msgid "Bahrain"
+msgstr ""
+
+msgid "United Kingdom"
+msgstr ""
+
+msgid "Germany"
+msgstr ""
+
+msgid "France"
+msgstr ""
+
+msgid "Netherlands"
+msgstr ""
+
+msgid "Belgium"
+msgstr ""
+
+msgid "Sweden"
+msgstr ""
+
+msgid "Norway"
+msgstr ""
+
+msgid "Denmark"
+msgstr ""
+
+msgid "Italy"
+msgstr ""
+
+msgid "Turkey"
+msgstr ""
+
+msgid "United States"
+msgstr ""
+
+msgid "Canada"
+msgstr ""
+
+msgid "Egypt"
+msgstr ""
+
+msgid "Nigeria"
+msgstr ""
+
+msgid "India"
+msgstr ""
+
+msgid "Pakistan"
+msgstr ""
+
+msgid "Malaysia"
+msgstr ""
+
+msgid "China"
+msgstr ""
+
+msgid "Australia"
+msgstr ""
+
+msgctxt "region of Tanzania"
+msgid "Region"
+msgstr ""
+
+msgctxt "member place"
+msgid "Region"
+msgstr ""
+
+msgctxt "member place"
+msgid "County"
+msgstr ""
+
+msgctxt "member place"
+msgid "State"
+msgstr ""
+
+msgctxt "member place"
+msgid "Governorate"
+msgstr ""
+
+msgctxt "member place"
+msgid "Emirate"
+msgstr ""
+
+#, python-format
+msgid "e.g. %(examples)s. Only the region, not your street or house."
+msgstr ""
+
+#, python-format
+msgid "e.g. %(examples)s"
+msgstr ""
+
+msgid "Choose your region from the list."
+msgstr ""
+
+#, python-format
+msgid "Write your %(region)s."
+msgstr ""
+
+msgid "All countries"
+msgstr ""
+
+msgid "Region in Tanzania"
+msgstr ""
+
 #~ msgid "Continue for free for now"
 #~ msgstr "Continue for free for now"
 

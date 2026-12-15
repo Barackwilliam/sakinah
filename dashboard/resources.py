@@ -11,7 +11,7 @@ from django.utils import timezone
 from django.utils.html import format_html
 from django.utils.safestring import mark_safe
 from django.utils.text import slugify
-from core.forms import LOCATIONS
+from core.places import PlaceFormMixin
 from .forms import PaymentForm
 from core.models import (AdOrder, AdPackage, Advert, BannerOrder, BannerSlot, Article, ArticleCategory, Booking, Broadcast, Destination, Event, Package, PackagePhoto, PackageReview, EventCategory, EventRegistration, FeatureStrip, Inquiry,
                          Member, MessageTemplate, Notification, Payment, Plan, PremiumPerk, Report, ServiceCategory, SupportTicket, Vendor)
@@ -88,11 +88,10 @@ def model_form(model, fields, widgets=None, slug_from=None, help=None, labels=No
         return pretty_files(form)
     return pretty_files(type(f"{model.__name__}Form", (forms.ModelForm,), attrs))
 
-class MemberAdminForm(forms.ModelForm):
-    city = forms.ChoiceField(choices=[(c, c) for c in LOCATIONS])
+class MemberAdminForm(PlaceFormMixin, forms.ModelForm):
     class Meta:
         model = Member
-        fields = ["name", "age", "gender", "city", "occupation", "education", "marital_status", "religion", "practice", "phone", "headline",
+        fields = ["name", "age", "gender", "country", "city", "occupation", "education", "marital_status", "religion", "practice", "phone", "headline",
                   "bio", "interests", "photo", "verified", "featured", "status", "plan", "premium_until", "compatibility"]
         widgets = {"bio": AREA(4), "premium_until": DATE}
         help_texts = {"premium_until": _l("The plan is active until this date. Leave empty for a free member."),

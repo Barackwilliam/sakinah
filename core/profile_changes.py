@@ -9,7 +9,7 @@ from django.utils import timezone
 from django.utils.translation import gettext as _, gettext_lazy as _l
 
 # who the member is; partner preferences, interests and "about me" stay free to edit
-LOCKED = ("name", "age", "birth_date", "gender", "city", "religion", "marital_status", "occupation", "education", "phone", "photo")
+LOCKED = ("name", "age", "birth_date", "gender", "country", "city", "religion", "marital_status", "occupation", "education", "phone", "photo")
 
 
 def filled(value):
@@ -23,7 +23,7 @@ def as_text(value):
     return value.isoformat() if hasattr(value, "isoformat") else str(value)
 
 
-LABELS = {"name": _l("Full Name"), "age": _l("Age"), "birth_date": _l("Date of Birth"), "gender": _l("Gender"), "city": _l("Location"),
+LABELS = {"name": _l("Full Name"), "age": _l("Age"), "birth_date": _l("Date of Birth"), "gender": _l("Gender"), "country": _l("Country"), "city": _l("Location"),
           "religion": _l("Religion"), "marital_status": _l("Marital Status"), "occupation": _l("Occupation"), "education": _l("Education"),
           "phone": _l("Phone number"), "photo": _l("Profile photo")}
 
@@ -98,8 +98,29 @@ class LockedFieldsMixin:
         return super().save(commit)
 
 
+# country and region are one answer: approving or rejecting one does the same to the other, so a profile never ends up
+# with a Kenyan county under Tanzania (or the other way round)
+PAIRED = {"country": "city", "city": "country"}
+
+
+def _still_pending(change):
+    return type(change).objects.filter(pk=change.pk, status="pending").exists()
+
+
+def _partner(change):
+    other = PAIRED.get(change.field)
+    return other and change.member.changes.filter(field=other, status="pending").exclude(pk=change.pk).first()
+
+
 def apply(change, by):
     """Approve: put the new value on the profile."""
+    if not _still_pending(change): return   # already closed with its partner in the same batch
+    partner = _partner(change)
+    _apply(change, by)
+    if partner: _apply(partner, by)
+
+
+def _apply(change, by):
     m = change.member
     if change.field == "photo":
         old = m.photo.name if m.photo else ""
@@ -121,7 +142,10 @@ def apply(change, by):
 
 
 def reject(change, by, note=""):
+    if not _still_pending(change): return
+    partner = _partner(change)
     _close(change, "rejected", by, note)
+    if partner: _close(partner, "rejected", by, note)
 
 
 def _close(change, status, by, note=""):

@@ -1,0 +1,1 @@
+{% for g, items in countries %}<optgroup label="{{ g }}">{% for c, n in items %}<option value="{{ c }}"{% if sel == c %} selected{% endif %}>{{ n }}</option>{% endfor %}</optgroup>{% endfor %}

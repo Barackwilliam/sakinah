@@ -10,7 +10,7 @@
     <h3>{{ m.name|tr }}</h3>
     <div class="pc-age">{% blocktranslate with age=m.age %}Miaka {{ age }}{% endblocktranslate %}{% if m.is_online %}<span class="pc-on">{% translate "Online sasa" %}</span>{% endif %}</div>
     <dl class="pc-facts">
-      <div><dt><svg><use href="{{ icons }}#i-pin"/></svg>{% translate "Mahali:" %}</dt><dd>{% blocktranslate with city=m.city %}{{ city }}, Tanzania{% endblocktranslate %}</dd></div>
+      <div><dt><svg><use href="{{ icons }}#i-pin"/></svg>{% translate "Mahali:" %}</dt><dd>{{ m.place }}</dd></div>
       <div><dt><svg><use href="{{ icons }}#i-{% if m.religion == 'Christian' %}church{% else %}mosque{% endif %}"/></svg>{% translate "Dini:" %}</dt><dd>{{ m.get_religion_display }}</dd></div>
       <div><dt><svg><use href="{{ icons }}#i-cap"/></svg>{% translate "Elimu:" %}</dt><dd>{{ m.education|default:"&mdash;" }}</dd></div>
       <div><dt><svg><use href="{{ icons }}#i-briefcase"/></svg>{% translate "Kazi:" %}</dt><dd>{{ m.occupation }}</dd></div>

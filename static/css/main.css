@@ -982,3 +982,6 @@ main :is(.st-ic,.ci,.ic,.hm-home-ic,.av-ic,.ab-ic,.lg-ic,.sup-ic){border:1.5px s
 .ferrs li{display:flex;gap:7px;align-items:flex-start;color:#c62828;font-size:13.5px;font-weight:600;line-height:1.4}
 .ferrs li+li{margin-top:4px}.ferrs svg{width:16px;height:16px;flex:none;margin-top:1px;color:#d32f2f}
 .ferr{background:#fdecea!important;color:#b71c1c!important;border:1.5px solid #d32f2f}
+
+/* country + region field (core/places.py, static/js/places.js) */
+.rgn{display:contents}.ctl-i~.rgn input,.ctl-i~.rgn select{padding-inline-start:42px!important}.rgn-hint{display:block;color:var(--mut);font-size:12px;margin-top:5px}

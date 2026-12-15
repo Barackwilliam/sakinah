@@ -3,6 +3,7 @@ from django.utils.translation import gettext as _, ngettext
 from django import forms
 from django.contrib.auth.forms import AuthenticationForm, UserCreationForm
 from django.contrib.auth.models import User
+from .places import PlaceFormMixin, TZ
 from .models import AdvertReview, ArticleComment, Booking, Inquiry, Member, PackageReview, Report
 
 LOCATIONS = ["Dar es Salaam", "Arusha", "Mwanza", "Dodoma", "Zanzibar", "Mbeya", "Morogoro", "Tanga", "Kilimanjaro", "Iringa", "Kagera",
@@ -27,12 +28,12 @@ def check_birth_date(born):
     if age < MIN_AGE: raise forms.ValidationError(_l("You must be at least 18 years old to join Sakinah."))
     return born
 
-class SignupForm(UserCreationForm):
+class SignupForm(PlaceFormMixin, UserCreationForm):
     name = forms.CharField(max_length=80, label=_l("Full name"))
     email = forms.EmailField()
     gender = forms.ChoiceField(choices=Member.GENDER, label=_l("I am a"))
     age = age_field()
-    city = forms.ChoiceField(choices=CITY)
+    city = forms.CharField(max_length=60)   # the region; PlaceFormMixin adds the country before it
     religion = forms.ChoiceField(choices=Member.RELIGION)
     occupation = forms.CharField(max_length=80)
     class Meta(UserCreationForm.Meta):
@@ -60,12 +61,12 @@ class SignupForm(UserCreationForm):
         user.email = self.cleaned_data["email"]
         user.save()
         d = self.cleaned_data
-        Member.objects.create(user=user, name=d["name"], gender=d["gender"], age=d["age"], city=d["city"], religion=d["religion"], occupation=d["occupation"])
+        Member.objects.create(user=user, name=d["name"], gender=d["gender"], age=d["age"], country=d.get("country") or TZ, city=d["city"], religion=d["religion"], occupation=d["occupation"])
         return user
 
-class ProfileForm(forms.ModelForm):
+class ProfileForm(PlaceFormMixin, forms.ModelForm):
     SECTIONS = [
-        (_l("Basic information"), "user", ["name", "age", "gender", "city", "origin", "photo"]),
+        (_l("Basic information"), "user", ["name", "age", "gender", "country", "city", "origin", "photo"]),
         (_l("About me"), "msg-sq", ["bio", "goal"]),
         (_l("Quick info"), "people", ["height_cm", "body_type", "languages", "marital_status", "smokes", "drinks"]),
         (_l("Education & career"), "cap", ["education", "occupation", "workplace", "income_range"]),
@@ -76,11 +77,10 @@ class ProfileForm(forms.ModelForm):
                                           "pref_occupation", "pref_prayer", "pref_values", "pref_relocate", "pref_more"]),
         (_l("Contact"), "wa-f", ["phone", "whatsapp_ok"]),
     ]
-    city = forms.ChoiceField(choices=CITY)
     age = age_field()
     class Meta:
         model = Member
-        fields = ["name", "age", "gender", "city", "origin", "photo", "bio", "goal", "height_cm", "body_type", "languages", "marital_status",
+        fields = ["name", "age", "gender", "country", "city", "origin", "photo", "bio", "goal", "height_cm", "body_type", "languages", "marital_status",
                   "smokes", "drinks", "education", "occupation", "workplace", "income_range", "willing_to_relocate", "food_preference",
                   "hobbies", "exercise", "religion", "prayer", "hijab", "quran_reading", "values", "father_status", "mother_status",
                   "siblings", "family_type", "family_location", "about_family", "pref_age_min", "pref_age_max", "pref_marital",

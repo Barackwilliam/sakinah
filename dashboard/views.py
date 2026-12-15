@@ -250,6 +250,7 @@ MEMBER_FILTERS = {"pending": Q(status="active", verified=False), "verified": Q(s
 AGE_FILTERS = {"18-25": (18, 25), "26-35": (26, 35), "36-45": (36, 45), "46-55": (46, 55), "56+": (56, 200)}
 
 def filtered_members(g):
+    from core.places import filter_place
     qs = Member.objects.select_related("user", "plan").annotate(n_reports=Count("reports", filter=Q(reports__resolved=False)))
     f = g.get("f", "")
     if f in MEMBER_FILTERS: qs = qs.filter(MEMBER_FILTERS[f])
@@ -259,7 +260,7 @@ def filtered_members(g):
     if q: qs = qs.filter(Q(name__icontains=q) | Q(city__icontains=q) | Q(user__email__icontains=q) | Q(user__username__icontains=q) | Q(phone__icontains=q))
     if g.get("gender") in ("M", "F"): qs = qs.filter(gender=g["gender"])
     if g.get("age") in AGE_FILTERS: lo, hi = AGE_FILTERS[g["age"]]; qs = qs.filter(age__gte=lo, age__lte=hi)
-    if g.get("city"): qs = qs.filter(city=g["city"])
+    qs = filter_place(qs, g)
     plan = g.get("plan", "")
     if plan == "free": qs = qs.exclude(premium_until__gte=timezone.localdate(), plan__isnull=False)
     elif plan.isdigit(): qs = qs.filter(plan_id=int(plan), premium_until__gte=timezone.localdate())
@@ -272,6 +273,7 @@ def filtered_members(g):
 def members(request):
     from django.core.paginator import Paginator
     from core.forms import LOCATIONS
+    from core.places import country_choices
     g = request.GET
     qs = filtered_members(g)
     per = int(g["per"]) if g.get("per") in ("10", "25", "50", "100") else 10
@@ -290,7 +292,7 @@ def members(request):
     keep = params.copy(); keep.pop("f", None)
     return page(request, "dashboard/members.html", {"nav": "members", "sub": g.get("f", ""), "pg": pg, "rows": rows, "f": g, "cards": cards,
         "tabs": [("", _l("All Members"), total), ("pending", _l("Pending"), pend[0]), ("verified", _l("Verified"), ver[0]), ("rejected", _l("Rejected"), rej[0]), ("suspended", _l("Suspended"), sus[0])],
-        "qs": params.urlencode(), "keep": keep.urlencode(), "per": per, "locations": LOCATIONS, "plans": Plan.objects.filter(price__gt=0), "ages": AGE_FILTERS,
+        "qs": params.urlencode(), "keep": keep.urlencode(), "per": per, "locations": LOCATIONS, "countries": country_choices(), "plans": Plan.objects.filter(price__gt=0), "ages": AGE_FILTERS,
         "page_range": pg.paginator.get_elided_page_range(pg.number, on_each_side=2, on_ends=1), "show_import": "import" in g,
         "search_hint": _l("Search members by name, email, phone, location..."),
         "reports": Report.objects.filter(resolved=False).select_related("member", "reporter")[:6],
@@ -422,9 +424,9 @@ def members_csv(request, ids=None):
     resp = HttpResponse(content_type="text/csv")
     resp["Content-Disposition"] = f'attachment; filename="sakinah-members-{timezone.localdate()}.csv"'
     w = csv.writer(resp)
-    w.writerow([_l("Member ID"), _l("Name"), _l("Email"), _l("Phone"), _l("Gender"), _l("Age"), _l("City"), _l("Occupation"), _l("Plan"), _l("Premium until"), _l("Verified"), _l("Status"), _l("Joined"), _l("Last active")])
+    w.writerow([_l("Member ID"), _l("Name"), _l("Email"), _l("Phone"), _l("Gender"), _l("Age"), _l("City"), _l("Country"), _l("Occupation"), _l("Plan"), _l("Premium until"), _l("Verified"), _l("Status"), _l("Joined"), _l("Last active")])
     for m in qs:
-        w.writerow([m.code, m.name, m.user.email if m.user_id else "", m.phone, m.get_gender_display(), m.age, m.city, m.occupation,
+        w.writerow([m.code, m.name, m.user.email if m.user_id else "", m.phone, m.get_gender_display(), m.age, m.city, m.country_name, m.occupation,
                     m.plan.name if m.is_premium else _l("Free"), m.premium_until or "", "yes" if m.verified else "no", m.get_status_display(),
                     f"{m.joined:%Y-%m-%d}", f"{m.last_seen:%Y-%m-%d %H:%M}" if m.last_seen else ""])
     return resp
@@ -432,7 +434,8 @@ def members_csv(request, ids=None):
 @staff_required
 @require_POST
 def members_import(request):
-    """CSV with a header row: name, age, gender (M/F), city, occupation; optional phone, education, bio."""
+    """CSV with a header row: name, age, gender (M/F), city, occupation; optional country (code or name, default Tanzania), phone, education, bio."""
+    from core.places import country_code
     f = request.FILES.get("file")
     if not f or not f.name.lower().endswith(".csv"):
         messages.error(request, _("Choose a .csv file to import.")); return redirect(reverse("dash_members") + "?import=1#import")
@@ -446,7 +449,7 @@ def members_import(request):
         age = r.get("age", "")
         if not r.get("name") or not gender or not age.isdigit() or not 18 <= int(age) <= 99 or not r.get("city"):
             errors.append(n); continue
-        Member.objects.create(name=r["name"][:80], age=int(age), gender=gender, city=r["city"][:60], occupation=r.get("occupation", "")[:80],
+        Member.objects.create(name=r["name"][:80], age=int(age), gender=gender, country=country_code(r.get("country")), city=r["city"][:60], occupation=r.get("occupation", "")[:80],
                               phone=r.get("phone", "")[:20], education=r.get("education", "")[:80], bio=r.get("bio", "")[:600])
         created += 1
     if created: messages.success(request, ngettext("Imported %(n)d member.", "Imported %(n)d members.", created) % {"n": created})

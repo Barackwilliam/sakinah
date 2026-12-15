@@ -47,7 +47,7 @@
       <div><dt><svg><use href="{{ micons }}#m-cap"/></svg>{% translate "Education" %}</dt><dd>{{ me.education|default:"&mdash;" }}</dd></div>
       <div><dt><svg><use href="{{ micons }}#m-briefcase"/></svg>{% translate "Profession" %}</dt><dd>{{ me.occupation|default:"&mdash;" }}</dd></div>
       <div><dt><svg><use href="{{ micons }}#m-card"/></svg>{% translate "Income Range" %}</dt><dd>{{ me.income_range|default:"&mdash;" }}</dd></div>
-      <div><dt><svg><use href="{{ micons }}#m-pin"/></svg>{% translate "Residence" %}</dt><dd>{% blocktranslate with city=me.city %}{{ city }}, Tanzania{% endblocktranslate %}</dd></div>
+      <div><dt><svg><use href="{{ micons }}#m-pin"/></svg>{% translate "Residence" %}</dt><dd>{{ me.place }}</dd></div>
       <div><dt><svg><use href="{{ micons }}#m-send"/></svg>{% translate "Willing to Relocate" %}</dt><dd>{{ me.willing_to_relocate|default:"&mdash;" }}</dd></div>
     </dl>
   </section>
