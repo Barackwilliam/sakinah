@@ -18,6 +18,7 @@ from django.urls import resolve, reverse
 from django.utils import timezone
 from django.views.decorators.http import require_POST
 from core.forms import ConversationForm, LOCATIONS
+from core.places import COUNTRY_CODES, country_choices, country_name, filter_place
 from core.models import (Block, ConversationState, Event, EventCategory, EventRegistration, EventSave, Like, Member, MemberPhoto,
                          Message, Notification, Payment, Plan, PremiumPerk, ProfileView, SearchLog, Shortlist, SiteSetting, SupportTicket)
 from core.views import safe_next
@@ -100,7 +101,8 @@ def find(request):
         q = g["q"].strip()
         qs = qs.filter(Q(name__icontains=q) | Q(city__icontains=q) | Q(occupation__icontains=q) | Q(age=q) if q.isdigit() else
                        Q(name__icontains=q) | Q(city__icontains=q) | Q(occupation__icontains=q) | Q(education__icontains=q))
-    for key, field in [("city", "city"), ("marital", "marital_status"), ("practice", "practice"), ("body", "body_type")]:
+    qs = filter_place(qs, g)
+    for key, field in [("marital", "marital_status"), ("practice", "practice"), ("body", "body_type")]:
         if g.get(key): qs = qs.filter(**{field: g[key]})
     if g.get("education"): qs = qs.filter(education__icontains=g["education"])
     if g.get("profession"): qs = qs.filter(occupation__icontains=g["profession"])
@@ -109,14 +111,15 @@ def find(request):
     if g.get("online") == "1": qs = qs.filter(show_online=True, last_seen__gte=timezone.now() - timedelta(minutes=5))
     sort = g.get("sort", "newest")
     qs = qs.order_by({"newest": "-joined", "age": "age", "compat": "-compatibility", "active": "-last_seen"}.get(sort, "-joined"), "pk")
-    if "page" not in g and any(g.get(k) for k in ("q", "city", "marital", "education", "profession", "practice", "body", "age_min")):
+    if "page" not in g and any(g.get(k) for k in ("q", "country", "city", "marital", "education", "profession", "practice", "body", "age_min")):
         parts = ([f"\u201c{g['q']}\u201d"] if g.get("q") else []) + [f"{g.get('age_min')}-{g.get('age_max', '')} yrs"] * bool(g.get("age_min"))
+        if g.get("country") in COUNTRY_CODES: parts.append(country_name(g["country"]))
         parts += [dict(Member.MARITAL + Member.PRACTICE).get(g[k], g[k]) for k in ("city", "marital", "education", "profession", "practice", "body") if g.get(k)]
         SearchLog.objects.create(user=request.user, results=qs.count(), summary=", ".join(parts)[:200])
     pg = Paginator(qs, 20).get_page(g.get("page"))
     params = g.copy(); params.pop("page", None)
     return page(request, "members/find.html", {"me": me, "page": pg, "members": decorate(pg.object_list, request, me), "f": g, "seek": seek,
-        "a_min": a_min, "a_max": a_max, "locations": LOCATIONS, "marital": Member.MARITAL, "practice": Member.PRACTICE,
+        "a_min": a_min, "a_max": a_max, "locations": LOCATIONS, "countries": country_choices(), "marital": Member.MARITAL, "practice": Member.PRACTICE,
         "educations": ["Primary", "Secondary", "Certificate", "Diploma", "Bachelor", "Master", "PhD"],
         "professions": sorted(set(Member.objects.exclude(occupation="").values_list("occupation", flat=True)))[:40],
         "bodies": ["Slim", "Average", "Athletic", "Heavy"], "qs": params.urlencode(), "view": g.get("view", "grid"), "sort": sort,
@@ -137,11 +140,11 @@ def matches(request):
     qs = Member.objects.filter(pk__in=sets[tab]).exclude(pk__in=data.blocked_ids(request.user))
     if g.get("show") == "online": qs = qs.filter(show_online=True, last_seen__gte=timezone.now() - timedelta(minutes=5))
     if g.get("show") == "verified": qs = qs.filter(verified=True)
-    if g.get("city"): qs = qs.filter(city=g["city"])
+    qs = filter_place(qs, g)
     if g.get("q"): qs = qs.filter(Q(name__icontains=g["q"]) | Q(city__icontains=g["q"]) | Q(occupation__icontains=g["q"]))
     qs = qs.order_by("joined" if g.get("sort") == "oldest" else "-joined")
     return page(request, "members/matches.html", {"me": me, "members": decorate(qs, request, me), "tabs": [(k, l, n[k]) for k, l in MATCH_TABS],
-        "tab": tab, "n": n, "f": g, "locations": LOCATIONS}, "matches", header="notify")
+        "tab": tab, "n": n, "f": g, "locations": LOCATIONS, "countries": country_choices()}, "matches", header="notify")
 
 # ---------- messages ----------
 def conversations(user, me):

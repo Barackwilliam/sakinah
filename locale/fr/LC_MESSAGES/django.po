@@ -19134,6 +19134,177 @@ msgstr ""
 msgid "Copy link"
 msgstr "Copier le lien"
 
+msgid "Gulf"
+msgstr "Golfe"
+
+msgid "Europe"
+msgstr "Europe"
+
+msgid "America"
+msgstr "Amérique"
+
+msgid "Other countries"
+msgstr "Autres pays"
+
+msgid "Another country"
+msgstr "Autre pays"
+
+msgid "Kenya"
+msgstr "Kenya"
+
+msgid "Uganda"
+msgstr "Ouganda"
+
+msgid "Rwanda"
+msgstr "Rwanda"
+
+msgid "Burundi"
+msgstr "Burundi"
+
+msgid "DR Congo"
+msgstr "RD Congo"
+
+msgid "South Sudan"
+msgstr "Soudan du Sud"
+
+msgid "Ethiopia"
+msgstr "Éthiopie"
+
+msgid "Somalia"
+msgstr "Somalie"
+
+msgid "Mozambique"
+msgstr "Mozambique"
+
+msgid "Malawi"
+msgstr "Malawi"
+
+msgid "Zambia"
+msgstr "Zambie"
+
+msgid "Comoros"
+msgstr "Comores"
+
+msgid "Oman"
+msgstr "Oman"
+
+msgid "United Arab Emirates"
+msgstr "Émirats arabes unis"
+
+msgid "Saudi Arabia"
+msgstr "Arabie saoudite"
+
+msgid "Qatar"
+msgstr "Qatar"
+
+msgid "Kuwait"
+msgstr "Koweït"
+
+msgid "Bahrain"
+msgstr "Bahreïn"
+
+msgid "United Kingdom"
+msgstr "Royaume-Uni"
+
+msgid "Germany"
+msgstr "Allemagne"
+
+msgid "France"
+msgstr "France"
+
+msgid "Netherlands"
+msgstr "Pays-Bas"
+
+msgid "Belgium"
+msgstr "Belgique"
+
+msgid "Sweden"
+msgstr "Suède"
+
+msgid "Norway"
+msgstr "Norvège"
+
+msgid "Denmark"
+msgstr "Danemark"
+
+msgid "Italy"
+msgstr "Italie"
+
+msgid "Turkey"
+msgstr "Turquie"
+
+msgid "United States"
+msgstr "États-Unis"
+
+msgid "Canada"
+msgstr "Canada"
+
+msgid "Egypt"
+msgstr "Égypte"
+
+msgid "Nigeria"
+msgstr "Nigeria"
+
+msgid "India"
+msgstr "Inde"
+
+msgid "Pakistan"
+msgstr "Pakistan"
+
+msgid "Malaysia"
+msgstr "Malaisie"
+
+msgid "China"
+msgstr "Chine"
+
+msgid "Australia"
+msgstr "Australie"
+
+msgctxt "region of Tanzania"
+msgid "Region"
+msgstr "Région"
+
+msgctxt "member place"
+msgid "Region"
+msgstr "Région"
+
+msgctxt "member place"
+msgid "County"
+msgstr "Comté"
+
+msgctxt "member place"
+msgid "State"
+msgstr "État"
+
+msgctxt "member place"
+msgid "Governorate"
+msgstr "Gouvernorat"
+
+msgctxt "member place"
+msgid "Emirate"
+msgstr "Émirat"
+
+#, python-format
+msgid "e.g. %(examples)s. Only the region, not your street or house."
+msgstr "ex. %(examples)s. Seulement la région, pas votre rue ni votre maison."
+
+#, python-format
+msgid "e.g. %(examples)s"
+msgstr "ex. %(examples)s"
+
+msgid "Choose your region from the list."
+msgstr "Choisissez votre région dans la liste."
+
+#, python-format
+msgid "Write your %(region)s."
+msgstr "Indiquez votre %(region)s."
+
+msgid "All countries"
+msgstr "Tous les pays"
+
+msgid "Region in Tanzania"
+msgstr "Région en Tanzanie"
+
 #~ msgid "Prefer to see everything at once?"
 #~ msgstr "Vous préférez tout voir d’un coup ?"
 

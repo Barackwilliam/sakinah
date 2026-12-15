@@ -240,3 +240,6 @@ html[lang=ar] *{letter-spacing:0!important}
 .pcg-del{color:#d32f2f}.pcg-t td{vertical-align:middle}
 .pcg-a{display:flex;gap:8px;justify-content:flex-end;align-items:center;margin-top:12px;flex-wrap:wrap}
 .pcg-a input{flex:1;min-width:200px;max-width:420px;padding:9px 12px;border:1px solid #e3dfe1;border-radius:9px;font:inherit}
+
+/* country + region field (core/places.py, static/js/places.js) */
+.rgn{display:contents}.rgn-hint{display:block;color:#888;font-size:11.5px;margin-top:3px}

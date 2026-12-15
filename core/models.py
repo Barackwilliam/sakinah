@@ -8,6 +8,7 @@ import calendar
 from pathlib import Path
 from datetime import timedelta
 from django.utils import timezone
+from .places import COUNTRIES
 
 class SiteSetting(models.Model):
     """Everything editable in header/footer/hero lives here (no hardcoded text)."""
@@ -103,6 +104,8 @@ class Member(models.Model):
     name = models.CharField(max_length=80)
     age = models.PositiveSmallIntegerField()
     gender = models.CharField(max_length=1, choices=GENDER)
+    # where they live: a country from core/places.py and its region (a Tanzanian region, or typed in for other countries)
+    country = models.CharField(_("Country"), max_length=2, choices=COUNTRIES, default="TZ", db_index=True)
     city = models.CharField(max_length=60)
     occupation = models.CharField(max_length=80)
     education = models.CharField(max_length=80, blank=True)
@@ -249,7 +252,19 @@ class Member(models.Model):
     @property
     def lifestyle_list(self): return [t.strip() for t in self.lifestyle.split(",") if t.strip()]
     @property
-    def location_text(self): return f"{self.city}, Tanzania" if self.location_display == "city" else "Tanzania"
+    def location_text(self): return self.place if self.location_display == "city" else self.country_name
+    @property
+    def country_name(self):
+        from .places import country_name
+        return country_name(self.country)
+    @property
+    def place(self):
+        """Region and country, e.g. "Nairobi, Kenya" (the region alone would leave people guessing the country)."""
+        return f"{self.city}, {self.country_name}" if self.city else self.country_name
+    @property
+    def place_short(self):
+        """For small cards: the region for Tanzanians, as before; region and country for everyone else."""
+        return self.city if self.country == "TZ" else self.place
     def visible_to(self, viewer_member):
         """Profile visibility setting, as seen by another member (or None for staff / anonymous checks)."""
         v = self.profile_visibility

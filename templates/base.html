@@ -18,7 +18,7 @@
 {% block footer %}{% include "partials/footer.html" %}
 {% include "partials/tabbar.html" %}{% include "partials/help_fab.html" %}{% endblock %}
 {% if modal_login %}{% include "partials/auth_modal.html" %}{% endif %}
-<script src="{% asset 'js/main.js' %}"></script>
+<script src="{% asset 'js/main.js' %}"></script><script src="{% asset 'js/places.js' %}"></script>
 {% block scripts %}{% endblock %}
 {% include "partials/incoming_call.html" %}
 {% include "partials/idle.html" %}

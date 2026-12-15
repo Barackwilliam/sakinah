@@ -10,7 +10,7 @@
   {% if not locked %}<form method="post" action="{% url 'like' m.pk %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}"><button class="hb" aria-label="{% translate 'Like' %}"><svg><use href="{{ micons }}#m-heart{% if not m.i_liked %}-o{% endif %}"/></svg></button></form>{% endif %}
   <div class="mc-b">
     <h3>{{ m.first_name }}{% if m.show_age %}, {{ m.age }}{% endif %}{% if m.verified and mode != 'match' and mode != 'views' %}<svg><use href="{{ micons }}#m-check-c"/></svg>{% endif %}</h3>
-    <ul><li><svg><use href="{{ micons }}#m-pin"/></svg>{{ m.city }}</li><li><svg><use href="{{ micons }}#m-cap"/></svg>{{ m.occupation|default:"&mdash;" }}</li>
+    <ul><li><svg><use href="{{ micons }}#m-pin"/></svg>{{ m.place_short }}</li><li><svg><use href="{{ micons }}#m-cap"/></svg>{{ m.occupation|default:"&mdash;" }}</li>
       <li><svg><use href="{{ micons }}#m-pray"/></svg>{{ m.practice_label }}</li>
       {% if mode == 'match' %}<li class="mm"><svg><use href="{{ micons }}#m-heart"/></svg>{% if m.is_mutual %}{% translate "Mutual Match" %}{% elif m.likes_me %}{% translate "Likes You" %}{% else %}{% translate "You Liked" %}{% endif %}</li>
       {% elif mode != 'views' %}<li><svg><use href="{{ micons }}#m-heart"/></svg>{% translate "Seeking Marriage" %}</li>{% endif %}</ul>

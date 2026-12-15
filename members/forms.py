@@ -3,13 +3,14 @@ from django.utils.translation import gettext as _, ngettext
 from django import forms
 from core.faces import HideFaceMixin
 from core.profile_changes import LockedFieldsMixin
-from core.forms import ProfileForm, CITY, check_birth_date
+from core.forms import ProfileForm, check_birth_date
+from core.places import PlaceFormMixin
 from core.models import Member, Payment, Plan, SupportTicket
 
 class MemberProfileForm(LockedFieldsMixin, ProfileForm):
     """The public profile form plus the member-area extras (headline, religiosity, interests, lifestyle)."""
     SECTIONS = [
-        (_l("Basic information"), "user", ["name", "age", "gender", "city", "origin", "headline"]),
+        (_l("Basic information"), "user", ["name", "age", "gender", "country", "city", "origin", "headline"]),
         (_l("About me"), "doc", ["bio", "goal"]),
         (_l("Interests & lifestyle"), "star", ["interests", "lifestyle"]),
         (_l("Quick info"), "people", ["height_cm", "body_type", "languages", "marital_status", "smokes", "drinks"]),
@@ -42,12 +43,11 @@ class PrivacyForm(forms.ModelForm):
         model = Member
         fields = ["profile_visibility", "photo_visibility", "show_online", "show_age", "location_display", "allow_messages_from", "show_in_search"]
 
-class AccountForm(LockedFieldsMixin, HideFaceMixin, forms.ModelForm):
+class AccountForm(LockedFieldsMixin, PlaceFormMixin, HideFaceMixin, forms.ModelForm):
     email = forms.EmailField()
-    city = forms.ChoiceField(choices=CITY, label=_l("Location"))
     class Meta:
         model = Member
-        fields = ["name", "birth_date", "gender", "city", "photo"]
+        fields = ["name", "birth_date", "gender", "country", "city", "photo"]
         labels = {"name": _l("Full Name"), "birth_date": _l("Date of Birth")}
         widgets = {"birth_date": forms.DateInput(attrs={"type": "date"}, format="%Y-%m-%d")}
     def __init__(self, *a, **kw):

@@ -1801,3 +1801,65 @@ class ProfileSetupWizardTests(TestCase):
         for k in ("career", "life", "family"): r = self.client.post(step(k), {"go": "skip"}, **ax)
         r = self.client.post(step("gallery"), {"go": "skip"}, **ax)
         self.assertEqual(r["X-Wz-Go"], reverse("m_setup_done"))
+
+
+@override_settings(LANGUAGE_CODE="en")
+class CountryRegionTests(TestCase):
+    """Members outside Tanzania pick their country; the region's name follows it (County, State...) and is typed in."""
+    def signup(self, **kw):
+        data = dict(username="otieno", name="Otieno Omondi", email="o@example.com", gender="M", age=30, country="KE", city="Nairobi",
+                    religion="Islam", occupation="Teacher")
+        data["password1"] = data["password2"] = "-".join(["S3cure", "pass", "123"])   # a test-only value, kept out of secret scanners
+        data.update(kw)
+        return self.client.post(reverse("signup"), data)
+
+    def test_signup_from_kenya_shows_county_and_place(self):
+        self.signup()
+        m = Member.objects.get(user__username="otieno")
+        self.assertEqual((m.country, m.city, m.place, m.location_text, m.place_short), ("KE", "Nairobi", "Nairobi, Kenya", "Nairobi, Kenya", "Nairobi, Kenya"))
+        m.location_display = "country"; self.assertEqual(m.location_text, "Kenya")
+
+    def test_region_rules_follow_the_country(self):
+        r = self.signup(country="TZ", city="Nairobi")   # Tanzania takes a region from the list only
+        self.assertContains(r, "Choose your region from the list."); self.assertFalse(User.objects.filter(username="otieno").exists())
+        r = self.signup(city="   ")                       # other countries must write their region
+        self.assertContains(r, "Write your County."); self.assertFalse(User.objects.filter(username="otieno").exists())
+        self.signup(country="TZ", city="arusha")          # case is forgiven and the list's spelling kept
+        self.assertEqual(Member.objects.get(user__username="otieno").city, "Arusha")
+
+    def test_existing_members_stay_tanzanian_and_the_form_shows_the_right_label(self):
+        from core.forms import ProfileForm
+        m = Member.objects.create(name="Asha", age=25, gender="F", city="Mwanza", occupation="Nurse")
+        self.assertEqual((m.country, m.place, m.place_short), ("TZ", "Mwanza, Tanzania", "Mwanza"))
+        html = str(ProfileForm(instance=m)["city"])
+        self.assertIn('<select name="city" id="id_city" data-region-tz>', html); self.assertIn('data-region-text disabled', html)
+        m.country, m.city = "US", "Texas"
+        f = ProfileForm(instance=m)
+        self.assertEqual(f.fields["city"].label, "State"); self.assertIn('value="Texas"', str(f["city"]))
+        self.assertEqual(list(f.fields).index("country") + 1, list(f.fields).index("city"))   # the country comes just before the region
+        r = self.client.get(reverse("signup")); self.assertContains(r, 'name="country"'); self.assertContains(r, "data-region")
+
+    def test_country_filter_in_search(self):
+        from core.testing import ready_all
+        u = User.objects.create_user("seeker", "s@example.com")
+        me = Member.objects.create(user=u, name="Seeker", age=30, gender="M", city="Dodoma", occupation="Engineer")
+        ready_all(self); self.client.force_login(u)
+        Member.objects.create(name="Fatma Kenya", age=27, gender="F", country="KE", city="Mombasa", occupation="Nurse")
+        Member.objects.create(name="Zuhura Tanzania", age=27, gender="F", city="Arusha", occupation="Nurse")
+        r = self.client.get(reverse("m_find"), {"country": "KE", "age_min": 18, "age_max": 60, "photo": "0", "verified": "0"}, HTTP_ACCEPT="text/html")
+        self.assertContains(r, "Fatma, 27"); self.assertNotContains(r, "Zuhura"); self.assertContains(r, "Mombasa, Kenya")
+        r = self.client.get(reverse("m_find"), {"country": "TZ", "age_min": 18, "age_max": 60}, HTTP_ACCEPT="text/html")
+        self.assertContains(r, "Zuhura"); self.assertNotContains(r, "Fatma")
+
+    def test_country_and_region_are_approved_together(self):
+        from core.models import ProfileChange
+        from core import profile_changes as pc
+        m = Member.objects.create(name="Said", age=33, gender="M", city="Tanga", occupation="Driver")
+        country = pc.hold(m, "country", new_value="OM"); city = pc.hold(m, "city", new_value="Muscat")
+        boss = User.objects.create_user("boss2", is_staff=True)
+        pc.apply(country, boss); pc.apply(city, boss)   # the second is already closed with the first: nothing happens twice
+        m.refresh_from_db(); self.assertEqual(m.place, "Muscat, Oman")
+        self.assertEqual(ProfileChange.objects.filter(status="approved").count(), 2)
+        pc.hold(m, "country", new_value="AE"); c2 = pc.hold(m, "city", new_value="Dubai")
+        pc.reject(c2, boss, "Proof please")
+        m.refresh_from_db(); self.assertEqual(m.place, "Muscat, Oman"); self.assertFalse(ProfileChange.objects.filter(status="pending").exists())

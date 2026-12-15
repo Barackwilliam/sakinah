@@ -14,6 +14,7 @@
     <label class="msearch"><span>&nbsp;</span><span class="mi"><input name="q" value="{{ f.q|default:'' }}" placeholder="{% translate 'Search members...' %}"><svg><use href="#m-search"/></svg></span></label>
     <label>{% translate "Gender" %}<select name="gender"><option value="">{% translate "All" %}</option><option value="M" {% if f.gender == 'M' %}selected{% endif %}>{% translate "Male" %}</option><option value="F" {% if f.gender == 'F' %}selected{% endif %}>{% translate "Female" %}</option></select></label>
     <label>{% translate "Age Range" %}<select name="age"><option value="">{% translate "All" %}</option>{% for k in ages %}<option {% if f.age == k %}selected{% endif %}>{{ k }}</option>{% endfor %}</select></label>
+    <label>{% translate "Country" %}<select name="country"><option value="">{% translate "All countries" %}</option>{% include "partials/country_options.html" with sel=f.country %}</select></label>
     <label>{% translate "Location" %}<select name="city"><option value="">{% translate "All Regions" %}</option>{% for l in locations %}<option {% if f.city == l %}selected{% endif %}>{{ l }}</option>{% endfor %}</select></label>
     <label>{% translate "Membership Plan" %}<select name="plan"><option value="">{% translate "All Plans" %}</option><option value="free" {% if f.plan == 'free' %}selected{% endif %}>{% translate "Free" %}</option>{% for p in plans %}<option value="{{ p.pk }}" {% if f.plan == p.pk|stringformat:'d' %}selected{% endif %}>{{ p.name }}</option>{% endfor %}</select></label>
     <label>{% translate "Status" %}<select name="status"><option value="">{% translate "All Status" %}</option><option value="verified" {% if f.status == 'verified' %}selected{% endif %}>{% translate "Verified" %}</option><option value="pending" {% if f.status == 'pending' %}selected{% endif %}>{% translate "Pending" %}</option><option value="rejected" {% if f.status == 'rejected' %}selected{% endif %}>{% translate "Rejected" %}</option><option value="suspended" {% if f.status == 'suspended' %}selected{% endif %}>{% translate "Suspended" %}</option></select></label>
@@ -38,7 +39,7 @@
     <td class="nw"><b class="mn">{{ m.name }}</b><small class="mc">{{ m.code }}</small>{% if m.n_reports %}<a class="pill bad" href="{% url 'dash_manage' 'reports' %}?q={{ m.name|urlencode }}">{% blocktranslate count n_reports=m.n_reports %}{{ n_reports }} report{% plural %}{{ n_reports }} reports{% endblocktranslate %}</a>{% endif %}</td>
     <td>{% include "dashboard/_gender.html" %}</td>
     <td>{{ m.age }}</td>
-    <td class="nw"><span class="loc"><svg><use href="#m-pin"/></svg>{{ m.city }}</span></td>
+    <td class="nw"><span class="loc"><svg><use href="#m-pin"/></svg>{{ m.place_short }}</span></td>
     <td class="nw">{% if m.is_premium %}<span class="plan"><svg class="pc-{{ m.plan.name|lower }}"><use href="#m-crown"/></svg>{{ m.plan.name }}</span>{% else %}<span class="plan free"><svg><use href="#m-user"/></svg>{% translate "Free" %}</span>{% endif %}</td>
     <td><span class="pill st-{{ m.state.1 }}"><svg><use href="#m-{% if m.state.1 == 'ok' %}check-c{% elif m.state.1 == 'warn' %}clock{% else %}x-c{% endif %}"/></svg>{{ m.state.0 }}</span>{% if m.featured %}<span class="pill info sm">{% translate "Featured" %}</span>{% endif %}</td>
     <td class="nw">{{ m.joined|date:"j M Y" }}</td>

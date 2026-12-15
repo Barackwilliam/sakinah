@@ -791,3 +791,6 @@ html[lang=ar] *{letter-spacing:0!important}
   .wz-btns{flex-wrap:wrap}.wz-hint{order:-1;flex-basis:100%}.wz-go{flex:1;justify-content:center;white-space:nowrap}.wz-back,.wz-skip{padding-left:12px;padding-right:12px}
 }
 @media (prefers-reduced-motion:reduce){.wz *,.wz *::before,.wz *::after{animation:none!important;transition:none!important}}
+
+/* country + region field (core/places.py, static/js/places.js) */
+.rgn{display:contents}.rgn-hint{display:block;color:var(--mut);font-size:11.5px}
