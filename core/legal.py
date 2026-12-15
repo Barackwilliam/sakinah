@@ -256,3 +256,99 @@ SAFETY = [
     ("contact", _("Contact the Safety Team"), [
         (P, _("For safety complaints, suspicious profiles, fraud reports or assistance, please contact the Sakinah Administration through the Help Centre: choose \"Complaint\" to report a concern."))]),
 ]
+
+ADVERTISER_PRIVACY_EFFECTIVE = date(2026, 12, 8)
+
+# The Privacy Policy for Advertisers (businesses, agencies and their representatives), as the client wrote it.
+ADVERTISER_PRIVACY = [
+    ("introduction", _("Introduction"), [
+        (P, _("Sakinah is committed to protecting the privacy and personal information of advertisers who use its advertising and promotional services.")),
+        (P, _("This Privacy Policy explains how Sakinah collects, uses, stores, processes, shares and protects information relating to advertisers, business owners, advertising agencies and their authorised representatives.")),
+        (P, _("By registering as an advertiser or using Sakinah's advertising services, you acknowledge that you have read and understood this Privacy Policy."))]),
+    ("collect", _("Information We Collect"), [
+        (P, _("Sakinah may collect the following categories of information:")),
+        (H, _("Personal Information")),
+        (UL, [_("Full name."), _("Email address."), _("Telephone number, where provided."), _("Business or residential address, where required."),
+              _("Identification information where necessary for verification."), _("Account login and authentication information.")]),
+        (H, _("Business Information")),
+        (UL, [_("Registered business or company name."), _("Business registration number, where applicable."), _("Tax identification details, where required."),
+              _("Business address and location."), _("Business website and social media links."), _("Business category and description."),
+              _("Relevant licences and permits, where applicable.")]),
+        (H, _("Advertising Information")),
+        (UL, [_("Advertisement titles and descriptions."), _("Images, videos, banners and promotional materials."), _("Advertising preferences and selected packages."),
+              _("Advertising schedules and publication periods."), _("Target audience preferences."), _("Advertisement views, clicks and engagement statistics.")]),
+        (H, _("Payment Information")),
+        (P, _("Sakinah may collect payment references, transaction identifiers, payment status, amounts and payment dates.")),
+        (P, _("Payment card details and other sensitive payment credentials are handled by the relevant payment service providers where applicable.")),
+        (H, _("Technical Information")),
+        (UL, [_("IP address."), _("Browser and device information."), _("Login dates and account activity."), _("Website usage and advertising performance data."),
+              _("Cookies and similar tracking technologies, where applicable.")])]),
+    ("how-we-collect", _("How We Collect Information"), [
+        (P, _("We may collect information through:")),
+        (OL, [_("Advertiser registration forms."), _("Business verification procedures."), _("Advertising submission forms."), _("Payment transactions."),
+              _("Communication with our support team."), _("Cookies and website technologies."), _("Approved third-party service providers."),
+              _("Information lawfully available from relevant public or official sources.")])]),
+    ("use", _("How We Use Advertiser Information"), [
+        (P, _("Sakinah may use collected information to:")),
+        (UL, [_("Create and manage advertiser accounts."), _("Verify advertiser identity and business details."), _("Review and approve advertisements."),
+              _("Publish and manage advertising campaigns."), _("Process advertising payments."), _("Communicate about advertising services."),
+              _("Provide advertising performance reports."), _("Prevent fraud, impersonation and misuse."), _("Improve our advertising platform."),
+              _("Respond to complaints and enquiries."), _("Comply with legal and regulatory obligations.")])]),
+    ("publication", _("Publication of Advertiser Information"), [
+        (P, _("Information submitted for advertising purposes may be displayed publicly on Sakinah.")),
+        (P, _("Depending on the advertising service selected, published information may include:")),
+        (UL, [_("Business or brand name."), _("Advertisement content."), _("Business logo and promotional images."), _("Business location or address."),
+              _("Business website and social media links."), _("Contact information specifically approved for public display.")]),
+        (P, _("Advertisers should not submit private or confidential information for public publication.")),
+        (P, _("Sakinah will not intentionally publish confidential verification documents or private payment credentials as part of an advertisement."))]),
+    ("sharing", _("Sharing of Information"), [
+        (P, _("Sakinah may share advertiser information with:")),
+        (UL, [_("Payment service providers for transaction processing."), _("Technology and hosting providers."), _("Identity and business verification providers."),
+              _("Advertising and analytics service providers."), _("Professional advisers where necessary."),
+              _("Government authorities and law enforcement agencies where legally required.")]),
+        (P, _("Information will only be shared where there is an appropriate lawful basis and subject to applicable privacy and data protection requirements.")),
+        (P, _("Sakinah does not sell advertisers' personal information to third parties for their independent marketing purposes."))]),
+    ("security", _("Data Security"), [
+        (P, _("Sakinah takes reasonable technical and organisational measures to protect advertiser information against:")),
+        (UL, [_("Unauthorised access."), _("Accidental loss or destruction."), _("Unlawful disclosure."), _("Alteration or misuse."), _("Fraudulent account access.")]),
+        (P, _("Advertisers are responsible for protecting their login credentials and notifying Sakinah if they suspect unauthorised access to their accounts."))]),
+    ("retention", _("Data Retention"), [
+        (P, _("Sakinah retains advertiser information only for as long as reasonably necessary for the purposes described in this Policy, including account administration, advertising services, legal compliance, dispute resolution and security.")),
+        (P, _("Some transaction and business records may be retained for periods required by applicable laws.")),
+        (P, _("When information is no longer required, Sakinah will take appropriate steps to securely delete, anonymise or otherwise dispose of it, subject to legal retention obligations."))]),
+    ("cookies", _("Cookies and Tracking Technologies"), [
+        (P, _("Sakinah may use cookies and similar technologies to:")),
+        (UL, [_("Maintain user sessions."), _("Improve website functionality."), _("Remember preferences."), _("Analyse website performance."),
+              _("Measure advertising engagement.")]),
+        (P, _("Advertisers may manage cookies through their browser settings and any cookie preference tools made available by Sakinah."))]),
+    ("third-parties", _("Third-Party Services"), [
+        (P, _("Sakinah may integrate with external platforms and service providers, including payment gateways, analytics services, hosting providers and communication platforms.")),
+        (P, _("Such providers may process information under their own privacy policies and applicable contractual arrangements.")),
+        (P, _("Advertisers are encouraged to review the privacy policies of relevant third-party services."))]),
+    ("transfers", _("International Data Transfers"), [
+        (P, _("Where advertiser information is transferred or accessed outside Tanzania, Sakinah will take appropriate measures to ensure that such processing complies with applicable data protection laws and any required transfer safeguards."))]),
+    ("rights", _("Advertiser Privacy Rights"), [
+        (P, _("Subject to applicable laws, advertisers may have the right to:")),
+        (UL, [_("Request access to their personal information."), _("Request correction of inaccurate information."),
+              _("Request deletion of personal information where legally permissible."), _("Object to or restrict certain processing."),
+              _("Withdraw consent where processing is based on consent."), _("Request information about how their data is processed."),
+              _("Lodge a complaint with the relevant data protection authority.")]),
+        (P, _("Requests may be submitted through Sakinah's official support channels."))]),
+    ("marketing", _("Marketing Communications"), [
+        (P, _("Sakinah may send advertisers service-related communications concerning account registration, advertisement approvals, payments, renewals, expiry dates and policy updates.")),
+        (P, _("Promotional communications will be handled in accordance with applicable laws and consent or opt-out requirements.")),
+        (P, _("Advertisers may unsubscribe from promotional communications where applicable. Essential service and security notifications may still be sent."))]),
+    ("children", _("Children's Information"), [
+        (P, _("Sakinah's advertising services are not intended to encourage the collection of personal information from children.")),
+        (P, _("Advertisers must not submit advertisements that exploit children or unlawfully use children's photographs or personal information."))]),
+    ("policy-changes", _("Changes to This Privacy Policy"), [
+        (P, _("Sakinah may update this Privacy Policy from time to time to reflect changes in our services, technology, business practices or applicable laws.")),
+        (P, _("Updated versions will be published on the Sakinah website with the relevant effective date."))]),
+    ("contact", _("Contact Us"), [
+        (P, _("For privacy-related enquiries, requests or complaints, advertisers may contact:")),
+        (H, _("Sakinah – Privacy and Data Protection Support")),
+        (UL, [_("Website: www.sakinah.co.tz"), _("Email: support@sakinah.co.tz")]),
+        (P, _("Please include sufficient information to help us identify your account and respond to your request. Do not send passwords or full payment card details."))]),
+    ("governing-law", _("Governing Law"), [
+        (P, _("This Privacy Policy shall be interpreted in accordance with the applicable laws of the United Republic of Tanzania, including the Personal Data Protection Act, 2022, and its applicable regulations."))]),
+]
