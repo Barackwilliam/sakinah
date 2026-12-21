@@ -64,7 +64,7 @@
 
     {% if tab == 'verification' %}
     <section class="box fsec"><h3 class="bh"><svg class="ok"><use href="{{ micons }}#m-idcard"/></svg>{% translate "Verification" %}</h3>
-      {% if me.verified %}<div class="vstate ok"><svg><use href="{{ micons }}#m-check-c"/></svg><div><b>{% translate "Your profile is verified" %}</b><p>{% translate "Members see the green verified badge on your profile." %}</p></div></div>
+      {% if me.verified %}<div class="vstate ok">{% include "partials/vbadge.html" with cls="vb-state" %}<div><b>{% translate "Your profile is verified" %}</b><p>{% translate "Members see the green verified badge on your profile." %}</p></div></div>
       {% else %}<div class="vstate wait"><svg><use href="{{ micons }}#m-idcard"/></svg><div><b>{% translate "Your profile is not verified yet" %}</b><p>{% translate "Verified members get more trust and more responses. It only takes a minute." %}</p><a class="btn gf sm" style="margin-top:8px" href="{% url 'm_verify' %}">{% translate "Verify my profile" %}</a></div></div>{% endif %}
     </section>
     {% endif %}

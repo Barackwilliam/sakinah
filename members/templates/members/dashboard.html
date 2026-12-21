@@ -10,6 +10,7 @@
   </div>
   <img class="dh-art" src="{% static 'img/member/hero_art.jpg' %}" alt="{% translate 'Ndoa ni Ibadah, Utulivu na Baraka' %}">
 </section>
+{% include "members/_verify_cta.html" %}
 {% banner "dashboard" %}
 <div class="dtiles">
   <a class="dt pink" href="{% url 'm_matches' %}"><span class="dt-ic" style="background:#d3186f"><svg><use href="{{ micons }}#m-heart"/></svg></span><div><b>{{ n_matches }}</b><h3>{% translate "Matches" %}</h3><small>{% translate "People matched with you" %}</small></div><svg class="chev"><use href="{{ micons }}#m-chev-r"/></svg></a>

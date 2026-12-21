@@ -25,7 +25,7 @@ from core.models import (Block, ConversationState, Event, EventCategory, EventRe
 from core.views import safe_next
 from . import data
 from .forms import (PlanCheckoutForm, AccountForm, MemberProfileForm, PaymentRequestForm, PhotoForm, PreferencesForm, PrivacyForm, ProfileSettingsForm, SettingsPrefsForm,
-                    TicketForm, NotifyForm, AppearanceForm)
+                    TicketForm, NotifyForm, AppearanceForm, VerificationForm)
 
 AGES = [("18", "18"), ("20", "20"), ("25", "25"), ("30", "30"), ("35", "35"), ("40", "40"), ("45", "45"), ("50", "50"), ("60", "60+")]
 
@@ -87,6 +87,7 @@ def dashboard(request):
             ("bell", _l("New notifications"), c["n_notes"], "m_notifications")]
     perks = list(PremiumPerk.objects.all()[:6])
     return page(request, "members/dashboard.html", {"me": me, "comp": comp, "acts": acts, "perks": perks,
+        "verify_pending": None if me.verified else verify_pending(request.user),
         "suggested": decorate(data.suggestions(request.user, me, 8), request, me),
         "events": Event.objects.filter(date__gte=date.today()).order_by("date")[:3]}, "dashboard", header="notify", hide_events_nav=True)
 
@@ -265,11 +266,16 @@ def conversation_action(request, pk):
     return redirect(safe_next(request) or reverse("m_messages_with", args=[pk]))
 
 # ---------- my profile ----------
+def verify_pending(user):
+    """The member's open request for the Verified Member badge, if any."""
+    return SupportTicket.objects.filter(user=user, kind="verification", status="open").first()
+
 @login_required
 def profile(request):
     me = me_or_create(request)
     n_photos = (1 if me.photo else 0) + data.photo_count(me)
     return page(request, "members/profile.html", {"me": me, "comp": data.completion(me), "photos": me.photos.all()[:5], "tab": "overview",
+        "verify_pending": None if me.verified else verify_pending(request.user),
         "n_photos": min(n_photos, 6), "empty_slots": range(max(0, 6 - n_photos)),
         "visibility_choices": [("all", _l("Show my profile to all members")), ("verified", _l("Show only to verified members")),
                                ("premium", _l("Show only to premium members")), ("hidden", _l("Hide my profile"))]}, "profile")
@@ -362,10 +368,8 @@ def preferences(request):
 @login_required
 def verification(request):
     me = me_or_create(request)
-    form = TicketForm(request.POST or None, request.FILES or None, initial={"subject": _l("Please verify my profile")})
-    pending = SupportTicket.objects.filter(user=request.user, kind="verification", status="open").first()
-    if request.method == "POST" and form.is_valid() and not form.cleaned_data.get("attachment"):
-        form.add_error("attachment", _("Attach a photo of your ID so we can verify you."))
+    form = VerificationForm(request.POST or None, request.FILES or None)
+    pending = verify_pending(request.user)
     if request.method == "POST" and form.is_valid() and not me.verified and not pending:
         t = form.save(commit=False); t.user, t.kind = request.user, "verification"; t.save()
         messages.success(request, _("Verification request sent. Our team will review it soon."))

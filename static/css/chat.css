@@ -48,7 +48,7 @@
 .ch-who h2{font:700 17px var(--serif);color:var(--navy);display:flex;align-items:center;gap:6px;min-width:0}
 .ch-who h2 a{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ch-who h2 a:hover{color:var(--mag)}
-.ch-vtick{width:15px;height:15px;color:#2f9e54;flex:none}
+img.vbdg.ch-vtick{width:26px;height:26px;flex:none}
 .ch-who p{font-size:12.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ch-who p.on{color:#1d9a52;font-weight:600}
 .ch-act{display:flex;align-items:center;gap:6px}

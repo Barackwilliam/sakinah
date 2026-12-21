@@ -28,7 +28,7 @@ def save_for_member(user, code):
 
 
 class SiteLocaleMiddleware(LocaleMiddleware):
-    """The language a visitor chose (cookie), otherwise the site's own language (Kiswahili) - never a guess from the browser."""
+    """The language a visitor chose (cookie), otherwise the site's own language (English) - never a guess from the browser."""
     def process_request(self, request):
         code = request.COOKIES.get(settings.LANGUAGE_COOKIE_NAME)
         if code not in CODES: code = getattr(settings, "SITE_LANGUAGE", "") or settings.LANGUAGE_CODE

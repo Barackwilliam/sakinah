@@ -96,7 +96,7 @@ python manage.py makemessages -l sw -l ar -l fr -l en && msgfmt --check (compile
 - **Other:** `SITE_LANGUAGE`, `SEED_ON_DEPLOY`, `WATERMARK_EXISTING`
 
 ## 🧭 Key decisions
-- **Kiswahili is the default language, with four in total (sw/en/ar/fr).** The audience is Tanzanian; the language is kept in a cookie.
+- **English is the default language (`SITE_LANGUAGE`, default "en"; client's request, Dec 2026), with four in total (en/sw/ar/fr).** Everyone sees English until they pick another language; the choice is kept in a cookie and on the member's profile.
 - **Starter database content is translated with `|tr`/`|trlines`, registered in `core/content_strings.py`.** Text the admin writes is shown exactly as written.
 - **In the sw catalogue, an entry that matches the msgid keeps msgstr = msgid.** If it is empty, Django falls back to English.
 - **Pesapal is embedded in an iframe on our own checkout page (`payments/pay/<invoice>/`).** The page follows the status itself.
@@ -127,6 +127,7 @@ python manage.py makemessages -l sw -l ar -l fr -l en && msgfmt --check (compile
 - **DigitalOcean App Platform in Frankfurt, 1 GB, one container, TCP health check (client's request to leave Render).** No sleeping like Render's free plan; Frankfurt sits next to Supabase eu-central-1; OpenCV needs more than 512 MB; one container because live updates have no Redis yet.
 - **Nothing puts the cursor in a field by itself on a phone (client's request: the keyboard kept popping up).** Login/signup/password forms use `core.forms.NoAutofocus` (and `core.forms.PasswordChangeForm`); JS focuses only when `(pointer:coarse)` is false, and chat keeps the keyboard after Send only if it was already up.
 - **On phones the search filters fold away behind their header (`/account/find/` green header, `/matches/` "Vichujio" button) with a count of active filters,** so the members found show near the top. Desktop is unchanged.
+- **Verified members carry the client's "Verified Member" badge image (`static/img/verified-badge.webp` 256 px and `verified-badge-sm.webp` 64 px, transparent; `partials/vbadge.html`), not a green tick.** It sits on the photo of every card and profile and beside the name in chats, My Profile and Settings; who is verified is unchanged.
 - **The admin dashboard is on its own subdomain (`ADMIN_HOST`, `AdminHostMiddleware`).** This keeps it away from the public site.
 
 ## 📐 Conventions
@@ -169,6 +170,7 @@ python manage.py makemessages -l sw -l ar -l fr -l en && msgfmt --check (compile
 - Photos: members can choose a file or take one with the camera (`static/js/camera.js`: full-screen on phones, face guide, 3/10 s timer, flash, and every button sinks, glows and buzzes when pressed; front camera first, can switch to the back one), on the Photos page and in Settings.
 - Info pages, all in four languages and linked from the footer: About (`/about/`), Terms (`/terms/`), Privacy Policy (`/privacy/`), Privacy Policy for Advertisers (`/advertise/privacy/`, also linked from the advertiser sign-up form) and Safety Center (`/safety/`). Their text lives in `core/legal.py`; Terms, both privacy policies and Safety share `templates/legal/page.html`, and their styles are in `static/css/legal.css`.
 
+- Verification: `/account/profile/verification/` has a clear form (`members/forms.py` VerificationForm: type of ID, photo or PDF up to 10 MB, optional note) that saves a verification ticket; unverified members see a "Get the Verified Member badge" card (`members/_verify_cta.html`) on the Dashboard and My Profile, and the profile tabs scroll the open tab into view on phones. Staff approve in Support Tickets ("Verify … when I save") or Members ("Approve & verify").
 - Country and region for members anywhere: signup, Edit Profile, Settings and the dashboard ask the country, then the region under its local name; search, matches and the dashboard filter by country; CSV export/import carry the country.
 
 **In progress:**

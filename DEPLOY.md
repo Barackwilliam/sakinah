@@ -138,5 +138,5 @@ Mbadala: huduma yoyote ya TURN yenye username/password (mfano metered.ca) — we
 - **Mwezi mmoja = siku 3** (Dashboard → Mipangilio ya Tovuti → Payments → *Days in one month*). Mkimaliza majaribio: weka **30** hapo, na bei halisi kwenye *Membership Plans* na *Advert Packages*.
 
 ## Lugha ya msingi na uthibitisho wa barua pepe
-- Tovuti inafunguka kwa **Kiswahili** kwa kila mtu mpaka achague lugha nyingine kwenye menyu (lugha ya kivinjari haitumiki). Kubadilisha: weka `SITE_LANGUAGE=en` (au `ar`, `fr`) kwenye Render.
+- Tovuti inafunguka kwa **Kiingereza** kwa kila mtu mpaka achague lugha nyingine kwenye menyu (lugha ya kivinjari haitumiki). Kubadilisha: weka `SITE_LANGUAGE=sw` (au `ar`, `fr`) kwenye mipangilio ya hosting.
 - Anayejisajili anatumiwa barua pepe yenye **code ya tarakimu 6** na **kiungo cha kuwezesha**; hawezi kuingia kwenye akaunti yake mpaka atumie mojawapo. Hii inafanya kazi tu ikiwa seva inaweza kutuma barua pepe (`BREVO_API_KEY` au `RESEND_API_KEY` au `EMAIL_HOST`); vinginevyo uthibitisho unaachwa ili watu wasikwame.

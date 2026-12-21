@@ -160,6 +160,35 @@ class MemberAreaTests(TestCase):
         self.client.post(reverse("m_verify"), {"subject": "Verify me", "message": "ID attached"})
         self.assertFalse(SupportTicket.objects.filter(kind="verification").exists())
 
+    def test_verification_request_with_id_photo(self):
+        import tempfile
+        from django.core.files.uploadedfile import SimpleUploadedFile
+        from django.test import override_settings
+        r = self.client.get(reverse("m_dashboard"))
+        self.assertContains(r, 'class="vcta"'); self.assertContains(r, reverse("m_verify"))
+        self.assertContains(self.client.get(reverse("m_profile")), 'class="vcta"')
+        self.assertContains(r, 'class="mh-vb get"')          # the user menu offers the badge too
+        page = self.client.get(reverse("m_verify"))
+        self.assertContains(page, 'type="file" name="attachment"'); self.assertContains(page, 'name="id_type"')
+        with tempfile.TemporaryDirectory() as tmp, override_settings(MEDIA_ROOT=tmp):
+            bad = self.client.post(reverse("m_verify"), {"id_type": "nida", "attachment": SimpleUploadedFile("id.exe", b"MZ", "application/octet-stream")})
+            self.assertEqual(bad.status_code, 200)
+            self.assertFalse(SupportTicket.objects.filter(kind="verification").exists())
+            ok = self.client.post(reverse("m_verify"), {"id_type": "passport", "message": "",
+                                                       "attachment": SimpleUploadedFile("id.jpg", b"\xff\xd8\xff fake", "image/jpeg")})
+            self.assertRedirects(ok, reverse("m_verify"))
+        t = SupportTicket.objects.get(kind="verification", user=self.user)
+        self.assertIn("Passport", t.subject); self.assertTrue(t.message)
+        self.assertContains(self.client.get(reverse("m_dashboard")), 'class="vcta wait"')    # the request now shows as being reviewed
+        self.me.verified = True; self.me.save()
+        d = self.client.get(reverse("m_dashboard"))
+        self.assertNotContains(d, 'class="vcta'); self.assertContains(d, 'class="mh-vb"')
+        self.assertContains(self.client.get(reverse("m_verify")), "img/verified-badge.webp")
+
+    def test_verified_members_carry_the_badge(self):
+        self.assertContains(self.client.get(reverse("m_find")), "img/verified-badge-sm.webp")   # Amina is verified
+        self.assertContains(self.client.get(reverse("member", args=[self.amina.pk])), "img/verified-badge.webp")
+
     def test_event_registration_rules(self):
         past = Event.objects.create(title="Old", date=date.today() - timedelta(days=3), city="Arusha")
         full = Event.objects.create(title="Full", date=date.today() + timedelta(days=3), city="Arusha", capacity=1)
