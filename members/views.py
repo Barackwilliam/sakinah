@@ -6,6 +6,7 @@ from django.contrib import messages
 from django.contrib.auth import logout, update_session_auth_hash
 from django.contrib.auth.decorators import login_required
 from core.forms import PasswordChangeForm
+from django import forms
 from django.contrib.sessions.models import Session
 from django.core.paginator import Paginator
 from django.db.models import Count, Max, Q
@@ -586,6 +587,10 @@ def membership(request):
     me.refresh_from_db()
     Form = PlanCheckoutForm if online else PaymentRequestForm
     form = Form(request.POST or None, plans=plans, initial={"plan": request.GET.get("pay"), "phone": me.phone})
+    # "Upgrade Now" opens the pay page for that one plan (?pay=<id>): the plan is fixed there and the other packages are hidden
+    want = request.POST.get("plan") if request.method == "POST" else request.GET.get("pay")
+    chosen = next((p for p in plans if p.price and str(p.pk) == str(want)), None)
+    if chosen: form.fields["plan"].widget = forms.HiddenInput()
     free = next((p for p in plans if not p.price), plans[0] if plans else None)
     current = next((p for p in plans if me.is_premium and p.pk == me.plan_id), free)
     if request.method == "POST" and online and form.is_valid():
@@ -625,7 +630,7 @@ def membership(request):
     compare = [(t, [t in inc for inc in included]) for t in feats]
     return page(request, "members/membership.html", {"me": me, "plans": plans, "tab": tab, "form": form, "faq": faq, "benefits": benefits,
         "history": Payment.objects.filter(user=request.user).select_related("plan"), "compare": compare, "show_pay": request.method == "POST" or "pay" in request.GET,
-        "current": current, "prices": {str(p.pk): p.price for p in plans}, "online": online, "pending": Payment.objects.filter(user=request.user, status="pending").select_related("plan").first()}, "membership", search_hint=_l("Search members, events, topics..."))
+        "current": current, "chosen": chosen, "prices": {str(p.pk): p.price for p in plans}, "online": online, "pending": Payment.objects.filter(user=request.user, status="pending").select_related("plan").first()}, "membership", search_hint=_l("Search members, events, topics..."))
 
 @login_required
 def receipt(request, pk):

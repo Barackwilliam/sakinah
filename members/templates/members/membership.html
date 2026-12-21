@@ -21,6 +21,9 @@
     {% if show_pay %}
     <section class="box paybox" id="pay">
       <h3 class="bh"><svg class="mag"><use href="{{ micons }}#m-card"/></svg>{% translate "Upgrade your plan" %}<a class="ed" href="?tab={{ tab }}">{% translate "Close" %}</a></h3>
+      {% if chosen %}<div class="pchosen {{ chosen.style }}">{% if chosen.icon %}<img src="{{ chosen.icon.url }}" alt="">{% else %}<img src="{% static 'img/member/plan' %}{{ chosen.icon_n }}.jpg" alt="">{% endif %}
+        <div><h4>{{ chosen.name|tr }}</h4><div class="pp"><b>{% blocktranslate with price=chosen.price|intcomma %}TSh {{ price }}{% endblocktranslate %}</b><span>{{ chosen.period|tr }}</span></div>
+        <ul class="tlist">{% for ok, t in chosen.feature_list %}{% if ok %}<li><svg><use href="{{ micons }}#m-check-c"/></svg>{{ t }}</li>{% endif %}{% endfor %}</ul></div></div>{% endif %}
       <div class="pay-g">
         {% if online %}
         <div class="pay-how"><b>{% translate "Pay for several months" %}</b>
@@ -29,9 +32,9 @@
         <div class="pay-how"><b>{% translate "How to pay" %}</b><p>{{ site.payment_instructions|tr|linebreaksbr }}</p>
           <ol><li>{% translate "Pay the amount for your plan by mobile money or bank." %}</li><li>{% translate "Enter the phone number and the transaction reference below." %}</li><li>{% translate "Our team confirms the payment and activates your plan." %}</li></ol></div>
         {% endif %}
-        <form method="post" class="fform">{% csrf_token %}
+        <form method="post" class="fform{% if online %} buy{% endif %}">{% csrf_token %}
           {% if form.non_field_errors %}<p class="ferr">{{ form.non_field_errors|join:" " }}</p>{% endif %}
-          <div class="fgrid two">{% for f in form %}{% include "members/_field.html" %}{% endfor %}</div>
+          {% for f in form.hidden_fields %}{{ f }}{% endfor %}<div class="fgrid two">{% for f in form.visible_fields %}{% include "members/_field.html" %}{% endfor %}</div>
           <p class="paytotal">{% translate "Total:" %} <b id="paytotal">&mdash;</b></p>
           <div class="fbtns">{% if online %}<button class="btn lg"><svg><use href="{{ micons }}#m-lock"/></svg>{% translate "Pay with Pesapal" %}</button>
             {% else %}<button class="btn lg">{% translate "Submit Payment Details" %}<svg><use href="{{ micons }}#m-arrow"/></svg></button>{% endif %}</div>
@@ -40,7 +43,7 @@
     </section>
     {% endif %}
 
-    {% if tab == 'plans' %}
+    {% if tab == 'plans' and not chosen %}
     <div class="plans">
       {% for p in plans %}
       <article class="plan {{ p.style }}{% if p.popular %} pop{% endif %}{% if p.pk == current.pk %} cur{% endif %}">
@@ -50,16 +53,14 @@
         <div class="pp"><b>{% blocktranslate with price=p.price|intcomma %}TSh {{ price }}{% endblocktranslate %}</b><span>{{ p.period|tr }}</span></div>
         <ul class="tlist">{% for ok, t in p.feature_list %}{% if ok %}<li><svg><use href="{{ micons }}#m-check-c"/></svg>{{ t }}</li>{% endif %}{% endfor %}</ul>
         {% if not p.price %}<span class="btn pbtn curb">{% if p.pk == current.pk %}{% translate "Current Plan" %}{% else %}{% translate "Free Plan" %}{% endif %}</span>
-        {% elif online %}<form method="post" class="buy">{% csrf_token %}<input type="hidden" name="plan" value="{{ p.pk }}"><input type="hidden" name="months" value="1">
-          <button class="btn pbtn">{% if p.pk == current.pk %}{% translate "Renew Plan" %}{% elif me.is_premium and p.price < current.price %}{% translate "Switch Plan" %}{% else %}{% translate "Upgrade Now" %}{% endif %}</button></form>
-        {% elif p.pk == current.pk %}<span class="btn pbtn curb">{% translate "Current Plan" %}</span>
-        {% else %}<a class="btn pbtn" href="?tab=plans&amp;pay={{ p.pk }}#pay">{% if me.is_premium and p.price < current.price %}{% translate "Switch Plan" %}{% else %}{% translate "Upgrade Now" %}{% endif %}</a>{% endif %}
+        {% elif p.pk == current.pk and not online %}<span class="btn pbtn curb">{% translate "Current Plan" %}</span>
+        {% else %}<a class="btn pbtn" href="?pay={{ p.pk }}">{% if p.pk == current.pk %}{% translate "Renew Plan" %}{% elif me.is_premium and p.price < current.price %}{% translate "Switch Plan" %}{% else %}{% translate "Upgrade Now" %}{% endif %}</a>{% endif %}
       </article>
       {% endfor %}
     </div>
     {% endif %}
 
-    {% if tab == 'plans' or tab == 'benefits' %}
+    {% if tab == 'plans' and not chosen or tab == 'benefits' and not chosen %}
     <div class="ben-g">
       <section class="box benefits"><h3 class="bh"><svg class="mag"><use href="{{ micons }}#m-gift"/></svg>{% translate "Membership Benefits" %}</h3>
         <div class="ben">{% for ic, t, d, tone in benefits %}<div class="{{ tone }}"><svg><use href="{{ micons }}#m-{{ ic }}"/></svg><span><b>{{ t }}</b><small>{{ d }}</small></span></div>{% endfor %}</div></section>
@@ -69,10 +70,10 @@
     </div>
     {% endif %}
 
-    {% if tab == 'compare' %}
+    {% if tab == 'compare' and not chosen %}
     <section class="box tbl-wrap"><table class="ctable"><thead><tr><th>{% translate "Feature" %}</th>{% for p in plans %}<th class="{{ p.style }}">{{ p.name|tr }}<small>{% blocktranslate with price=p.price|intcomma %}TSh {{ price }}{% endblocktranslate %}</small></th>{% endfor %}</tr></thead>
       <tbody>{% for t, row in compare %}<tr><td>{{ t }}</td>{% for ok in row %}<td>{% if ok %}<svg class="ok"><use href="{{ micons }}#m-check-c"/></svg>{% else %}<svg class="muted"><use href="{{ micons }}#m-x-c"/></svg>{% endif %}</td>{% endfor %}</tr>{% endfor %}
-      <tr><td></td>{% for p in plans %}<td>{% if p.pk == current.pk %}<span class="muted">{% translate "Current" %}</span>{% elif p.price and online %}<form method="post" class="buy">{% csrf_token %}<input type="hidden" name="plan" value="{{ p.pk }}"><input type="hidden" name="months" value="1"><button class="btn sm">{% translate "Choose" %}</button></form>{% elif p.price %}<a class="btn sm" href="?tab=compare&amp;pay={{ p.pk }}#pay">{% translate "Choose" %}</a>{% endif %}</td>{% endfor %}</tr></tbody></table></section>
+      <tr><td></td>{% for p in plans %}<td>{% if p.pk == current.pk %}<span class="muted">{% translate "Current" %}</span>{% elif p.price %}<a class="btn sm" href="?pay={{ p.pk }}">{% translate "Choose" %}</a>{% endif %}</td>{% endfor %}</tr></tbody></table></section>
     {% endif %}
 
     {% if tab == 'mine' %}
@@ -122,6 +123,6 @@
 var pl=f.querySelector('[name=plan]'),mo=f.querySelector('[name=months]'),out=document.getElementById('paytotal');
 function upd(){var v=(prices[pl.value]||0)*(+mo.value||1);out.textContent=v?'TSh '+v.toLocaleString('en-US'):'—'}pl.onchange=mo.onchange=upd;upd();
 var b=document.getElementById('pay');if(b)b.scrollIntoView({block:'start'});})();
-// one tap on a plan starts the payment: stop double taps and show that the payment page is opening
+// one tap on Pay starts the payment: stop double taps and show that the payment page is opening
 document.querySelectorAll('form.buy').forEach(function(f){f.addEventListener('submit',function(e){var btn=f.querySelector('button');
-  if(f.dataset.sent){e.preventDefault();return}f.dataset.sent=1;btn.classList.add('wait');btn.textContent=gettext('Opening payment…')})});</script>{% endblock %}
+  if(!btn)return;if(f.dataset.sent){e.preventDefault();return}f.dataset.sent=1;btn.classList.add('wait');btn.textContent=gettext('Opening payment…')})});</script>{% endblock %}

@@ -99,7 +99,8 @@ python manage.py makemessages -l sw -l ar -l fr -l en && msgfmt --check (compile
 - **Kiswahili is the default language, with four in total (sw/en/ar/fr).** The audience is Tanzanian; the language is kept in a cookie.
 - **Starter database content is translated with `|tr`/`|trlines`, registered in `core/content_strings.py`.** Text the admin writes is shown exactly as written.
 - **In the sw catalogue, an entry that matches the msgid keeps msgstr = msgid.** If it is empty, Django falls back to English.
-- **Pesapal is embedded in an iframe on our own checkout page (`payments/pay/<invoice>/`).** Payment is one tap, and the page follows the status itself.
+- **Pesapal is embedded in an iframe on our own checkout page (`payments/pay/<invoice>/`).** The page follows the status itself.
+- **"Upgrade Now" opens the pay page for that one plan (`/account/membership/?pay=<plan id>`, client's request): plan summary, months and total, no other packages; Pay with Pesapal then opens the checkout.** Close (or Back) returns to the packages.
 - **Advertisers have separate accounts and login (`/advertise/`).** Members and advertisers must not mix.
 - **Email verification is skipped if email cannot be sent.** That way nobody gets locked out; the error is shown in Communication.
 - **"1 month" = 30 days (`days_per_month`).** Plans: Free, Basic 30,000, Silver 50,000, Gold 70,000, Tanzanite 100,000 (migration 0036). Banners 1,000–1,500 and advert packages 50–150 are still test prices.
