@@ -212,7 +212,7 @@ def site_settings(request):
 @staff_required
 def password(request):
     from django.contrib.auth import update_session_auth_hash
-    from django.contrib.auth.forms import PasswordChangeForm
+    from core.forms import PasswordChangeForm
     form = PasswordChangeForm(request.user, request.POST or None)
     if request.method == "POST" and form.is_valid():
         update_session_auth_hash(request, form.save()); messages.success(request, _("Password changed."))

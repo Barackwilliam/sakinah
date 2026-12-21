@@ -1,5 +1,7 @@
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const lock=on=>document.body.classList.toggle('lock',on);
+// a phone or tablet: never put the cursor in a field by ourselves there, because that pops the keyboard up
+const touch=matchMedia('(pointer:coarse)').matches;
 
 // mobile menu drawer
 const burger=$('#burger'),links=$('#navlinks'),scrim=$('#scrim');
@@ -19,7 +21,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-eye]');if(
 // sign-in modal for visitors
 const md=$('#amodal');
 if(md){
-  const open=nx=>{$$('.am-next',md).forEach(i=>i.value=nx);md.hidden=false;lock(true);const f=$('form:not([hidden]) input:not([type=hidden])',md);if(f)f.focus({preventScroll:true})};
+  const open=nx=>{$$('.am-next',md).forEach(i=>i.value=nx);md.hidden=false;lock(true);const f=!touch&&$('form:not([hidden]) input:not([type=hidden])',md);if(f)f.focus({preventScroll:true})};
   const close=()=>{md.hidden=true;lock(false)};
   document.addEventListener('click',e=>{const a=e.target.closest('[data-auth]');if(a){e.preventDefault();open(a.dataset.auth)}});
   md.addEventListener('click',e=>{if(e.target===md||e.target.closest('[data-close]'))close()});
@@ -144,7 +146,7 @@ $$('[data-toggle-filters]').forEach(b=>b.addEventListener('click',()=>{const f=$
 // Services menu in the phone drawer: the arrow opens the list of services
 (function(){const dd=document.getElementById('nav-dd'); if(!dd) return; const b=dd.querySelector('.nav-dd-x');
   b.addEventListener('click',()=>{const o=dd.classList.toggle('open'); b.setAttribute('aria-expanded',o)});})();
-// A form that came back with errors: bring the first red field into view and put the cursor in it
+// A form that came back with errors: bring the first red field into view and (not on a phone) put the cursor in it
 (function(){const f=document.querySelector('.fld.bad');if(!f) return;
-  const s=document.querySelector('.ferr-sum');(s||f).scrollIntoView({block:'center'});
+  const s=document.querySelector('.ferr-sum');(s||f).scrollIntoView({block:'center'});if(touch) return;
   const i=f.querySelector('input:not([type=hidden]),select,textarea');if(i) try{i.focus({preventScroll:true})}catch(_){}})();

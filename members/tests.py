@@ -42,6 +42,20 @@ class MemberAreaTests(TestCase):
         self.assertContains(r, "Amina"); self.assertNotContains(r, "Juma Ali,")
         self.assertEqual(self.client.get(reverse("m_views"), {"age": "abc"}).status_code, 200)
 
+    def test_find_with_marital_or_religiosity_filter_works(self):
+        # their labels are lazy translations: the search log used to crash joining them (500)
+        r = self.client.get(reverse("m_find"), {"marital": "single", "practice": Member.PRACTICE[0][0], "city": "Arusha"})
+        self.assertEqual(r.status_code, 200)
+        self.assertContains(r, 'class="fp-n">3<')    # the folded filter header shows how many filters are on
+
+    def test_no_field_grabs_focus_on_load(self):
+        # autofocus pops the keyboard up on phones by itself
+        for name in ("m_password", "m_settings", "m_find"):
+            self.assertNotContains(self.client.get(reverse(name)), "autofocus", msg_prefix=name)
+        self.client.logout()
+        for name in ("login", "signup", "home", "matches"):
+            self.assertNotContains(self.client.get(reverse(name)), "autofocus", msg_prefix=name)
+
     def may_message(self):
         """Messaging needs a plan that allows it; give this member one."""
         plan = Plan.objects.create(name="Member test", price=5000, daily_messages=-1)

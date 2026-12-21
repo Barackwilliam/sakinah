@@ -162,6 +162,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:700;letter-spacing:-.01em;line-hei
 .page{padding:28px 24px 48px}.empty{color:var(--mut);padding:30px 0;text-align:center}
 .page>.sec-h h2{font-size:clamp(26px,3vw,36px)}
 .filters{grid-template-columns:repeat(4,minmax(0,1fr)) auto auto;margin:0 0 24px}
+.flt-tog{display:none}
 .chk{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink);height:44px;white-space:nowrap}.chk input{width:18px;height:18px;accent-color:var(--mag)}
 .grid-m{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
 .pager{display:flex;gap:12px;align-items:center;justify-content:center;margin-top:28px;font-size:14px}
@@ -492,6 +493,10 @@ body{font-size:14.5px}.wrap,.page{padding-inline-start:16px;padding-inline-end:1
 .cta-in{flex-direction:column;align-items:flex-start;padding:40px 16px}.cta-b{width:100%}.cta-b .btn{flex:1}
 .foot-in{grid-template-columns:1fr 1fr;padding:40px 16px 20px;gap:24px}.foot-bot{padding:16px}
 .filters{grid-template-columns:1fr 1fr}.filters .chk{grid-column:1/-1;height:auto}.filters .btn{grid-column:1/-1;height:48px}
+.filters:not(.open){display:none}.filters{margin-top:-4px}
+.flt-tog{display:flex;align-items:center;gap:10px;width:100%;height:48px;margin:0 0 14px;padding:0 16px;border:1.5px solid #d4a62a;border-radius:14px;background:#fff;color:var(--green-2);font:700 15px var(--sans);cursor:pointer}
+.flt-tog svg{width:20px;height:20px}.flt-tog b{display:grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--emerald);color:#fff;font-size:12.5px}
+.flt-tog .flt-chev{margin-inline-start:auto;transition:transform .2s}.flt-tog.open .flt-chev{transform:rotate(180deg)}
 .tabbar{display:flex;position:fixed;z-index:50;inset-inline-start:0;inset-inline-end:0;bottom:0;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-top:1px solid #e8ecea;padding:6px 6px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px rgba(40,20,40,.06)}
 .tabbar a{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:700;color:#7a7f8c;padding:4px 0;border-radius:12px}
 .tabbar svg{width:22px;height:22px}.tabbar a.on{color:var(--mag)}.tb-ic{position:relative;display:flex}.tb-ic i{position:absolute;top:-5px;inset-inline-end:-9px;min-width:17px;height:17px;border-radius:9px;background:var(--mag);color:#fff;font:700 10px/17px var(--sans);text-align:center;font-style:normal;padding:0 4px}

@@ -68,7 +68,8 @@ def matches(request):
     page = Paginator(qs, 12).get_page(q.get("page"))
     params = q.copy(); params.pop("page", None)
     return render(request, "matches.html", {"page": page, "locations": LOCATIONS, "countries": country_choices(), "ages": AGES, "f": q, "seek": seek, "religions": Member.RELIGION,
-                                            "qs": params.urlencode(), "liked": liked_ids(request), "call_why": call_block(mine)})
+                                            "qs": params.urlencode(), "liked": liked_ids(request), "call_why": call_block(mine),
+                                            "n_filters": sum(bool(q.get(k)) for k in ("age", "country", "city", "religion", "verified"))})
 
 @login_required
 def member_detail(request, pk):

@@ -1,7 +1,7 @@
 from django.utils.translation import gettext_lazy as _l
 from django.utils.translation import gettext as _, ngettext
 from django import forms
-from django.contrib.auth.forms import AuthenticationForm, UserCreationForm
+from django.contrib.auth.forms import AuthenticationForm, PasswordChangeForm as DjangoPasswordChangeForm, UserCreationForm
 from django.contrib.auth.models import User
 from .places import PlaceFormMixin, TZ
 from .models import AdvertReview, ArticleComment, Booking, Inquiry, Member, PackageReview, Report
@@ -10,6 +10,18 @@ LOCATIONS = ["Dar es Salaam", "Arusha", "Mwanza", "Dodoma", "Zanzibar", "Mbeya",
              "Mtwara", "Tabora", "Kigoma", "Shinyanga", "Singida", "Ruvuma", "Lindi", "Pwani", "Manyara", "Mara", "Rukwa", "Katavi",
              "Njombe", "Simiyu", "Geita", "Songwe", "Pemba"]
 CITY = [(c, c) for c in LOCATIONS]
+
+class NoAutofocus:
+    """Django's login, signup and password forms put `autofocus` on their first field. On a phone that opens the
+    keyboard by itself as soon as the page loads (and the sign-in modal sits on every public page), so we take it off."""
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        for f in self.fields.values(): f.widget.attrs.pop("autofocus", None)
+
+
+class PasswordChangeForm(NoAutofocus, DjangoPasswordChangeForm):
+    pass
+
 
 MIN_AGE = 18   # nobody under 18 may join or make themselves younger than 18 later
 
@@ -28,7 +40,7 @@ def check_birth_date(born):
     if age < MIN_AGE: raise forms.ValidationError(_l("You must be at least 18 years old to join Sakinah."))
     return born
 
-class SignupForm(PlaceFormMixin, UserCreationForm):
+class SignupForm(NoAutofocus, PlaceFormMixin, UserCreationForm):
     name = forms.CharField(max_length=80, label=_l("Full name"))
     email = forms.EmailField()
     gender = forms.ChoiceField(choices=Member.GENDER, label=_l("I am a"))
@@ -119,7 +131,7 @@ class ConversationForm(forms.Form):
         return d
 
 
-class LoginForm(AuthenticationForm):
+class LoginForm(NoAutofocus, AuthenticationForm):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.fields["username"].label = _l("Email address or username")

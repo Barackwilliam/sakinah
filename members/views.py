@@ -5,7 +5,7 @@ from datetime import date, timedelta
 from django.contrib import messages
 from django.contrib.auth import logout, update_session_auth_hash
 from django.contrib.auth.decorators import login_required
-from django.contrib.auth.forms import PasswordChangeForm
+from core.forms import PasswordChangeForm
 from django.contrib.sessions.models import Session
 from django.core.paginator import Paginator
 from django.db.models import Count, Max, Q
@@ -114,7 +114,7 @@ def find(request):
     if "page" not in g and any(g.get(k) for k in ("q", "country", "city", "marital", "education", "profession", "practice", "body", "age_min")):
         parts = ([f"\u201c{g['q']}\u201d"] if g.get("q") else []) + [f"{g.get('age_min')}-{g.get('age_max', '')} yrs"] * bool(g.get("age_min"))
         if g.get("country") in COUNTRY_CODES: parts.append(country_name(g["country"]))
-        parts += [dict(Member.MARITAL + Member.PRACTICE).get(g[k], g[k]) for k in ("city", "marital", "education", "profession", "practice", "body") if g.get(k)]
+        parts += [str(dict(Member.MARITAL + Member.PRACTICE).get(g[k], g[k])) for k in ("city", "marital", "education", "profession", "practice", "body") if g.get(k)]  # labels are lazy translations
         SearchLog.objects.create(user=request.user, results=qs.count(), summary=", ".join(parts)[:200])
     pg = Paginator(qs, 20).get_page(g.get("page"))
     params = g.copy(); params.pop("page", None)
@@ -123,7 +123,9 @@ def find(request):
         "educations": ["Primary", "Secondary", "Certificate", "Diploma", "Bachelor", "Master", "PhD"],
         "professions": sorted(set(Member.objects.exclude(occupation="").values_list("occupation", flat=True)))[:40],
         "bodies": ["Slim", "Average", "Athletic", "Heavy"], "qs": params.urlencode(), "view": g.get("view", "grid"), "sort": sort,
-        "pages": pg.paginator.get_elided_page_range(pg.number, on_each_side=2, on_ends=1)}, "find", no_sidebar=True, no_search=True)
+        "pages": pg.paginator.get_elided_page_range(pg.number, on_each_side=2, on_ends=1),
+        "n_filters": sum(bool(g.get(k)) for k in ("country", "city", "marital", "education", "profession", "practice", "body")) + (g.get("online") == "1")},
+        "find", no_sidebar=True, no_search=True)
 
 # ---------- my matches ----------
 MATCH_TABS = [("all", _l("All Matches")), ("mutual", _l("Mutual Matches")), ("liked_you", _l("People Who Liked You")), ("you_liked", _l("You Liked")), ("shortlisted", _l("Shortlisted"))]

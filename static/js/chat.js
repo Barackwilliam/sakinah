@@ -4,6 +4,9 @@
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const body = $('#ch-body'), form = $('#ch-form'), box = $('#ch-box');
   let last = +(body?.dataset.last) || 0, fit = () => {};
+  // On a phone, focusing the box opens the keyboard: do it only when the keyboard is already up (or on a computer).
+  const touch = matchMedia('(pointer:coarse)').matches, refocus = () => { if (!touch) box.focus(); };
+  let blurAt = 0; box?.addEventListener('blur', () => { blurAt = Date.now(); });
   const atEnd = () => !body || body.scrollHeight - body.scrollTop - body.clientHeight < 120;
   const toEnd = (smooth) => { if (body) body.scrollTo({ top: body.scrollHeight, behavior: smooth ? 'smooth' : 'auto' }); };
   toEnd(); addEventListener('load', () => toEnd());
@@ -19,11 +22,12 @@
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const file = $('.ch-file input'), text = box.value.trim();
-      if (!text && !file.files.length) return box.focus();
+      const typing = document.activeElement === box || Date.now() - blurAt < 800;   // was the keyboard up when Send was tapped?
+      if (!text && !file.files.length) return refocus();
       const fd = new FormData(form);
       const pending = draft(text, file.files[0]);                 // shows at once, greyed, with a little clock
       box.value = ''; fit(); file.value = ''; $('.ch-file').classList.remove('has'); $('.ch-prev')?.remove();
-      box.focus(); toEnd(true);
+      if (typing || !touch) box.focus(); toEnd(true);
       try {
         const r = await fetch(location.pathname, { method: 'POST', body: fd, credentials: 'same-origin',
                                                    headers: { 'X-Requested-With': 'fetch' } });
@@ -31,8 +35,8 @@
         if (j.ok && j.html) { swap(pending, j.html, j.id); } else { failed(pending, j.error); }
       } catch (_) { failed(pending, gettext('Ujumbe haukutumwa. Angalia mtandao wako.')); }
     });
-    $$('[data-emo]').forEach((b) => b.addEventListener('click', () => { box.value += b.dataset.emo; box.focus(); fit(); $('.ch-emo').open = false; }));
-    $$('[data-say]').forEach((b) => b.addEventListener('click', () => { box.value = b.dataset.say; box.focus(); fit(); }));
+    $$('[data-emo]').forEach((b) => b.addEventListener('click', () => { box.value += b.dataset.emo; refocus(); fit(); $('.ch-emo').open = false; }));
+    $$('[data-say]').forEach((b) => b.addEventListener('click', () => { box.value = b.dataset.say; refocus(); fit(); }));
 
     // photo: show what is about to be sent, with a way to remove it
     const file = $('.ch-file input');

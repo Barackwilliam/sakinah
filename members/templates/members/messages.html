@@ -92,9 +92,10 @@
 window.last=0;
 (function(){var b=document.getElementById('cbody');function end(){if(b)b.scrollTop=b.scrollHeight}end();window.addEventListener('load',end);
 var t=document.getElementById('cbox');if(!t)return;
+var touch=matchMedia('(pointer:coarse)').matches;function refocus(){if(!touch)t.focus()}  // on a phone focus() pops the keyboard
 function fit(){t.style.height='auto';t.style.height=Math.min(t.scrollHeight,120)+'px'}t.addEventListener('input',fit);
 t.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey&&window.innerWidth>760){e.preventDefault();if(t.value.trim()||t.form.querySelector('input[type=file]:not([value=""])'))t.form.submit()}});
-document.querySelectorAll('[data-emo]').forEach(function(x){x.onclick=function(){t.value+=x.dataset.emo;t.focus();fit()}});
+document.querySelectorAll('[data-emo]').forEach(function(x){x.onclick=function(){t.value+=x.dataset.emo;refocus();fit()}});
 document.querySelectorAll('.cfile input').forEach(function(i){i.onchange=function(){document.querySelectorAll('.cfile input').forEach(function(o){if(o!==i)o.value=''});
   i.parentNode.classList.toggle('has',!!i.files.length);if(i.files.length&&!t.value)t.placeholder=i.files[0].name+gettext(' - add a caption or press send')}});
 function esc(x){return x.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -103,7 +104,7 @@ window.chatAppend=function(html){if(!b)return false;var h=document.createElement
   var s=b.querySelector('.cstart');if(s)s.remove();while(h.firstChild)b.appendChild(h.firstChild);end();return true};
 t.form.addEventListener('submit',function(e){
   var f=[].some.call(t.form.querySelectorAll('.cfile input'),function(i){return i.files.length});
-  var text=t.value.trim();e.preventDefault();if(!text&&!f)return t.focus();
+  var text=t.value.trim();e.preventDefault();if(!text&&!f)return refocus();
   var fd=new FormData(t.form),wait=document.createElement('div');
   wait.className='bub me waiting';wait.innerHTML='<div><p>'+esc(text)+'<time>&hellip;</time></p></div>';
   var s=b.querySelector('.cstart');if(s)s.remove();b.appendChild(wait);end();
