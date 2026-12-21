@@ -6123,7 +6123,7 @@ msgid ""
 msgstr ""
 
 #: core/models.py:154
-msgid "Default (Kiswahili)"
+msgid "Default (English)"
 msgstr ""
 
 #: core/models.py:155

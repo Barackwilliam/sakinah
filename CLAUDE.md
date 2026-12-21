@@ -96,7 +96,7 @@ python manage.py makemessages -l sw -l ar -l fr -l en && msgfmt --check (compile
 - **Other:** `SITE_LANGUAGE`, `SEED_ON_DEPLOY`, `WATERMARK_EXISTING`
 
 ## 🧭 Key decisions
-- **Kiswahili is the default language, with four in total (sw/en/ar/fr).** The audience is Tanzanian; the language is kept in a cookie.
+- **English is the default language (`SITE_LANGUAGE`, default "en"; client's request, Dec 2026), with four in total (en/sw/ar/fr).** Everyone sees English until they pick another language; the choice is kept in a cookie and on the member's profile.
 - **Starter database content is translated with `|tr`/`|trlines`, registered in `core/content_strings.py`.** Text the admin writes is shown exactly as written.
 - **In the sw catalogue, an entry that matches the msgid keeps msgstr = msgid.** If it is empty, Django falls back to English.
 - **Pesapal is embedded in an iframe on our own checkout page (`payments/pay/<invoice>/`).** Payment is one tap, and the page follows the status itself.

@@ -153,8 +153,8 @@ class Member(models.Model):
     notify_matches = models.BooleanField(default=True)
     notify_events = models.BooleanField(default=True)
     notify_system = models.BooleanField(default=True)
-    # each language in its own name, so a member can always find theirs; blank = not chosen, the site's language (Kiswahili)
-    LANGUAGES = [("", _("Default (Kiswahili)"))] + list(settings.LANGUAGES)
+    # each language in its own name, so a member can always find theirs; blank = not chosen, the site's language (English)
+    LANGUAGES = [("", _("Default (English)"))] + list(settings.LANGUAGES)
     THEMES = [("light", _("Light Mode")), ("dark", _("Dark Mode"))]
     ui_language = models.CharField(max_length=2, choices=LANGUAGES, default="", blank=True, verbose_name=_("Language"))
     ui_theme = models.CharField(max_length=5, choices=THEMES, default="light", verbose_name=_("Theme"))

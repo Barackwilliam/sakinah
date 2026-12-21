@@ -6408,8 +6408,8 @@ msgid ""
 msgstr "اختيار العضو عند الرفع: تُغطّى الوجوه بتمويه ناعم قبل حفظ الصورة."
 
 #: core/models.py:154
-msgid "Default (Kiswahili)"
-msgstr "الافتراضية (السواحلية)"
+msgid "Default (English)"
+msgstr "الافتراضية (الإنجليزية)"
 
 #: core/models.py:155
 msgid "Light Mode"
