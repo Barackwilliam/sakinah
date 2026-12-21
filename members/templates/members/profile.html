@@ -2,11 +2,12 @@
 {% block content %}
 {% include "members/_banner.html" with icon="user" title=_("My Profile") sub=_("Manage your profile information to get better matches.") quote=_("Na Mwenyezi Mungu aliwaumba kwa jozi.") ref=_("Qur'an 78:8") art="mosque" %}
 {% include "members/_ptabs.html" %}
+{% include "members/_verify_cta.html" %}
 <div class="pgrid">
   <section class="box pcard">
     <div class="pc-ph">{% if me.photo %}<img src="{{ me.photo.url }}" alt="">{% else %}<b>{{ me.name|first }}</b>{% endif %}<a href="{% url 'm_photos' %}" aria-label="{% translate 'Change photo' %}"><svg><use href="{{ micons }}#m-camera"/></svg></a></div>
     <div class="pc-b">
-      <div class="pc-h"><h2>{{ me.name }}{% if me.verified %}<svg class="ok"><use href="{{ micons }}#m-check-c"/></svg>{% endif %}</h2><a class="btn o sm" href="{% url 'm_profile_edit' %}">{% translate "Edit Profile" %}</a></div>
+      <div class="pc-h"><h2>{{ me.name }}{% if me.verified %}{% include "partials/vbadge.html" with cls="vb-in vb-name" sm=1 %}{% endif %}</h2><a class="btn o sm" href="{% url 'm_profile_edit' %}">{% translate "Edit Profile" %}</a></div>
       {% if me.is_premium %}<span class="prem"><svg><use href="{{ micons }}#m-crown"/></svg>{% translate "Premium Member" %}</span>{% else %}<a class="prem free" href="{% url 'm_membership' %}">{% translate "Free Member &middot; Upgrade" %}</a>{% endif %}
       <ul class="ilist">
         <li><svg><use href="{{ micons }}#m-user"/></svg>{% blocktranslate with age=me.age %}{{ age }} years old{% endblocktranslate %}</li>

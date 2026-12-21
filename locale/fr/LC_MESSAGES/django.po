@@ -19305,6 +19305,74 @@ msgstr "Tous les pays"
 msgid "Region in Tanzania"
 msgstr "Région en Tanzanie"
 
+msgid "National ID (NIDA)"
+msgstr "Carte d’identité nationale (NIDA)"
+
+msgid "Passport"
+msgstr "Passeport"
+
+msgid "Driving licence"
+msgstr "Permis de conduire"
+
+msgid "Other official ID"
+msgstr "Autre pièce d’identité officielle"
+
+msgid "Type of ID"
+msgstr "Type de pièce d’identité"
+
+msgid "Photo of your ID"
+msgstr "Photo de votre pièce d’identité"
+
+msgid "Note for our team (optional)"
+msgstr "Note pour notre équipe (facultatif)"
+
+msgid "Send a photo (JPG, PNG, WEBP, HEIC) or a PDF."
+msgstr "Envoyez une photo (JPG, PNG, WEBP, HEIC) ou un PDF."
+
+#, python-format
+msgid "The file is too large. The limit is %(mb)s MB."
+msgstr "Le fichier est trop volumineux. La limite est de %(mb)s Mo."
+
+msgid "Your verification request is being reviewed"
+msgstr "Votre demande de vérification est en cours d’examen"
+
+msgid "We will let you know as soon as our team approves it."
+msgstr "Nous vous préviendrons dès que notre équipe l’aura approuvée."
+
+msgid "Get the Verified Member badge"
+msgstr "Obtenez le badge Membre vérifié"
+
+msgid "Upload a photo of your ID. Verified members get more trust and more replies."
+msgstr "Envoyez une photo de votre pièce d’identité. Les membres vérifiés inspirent plus confiance et reçoivent plus de réponses."
+
+msgid "View request"
+msgstr "Voir la demande"
+
+msgid "Verify now"
+msgstr "Vérifier maintenant"
+
+msgid "Send a clear photo of your ID. When our team approves it, this badge shows on your profile and next to your name in member lists."
+msgstr "Envoyez une photo nette de votre pièce d’identité. Dès que notre équipe l’approuve, ce badge apparaît sur votre profil et à côté de votre nom dans les listes de membres."
+
+msgid "Choose your type of ID"
+msgstr "Choisissez votre type de pièce d’identité"
+
+msgid "Take a photo or upload your ID"
+msgstr "Prenez une photo ou envoyez votre pièce d’identité"
+
+msgid "The whole card must show, with the writing easy to read."
+msgstr "La carte entière doit être visible et le texte lisible."
+
+msgid "Tap here to choose a photo"
+msgstr "Touchez ici pour choisir une photo"
+
+#, python-format
+msgid "JPG, PNG, HEIC or PDF, up to %(mb)s MB"
+msgstr "JPG, PNG, HEIC ou PDF, jusqu’à %(mb)s Mo"
+
+msgid "Only our admin team sees this photo. Other members never see it."
+msgstr "Seule notre équipe d’administration voit cette photo. Les autres membres ne la voient jamais."
+
 #~ msgid "Prefer to see everything at once?"
 #~ msgstr "Vous préférez tout voir d’un coup ?"
 

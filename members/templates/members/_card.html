@@ -5,11 +5,12 @@
     {% if mode == 'liked' %}<span class="st-pill liked"><svg><use href="{{ micons }}#m-heart"/></svg>{% translate "Liked your profile" %}</span>
     {% elif mode == 'views' %}{% if m.is_online %}<span class="st-pill">{% translate "Online" %}</span>{% elif m.viewed_at.date == now.date %}<span class="st-pill off">{% translate "Today" %}</span>{% else %}<span class="st-pill off">{{ m.viewed_at|ago }}</span>{% endif %}
     {% else %}<span class="st-pill{% if not m.is_online %} off{% endif %}">{% if m.is_online %}{% translate "Online" %}{% else %}{% translate "Offline" %}{% endif %}</span>{% endif %}
+    {% if m.verified %}{% include "partials/vbadge.html" with cls="vb-ph vb-mc" sm=1 %}{% endif %}
     {% if mode == 'views' and m.is_online %}<span class="ago">{{ m.viewed_at|ago }}</span>{% elif mode == 'liked' %}<span class="ago">{{ m.liked_at|ago }}</span>{% endif %}
   </a>
   {% if not locked %}<form method="post" action="{% url 'like' m.pk %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}"><button class="hb" aria-label="{% translate 'Like' %}"><svg><use href="{{ micons }}#m-heart{% if not m.i_liked %}-o{% endif %}"/></svg></button></form>{% endif %}
   <div class="mc-b">
-    <h3>{{ m.first_name }}{% if m.show_age %}, {{ m.age }}{% endif %}{% if m.verified and mode != 'match' and mode != 'views' %}<svg><use href="{{ micons }}#m-check-c"/></svg>{% endif %}</h3>
+    <h3>{{ m.first_name }}{% if m.show_age %}, {{ m.age }}{% endif %}</h3>
     <ul><li><svg><use href="{{ micons }}#m-pin"/></svg>{{ m.place_short }}</li><li><svg><use href="{{ micons }}#m-cap"/></svg>{{ m.occupation|default:"&mdash;" }}</li>
       <li><svg><use href="{{ micons }}#m-pray"/></svg>{{ m.practice_label }}</li>
       {% if mode == 'match' %}<li class="mm"><svg><use href="{{ micons }}#m-heart"/></svg>{% if m.is_mutual %}{% translate "Mutual Match" %}{% elif m.likes_me %}{% translate "Likes You" %}{% else %}{% translate "You Liked" %}{% endif %}</li>

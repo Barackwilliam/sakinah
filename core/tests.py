@@ -92,7 +92,7 @@ class FlowTests(TestCase):
         r = self.client.get(reverse("matches"))
         self.assertContains(r, 'id="amodal"')
         self.assertContains(r, f'data-auth="{reverse("thread", args=[self.amina.pk])}"')
-        self.assertContains(r, "Imethibitishwa")
+        self.assertContains(r, "img/verified-badge.webp")     # verified members carry the Verified Member badge
         self.signup()
         from core.testing import ready_all; ready_all()
         r = self.client.get(reverse("matches"), {"seek": "F"})
