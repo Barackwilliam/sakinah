@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Render build step: install packages, collect static files, update the database.
+# Build step (Render and DigitalOcean App Platform): install packages, collect static files, update the database.
 set -o errexit
 
-# --- the steps the site cannot run without: a failure here stops the deploy, and Render keeps serving the old build
+# --- the steps the site cannot run without: a failure here stops the deploy, and the host keeps serving the old build
 pip install --upgrade pip
 pip install -r requirements.txt
 python manage.py collectstatic --no-input

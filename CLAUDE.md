@@ -47,7 +47,7 @@ Sakinah (sakinah.co.tz) is a Tanzanian marriage-matchmaking site built on Islami
 - **Backend:** Django 5+, served as ASGI by uvicorn; Django Channels carries live updates over WebSockets (`core/live.py`).
 - **Database:** Postgres on Supabase in production (`DATABASE_URL`, psycopg 3 with a small connection pool), SQLite locally.
 - **Auth:** Django auth (members, advertisers, staff), with email verification by code or link.
-- **Hosting:** Render (`render.yaml`, `build.sh`). Media is stored in Supabase Storage (S3), static files are served by WhiteNoise.
+- **Hosting:** moving from Render (`render.yaml`) to DigitalOcean App Platform (`.do/app.yaml`, guide `DEPLOY-DIGITALOCEAN.md`); both run `build.sh`. Media is stored in Supabase Storage (S3), static files are served by WhiteNoise.
 - **External services:**
   - Pesapal API 3.0 (payments)
   - Brevo or Resend (email)
@@ -74,7 +74,7 @@ uvicorn config.asgi:application --port 8000   # like production: live updates (W
 python manage.py test
 python manage.py makemessages -l sw -l ar -l fr -l en && msgfmt --check (compile each .po)
 ```
-- **Deploy:** Render runs `./build.sh`, which does `migrate`, `ensure_admin`, `seed`, `restore_media` and `make_thumbs`. The start command is in `render.yaml` (uvicorn, one process).
+- **Deploy:** the host runs `./build.sh` (`migrate`, `ensure_admin`, `seed`, `restore_media`, `make_thumbs`). The start command (uvicorn, one process, port 8080 on DigitalOcean) is in `.do/app.yaml` / `render.yaml`.
 
 ## 🔑 Environment variables
 - **Django:**
@@ -92,6 +92,7 @@ python manage.py makemessages -l sw -l ar -l fr -l en && msgfmt --check (compile
   - `DEFAULT_FROM_EMAIL`
 - **Calls:** `CLOUDFLARE_TURN_KEY_ID`, `CLOUDFLARE_TURN_API_TOKEN` (or `TURN_URLS`, `TURN_USERNAME`, `TURN_CREDENTIAL`)
 - **Live updates and database pool:** `REDIS_URL` (optional; needed before running more than one server process), `DB_POOL_MAX` (default 8)
+- **Hosting:** `PRODUCTION=True` (any host but Render: DEBUG off, HTTPS on, SECRET_KEY required), `APP_DOMAIN` (DigitalOcean's `*.ondigitalocean.app`, added to ALLOWED_HOSTS). Names to fill in: `.do/env.template`.
 - **Other:** `SITE_LANGUAGE`, `SEED_ON_DEPLOY`, `WATERMARK_EXISTING`
 
 ## 🧭 Key decisions
@@ -122,6 +123,7 @@ python manage.py makemessages -l sw -l ar -l fr -l en && msgfmt --check (compile
 - **Members outside Tanzania: a `Member.country` field (ISO code, default TZ, migration 0039) plus the existing `city` field as "the region" (`core/places.py`).** One field in the database; its label follows the country (Tanzania Mkoa with the 28-region list, Kenya County, US State, Oman Governorate, UAE Emirate, else Eneo) and outside Tanzania it is free text with an example hint (`static/js/places.js` switches the control). No street address, for members' safety. Our own country list in code, no new package. Profiles show "Nairobi, Kenya" (`Member.place`), cards in Tanzania show only the region (`place_short`). Search has a country filter (`filter_place`); adverts and events keep Tanzanian regions.
 - **Locked profile details (anti-fraud, client's request): name, age, date of birth, gender, country, city, religion, marital status, occupation, education, phone and main photo (`core/profile_changes.py` LOCKED). Country and region are approved or rejected together (`PAIRED`).** Filling an empty one saves at once; changing or removing a filled one creates a `ProfileChange` (migration 0038) and the profile keeps the old value until staff approve it in Dashboard > Members > Profile Changes; the member gets a notification either way. Gallery photos, about me, interests and preferences stay free. Forms use `LockedFieldsMixin`.
 - **In the profile wizard only the 80% steps are required (client's request).** They are what lets a member use the site; the optional steps can be skipped so long forms do not put people off.
+- **DigitalOcean App Platform in Frankfurt, 1 GB, one container, TCP health check (client's request to leave Render).** No sleeping like Render's free plan; Frankfurt sits next to Supabase eu-central-1; OpenCV needs more than 512 MB; one container because live updates have no Redis yet.
 - **The admin dashboard is on its own subdomain (`ADMIN_HOST`, `AdminHostMiddleware`).** This keeps it away from the public site.
 
 ## 📐 Conventions
@@ -173,9 +175,9 @@ python manage.py makemessages -l sw -l ar -l fr -l en && msgfmt --check (compile
 - No known bugs right now. Live Pesapal and Brevo have not been tested here, because the network blocks those sites.
 
 ## 🎯 Next steps (by priority)
-1. On Render, set the Start Command to the one in `render.yaml` (uvicorn) if the service is not managed by the Blueprint; with the old gunicorn command the site works but without live updates.
+1. Move to DigitalOcean following `DEPLOY-DIGITALOCEAN.md` (create the app, env vars, test on `*.ondigitalocean.app`, move DNS, then suspend Render). The member role "Modifier" may not be allowed to create an app: the team owner may have to make it Member.
 2. Confirm live payments and Brevo email (the "Send test email" button) after deploy; verification and password-reset emails need `BREVO_API_KEY` and a sender verified in Brevo.
 3. Refund Policy page for Pesapal approval (same template as Terms/Privacy).
 4. Social media links in the footer (Facebook, Instagram, YouTube, WhatsApp) still point to `#`.
 
-Last updated: 2026-12-15.
+Last updated: 2026-12-21.

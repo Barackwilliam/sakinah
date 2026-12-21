@@ -7,14 +7,19 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(BASE_DIR / ".env")
 
 ON_RENDER = bool(os.getenv("RENDER"))  # Render sets RENDER=true on every service
-DEBUG = os.getenv("DEBUG", "False" if ON_RENDER else "True") == "True"
-SECRET_KEY = os.getenv("SECRET_KEY", "" if ON_RENDER else "dev-key")
+# Any other host (DigitalOcean App Platform: .do/app.yaml) sets PRODUCTION=True: the same safe defaults as on Render
+LIVE = ON_RENDER or os.getenv("PRODUCTION", "False") == "True"
+DEBUG = os.getenv("DEBUG", "False" if LIVE else "True") == "True"
+SECRET_KEY = os.getenv("SECRET_KEY", "" if LIVE else "dev-key")
 if not SECRET_KEY: raise RuntimeError("Set the SECRET_KEY environment variable.")
 ALLOWED_HOSTS = [h.strip() for h in os.getenv("ALLOWED_HOSTS", "*" if DEBUG else "").split(",") if h.strip()]
 CSRF_TRUSTED_ORIGINS = [o.strip() if "://" in o else f"https://{o.strip()}" for o in os.getenv("CSRF_TRUSTED_ORIGINS", "").split(",") if o.strip()]
 if os.getenv("RENDER_EXTERNAL_HOSTNAME"):  # the *.onrender.com address
     ALLOWED_HOSTS.append(os.environ["RENDER_EXTERNAL_HOSTNAME"])
     CSRF_TRUSTED_ORIGINS.append(f"https://{os.environ['RENDER_EXTERNAL_HOSTNAME']}")
+if os.getenv("APP_DOMAIN"):  # the *.ondigitalocean.app address (.do/app.yaml passes ${APP_DOMAIN})
+    ALLOWED_HOSTS.append(os.environ["APP_DOMAIN"])
+    CSRF_TRUSTED_ORIGINS.append(f"https://{os.environ['APP_DOMAIN']}")
 
 INSTALLED_APPS = [
     "django.contrib.admin", "django.contrib.auth", "django.contrib.contenttypes",
@@ -163,10 +168,10 @@ else:
 EMAIL_LIVE = "console" not in EMAIL_BACKEND
 DEFAULT_FROM_EMAIL = os.getenv("DEFAULT_FROM_EMAIL", "Sakinah <no-reply@sakinah.co.tz>")
 
-# --- production hardening (Render terminates HTTPS in front of the app) ---
+# --- production hardening (Render or DigitalOcean terminates HTTPS in front of the app) ---
 # HTTPS-only settings are on by default only when the site is served over HTTPS (Render). Running locally with
 # DEBUG=False over http://127.0.0.1 would otherwise redirect every page and static file to https and nothing would load.
-HTTPS_ONLY = os.getenv("HTTPS_ONLY", "True" if ON_RENDER else "False") == "True"
+HTTPS_ONLY = os.getenv("HTTPS_ONLY", "True" if LIVE else "False") == "True"
 if not DEBUG:
     SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
     SECURE_SSL_REDIRECT = os.getenv("SECURE_SSL_REDIRECT", str(HTTPS_ONLY)) == "True"
