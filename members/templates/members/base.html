@@ -30,6 +30,7 @@
 {% block user_menu %}  <details class="mh-user"><summary><span class="av">{% if me.photo %}<img src="{{ me.card_photo.url }}" alt="">{% else %}{{ me.name|default:user.get_username|first|upper }}{% endif %}</span>
     <span class="who"><b>{{ me.first_name|default:user.get_username }}</b><small>{% if me.is_premium %}{% translate "Premium Member" %}{% else %}{% translate "Member" %}{% endif %}</small></span><svg><use href="{{ micons }}#m-chev-d"/></svg></summary>
     <div class="mh-menu"><a href="{% url 'm_profile' %}">{% translate "My Profile" %}</a><a href="{% url 'm_settings' %}">{% translate "Settings" %}</a><a href="{% url 'home' %}">{% translate "Main website" %}</a>{% if user.is_staff %}<a href="{% url 'dashboard' %}">{% translate "Admin dashboard" %}</a>{% endif %}
+      <a class="mh-vb{% if not me.verified %} get{% endif %}" href="{% url 'm_verify' %}">{% include "partials/vbadge.html" with cls="vb-in" sm=1 %}{% if me.verified %}{% translate "Verified Member" %}{% else %}{% translate "Get verified badge" %}{% endif %}</a>
       <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button>{% translate "Logout" %}</button></form></div></details>
 {% endblock %}</header>
 <div class="mwrap">

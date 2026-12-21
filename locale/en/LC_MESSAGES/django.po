@@ -18095,6 +18095,12 @@ msgstr ""
 msgid "Only our admin team sees this photo. Other members never see it."
 msgstr ""
 
+msgid "Verified Member"
+msgstr ""
+
+msgid "Get verified badge"
+msgstr ""
+
 #~ msgid "Continue for free for now"
 #~ msgstr "Continue for free for now"
 
