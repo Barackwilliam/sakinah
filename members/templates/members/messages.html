@@ -28,7 +28,7 @@
     {% if other %}
     <header class="chead">
       <a class="cback" href="{% url 'm_messages' %}?tab={{ tab }}" aria-label="{% translate 'Back' %}"><svg><use href="{{ micons }}#m-chev-l"/></svg></a>
-      <a class="cav lg" href="{% url 'member' other.pk %}">{% if other.photo %}<img src="{{ other.card_photo.url }}" alt="">{% else %}<b>{{ other.name|first }}</b>{% endif %}{% if other.verified %}<span class="vtick"><svg><use href="{{ micons }}#m-tick2"/></svg></span>{% endif %}</a>
+      <a class="cav lg" href="{% url 'member' other.pk %}">{% if other.photo %}<img src="{{ other.card_photo.url }}" alt="">{% else %}<b>{{ other.name|first }}</b>{% endif %}{% if other.verified %}{% include "partials/vbadge.html" with cls="vtick" sm=1 %}{% endif %}</a>
       <div class="cwho"><h2>{{ other.name }}{% if other.is_online %}<span class="pill-on"><i></i>{% translate "Online" %}</span>{% endif %}</h2>
         <p>{{ other.age }} &middot; {{ other.location_text }}{% if other.profession %} &middot; {{ other.profession }}{% endif %}</p>
         <p>{% blocktranslate with practice_label=other.practice_label %}{{ practice_label }} &middot; Seeking Marriage{% endblocktranslate %}</p></div>

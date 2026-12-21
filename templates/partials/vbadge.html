@@ -1,0 +1,1 @@
+{% load static i18n %}<img class="vbdg{% if cls %} {{ cls }}{% endif %}" src="{% if sm %}{% static 'img/verified-badge-sm.webp' %}{% else %}{% static 'img/verified-badge.webp' %}{% endif %}" alt="{% translate 'Verified' %}" title="{% translate 'Verified' %}" width="{% if sm %}64{% else %}256{% endif %}" height="{% if sm %}64{% else %}256{% endif %}" decoding="async">

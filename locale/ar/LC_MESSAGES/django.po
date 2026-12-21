@@ -18795,6 +18795,80 @@ msgstr "كل الدول"
 msgid "Region in Tanzania"
 msgstr "المنطقة في تنزانيا"
 
+msgid "National ID (NIDA)"
+msgstr "البطاقة الوطنية (NIDA)"
+
+msgid "Passport"
+msgstr "جواز السفر"
+
+msgid "Driving licence"
+msgstr "رخصة القيادة"
+
+msgid "Other official ID"
+msgstr "هوية رسمية أخرى"
+
+msgid "Type of ID"
+msgstr "نوع الهوية"
+
+msgid "Photo of your ID"
+msgstr "صورة هويتك"
+
+msgid "Note for our team (optional)"
+msgstr "ملاحظة لفريقنا (اختياري)"
+
+msgid "Send a photo (JPG, PNG, WEBP, HEIC) or a PDF."
+msgstr "أرسل صورة (JPG أو PNG أو WEBP أو HEIC) أو ملف PDF."
+
+#, python-format
+msgid "The file is too large. The limit is %(mb)s MB."
+msgstr "الملف كبير جدًا. الحد الأقصى %(mb)s ميغابايت."
+
+msgid "Your verification request is being reviewed"
+msgstr "طلب التوثيق الخاص بك قيد المراجعة"
+
+msgid "We will let you know as soon as our team approves it."
+msgstr "سنُعلمك فور موافقة فريقنا عليه."
+
+msgid "Get the Verified Member badge"
+msgstr "احصل على شارة العضو الموثّق"
+
+msgid "Upload a photo of your ID. Verified members get more trust and more replies."
+msgstr "حمّل صورة هويتك. يحظى الأعضاء الموثّقون بثقة أكبر وردود أكثر."
+
+msgid "View request"
+msgstr "عرض الطلب"
+
+msgid "Verify now"
+msgstr "وثّق الآن"
+
+msgid "Send a clear photo of your ID. When our team approves it, this badge shows on your profile and next to your name in member lists."
+msgstr "أرسل صورة واضحة لهويتك. عند موافقة فريقنا تظهر هذه الشارة في ملفك الشخصي وبجانب اسمك في قوائم الأعضاء."
+
+msgid "Choose your type of ID"
+msgstr "اختر نوع هويتك"
+
+msgid "Take a photo or upload your ID"
+msgstr "التقط صورة أو حمّل هويتك"
+
+msgid "The whole card must show, with the writing easy to read."
+msgstr "يجب أن تظهر البطاقة كاملة وأن تكون الكتابة واضحة."
+
+msgid "Tap here to choose a photo"
+msgstr "اضغط هنا لاختيار صورة"
+
+#, python-format
+msgid "JPG, PNG, HEIC or PDF, up to %(mb)s MB"
+msgstr "JPG أو PNG أو HEIC أو PDF، حتى %(mb)s ميغابايت"
+
+msgid "Only our admin team sees this photo. Other members never see it."
+msgstr "يرى فريق الإدارة فقط هذه الصورة، ولا يراها الأعضاء الآخرون أبدًا."
+
+msgid "Verified Member"
+msgstr "عضو موثّق"
+
+msgid "Get verified badge"
+msgstr "احصل على شارة التوثيق"
+
 #~ msgid "Prefer to see everything at once?"
 #~ msgstr "تفضّل رؤية كل شيء مرة واحدة؟"
 

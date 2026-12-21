@@ -5,7 +5,7 @@
 <div class="wrap pf">
   <div class="pf-left">
     <div class="pf-photo">{% if m.photo %}<img id="pc-main-{{ m.pk }}" src="{{ m.photo.url }}" alt="{{ m.name|tr }}">{% endif %}
-      {% if m.verified %}<span class="vbadge"><svg><use href="{{ icons }}#i-check-o"/></svg>{% translate "Verified" %}</span>{% endif %}
+      {% if m.verified %}{% include "partials/vbadge.html" with cls="vb-ph vb-pf" %}{% endif %}
       {% if not is_me %}<form method="post" action="{% url 'like' m.pk %}" class="pf-heart">{% csrf_token %}<input type="hidden" name="next" value="{{ m_url }}"><button aria-label="{% translate 'Send interest' %}"><svg><use href="{{ icons }}#i-heart{% if m.pk in liked %}-f{% endif %}"/></svg></button></form>{% endif %}
       <span class="pc-cnt"><svg><use href="{{ icons }}#i-camera-f"/></svg><span id="pc-n-{{ m.pk }}">1</span>/{{ m.photo_total }}</span></div>
     {% if gallery %}<div class="gallery thumbs" data-for="{{ m.pk }}">
