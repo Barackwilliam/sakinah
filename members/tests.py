@@ -157,6 +157,7 @@ class MemberAreaTests(TestCase):
         r = self.client.get(reverse("m_dashboard"))
         self.assertContains(r, 'class="vcta"'); self.assertContains(r, reverse("m_verify"))
         self.assertContains(self.client.get(reverse("m_profile")), 'class="vcta"')
+        self.assertContains(r, 'class="mh-vb get"')          # the user menu offers the badge too
         page = self.client.get(reverse("m_verify"))
         self.assertContains(page, 'type="file" name="attachment"'); self.assertContains(page, 'name="id_type"')
         with tempfile.TemporaryDirectory() as tmp, override_settings(MEDIA_ROOT=tmp):
@@ -170,7 +171,8 @@ class MemberAreaTests(TestCase):
         self.assertIn("Passport", t.subject); self.assertTrue(t.message)
         self.assertContains(self.client.get(reverse("m_dashboard")), 'class="vcta wait"')    # the request now shows as being reviewed
         self.me.verified = True; self.me.save()
-        self.assertNotContains(self.client.get(reverse("m_dashboard")), 'class="vcta')
+        d = self.client.get(reverse("m_dashboard"))
+        self.assertNotContains(d, 'class="vcta'); self.assertContains(d, 'class="mh-vb"')
         self.assertContains(self.client.get(reverse("m_verify")), "img/verified-badge.webp")
 
     def test_verified_members_carry_the_badge(self):

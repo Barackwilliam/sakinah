@@ -18863,6 +18863,12 @@ msgstr "JPG أو PNG أو HEIC أو PDF، حتى %(mb)s ميغابايت"
 msgid "Only our admin team sees this photo. Other members never see it."
 msgstr "يرى فريق الإدارة فقط هذه الصورة، ولا يراها الأعضاء الآخرون أبدًا."
 
+msgid "Verified Member"
+msgstr "عضو موثّق"
+
+msgid "Get verified badge"
+msgstr "احصل على شارة التوثيق"
+
 #~ msgid "Prefer to see everything at once?"
 #~ msgstr "تفضّل رؤية كل شيء مرة واحدة؟"
 
