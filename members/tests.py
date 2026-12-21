@@ -56,6 +56,16 @@ class MemberAreaTests(TestCase):
         for name in ("login", "signup", "home", "matches"):
             self.assertNotContains(self.client.get(reverse(name)), "autofocus", msg_prefix=name)
 
+    def test_upgrade_opens_the_pay_page_for_that_plan_only(self):
+        Plan.objects.create(name="Free", price=0); plan = Plan.objects.create(name="Silver", price=50000)
+        from core.testing import packages_ready; packages_ready(self.user.member)
+        r = self.client.get(reverse("m_membership"))
+        self.assertContains(r, f'href="?pay={plan.pk}"')            # Upgrade Now is a link to the pay page, not a jump to Pesapal
+        r = self.client.get(reverse("m_membership"), {"pay": plan.pk})
+        self.assertContains(r, f'type="hidden" name="plan" value="{plan.pk}"')
+        self.assertContains(r, 'class="pchosen')
+        self.assertNotContains(r, 'class="plans"')                    # the other packages are not shown there
+
     def may_message(self):
         """Messaging needs a plan that allows it; give this member one."""
         plan = Plan.objects.create(name="Member test", price=5000, daily_messages=-1)

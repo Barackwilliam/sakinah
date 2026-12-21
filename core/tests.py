@@ -1070,11 +1070,13 @@ class PesapalTests(TestCase):
         self.client.force_login(other)
         self.assertEqual(self.client.get(reverse("pay", args=[p.invoice_no])).status_code, 404)
 
-    def test_the_plan_cards_post_straight_to_checkout(self):
+    def test_a_plan_card_opens_its_own_pay_page(self):
+        # client's request: Upgrade Now opens ?pay=<plan> with months and total, then Pay goes to Pesapal
         with override_settings(PESAPAL_CONSUMER_KEY="k", PESAPAL_CONSUMER_SECRET="s"):
-            r = self.client.get(reverse("m_membership"))
-        self.assertContains(r, 'class="buy"')
-        self.assertContains(r, f'name="plan" value="{self.gold.pk}"')
+            self.assertContains(self.client.get(reverse("m_membership")), f'href="?pay={self.gold.pk}"')
+            r = self.client.get(reverse("m_membership"), {"pay": self.gold.pk})
+        self.assertContains(r, 'class="fform buy"')
+        self.assertContains(r, f'type="hidden" name="plan" value="{self.gold.pk}"')
 
     def test_pesapal_telling_us_twice_activates_only_once(self):
         self.buy_gold()
