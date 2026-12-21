@@ -19118,7 +19118,7 @@ msgid "We will let you know as soon as our team approves it."
 msgstr "Tutakujulisha mara timu yetu itakapoliidhinisha."
 
 msgid "Get the Verified Member badge"
-msgstr "Pata beji ya Verified Member"
+msgstr "Pata badge ya Verified Member"
 
 msgid "Upload a photo of your ID. Verified members get more trust and more replies."
 msgstr "Pakia picha ya kitambulisho chako. Wanachama waliothibitishwa wanaaminiwa zaidi na hupata majibu mengi zaidi."
@@ -19130,7 +19130,7 @@ msgid "Verify now"
 msgstr "Thibitisha sasa"
 
 msgid "Send a clear photo of your ID. When our team approves it, this badge shows on your profile and next to your name in member lists."
-msgstr "Tuma picha ya wazi ya kitambulisho chako. Timu yetu ikiidhinisha, beji hii itaonekana kwenye wasifu wako na pembeni ya jina lako kwenye orodha za wanachama."
+msgstr "Tuma picha ya wazi ya kitambulisho chako. Timu yetu ikiidhinisha, badge hii itaonekana kwenye wasifu wako na pembeni ya jina lako kwenye orodha za wanachama."
 
 msgid "Choose your type of ID"
 msgstr "Chagua aina ya kitambulisho chako"
@@ -19155,7 +19155,7 @@ msgid "Verified Member"
 msgstr "Mwanachama Aliyethibitishwa"
 
 msgid "Get verified badge"
-msgstr "Pata beji ya uthibitisho"
+msgstr "Badge ya uthibitisho"
 
 #~ msgid "Prefer to see everything at once?"
 #~ msgstr "Unapenda kuona kila kitu kwa pamoja?"
