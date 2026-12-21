@@ -18027,6 +18027,74 @@ msgstr ""
 msgid "Region in Tanzania"
 msgstr ""
 
+msgid "National ID (NIDA)"
+msgstr ""
+
+msgid "Passport"
+msgstr ""
+
+msgid "Driving licence"
+msgstr ""
+
+msgid "Other official ID"
+msgstr ""
+
+msgid "Type of ID"
+msgstr ""
+
+msgid "Photo of your ID"
+msgstr ""
+
+msgid "Note for our team (optional)"
+msgstr ""
+
+msgid "Send a photo (JPG, PNG, WEBP, HEIC) or a PDF."
+msgstr ""
+
+#, python-format
+msgid "The file is too large. The limit is %(mb)s MB."
+msgstr ""
+
+msgid "Your verification request is being reviewed"
+msgstr ""
+
+msgid "We will let you know as soon as our team approves it."
+msgstr ""
+
+msgid "Get the Verified Member badge"
+msgstr ""
+
+msgid "Upload a photo of your ID. Verified members get more trust and more replies."
+msgstr ""
+
+msgid "View request"
+msgstr ""
+
+msgid "Verify now"
+msgstr ""
+
+msgid "Send a clear photo of your ID. When our team approves it, this badge shows on your profile and next to your name in member lists."
+msgstr ""
+
+msgid "Choose your type of ID"
+msgstr ""
+
+msgid "Take a photo or upload your ID"
+msgstr ""
+
+msgid "The whole card must show, with the writing easy to read."
+msgstr ""
+
+msgid "Tap here to choose a photo"
+msgstr ""
+
+#, python-format
+msgid "JPG, PNG, HEIC or PDF, up to %(mb)s MB"
+msgstr ""
+
+msgid "Only our admin team sees this photo. Other members never see it."
+msgstr ""
+
 #~ msgid "Continue for free for now"
 #~ msgstr "Continue for free for now"
 

@@ -6,14 +6,30 @@
   <section class="box fsec">
     <h3 class="bh"><svg class="ok"><use href="{{ micons }}#m-shield"/></svg>{% translate "Profile Verification" %}</h3>
     {% if me.verified %}
-    <div class="vstate ok"><svg><use href="{{ micons }}#m-check-c"/></svg><div><b>{% translate "Your profile is verified" %}</b><p>{% blocktranslate with brand=site.brand %}Members see the green verified badge on your profile. Thank you for helping keep {{ brand }} safe.{% endblocktranslate %}</p></div></div>
+    <div class="vstate ok">{% include "partials/vbadge.html" with cls="vb-state" %}<div><b>{% translate "Your profile is verified" %}</b><p>{% blocktranslate with brand=site.brand %}Members see the green verified badge on your profile. Thank you for helping keep {{ brand }} safe.{% endblocktranslate %}</p></div></div>
     {% elif pending %}
     <div class="vstate wait"><svg><use href="{{ micons }}#m-clock"/></svg><div><b>{% translate "Request received" %}</b><p>{% blocktranslate with created=pending.created|date:"j M Y" %}You sent a verification request on {{ created }}. Our team will review it and update your profile.{% endblocktranslate %}</p></div></div>
     {% else %}
-    <p class="fnote">{% translate "Verified members get more trust and more responses. Upload a clear photo of your National ID (NIDA), passport or driving licence. It is only seen by our admin team." %}</p>
-    <form method="post" enctype="multipart/form-data" class="fform">{% csrf_token %}
-      <div class="fgrid">{% for f in form %}{% include "members/_field.html" with wide=True %}{% endfor %}</div>
-      <div class="fbtns"><button class="btn gf">{% translate "Send for Verification" %}<svg><use href="{{ micons }}#m-send"/></svg></button></div></form>
+    <div class="vhero">{% include "partials/vbadge.html" with cls="vb-hero" %}<div><b>{% translate "Get the Verified Member badge" %}</b>
+      <p>{% translate "Send a clear photo of your ID. When our team approves it, this badge shows on your profile and next to your name in member lists." %}</p></div></div>
+    <form method="post" enctype="multipart/form-data" class="vform" id="vform">{% csrf_token %}
+      {% if form.non_field_errors %}<p class="ferr">{{ form.non_field_errors|join:" " }}</p>{% endif %}
+      <ol class="vsteps">
+        <li><span class="vn">1</span><div><b>{% translate "Choose your type of ID" %}</b>
+          <div class="vtypes">{% for r in form.id_type %}<label class="vt">{{ r.tag }}<span>{{ r.choice_label }}</span></label>{% endfor %}</div></div></li>
+        <li><span class="vn">2</span><div><b>{% translate "Take a photo or upload your ID" %}</b><small>{% translate "The whole card must show, with the writing easy to read." %}</small>
+          {{ form.attachment }}
+          <label class="vdrop{% if form.attachment.errors %} bad{% endif %}" for="{{ form.attachment.id_for_label }}">
+            <img class="vprev" alt="" hidden><svg><use href="{{ micons }}#m-camera"/></svg>
+            <b>{% translate "Tap here to choose a photo" %}</b><small>{% blocktranslate with mb=form.MAX_MB %}JPG, PNG, HEIC or PDF, up to {{ mb }} MB{% endblocktranslate %}</small><em class="vfile"></em></label>
+          {% for e in form.attachment.errors %}<p class="ferr">{{ e }}</p>{% endfor %}</div></li>
+        <li><span class="vn">3</span><div><b>{{ form.message.label }}</b>{{ form.message }}</div></li>
+      </ol>
+      <p class="vpriv"><svg><use href="{{ micons }}#m-lock"/></svg>{% translate "Only our admin team sees this photo. Other members never see it." %}</p>
+      <div class="fbtns"><button class="btn gf lg">{% translate "Send for Verification" %}<svg><use href="{{ micons }}#m-send"/></svg></button></div></form>
+    <script>(function(){var i=document.getElementById("{{ form.attachment.id_for_label }}");if(!i)return;var d=i.nextElementSibling,p=d.querySelector(".vprev"),n=d.querySelector(".vfile");
+      i.addEventListener("change",function(){var f=i.files&&i.files[0];d.classList.toggle("has",!!f);n.textContent=f?f.name:"";
+        if(f&&/^image\/(jpeg|png|webp|gif)$/.test(f.type)){p.src=URL.createObjectURL(f);p.hidden=false}else{p.hidden=true;p.removeAttribute("src")}});})();</script>
     {% endif %}
   </section>
   <aside>

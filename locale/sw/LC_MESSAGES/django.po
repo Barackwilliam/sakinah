@@ -19083,6 +19083,74 @@ msgstr "Nchi zote"
 msgid "Region in Tanzania"
 msgstr "Mkoa (Tanzania)"
 
+msgid "National ID (NIDA)"
+msgstr "Kitambulisho cha Taifa (NIDA)"
+
+msgid "Passport"
+msgstr "Pasipoti"
+
+msgid "Driving licence"
+msgstr "Leseni ya udereva"
+
+msgid "Other official ID"
+msgstr "Kitambulisho kingine rasmi"
+
+msgid "Type of ID"
+msgstr "Aina ya kitambulisho"
+
+msgid "Photo of your ID"
+msgstr "Picha ya kitambulisho chako"
+
+msgid "Note for our team (optional)"
+msgstr "Ujumbe kwa timu yetu (si lazima)"
+
+msgid "Send a photo (JPG, PNG, WEBP, HEIC) or a PDF."
+msgstr "Tuma picha (JPG, PNG, WEBP, HEIC) au PDF."
+
+#, python-format
+msgid "The file is too large. The limit is %(mb)s MB."
+msgstr "Faili ni kubwa mno. Kikomo ni MB %(mb)s."
+
+msgid "Your verification request is being reviewed"
+msgstr "Ombi lako la uthibitisho linakaguliwa"
+
+msgid "We will let you know as soon as our team approves it."
+msgstr "Tutakujulisha mara timu yetu itakapoliidhinisha."
+
+msgid "Get the Verified Member badge"
+msgstr "Pata badge ya Verified Member"
+
+msgid "Upload a photo of your ID. Verified members get more trust and more replies."
+msgstr "Pakia picha ya kitambulisho chako. Wanachama waliothibitishwa wanaaminiwa zaidi na hupata majibu mengi zaidi."
+
+msgid "View request"
+msgstr "Angalia ombi"
+
+msgid "Verify now"
+msgstr "Thibitisha sasa"
+
+msgid "Send a clear photo of your ID. When our team approves it, this badge shows on your profile and next to your name in member lists."
+msgstr "Tuma picha ya wazi ya kitambulisho chako. Timu yetu ikiidhinisha, badge hii itaonekana kwenye wasifu wako na pembeni ya jina lako kwenye orodha za wanachama."
+
+msgid "Choose your type of ID"
+msgstr "Chagua aina ya kitambulisho chako"
+
+msgid "Take a photo or upload your ID"
+msgstr "Piga picha au pakia kitambulisho chako"
+
+msgid "The whole card must show, with the writing easy to read."
+msgstr "Kitambulisho chote kionekane, na maandishi yasomeke vizuri."
+
+msgid "Tap here to choose a photo"
+msgstr "Gusa hapa kuchagua picha"
+
+#, python-format
+msgid "JPG, PNG, HEIC or PDF, up to %(mb)s MB"
+msgstr "JPG, PNG, HEIC au PDF, hadi MB %(mb)s"
+
+msgid "Only our admin team sees this photo. Other members never see it."
+msgstr "Picha hii inaonekana kwa timu ya admin peke yake. Wanachama wengine hawaioni kamwe."
+
 #~ msgid "Prefer to see everything at once?"
 #~ msgstr "Unapenda kuona kila kitu kwa pamoja?"
 

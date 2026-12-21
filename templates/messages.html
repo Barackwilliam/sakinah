@@ -36,7 +36,7 @@
         <a class="ch-back" href="{% url 'inbox' %}" aria-label="{% translate 'Rudi kwenye orodha' %}"><svg><use href="{{ icons }}#i-chev-l"/></svg></a>
         <a class="ch-av avlg" href="{% url 'member' other.pk %}">{% if other.photo %}<img src="{{ other.card_photo.url }}" alt="">{% else %}<b>{{ other.name|first }}</b>{% endif %}{% if other.is_online %}<em></em>{% endif %}</a>
         <div class="ch-who">
-          <h2><a href="{% url 'member' other.pk %}">{{ other.name }}{% if other.show_age and other.age %}, {{ other.age }}{% endif %}</a>{% if other.verified %}<svg class="ch-vtick" title="Imethibitishwa"><use href="{{ icons }}#i-check-c"/></svg>{% endif %}</h2>
+          <h2><a href="{% url 'member' other.pk %}">{{ other.name }}{% if other.show_age and other.age %}, {{ other.age }}{% endif %}</a>{% if other.verified %}{% include "partials/vbadge.html" with cls="vb-in ch-vtick" sm=1 %}{% endif %}</h2>
           <p id="ch-presence" class="{% if other.is_online %}on{% endif %}">{% if other.is_online %}{% translate "Yupo mtandaoni" %}{% elif other.city %}{{ other.location_text }}{% else %}{% blocktranslate with brand=site.brand %}Mwanachama wa {{ brand }}{% endblocktranslate %}{% endif %}</p>
         </div>
         <div class="ch-act">

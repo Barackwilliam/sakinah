@@ -102,6 +102,37 @@ class TicketForm(forms.ModelForm):
         fields = ["subject", "message", "attachment"]
         widgets = {"message": forms.Textarea(attrs={"rows": 4})}
 
+class VerificationForm(forms.ModelForm):
+    """Asking for the Verified Member badge: which ID, a photo of it, and an optional note. Saved as a verification ticket."""
+    ID_TYPES = [("nida", _l("National ID (NIDA)")), ("passport", _l("Passport")), ("licence", _l("Driving licence")), ("other", _l("Other official ID"))]
+    OK_EXT = (".jpg", ".jpeg", ".png", ".webp", ".heic", ".heif", ".pdf")
+    MAX_MB = 10
+    use_required_attribute = False     # the file box is hidden behind a big tap area; the server says what is missing
+    id_type = forms.ChoiceField(choices=ID_TYPES, initial="nida", widget=forms.RadioSelect, label=_l("Type of ID"))
+    class Meta:
+        model = SupportTicket
+        fields = ["attachment", "message"]
+        labels = {"attachment": _l("Photo of your ID"), "message": _l("Note for our team (optional)")}
+        widgets = {"message": forms.Textarea(attrs={"rows": 3}),
+                   "attachment": forms.ClearableFileInput(attrs={"accept": "image/*,.pdf,.heic,.heif"})}
+    def __init__(self, *a, **kw):
+        super().__init__(*a, **kw)
+        self.fields["attachment"].required = True
+        self.fields["message"].required = False
+    def clean_message(self):
+        return self.cleaned_data.get("message", "").strip() or _("Please verify my profile")
+    def clean_attachment(self):
+        f = self.cleaned_data.get("attachment")
+        if not f: raise forms.ValidationError(_("Attach a photo of your ID so we can verify you."))
+        if not f.name.lower().endswith(self.OK_EXT): raise forms.ValidationError(_("Send a photo (JPG, PNG, WEBP, HEIC) or a PDF."))
+        if f.size > self.MAX_MB * 1024 * 1024: raise forms.ValidationError(_("The file is too large. The limit is %(mb)s MB.") % {"mb": self.MAX_MB})
+        return f
+    def save(self, commit=True):
+        t = super().save(commit=False)
+        t.subject = "%s: %s" % (_("Please verify my profile"), dict(self.ID_TYPES)[self.cleaned_data["id_type"]])
+        if commit: t.save()
+        return t
+
 class PlanCheckoutForm(forms.Form):
     """Online payment with Pesapal: the member only chooses the plan and how long; Pesapal takes care of the rest."""
     plan = forms.ModelChoiceField(queryset=Plan.objects.filter(price__gt=0), label=_l("Plan"))

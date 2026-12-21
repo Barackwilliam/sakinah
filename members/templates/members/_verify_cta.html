@@ -1,0 +1,4 @@
+{% load i18n %}{% if not me.verified %}<a class="vcta{% if verify_pending %} wait{% endif %}" href="{% url 'm_verify' %}">{% include "partials/vbadge.html" with cls="vb-cta" %}
+  <span><b>{% if verify_pending %}{% translate "Your verification request is being reviewed" %}{% else %}{% translate "Get the Verified Member badge" %}{% endif %}</b>
+  <small>{% if verify_pending %}{% translate "We will let you know as soon as our team approves it." %}{% else %}{% translate "Upload a photo of your ID. Verified members get more trust and more replies." %}{% endif %}</small></span>
+  <em class="btn sm">{% if verify_pending %}{% translate "View request" %}{% else %}{% translate "Verify now" %}{% endif %}</em></a>{% endif %}
