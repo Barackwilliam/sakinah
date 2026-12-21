@@ -6704,8 +6704,8 @@ msgstr ""
 "doux avant l’enregistrement de la photo."
 
 #: core/models.py:154
-msgid "Default (Kiswahili)"
-msgstr "Par défaut (swahili)"
+msgid "Default (English)"
+msgstr "Par défaut (anglais)"
 
 #: core/models.py:155
 msgid "Light Mode"

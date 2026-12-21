@@ -6624,8 +6624,8 @@ msgstr ""
 "kabla picha haijahifadhiwa."
 
 #: core/models.py:154
-msgid "Default (Kiswahili)"
-msgstr "Chaguo-msingi (Kiswahili)"
+msgid "Default (English)"
+msgstr "Chaguo-msingi (Kiingereza)"
 
 #: core/models.py:155
 msgid "Light Mode"
