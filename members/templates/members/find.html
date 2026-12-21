@@ -2,8 +2,8 @@
 {% block content %}
 <div class="fm">
   <form class="fpanel box" method="get" id="ff">
-    <div class="fp-h"><svg><use href="{{ micons }}#m-sliders"/></svg><h2>{% translate "Search Filters" %}</h2><a href="{% url 'm_find' %}"><svg><use href="{{ micons }}#m-reset"/></svg>{% translate "Reset" %}</a></div>
-    <div class="fp-b">
+    <div class="fp-h"><button type="button" class="fp-tog" aria-expanded="false" aria-controls="fp-b"><svg><use href="{{ micons }}#m-sliders"/></svg><h2>{% translate "Search Filters" %}</h2>{% if n_filters %}<b class="fp-n">{{ n_filters }}</b>{% endif %}<svg class="fp-chev"><use href="{{ micons }}#m-chev-d"/></svg></button><a href="{% url 'm_find' %}"><svg><use href="{{ micons }}#m-reset"/></svg>{% translate "Reset" %}</a></div>
+    <div class="fp-b" id="fp-b">
       <p class="fl">{% translate "I am looking for" %}</p>
       <div class="radios"><label><input type="radio" name="seek" value="F" {% if seek == 'F' %}checked{% endif %}><span></span>{% translate "Female" %}</label><label><input type="radio" name="seek" value="M" {% if seek == 'M' %}checked{% endif %}><span></span>{% translate "Male" %}</label></div>
       <p class="fl">{% translate "Age Range" %}</p>
@@ -46,6 +46,9 @@
 </div>
 {% endblock %}
 {% block scripts %}<script>
+// On a phone the filters fold away behind their green header, so the members found show near the top
+(function(){var p=document.getElementById('ff'),b=p.querySelector('.fp-tog');b.addEventListener('click',function(){
+  var o=p.classList.toggle('open');b.setAttribute('aria-expanded',o)})})();
 document.querySelectorAll('.range2').forEach(r=>{const [a,b]=r.querySelectorAll('input'),bar=r.querySelector('.r2-track i'),lo=r.querySelector('.r2-lo'),hi=r.querySelector('.r2-hi'),mn=+r.dataset.min,mx=+r.dataset.max;
   const upd=e=>{if(+a.value>+b.value){if(e&&e.target===a)a.value=b.value;else b.value=a.value}lo.textContent=a.value;hi.textContent=+b.value>=mx?mx+'+':b.value;
     bar.style.left=(a.value-mn)*100/(mx-mn)+'%';bar.style.right=(mx-b.value)*100/(mx-mn)+'%'};[a,b].forEach(i=>i.addEventListener('input',upd));upd()});

@@ -111,7 +111,7 @@ class LoginView(auth_views.LoginView):
 def account(request):
     """The advertiser's details and password."""
     from django.contrib.auth import update_session_auth_hash
-    from django.contrib.auth.forms import PasswordChangeForm
+    from core.forms import PasswordChangeForm
     adv = getattr(request.user, "advertiser", None)
     if adv is None: return redirect("dashboard")
     form = AdvertiserAccountForm(request.POST if request.POST.get("action") == "details" else None, instance=adv)

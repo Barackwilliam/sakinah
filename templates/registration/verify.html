@@ -5,7 +5,7 @@
     <h1>{% translate "Confirm your email" %}</h1>
     <p class="vf-sub">{% blocktranslate with email=user.email %}We sent a 6-digit code to <b>{{ email }}</b>. Enter it below, or tap the button in the email.{% endblocktranslate %}</p>
     <form method="post" class="vf-code" autocomplete="off">{% csrf_token %}<input type="hidden" name="action" value="code">
-      <input name="code" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="••••••" aria-label="{% translate '6-digit code' %}" autofocus required dir="ltr">
+      <input name="code" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="••••••" aria-label="{% translate '6-digit code' %}" required dir="ltr">
       <button class="btn btn-s btn-lg block">{% translate "Confirm and continue" %} <svg><use href="{{ icons }}#i-arrow"/></svg></button></form>
     <p class="vf-tip">{% translate "Can't find it? Check your spam or promotions folder. The code works for 24 hours." %}</p>
     <div class="vf-more">

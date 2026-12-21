@@ -2,7 +2,8 @@
 {% block content %}<div class="wrap page">
   <div class="sec-h"><div><h2>{% translate "Find a Match" %}</h2><p>{% blocktranslate count v_count=page.paginator.count %}{{ v_count }} member found{% plural %}{{ v_count }} members found{% endblocktranslate %}</p></div>
     {% if user.is_authenticated %}<a class="more" href="{% url 'my_likes' %}">{% translate "My Likes" %} <svg><use href="{{ icons }}#i-arrow"/></svg></a>{% endif %}</div>
-  <form class="search filters" method="get">
+  <button type="button" class="flt-tog" aria-expanded="false" aria-controls="flt"><svg><use href="{{ icons }}#i-filter"/></svg>{% translate "Filters" %}{% if n_filters %}<b>{{ n_filters }}</b>{% endif %}<svg class="flt-chev"><use href="{{ icons }}#i-chev-d"/></svg></button>
+  <form class="search filters" method="get" id="flt">
     <label>{% translate "Looking for a" %}<div class="sel"><svg><use href="{{ icons }}#i-user"/></svg><select name="seek"><option value="">{% translate "Anyone" %}</option><option value="M" {% if seek == 'M' %}selected{% endif %}>{% translate "Man" %}</option><option value="F" {% if seek == 'F' %}selected{% endif %}>{% translate "Woman" %}</option></select></div></label>
     <label>{% translate "Age" %}<div class="sel"><select name="age"><option value="">{% translate "Any" %}</option>{% for k in ages %}<option value="{{ k }}" {% if f.age == k %}selected{% endif %}>{{ k }}</option>{% endfor %}</select></div></label>
     <label>{% translate "Country" %}<div class="sel"><svg><use href="{{ icons }}#i-globe"/></svg><select name="country"><option value="">{% translate "All countries" %}</option>{% include "partials/country_options.html" with sel=f.country %}</select></div></label>
@@ -18,3 +19,8 @@
     {% if page.has_next %}<a class="btn btn-o xs" href="?{{ qs }}&page={{ page.next_page_number }}">{% translate "Next &rsaquo;" %}</a>{% endif %}</nav>{% endif %}
   {% else %}<p class="empty">{% translate "No members match these filters yet. Try widening your search." %}</p>{% endif %}
 </div>{% endblock %}
+{% block scripts %}<script>
+// On a phone the filters fold away behind one button, so the members found show near the top
+(function(){var b=document.querySelector('.flt-tog'),f=document.getElementById('flt');b.addEventListener('click',function(){
+  var o=f.classList.toggle('open');b.classList.toggle('open',o);b.setAttribute('aria-expanded',o)})})();
+</script>{% endblock %}
