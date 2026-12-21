@@ -64,12 +64,13 @@ def token():
     return t
 
 
-def ipn_id(request):
-    """Pesapal needs our IPN URL registered once; the id it returns goes with every order. Saved in Site Settings."""
+def ipn_id(request, fresh=False):
+    """Pesapal needs our IPN URL registered once; the id it returns goes with every order. Saved in Site Settings.
+    fresh=True registers again (an id belongs to one Pesapal account, so new keys need a new id)."""
     from .models import SiteSetting
     site = SiteSetting.load()
     url = request.build_absolute_uri(reverse("pesapal_ipn"))
-    if site.pesapal_ipn_id and site.pesapal_ipn_url == url:
+    if not fresh and site.pesapal_ipn_id and site.pesapal_ipn_url == url:
         return site.pesapal_ipn_id
     body = _call("POST", "/URLSetup/RegisterIPN", {"url": url, "ipn_notification_type": "GET"}, token())
     if not body.get("ipn_id"): raise PesapalError("Pesapal did not return an IPN id.")
@@ -92,7 +93,13 @@ def checkout(payment, request, email="", phone="", name=""):
         "billing_address": {"email_address": email or "", "phone_number": phone or payment.payer_phone or "",
                             "country_code": "TZ", "first_name": first[:50], "last_name": (last or first)[:50]},
     }
-    body = _call("POST", "/Transactions/SubmitOrderRequest", order, token())
+    try:
+        body = _call("POST", "/Transactions/SubmitOrderRequest", order, token())
+    except PesapalError as e:
+        if "ipn" not in str(e).lower(): raise
+        # the saved IPN id belongs to another Pesapal account (the keys were changed): register this URL again, try once more
+        order["notification_id"] = ipn_id(request, fresh=True)
+        body = _call("POST", "/Transactions/SubmitOrderRequest", order, token())
     if not body.get("redirect_url") or not body.get("order_tracking_id"):
         raise PesapalError("Pesapal did not return a checkout page.")
     payment.tracking_id, payment.checkout_url = body["order_tracking_id"], body["redirect_url"][:500]

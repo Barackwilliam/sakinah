@@ -1008,6 +1008,32 @@ class FakePesapal:
 
 
 @override_settings(PESAPAL_CONSUMER_KEY="key", PESAPAL_CONSUMER_SECRET="secret")
+class PesapalNewKeysTests(TestCase):
+    """New Pesapal keys (another account) make the saved IPN id invalid: checkout registers again and goes on."""
+    def test_invalid_ipn_id_is_registered_again(self):
+        from unittest import mock
+        from django.core.cache import cache
+        from django.test import RequestFactory
+        from core import pesapal
+        cache.clear()
+        SiteSetting.objects.update_or_create(pk=1, defaults={"pesapal_ipn_id": "old-account-ipn", "pesapal_ipn_url": "http://testserver/payments/pesapal/ipn/"})
+        fake, sent = FakePesapal(), []
+        def call(method, path, data=None, token=None):
+            if path == "/Transactions/SubmitOrderRequest":
+                sent.append(data["notification_id"])
+                if data["notification_id"] == "old-account-ipn": raise pesapal.PesapalError("The specified IPN ID is invalid")
+            return fake(method, path, data, token)
+        user = User.objects.create_user("juma", "juma@example.com", "x-Pass-12345")
+        pay = Payment.objects.create(user=user, payer_name="Juma", kind="premium", amount=150, gateway="pesapal", status="pending")
+        request = RequestFactory().get("/")
+        with mock.patch("core.pesapal._call", call):
+            url = pesapal.checkout(pay, request, email="juma@example.com")
+        self.assertTrue(url.startswith("https://pay.pesapal.com/"))
+        self.assertEqual(sent[-1], "ipn-123")
+        self.assertEqual(SiteSetting.load().pesapal_ipn_id, "ipn-123")
+
+
+@override_settings(PESAPAL_CONSUMER_KEY="key", PESAPAL_CONSUMER_SECRET="secret")
 class PesapalTests(TestCase):
     """Every payment goes through Pesapal once the keys are set; we only believe Pesapal's own status answer."""
     def setUp(self):
