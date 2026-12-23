@@ -851,7 +851,7 @@ html[lang=ar] *{letter-spacing:0!important}
 .sbanner:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(26,34,30,.14)}
 .sbanner img{display:block;width:100%;height:100%;object-fit:cover}
 .sb-tag{position:absolute;top:10px;inset-inline-end:10px;background:rgba(20,16,22,.62);color:#fff;font-size:11px;font-weight:700;letter-spacing:.04em;padding:3px 8px;border-radius:6px}
-.sb-home{max-width:1240px;margin:28px auto 0;width:calc(100% - 32px)}
+.sb-home,.sb-home_middle,.sb-home_bottom{max-width:1240px;margin:28px auto 0;width:calc(100% - 32px)}.sb-home_bottom{margin-bottom:28px}
 .sb-sidebar{margin-bottom:20px}
 .sb-dashboard{margin:0 0 20px}
 .sb-invite{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:6px;padding:22px;aspect-ratio:auto!important;
@@ -997,3 +997,10 @@ img.vbdg.vb-pc{width:76px;height:76px;top:10px;inset-inline-start:10px}
 img.vbdg.vb-pf{width:96px;height:96px;top:10px;inset-inline-start:10px}
 img.vbdg.vb-in{display:inline-block;width:26px;height:26px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.25))}
 @media(max-width:760px){img.vbdg.vb-card{width:46px;height:46px;top:6px;inset-inline-start:6px}img.vbdg.vb-pc{width:62px;height:62px}img.vbdg.vb-pf{width:78px;height:78px}}
+
+/* advert card badges (Featured / Gold packages) */
+.adc-badge{position:absolute;top:10px;inset-inline-start:10px;z-index:2;display:inline-flex;align-items:center;gap:4px;padding:4px 9px;border-radius:999px;
+  background:linear-gradient(90deg,#d9a44a,#c08533);color:#fff;font:700 11px/1 var(--sans);box-shadow:0 4px 10px rgba(192,133,51,.35)}.adc-badge svg{width:11px;height:11px}
+.adc-badge.gold,.ad-feat.gold{background:linear-gradient(90deg,#1c1c1c,#3a2c0c);color:#f4cf63;border:1px solid #d4a62a}
+.ad-video{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000}.ad-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.ad-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.ad-links .btn svg{width:16px;height:16px}

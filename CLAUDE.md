@@ -103,7 +103,8 @@ python manage.py makemessages -l sw -l ar -l fr -l en && msgfmt --check (compile
 - **"Upgrade Now" opens the pay page for that one plan (`/account/membership/?pay=<plan id>`, client's request): plan summary, months and total, no other packages; Pay with Pesapal then opens the checkout.** Close (or Back) returns to the packages.
 - **Advertisers have separate accounts and login (`/advertise/`).** Members and advertisers must not mix.
 - **Email verification is skipped if email cannot be sent.** That way nobody gets locked out; the error is shown in Communication.
-- **"1 month" = 30 days (`days_per_month`).** Plans: Free, Basic 30,000, Silver 50,000, Gold 70,000, Tanzanite 100,000 (migration 0036). Banners 1,000–1,500 and advert packages 50–150 are still test prices.
+- **"1 month" = 30 days (`days_per_month`).** Plans: Free, Basic 30,000, Silver 50,000, Gold 70,000, Tanzanite 100,000 (migration 0036).
+- **Advertising prices are the client's list (Dec 2026, migration 0042): advert packages Mikumi 20,000, Manyara 40,000, Ngorongoro 100,000, Gold 200,000 (30 days each; photos 1/3/5/10; website + WhatsApp link from Manyara; video link and Featured from Ngorongoro; Gold badge on Gold), banners Top 250,000, Middle 150,000, Bottom 100,000 (30 days) and a one-week home banner 50,000 that takes turns in the Top spot.** Old packages and the sidebar/member-dashboard banner places are switched off, not deleted: running adverts and paid banners finish their time; an order on an old package picks a new one when it pays or renews. Package names show exactly as written (no translation).
 - **Paid plans: unlimited messages; call minutes per month Basic 60, Silver 120, Gold 240, Tanzanite unlimited.** When they run out, only calls stop.
 - **Every new account gets a 7-day free trial, counted from `profile_completed_at` (so filling in the profile does not use it up):** unlimited messages with up to 5 people it writes to first, 60 minutes of calls a day (only to people it is talking with). After it ends, a banner asks the member to choose a package; answering someone stays free.
 - **Each advertiser's first advert is free for one month (`AdOrder.first_is_free`)**: it goes live without payment; later adverts and renewals are paid.
@@ -150,7 +151,7 @@ python manage.py makemessages -l sw -l ar -l fr -l en && msgfmt --check (compile
 **Done:**
 - Member profiles, matching, messages, voice/video calls (call minutes per plan), likes, events, articles.
 - Membership plans with Pesapal; one-tap checkout with Pesapal inside our page.
-- Advertisers: own accounts, adverts by days (Standard/Platinum/Premium Featured), banners (Home, Sidebar, Member Dashboard).
+- Advertisers: own accounts, advert packages (Mikumi/Manyara/Ngorongoro/Gold: up to 10 photos, video link, website/WhatsApp buttons, Featured/Gold badges), home page banners (Top, Middle, Bottom, one week). Video is a link (YouTube plays on the page); no video upload.
 - Honeymoon destinations/packages, Services with a dropdown, Post Ad in the menu.
 - Email verification (code and link), Communication Center with a "Send test email" button.
 - Four languages, including all starter content. The site tagline is "Pata Mwenza, Pata Utulivu" (migration 0035), translated through `|tr`.

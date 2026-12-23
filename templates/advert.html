@@ -8,7 +8,8 @@
 <div class="wrap ad-top">
   <div class="ad-gal">
     <div class="ad-main">{% if ad.image %}<img id="ad-img" src="{{ ad.image.url }}" alt="{{ ad.title|tr }}">{% endif %}
-      {% if ad.featured %}<span class="ad-feat"><svg><use href="{{ icons }}#i-crown"/></svg>{% translate "Featured" %}</span>{% endif %}
+      {% if ad.package.gold_badge %}<span class="ad-feat gold"><svg><use href="{{ icons }}#i-crown"/></svg>{% translate "Featured Gold" %}</span>
+      {% elif ad.featured %}<span class="ad-feat"><svg><use href="{{ icons }}#i-crown"/></svg>{% translate "Featured" %}</span>{% endif %}
       <span class="ad-cnt"><svg><use href="{{ icons }}#i-camera-f"/></svg><span id="ad-n">1</span>/{{ photos|length|add:1 }}</span></div>
     <div class="ad-thumbs" id="ad-thumbs">
       {% if ad.image %}<button type="button" class="on" data-src="{{ ad.image.url }}" data-n="1"><img loading="lazy" decoding="async" src="{{ ad.image.url }}" alt=""></button>{% endif %}
@@ -30,6 +31,11 @@
     {% if ad.highlight_list %}<ul class="ad-hl">{% for icon, text in ad.highlight_list %}<li><svg><use href="{{ icons }}#i-{{ icon }}"/></svg>{{ text }}</li>{% endfor %}</ul>{% endif %}
     <div class="ad-cta"><button type="button" class="btn btn-s btn-lg" data-inq="availability"><svg><use href="{{ icons }}#i-cal-f"/></svg>{% translate "Check Availability" %}</button>
       <button type="button" class="btn btn-p btn-lg" data-inq="inquiry">{% translate "Inquire Now" %}</button></div>
+    {% if ad.package.link %}{% with wa=ad.whatsapp_url %}{% if ad.link or wa %}<div class="ad-links">
+      {% if ad.link and not ad.is_whatsapp %}<a class="btn btn-o" href="{{ ad.link_target }}" target="_blank" rel="noopener nofollow"><svg><use href="{{ icons }}#i-globe"/></svg>{% translate "Visit website" %}</a>{% endif %}
+      {% if ad.is_whatsapp %}<a class="btn btn-o" href="{{ ad.link_target }}" target="_blank" rel="noopener nofollow"><svg><use href="{{ icons }}#i-wa-f"/></svg>{% translate "WhatsApp" %}</a>
+      {% elif wa %}<a class="btn btn-o" href="{{ wa }}" target="_blank" rel="noopener nofollow"><svg><use href="{{ icons }}#i-wa-f"/></svg>{% translate "WhatsApp" %}</a>{% endif %}
+    </div>{% endif %}{% endwith %}{% endif %}
   </div>
 
   <aside class="ad-side">
@@ -60,6 +66,9 @@
       <dl class="irows"><div><dt>{% translate "Category" %}</dt><dd>{{ ad.category.name|tr }}</dd></div><div><dt>{% translate "Vendor" %}</dt><dd>{{ ad.vendor.name|tr }}</dd></div>
         <div><dt>{% translate "Location" %}</dt><dd>{% blocktranslate with city=ad.city %}{{ city }}, Tanzania{% endblocktranslate %}</dd></div><div><dt>{% translate "Price" %}</dt><dd>{{ site.currency }} {{ ad.price|intcomma }} &middot; {{ ad.price_unit|tr }}{% if ad.negotiable %} {% translate "(negotiable)" %}{% endif %}</dd></div>
         {% for k, v in ad.detail_list %}<div><dt>{{ k }}</dt><dd>{{ v }}</dd></div>{% endfor %}</dl></section>
+    {% if ad.video_url and ad.package.video %}<section id="video" class="ad-sec"><h2><svg><use href="{{ icons }}#i-video"/></svg>{% translate "Video" %}</h2>
+      {% if ad.youtube_id %}<div class="ad-video"><iframe src="https://www.youtube-nocookie.com/embed/{{ ad.youtube_id }}" title="{{ ad.title|tr }}" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+      {% else %}<a class="btn btn-o" href="{{ ad.video_url }}" target="_blank" rel="noopener nofollow"><svg><use href="{{ icons }}#i-play"/></svg>{% translate "Watch the video" %}</a>{% endif %}</section>{% endif %}
     <section id="photos" class="ad-sec"><h2><svg><use href="{{ icons }}#i-camera-f"/></svg>{% translate "Photos" %}</h2><div class="pgal">
       {% if ad.image %}<img src="{{ ad.image.url }}" alt="" loading="lazy">{% endif %}{% for p in photos %}<img src="{{ p.image.url }}" alt="" loading="lazy">{% endfor %}</div></section>
     <section id="reviews" class="ad-sec"><h2><svg><use href="{{ icons }}#i-star8"/></svg>{% translate "Reviews" %}</h2>

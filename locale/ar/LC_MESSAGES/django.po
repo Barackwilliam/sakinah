@@ -19389,3 +19389,187 @@ msgstr "خصوصيتك وثقتك تهمنا."
 #: templates/partials/footer.html:13
 msgid "Advertiser Privacy"
 msgstr "خصوصية المعلنين"
+
+msgid "One advert on Sakinah"
+msgstr "إعلان واحد على سكينة"
+
+msgid "One advert photo"
+msgstr "صورة واحدة للإعلان"
+
+msgid "A description of your service"
+msgstr "وصف لخدمتك"
+
+msgid "Shown on the adverts page"
+msgstr "الظهور في صفحة الإعلانات"
+
+msgid "Advertiser's contact details"
+msgstr "بيانات الاتصال بالمعلن"
+
+msgid "One advert"
+msgstr "إعلان واحد"
+
+msgid "A detailed description of your service"
+msgstr "وصف مفصل لخدمتك"
+
+msgid "Website or WhatsApp link"
+msgstr "رابط الموقع أو واتساب"
+
+msgid "Standard priority in the list"
+msgstr "أولوية عادية في القائمة"
+
+msgid "One Premium advert"
+msgstr "إعلان مميز (Premium) واحد"
+
+msgid "Up to 5 photos"
+msgstr "حتى 5 صور"
+
+msgid "Advert video"
+msgstr "فيديو إعلاني"
+
+msgid "Shown above standard adverts"
+msgstr "الظهور فوق الإعلانات العادية"
+
+msgid "Website and WhatsApp link"
+msgstr "رابط الموقع وواتساب"
+
+msgid "Promotion in a special section of Sakinah"
+msgstr "ترويج في قسم خاص من سكينة"
+
+msgid "VIP advert"
+msgstr "إعلان VIP"
+
+msgid "Up to 10 photos"
+msgstr "حتى 10 صور"
+
+msgid "Top priority in the list"
+msgstr "أعلى أولوية في القائمة"
+
+msgid "Featured Gold badge"
+msgstr "شارة Featured Gold"
+
+msgid "Promotion on the adverts page"
+msgstr "ترويج في صفحة الإعلانات"
+
+msgid "One social media promotion"
+msgstr "ترويج واحد على وسائل التواصل الاجتماعي"
+
+msgid "Advert visit statistics"
+msgstr "إحصاءات زيارات الإعلان"
+
+msgid "Top Homepage Banner"
+msgstr "لافتة أعلى الصفحة الرئيسية"
+
+msgid "Middle Homepage Banner"
+msgstr "لافتة وسط الصفحة الرئيسية"
+
+msgid "Bottom Homepage Banner"
+msgstr "لافتة أسفل الصفحة الرئيسية"
+
+msgid "Homepage Banner - 1 Week"
+msgstr "لافتة الصفحة الرئيسية - أسبوع واحد"
+
+msgid "A wide banner at the top of the home page, the first thing every visitor sees."
+msgstr "لافتة عريضة في أعلى الصفحة الرئيسية، أول ما يراه كل زائر."
+
+msgid "A wide banner in the middle of the home page."
+msgstr "لافتة عريضة في وسط الصفحة الرئيسية."
+
+msgid "A wide banner near the end of the home page."
+msgstr "لافتة عريضة قرب نهاية الصفحة الرئيسية."
+
+msgid "A wide banner at the top of the home page for one week."
+msgstr "لافتة عريضة في أعلى الصفحة الرئيسية لمدة أسبوع."
+
+msgid "Home page, top"
+msgstr "الصفحة الرئيسية، الأعلى"
+
+msgid "Home page, middle"
+msgstr "الصفحة الرئيسية، الوسط"
+
+msgid "Home page, bottom"
+msgstr "الصفحة الرئيسية، الأسفل"
+
+msgid "Home page, one week"
+msgstr "الصفحة الرئيسية، أسبوع واحد"
+
+msgid "Photos the vendor may upload (1 to 10)."
+msgstr "عدد الصور التي يمكن للمعلن رفعها (1 إلى 10)."
+
+msgid "Video"
+msgstr "فيديو"
+
+msgid "The vendor may add a video link (YouTube, TikTok, Instagram...)."
+msgstr "يمكن للمعلن إضافة رابط فيديو (YouTube وTikTok وInstagram...)."
+
+msgid "Website / WhatsApp link"
+msgstr "رابط الموقع / واتساب"
+
+msgid "The advert shows a button to the vendor's website or WhatsApp."
+msgstr "يعرض الإعلان زرًا لموقع المعلن أو واتساب."
+
+msgid "Gold badge"
+msgstr "شارة ذهبية"
+
+msgid "A gold badge instead of the plain Featured badge."
+msgstr "شارة ذهبية بدلًا من شارة Featured العادية."
+
+msgid "Video link (optional)"
+msgstr "رابط الفيديو (اختياري)"
+
+msgid "A YouTube, TikTok, Instagram or Facebook video."
+msgstr "فيديو على YouTube أو TikTok أو Instagram أو Facebook."
+
+msgid "Website or WhatsApp (optional)"
+msgstr "الموقع أو واتساب (اختياري)"
+
+msgid "Your website address, or a WhatsApp number."
+msgstr "عنوان موقعك، أو رقم واتساب."
+
+msgid "Video link"
+msgstr "رابط الفيديو"
+
+msgid "Website or WhatsApp"
+msgstr "الموقع أو واتساب"
+
+msgid "A website address, or a WhatsApp number."
+msgstr "عنوان موقع، أو رقم واتساب."
+
+msgid "e.g. https://youtu.be/..."
+msgstr "مثال: https://youtu.be/..."
+
+msgid "Video and links"
+msgstr "الفيديو والروابط"
+
+msgid "Included in bigger packages."
+msgstr "متضمنة في الباقات الأكبر."
+
+msgid "Featured Gold"
+msgstr "Featured Gold"
+
+msgid "Visit website"
+msgstr "زيارة الموقع"
+
+msgid "Watch the video"
+msgstr "شاهد الفيديو"
+
+#, python-format
+msgid "The %(name)s package is no longer offered. Choose one of our new packages:"
+msgstr "باقة %(name)s لم تعد متاحة. اختر إحدى باقاتنا الجديدة:"
+
+msgid "Please choose one of the packages."
+msgstr "يرجى اختيار إحدى الباقات."
+
+msgid "This banner place is no longer offered, so it cannot be paid for or renewed. A banner already running stays up until its last day."
+msgstr "لم يعد مكان اللافتة هذا متاحًا، لذا لا يمكن الدفع له أو تجديده. تبقى اللافتة المعروضة حاليًا حتى آخر يوم لها."
+
+msgid "Book one of the new home page places"
+msgstr "احجز أحد أماكن الصفحة الرئيسية الجديدة"
+
+msgid "This package includes one photo. Choose a bigger package for up to 10."
+msgstr "تتضمن هذه الباقة صورة واحدة. اختر باقة أكبر للحصول على ما يصل إلى 10 صور."
+
+msgid "Choose Manyara or bigger for a website or WhatsApp link, and Ngorongoro or Gold for a video."
+msgstr "اختر Manyara أو أعلى لرابط الموقع أو واتساب، وNgorongoro أو Gold للفيديو."
+
+msgid "Book this place"
+msgstr "احجز هذا المكان"

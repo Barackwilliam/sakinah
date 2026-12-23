@@ -1,6 +1,7 @@
 {% load i18n lang %}{% load humanize %}{% url 'advert' a.slug as a_url %}
 <article class="adc">
   <a class="adc-img" href="{{ a_url }}">{% if a.image %}<img src="{{ a.image.url }}" alt="{{ a.title|tr }}" loading="lazy">{% endif %}</a>
+  {% if a.package.gold_badge %}<span class="adc-badge gold"><svg><use href="{{ icons }}#i-crown"/></svg>{{ a.package.name }}</span>{% elif a.featured %}<span class="adc-badge"><svg><use href="{{ icons }}#i-star"/></svg>{% translate "Featured" %}</span>{% endif %}
   {% if user.is_authenticated %}<form method="post" action="{% url 'wishlist' a.slug %}" class="adc-heart">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}"><button aria-label="{% translate 'Wishlist' %}"><svg><use href="{{ icons }}#i-heart{% if a.pk in wished %}-f{% endif %}"/></svg></button></form>
   {% else %}<a class="adc-heart hb" href="{% url 'login' %}?next={{ a_url|urlencode }}" data-auth="{{ a_url }}" aria-label="{% translate 'Wishlist' %}"><svg><use href="{{ icons }}#i-heart"/></svg></a>{% endif %}
   <div class="adc-b"><h4><a href="{{ a_url }}">{{ a.title|tr }}</a></h4><p><svg><use href="{{ icons }}#i-pin"/></svg>{{ a.city }}</p>
