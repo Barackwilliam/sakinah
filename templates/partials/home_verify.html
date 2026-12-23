@@ -1,0 +1,29 @@
+{% load i18n %}{% url 'm_verify' as verify_url %}
+<section class="vband reveal" id="verify"><div class="vband-in{% if verify == 'pending' %} wait{% endif %}">
+  {% include "partials/vbadge.html" with cls="vb-band" %}
+  <div class="vband-t">
+    <span class="eyebrow">{% translate "Verified Member badge" %}</span>
+    {% if verify == "pending" %}
+    <h2>{% translate "Your verification request is being reviewed" %}</h2>
+    <p>{% translate "We will let you know as soon as our team approves it." %}</p>
+    {% else %}
+    <h2>{% translate "Get your verification badge" %}</h2>
+    <p>{% translate "Send a photo of your ID. Once our team has checked it, the badge shows on your photo and profile." %}</p>
+    <ul class="vband-l">
+      <li><svg><use href="{{ icons }}#i-check-c"/></svg>{% translate "More trust from other members" %}</li>
+      <li><svg><use href="{{ icons }}#i-chat"/></svg>{% translate "More replies to your messages" %}</li>
+      <li><svg><use href="{{ icons }}#i-search"/></svg>{% translate "Found in verified-only searches" %}</li>
+    </ul>
+    {% endif %}
+  </div>
+  <div class="vband-b">
+    {% if verify == "guest" %}
+    <a class="btn btn-s btn-lg" href="{% url 'login' %}?next={{ verify_url|urlencode }}">{% translate "Request the badge" %} <svg><use href="{{ icons }}#i-arrow"/></svg></a>
+    <small>{% translate "You log in first, then send your ID." %}<br>{% translate "No account yet?" %} <a href="{% url 'signup' %}">{% translate "Join Free" %}</a></small>
+    {% elif verify == "pending" %}
+    <a class="btn btn-o btn-lg" href="{{ verify_url }}">{% translate "View request" %}</a>
+    {% else %}
+    <a class="btn btn-s btn-lg" href="{{ verify_url }}">{% translate "Request the badge" %} <svg><use href="{{ icons }}#i-arrow"/></svg></a>
+    {% endif %}
+  </div>
+</div></section>

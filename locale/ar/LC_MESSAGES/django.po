@@ -19573,3 +19573,30 @@ msgstr "اختر Manyara أو أعلى لرابط الموقع أو واتساب
 
 msgid "Book this place"
 msgstr "احجز هذا المكان"
+
+msgid "Verified Member badge"
+msgstr "شارة العضو الموثَّق"
+
+msgid "Get your verification badge"
+msgstr "احصل على شارة التوثيق الخاصة بك"
+
+msgid "Send a photo of your ID. Once our team has checked it, the badge shows on your photo and profile."
+msgstr "أرسل صورة من بطاقة هويتك. بعد أن يتحقق منها فريقنا، تظهر الشارة على صورتك وملفك الشخصي."
+
+msgid "More trust from other members"
+msgstr "ثقة أكبر من الأعضاء الآخرين"
+
+msgid "More replies to your messages"
+msgstr "ردود أكثر على رسائلك"
+
+msgid "Found in verified-only searches"
+msgstr "تظهر في عمليات البحث عن الموثَّقين فقط"
+
+msgid "Request the badge"
+msgstr "اطلب الشارة"
+
+msgid "You log in first, then send your ID."
+msgstr "ستسجّل الدخول أولًا، ثم ترسل هويتك."
+
+msgid "No account yet?"
+msgstr "ليس لديك حساب بعد؟"

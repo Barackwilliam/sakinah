@@ -20080,3 +20080,30 @@ msgstr "Choisissez Manyara ou plus pour un lien site web ou WhatsApp, et Ngorong
 
 msgid "Book this place"
 msgstr "Réserver cet emplacement"
+
+msgid "Verified Member badge"
+msgstr "Badge de membre vérifié"
+
+msgid "Get your verification badge"
+msgstr "Obtenez votre badge de vérification"
+
+msgid "Send a photo of your ID. Once our team has checked it, the badge shows on your photo and profile."
+msgstr "Envoyez une photo de votre pièce d’identité. Une fois vérifiée par notre équipe, le badge apparaît sur votre photo et votre profil."
+
+msgid "More trust from other members"
+msgstr "Plus de confiance de la part des autres membres"
+
+msgid "More replies to your messages"
+msgstr "Plus de réponses à vos messages"
+
+msgid "Found in verified-only searches"
+msgstr "Visible dans les recherches « vérifiés uniquement »"
+
+msgid "Request the badge"
+msgstr "Demander le badge"
+
+msgid "You log in first, then send your ID."
+msgstr "Vous vous connectez d’abord, puis vous envoyez votre pièce d’identité."
+
+msgid "No account yet?"
+msgstr "Pas encore de compte ?"

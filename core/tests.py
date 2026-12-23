@@ -23,6 +23,19 @@ class FlowTests(TestCase):
         url = reverse("member", args=[self.amina.pk])
         self.assertRedirects(self.client.get(url), f"{reverse('login')}?next={url}")
 
+    def test_home_offers_the_verification_badge(self):
+        from urllib.parse import quote
+        verify = reverse("m_verify")
+        r = self.client.get(reverse("home"))   # visitors log in first, then land on the request page
+        self.assertContains(r, 'id="verify"'); self.assertContains(r, f'{reverse("login")}?next={quote(verify)}')
+        u = User.objects.create_user("omar", "omar@example.com", "pw"); self.omar.user = u; self.omar.save()
+        self.client.force_login(u)
+        self.assertContains(self.client.get(reverse("home")), f'href="{verify}"')
+        SupportTicket.objects.create(user=u, kind="verification", status="open", subject="ID", message="ID")
+        self.assertContains(self.client.get(reverse("home")), "Your verification request is being reviewed")
+        self.omar.verified = True; self.omar.save()
+        self.assertNotContains(self.client.get(reverse("home")), 'id="verify"')   # already verified: nothing to ask for
+
     def test_signup_creates_member_and_logs_in(self):
         r = self.signup()
         self.assertRedirects(r, reverse("m_setup"), fetch_redirect_response=False)   # next step: complete the profile (packages come after it)

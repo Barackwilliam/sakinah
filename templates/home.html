@@ -47,6 +47,8 @@
     <button class="arr r" aria-label="{% translate 'Next' %}" data-dir="1"><svg><use href="{{ icons }}#i-chev-r"/></svg></button></div>
 </section>
 
+{% if verify %}{% include "partials/home_verify.html" %}{% endif %}
+
 {% banner "home_middle" %}
 <section class="svc-band reveal">
   <div class="wrap sect">

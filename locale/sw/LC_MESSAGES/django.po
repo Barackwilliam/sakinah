@@ -19857,3 +19857,30 @@ msgstr "Chagua Manyara au zaidi kwa kiungo cha website au WhatsApp, na Ngorongor
 
 msgid "Book this place"
 msgstr "Agiza nafasi hii"
+
+msgid "Verified Member badge"
+msgstr "Beji ya Mwanachama Aliyethibitishwa"
+
+msgid "Get your verification badge"
+msgstr "Pata beji yako ya uthibitisho"
+
+msgid "Send a photo of your ID. Once our team has checked it, the badge shows on your photo and profile."
+msgstr "Tuma picha ya kitambulisho chako. Timu yetu ikishakikagua, beji itaonekana kwenye picha na wasifu wako."
+
+msgid "More trust from other members"
+msgstr "Wanachama wengine wanakuamini zaidi"
+
+msgid "More replies to your messages"
+msgstr "Unapata majibu mengi zaidi"
+
+msgid "Found in verified-only searches"
+msgstr "Unaonekana kwenye utafutaji wa waliothibitishwa pekee"
+
+msgid "Request the badge"
+msgstr "Omba beji"
+
+msgid "You log in first, then send your ID."
+msgstr "Utaingia kwanza, kisha utatuma kitambulisho chako."
+
+msgid "No account yet?"
+msgstr "Huna akaunti bado?"

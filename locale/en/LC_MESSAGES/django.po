@@ -18758,3 +18758,30 @@ msgstr ""
 
 msgid "Book this place"
 msgstr ""
+
+msgid "Verified Member badge"
+msgstr ""
+
+msgid "Get your verification badge"
+msgstr ""
+
+msgid "Send a photo of your ID. Once our team has checked it, the badge shows on your photo and profile."
+msgstr ""
+
+msgid "More trust from other members"
+msgstr ""
+
+msgid "More replies to your messages"
+msgstr ""
+
+msgid "Found in verified-only searches"
+msgstr ""
+
+msgid "Request the badge"
+msgstr ""
+
+msgid "You log in first, then send your ID."
+msgstr ""
+
+msgid "No account yet?"
+msgstr ""

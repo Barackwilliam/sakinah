@@ -36,6 +36,14 @@ def me(request):
 def faces():
     return Member.objects.exclude(photo="").filter(verified=True, status="active").order_by("joined", "pk")[:5]
 
+def home_verify(user):
+    """What the home page's verification band shows: "guest", "member", "pending", or None (verified members, staff, advertisers)."""
+    if not user.is_authenticated: return "guest"
+    if user.is_staff or is_advertiser(user): return None
+    m = getattr(user, "member", None)
+    if m is not None and m.verified: return None
+    return "pending" if SupportTicket.objects.filter(user=user, kind="verification", status="open").exists() else "member"
+
 def home(request):
     gold = Plan.objects.filter(price__gt=0).order_by("price").first()
     return render(request, "home.html", {
@@ -51,6 +59,7 @@ def home(request):
                      .annotate(rating=Avg("reviews__rating"), n_reviews=Count("reviews")).order_by("?")[:4],   # the Spotlight package
         "locations": LOCATIONS,
         "liked": liked_ids(request),
+        "verify": home_verify(request.user),
     })
 
 def matches(request):
