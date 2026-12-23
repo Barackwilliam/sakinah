@@ -11,7 +11,7 @@ TERMS = [
         (P, _("By registering, signing in, or using Sakinah, you confirm that you have read, understood and agreed to these Terms and Conditions, our Privacy Policy and Community Guidelines.")),
         (P, _("If you do not agree with these terms, you must not use the platform."))]),
     ("purpose", _("Purpose of Sakinah"), [
-        (P, _("Sakinah is an online matrimonial platform designed to help individuals find suitable marriage partners with sincere intentions, respect, dignity and Islamic values.")),
+        (P, _("Sakinah is an online matrimonial platform designed to help individuals find suitable marriage partners with sincere intentions, respect, dignity and religious values.")),
         (P, _("The platform is intended for people seeking meaningful introductions for marriage, not casual dating, entertainment or inappropriate relationships."))]),
     ("eligibility", _("Eligibility and Age Requirement"), [
         (P, _("To register on Sakinah, you must:")),
