@@ -19876,8 +19876,6 @@ msgstr "Unapata majibu mengi zaidi"
 msgid "Found in verified-only searches"
 msgstr "Unaonekana kwenye utafutaji wa waliothibitishwa pekee"
 
-msgid "Request the badge"
-msgstr "Omba beji"
 
 msgid "You log in first, then send your ID."
 msgstr "Utaingia kwanza, kisha utatuma kitambulisho chako."

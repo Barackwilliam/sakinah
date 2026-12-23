@@ -18777,8 +18777,6 @@ msgstr ""
 msgid "Found in verified-only searches"
 msgstr ""
 
-msgid "Request the badge"
-msgstr ""
 
 msgid "You log in first, then send your ID."
 msgstr ""

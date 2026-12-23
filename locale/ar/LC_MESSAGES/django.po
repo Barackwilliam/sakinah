@@ -19592,8 +19592,6 @@ msgstr "ردود أكثر على رسائلك"
 msgid "Found in verified-only searches"
 msgstr "تظهر في عمليات البحث عن الموثَّقين فقط"
 
-msgid "Request the badge"
-msgstr "اطلب الشارة"
 
 msgid "You log in first, then send your ID."
 msgstr "ستسجّل الدخول أولًا، ثم ترسل هويتك."

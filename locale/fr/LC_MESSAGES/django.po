@@ -20099,8 +20099,6 @@ msgstr "Plus de réponses à vos messages"
 msgid "Found in verified-only searches"
 msgstr "Visible dans les recherches « vérifiés uniquement »"
 
-msgid "Request the badge"
-msgstr "Demander le badge"
 
 msgid "You log in first, then send your ID."
 msgstr "Vous vous connectez d’abord, puis vous envoyez votre pièce d’identité."
