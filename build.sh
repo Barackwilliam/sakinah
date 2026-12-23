@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build step (Render and DigitalOcean App Platform): install packages, collect static files, update the database.
+# Build step (Render, and the DigitalOcean Droplet through deploy/droplet/deploy.sh): install packages, collect static files, update the database.
 set -o errexit
 
 # --- the steps the site cannot run without: a failure here stops the deploy, and the host keeps serving the old build

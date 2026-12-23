@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# Update the site on the Droplet: pull main, build (build.sh: packages, static files, migrate...), restart.
+# Run as root:  sakinah-deploy
+set -euo pipefail
+APP=/home/sakinah/app; VENV=/home/sakinah/venv; ENVF=/etc/sakinah/env
+[ "$(id -u)" = 0 ] || { echo "Run as root (sudo sakinah-deploy)."; exit 1; }
+cd "$APP"
+echo "==> Pulling main"
+runuser -u sakinah -- git -C "$APP" pull --ff-only origin main
+echo "==> Building"
+# The settings file is read line by line and exported as it is (no shell parsing), so values with & ? < > stay intact.
+runuser -u sakinah -- env -i HOME=/home/sakinah PATH="$VENV/bin:/usr/local/bin:/usr/bin:/bin" ENVF="$ENVF" bash -c '
+  set -e
+  while IFS= read -r line || [ -n "$line" ]; do
+    case "$line" in ""|\#*) ;; *=*) export "$line" ;; esac
+  done < "$ENVF"
+  cd /home/sakinah/app && ./build.sh'
+echo "==> Restarting"
+systemctl restart sakinah
+for i in $(seq 1 20); do
+  code=$(curl -s -o /dev/null -w '%{http_code}' -H "Host: $(grep '^ALLOWED_HOSTS=' "$ENVF" | cut -d= -f2 | cut -d, -f1)" \
+         -H 'X-Forwarded-Proto: https' http://127.0.0.1:8000/ || true)
+  [ "$code" = 200 ] && { echo "==> Site is up (200)"; exit 0; }
+  sleep 1
+done
+echo "!! The site did not answer 200 (last: $code). Look at: journalctl -u sakinah -n 50 --no-pager"; exit 1

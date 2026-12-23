@@ -7,7 +7,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(BASE_DIR / ".env")
 
 ON_RENDER = bool(os.getenv("RENDER"))  # Render sets RENDER=true on every service
-# Any other host (DigitalOcean App Platform: .do/app.yaml) sets PRODUCTION=True: the same safe defaults as on Render
+# Any other host (the DigitalOcean Droplet: deploy/droplet/) sets PRODUCTION=True: the same safe defaults as on Render
 LIVE = ON_RENDER or os.getenv("PRODUCTION", "False") == "True"
 DEBUG = os.getenv("DEBUG", "False" if LIVE else "True") == "True"
 SECRET_KEY = os.getenv("SECRET_KEY", "" if LIVE else "dev-key")
@@ -17,9 +17,6 @@ CSRF_TRUSTED_ORIGINS = [o.strip() if "://" in o else f"https://{o.strip()}" for 
 if os.getenv("RENDER_EXTERNAL_HOSTNAME"):  # the *.onrender.com address
     ALLOWED_HOSTS.append(os.environ["RENDER_EXTERNAL_HOSTNAME"])
     CSRF_TRUSTED_ORIGINS.append(f"https://{os.environ['RENDER_EXTERNAL_HOSTNAME']}")
-if os.getenv("APP_DOMAIN"):  # the *.ondigitalocean.app address (.do/app.yaml passes ${APP_DOMAIN})
-    ALLOWED_HOSTS.append(os.environ["APP_DOMAIN"])
-    CSRF_TRUSTED_ORIGINS.append(f"https://{os.environ['APP_DOMAIN']}")
 
 INSTALLED_APPS = [
     "django.contrib.admin", "django.contrib.auth", "django.contrib.contenttypes",
