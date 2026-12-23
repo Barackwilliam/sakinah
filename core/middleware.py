@@ -199,3 +199,26 @@ class ProfileGateMiddleware:
             return JsonResponse({"ok": False, "error": why, "url": reverse("m_setup")}, status=403)
         messages.info(request, why)
         return redirect("m_setup")
+
+
+class LeavingAccountMiddleware:
+    """An account waiting to be deleted (members/leaving.py) may still sign in, but the member pages, chats, likes and
+    payments all lead to one page: the day it will be deleted and a "Keep my account" button. Nothing they do can
+    reach other members in the meantime."""
+    CLOSED = AccountTypeMiddleware.MEMBER_ONLY + ("/payments/pay/",)
+    OPEN = AccountTypeMiddleware.OPEN + ("/account/deleting/",)
+
+    def __init__(self, get_response): self.get_response = get_response
+
+    def __call__(self, request):
+        p = request.path
+        if (p.startswith(self.CLOSED) and not p.startswith(self.OPEN) and request.user.is_authenticated and not request.user.is_staff
+                and Member.objects.filter(user=request.user, status="deleting").exists()):
+            from django.urls import reverse
+            if request.method != "GET" or request.headers.get("x-requested-with"):   # a form or a script (chat, calls, likes)
+                from django.http import JsonResponse
+                from django.utils.translation import gettext as _
+                return JsonResponse({"ok": False, "error": _("This account is waiting to be deleted."), "url": reverse("m_leaving")}, status=403)
+            from django.shortcuts import redirect
+            return redirect("m_leaving")
+        return self.get_response(request)

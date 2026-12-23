@@ -19573,3 +19573,58 @@ msgstr "اختر Manyara أو أعلى لرابط الموقع أو واتساب
 
 msgid "Book this place"
 msgstr "احجز هذا المكان"
+
+# Account deletion that waits 30 days (members/leaving.py)
+msgid "Pending deletion"
+msgstr "بانتظار الحذف"
+
+msgid "When an account waiting for deletion is removed for good."
+msgstr "موعد حذف الحساب المنتظر حذفه نهائيًا."
+
+msgid "Your %(brand)s account will be deleted on %(date)s"
+msgstr "سيتم حذف حسابك في %(brand)s بتاريخ %(date)s"
+
+msgid "Hello %(name)s,\n\nWe received your request to delete your %(brand)s account. Your profile is now hidden from all members, and your account will be deleted for good on %(date)s (in %(days)d days), together with your profile, photos, messages and likes.\n\nChanged your mind? Sign in before that day and choose \"Keep my account\":\n%(link)s\n\nIf you did not ask for this, sign in now, keep your account and change your password.\n\n%(brand)s"
+msgstr "مرحبًا %(name)s،\n\nتلقينا طلبك لحذف حسابك في %(brand)s. ملفك الآن مخفي عن جميع الأعضاء، وسيتم حذف حسابك نهائيًا بتاريخ %(date)s (بعد %(days)d يومًا)، مع ملفك وصورك ورسائلك وإعجاباتك.\n\nهل غيّرت رأيك؟ سجّل الدخول قبل ذلك اليوم واختر \"الاحتفاظ بحسابي\":\n%(link)s\n\nإذا لم تطلب ذلك، سجّل الدخول الآن واحتفظ بحسابك وغيّر كلمة المرور.\n\n%(brand)s"
+
+msgid "Your account will be deleted for good on %(date)s. Until then it is hidden from all members. Changed your mind? Sign in before that day and choose Keep my account."
+msgstr "سيتم حذف حسابك نهائيًا بتاريخ %(date)s. حتى ذلك الحين يبقى مخفيًا عن جميع الأعضاء. هل غيّرت رأيك؟ سجّل الدخول قبل ذلك اليوم واختر الاحتفاظ بحسابي."
+
+msgid "Welcome back! Your account will not be deleted."
+msgstr "مرحبًا بعودتك! لن يتم حذف حسابك."
+
+msgid "This account is waiting to be deleted."
+msgstr "هذا الحساب بانتظار الحذف."
+
+msgid "Your account is waiting to be deleted"
+msgstr "حسابك بانتظار الحذف"
+
+msgid "Your account will be deleted on %(date)s"
+msgstr "سيتم حذف حسابك بتاريخ %(date)s"
+
+msgid "%(days)s day left"
+msgid_plural "%(days)s days left"
+msgstr[0] "الأيام المتبقية: %(days)s"
+msgstr[1] "الأيام المتبقية: %(days)s"
+msgstr[2] "الأيام المتبقية: %(days)s"
+msgstr[3] "الأيام المتبقية: %(days)s"
+msgstr[4] "الأيام المتبقية: %(days)s"
+msgstr[5] "الأيام المتبقية: %(days)s"
+
+msgid "You asked to delete your account. Until that day your profile is hidden from all members: nobody can find you, see your profile or send you messages."
+msgstr "طلبت حذف حسابك. حتى ذلك اليوم يبقى ملفك مخفيًا عن جميع الأعضاء: لا يمكن لأحد العثور عليك أو رؤية ملفك أو مراسلتك."
+
+msgid "On that day your profile, photos, messages and likes are deleted for good. Changed your mind? Keep your account and everything comes back as it was."
+msgstr "في ذلك اليوم يتم حذف ملفك وصورك ورسائلك وإعجاباتك نهائيًا. هل غيّرت رأيك؟ احتفظ بحسابك وسيعود كل شيء كما كان."
+
+msgid "Keep my account"
+msgstr "الاحتفاظ بحسابي"
+
+msgid "Hidden at once, deleted for good after 30 days"
+msgstr "يُخفى فورًا ويُحذف نهائيًا بعد 30 يومًا"
+
+msgid "Your account will be hidden from all members now and deleted for good after 30 days, with your profile, messages and likes. Continue?"
+msgstr "سيتم إخفاء حسابك عن جميع الأعضاء الآن وحذفه نهائيًا بعد 30 يومًا، مع ملفك ورسائلك وإعجاباتك. هل تريد المتابعة؟"
+
+msgid "Your profile is hidden from all members at once. After 30 days your account, profile, messages and likes are deleted for good. Until then you can sign in and keep your account. Enter your password to confirm."
+msgstr "يُخفى ملفك عن جميع الأعضاء فورًا. بعد 30 يومًا يتم حذف حسابك وملفك ورسائلك وإعجاباتك نهائيًا. حتى ذلك الحين يمكنك تسجيل الدخول والاحتفاظ بحسابك. أدخل كلمة المرور للتأكيد."

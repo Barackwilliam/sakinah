@@ -18758,3 +18758,54 @@ msgstr ""
 
 msgid "Book this place"
 msgstr ""
+
+# Account deletion that waits 30 days (members/leaving.py)
+msgid "Pending deletion"
+msgstr ""
+
+msgid "When an account waiting for deletion is removed for good."
+msgstr ""
+
+msgid "Your %(brand)s account will be deleted on %(date)s"
+msgstr ""
+
+msgid "Hello %(name)s,\n\nWe received your request to delete your %(brand)s account. Your profile is now hidden from all members, and your account will be deleted for good on %(date)s (in %(days)d days), together with your profile, photos, messages and likes.\n\nChanged your mind? Sign in before that day and choose \"Keep my account\":\n%(link)s\n\nIf you did not ask for this, sign in now, keep your account and change your password.\n\n%(brand)s"
+msgstr ""
+
+msgid "Your account will be deleted for good on %(date)s. Until then it is hidden from all members. Changed your mind? Sign in before that day and choose Keep my account."
+msgstr ""
+
+msgid "Welcome back! Your account will not be deleted."
+msgstr ""
+
+msgid "This account is waiting to be deleted."
+msgstr ""
+
+msgid "Your account is waiting to be deleted"
+msgstr ""
+
+msgid "Your account will be deleted on %(date)s"
+msgstr ""
+
+msgid "%(days)s day left"
+msgid_plural "%(days)s days left"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "You asked to delete your account. Until that day your profile is hidden from all members: nobody can find you, see your profile or send you messages."
+msgstr ""
+
+msgid "On that day your profile, photos, messages and likes are deleted for good. Changed your mind? Keep your account and everything comes back as it was."
+msgstr ""
+
+msgid "Keep my account"
+msgstr ""
+
+msgid "Hidden at once, deleted for good after 30 days"
+msgstr ""
+
+msgid "Your account will be hidden from all members now and deleted for good after 30 days, with your profile, messages and likes. Continue?"
+msgstr ""
+
+msgid "Your profile is hidden from all members at once. After 30 days your account, profile, messages and likes are deleted for good. Until then you can sign in and keep your account. Enter your password to confirm."
+msgstr ""

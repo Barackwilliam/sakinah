@@ -1,0 +1,12 @@
+{% extends "members/base.html" %}{% load i18n %}{% block title %}{% translate "Your account is waiting to be deleted" %}{% endblock %}
+{% block content %}
+<section class="box fsec" style="max-width:640px;margin:30px auto;text-align:center;padding:32px 24px">
+  <svg style="width:56px;height:56px;color:var(--m);margin:0 auto 12px"><use href="{{ micons }}#m-clock"/></svg>
+  <h1 style="font-size:22px;margin-bottom:6px">{% blocktranslate with date=delete_on %}Your account will be deleted on {{ date }}{% endblocktranslate %}</h1>
+  <p style="font-size:15px;font-weight:600;margin-bottom:10px">{% blocktranslate count days=days_left %}{{ days }} day left{% plural %}{{ days }} days left{% endblocktranslate %}</p>
+  <p class="muted" style="margin-bottom:8px">{% translate "You asked to delete your account. Until that day your profile is hidden from all members: nobody can find you, see your profile or send you messages." %}</p>
+  <p class="muted" style="margin-bottom:20px">{% translate "On that day your profile, photos, messages and likes are deleted for good. Changed your mind? Keep your account and everything comes back as it was." %}</p>
+  <form method="post" action="{% url 'm_keep' %}" style="margin-bottom:12px">{% csrf_token %}<button class="btn lg">{% translate "Keep my account" %}</button></form>
+  <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="btn sm o">{% translate "Logout" %}</button></form>
+</section>
+{% endblock %}

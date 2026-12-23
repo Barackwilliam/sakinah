@@ -23,7 +23,7 @@ from core.places import COUNTRY_CODES, country_choices, country_name, filter_pla
 from core.models import (Block, ConversationState, Event, EventCategory, EventRegistration, EventSave, Like, Member, MemberPhoto,
                          Message, Notification, Payment, Plan, PremiumPerk, ProfileView, SearchLog, Shortlist, SiteSetting, SupportTicket)
 from core.views import safe_next
-from . import data
+from . import data, leaving
 from .forms import (PlanCheckoutForm, AccountForm, MemberProfileForm, PaymentRequestForm, PhotoForm, PreferencesForm, PrivacyForm, ProfileSettingsForm, SettingsPrefsForm,
                     TicketForm, NotifyForm, AppearanceForm, VerificationForm)
 
@@ -48,7 +48,10 @@ def plan_ended(request, me):
 def page(request, template, ctx, nav, **opts):
     me = ctx.get("me") or me_or_create(request)
     plan_ended(request, me)
-    if me.status != "active" and nav not in ("help", "settings"):   # suspended / rejected accounts only reach support and settings
+    if me.is_leaving:                                                # waiting to be deleted: only the page that offers to keep it
+        template, ctx, nav = "members/deleting_account.html", {"me": me, "delete_on": leaving.when(me),
+                                                               "days_left": max((me.delete_after - timezone.now()).days, 0) if me.delete_after else 0}, "leaving"
+    elif me.status != "active" and nav not in ("help", "settings"):   # suspended / rejected accounts only reach support and settings
         template, ctx, nav = "members/blocked_account.html", {"me": me}, "blocked"
     base = {"site": SiteSetting.load(), "me": me, "nav": nav, "header_nav": opts.get("header", "main"), **data.counts(request.user, me),
             "msg_why": message_block_en(me), "call_why": call_block_en(me),       # what the member cards may offer today
@@ -138,7 +141,7 @@ def matches(request):
     # three id lists answer every tab and its count (instead of a COUNT query per tab)
     mine, theirs = set(data.i_liked(request.user).values_list("pk", flat=True)), set(data.liked_me(me).values_list("pk", flat=True))
     sets = {"all": mine | theirs, "mutual": mine & theirs, "liked_you": theirs, "you_liked": mine,
-            "shortlisted": set(Member.objects.filter(shortlisted_by__user=request.user).values_list("pk", flat=True))}
+            "shortlisted": set(Member.objects.filter(shortlisted_by__user=request.user).exclude(status="deleting").values_list("pk", flat=True))}
     n = {k: len(v) for k, v in sets.items()}
     tab = g.get("tab") if g.get("tab") in sets else "all"
     qs = Member.objects.filter(pk__in=sets[tab]).exclude(pk__in=data.blocked_ids(request.user))
@@ -157,7 +160,7 @@ def conversations(user, me):
     q = Q(sender=user) | Q(to=me)
     for msg in Message.objects.filter(q).select_related("to", "sender__member").order_by("-created"):
         other = msg.to if msg.sender_id == user.id else getattr(msg.sender, "member", None)
-        if other is None or other == me: continue
+        if other is None or other == me or other.is_leaving: continue      # an account waiting to be deleted is hidden
         c = convos.setdefault(other.pk, {"member": other, "last": msg, "unread": 0})
         if msg.to_id == me.pk and not msg.read: c["unread"] += 1
     states = {s.member_id: s for s in ConversationState.objects.filter(user=user)}
@@ -213,7 +216,7 @@ def messages_page(request, pk=None):
     if g.get("q"):
         q = g["q"].lower(); shown = [c for c in shown if q in c["member"].name.lower() or q in c["last"].preview.lower()]
     other = Member.objects.filter(pk=pk).first() if pk else (shown[0]["member"] if shown else None)
-    if pk and other is None:   # e.g. an old notification about someone who has since deleted their account
+    if pk and (other is None or other.is_leaving):   # e.g. an old notification about someone who has since deleted their account
         messages.info(request, _("This member is no longer on Sakinah."))
         return redirect("m_messages")
     form = ConversationForm(request.POST or None, request.FILES or None)
@@ -398,7 +401,7 @@ def views(request):
     tab = g.get("tab", "all")
     qs = data.period_filter(base, "created", {"recent": "7", "month": "month", "90": "90"}.get(tab, ""))
     rows = (qs.values("viewer").annotate(last=Max("created"), n=Count("id")).order_by("-last"))
-    viewers = {m.user_id: m for m in Member.objects.filter(user__in=[r["viewer"] for r in rows])}
+    viewers = {m.user_id: m for m in Member.objects.filter(user__in=[r["viewer"] for r in rows]).exclude(status="deleting")}
     if g.get("show") == "verified": viewers = {k: v for k, v in viewers.items() if v.verified}
     if g.get("show") == "premium": viewers = {k: v for k, v in viewers.items() if v.is_premium}
     if g.get("city"): viewers = {k: v for k, v in viewers.items() if v.city == g["city"]}
@@ -413,7 +416,7 @@ def views(request):
     counts = dict(base.values_list("viewer").annotate(n=Count("id")).order_by())   # one grouped query instead of two per viewer
     summary = [("eye", _l("Total Profile Views"), pc["n_all"]), ("cal", _l("This Week"), pc["n_7"]), ("cal", _l("This Month"), pc["n_month"]),
                ("cal", _l("Last 3 Months"), pc["n_90"]), ("people", _l("Unique Visitors"), len(counts))]
-    top = sorted(Member.objects.filter(user__in=counts.keys()), key=lambda m: -counts[m.user_id])[:5]
+    top = sorted(Member.objects.filter(user__in=counts.keys()).exclude(status="deleting"), key=lambda m: -counts[m.user_id])[:5]
     for m in top: m.view_count = counts[m.user_id]
     return page(request, "members/views.html", {"me": me, "members": decorate(items, request, me), "tab": tab, "f": g, "summary": summary, "top": top,
         "tabs": [("all", _l("All Views"), pc["n_all"], "eye"), ("recent", _l("Recent (7 days)"), pc["n_7"], "cal"),
@@ -474,6 +477,7 @@ def activity_feed(user, me, kind="all", limit=40):
     if kind in ("all", "search"):
         for s in SearchLog.objects.filter(user=user)[:limit]:
             items.append({"t": s.created, "kind": "search", "icon": "search", "color": "#0f5a39", "m": None, "text": s.summary or _l("All members"), "n": s.results})
+    items = [i for i in items if not (i["m"] and i["m"].is_leaving)]   # accounts waiting to be deleted are hidden
     return sorted(items, key=lambda i: i["t"], reverse=True)[:limit]
 
 def nice_ticks(top):
@@ -513,7 +517,7 @@ def activity(request):
     found = Member.objects.in_bulk([pk for pk, _ in top])
     for pk, s in top:
         m = found.get(pk)
-        if not m: continue
+        if not m or m.is_leaving: continue
         best = max(("views", "eye", "view"), ("likes", "heart", "like"), ("msgs", "chat", "message"), key=lambda k: s[k[0]])
         m.top_icon, m.top_text = best[1], f"{s[best[0]]} {best[2]}{'s' if s[best[0]] != 1 else ''}"
         tops.append(m)
@@ -650,7 +654,7 @@ def safety(request):
         return redirect(reverse("m_safety") + (f"?tab={tab}" if tab != "overview" else ""))
     report = TicketForm(initial={"subject": request.GET.get("subject", "")})
     return page(request, "members/safety.html", {"me": me, "form": form, "tab": tab, "report": report,
-        "blocked": Block.objects.filter(user=request.user).select_related("member")}, "safety")
+        "blocked": Block.objects.filter(user=request.user).exclude(member__status="deleting").select_related("member")}, "safety")
 
 @login_required
 @require_POST
@@ -745,9 +749,29 @@ def delete_account(request):
         messages.error(request, _("Password is incorrect. Your account was not deleted.")); return redirect(reverse("m_settings") + "#actions")
     if request.user.is_staff:
         messages.error(request, _("Staff accounts can't be deleted here.")); return redirect("m_settings")
-    user = request.user; logout(request); user.delete()
-    messages.success(request, _("Your account and profile were deleted. Kwaheri."))
+    me = me_or_create(request)
+    me.schedule_deletion()                      # hidden from everyone now, removed for good after 30 days (members/leaving.py)
+    leaving.tell(me)
+    user = request.user; logout(request); leaving.end_sessions(user)
+    messages.success(request, _("Your account will be deleted for good on %(date)s. Until then it is hidden from all members. "
+                                "Changed your mind? Sign in before that day and choose Keep my account.") % {"date": leaving.when(me)})
     return redirect("home")
+
+@login_required
+def leaving_page(request):
+    """Where an account waiting for deletion lands after signing in: the day it goes, and a way to keep it."""
+    me = me_or_create(request)
+    if not me.is_leaving: return redirect("m_dashboard")
+    return page(request, "members/deleting_account.html", {"me": me}, "leaving")   # page() fills in the day
+
+@login_required
+@require_POST
+def keep_account(request):
+    me = me_or_create(request)
+    if me.is_leaving:
+        me.cancel_deletion()
+        messages.success(request, _("Welcome back! Your account will not be deleted."))
+    return redirect("m_dashboard")
 
 # ---------- help & support ----------
 FAQ = [("user", "#b4233f", _l("Getting Started"), _l("Learn how to create an account, complete your profile and start searching."), [

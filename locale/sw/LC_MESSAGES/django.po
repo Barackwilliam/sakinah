@@ -19857,3 +19857,54 @@ msgstr "Chagua Manyara au zaidi kwa kiungo cha website au WhatsApp, na Ngorongor
 
 msgid "Book this place"
 msgstr "Agiza nafasi hii"
+
+# Account deletion that waits 30 days (members/leaving.py)
+msgid "Pending deletion"
+msgstr "Inasubiri kufutwa"
+
+msgid "When an account waiting for deletion is removed for good."
+msgstr "Lini akaunti inayosubiri kufutwa itafutwa kabisa."
+
+msgid "Your %(brand)s account will be deleted on %(date)s"
+msgstr "Akaunti yako ya %(brand)s itafutwa tarehe %(date)s"
+
+msgid "Hello %(name)s,\n\nWe received your request to delete your %(brand)s account. Your profile is now hidden from all members, and your account will be deleted for good on %(date)s (in %(days)d days), together with your profile, photos, messages and likes.\n\nChanged your mind? Sign in before that day and choose \"Keep my account\":\n%(link)s\n\nIf you did not ask for this, sign in now, keep your account and change your password.\n\n%(brand)s"
+msgstr "Habari %(name)s,\n\nTumepokea ombi lako la kufuta akaunti yako ya %(brand)s. Wasifu wako sasa umefichwa kwa wanachama wote, na akaunti yako itafutwa kabisa tarehe %(date)s (baada ya siku %(days)d), pamoja na wasifu, picha, ujumbe na waliokupenda.\n\nUmebadilisha mawazo? Ingia kabla ya siku hiyo na uchague \"Usifute akaunti yangu\":\n%(link)s\n\nKama hukuomba hili, ingia sasa, chagua kuendelea na akaunti yako na ubadilishe nenosiri.\n\n%(brand)s"
+
+msgid "Your account will be deleted for good on %(date)s. Until then it is hidden from all members. Changed your mind? Sign in before that day and choose Keep my account."
+msgstr "Akaunti yako itafutwa kabisa tarehe %(date)s. Hadi wakati huo imefichwa kwa wanachama wote. Umebadilisha mawazo? Ingia kabla ya siku hiyo na uchague Usifute akaunti yangu."
+
+msgid "Welcome back! Your account will not be deleted."
+msgstr "Karibu tena! Akaunti yako haitafutwa."
+
+msgid "This account is waiting to be deleted."
+msgstr "Akaunti hii inasubiri kufutwa."
+
+msgid "Your account is waiting to be deleted"
+msgstr "Akaunti yako inasubiri kufutwa"
+
+msgid "Your account will be deleted on %(date)s"
+msgstr "Akaunti yako itafutwa tarehe %(date)s"
+
+msgid "%(days)s day left"
+msgid_plural "%(days)s days left"
+msgstr[0] "Imebaki siku %(days)s"
+msgstr[1] "Zimebaki siku %(days)s"
+
+msgid "You asked to delete your account. Until that day your profile is hidden from all members: nobody can find you, see your profile or send you messages."
+msgstr "Uliomba kufuta akaunti yako. Hadi siku hiyo wasifu wako umefichwa kwa wanachama wote: hakuna anayeweza kukutafuta, kuona wasifu wako wala kukutumia ujumbe."
+
+msgid "On that day your profile, photos, messages and likes are deleted for good. Changed your mind? Keep your account and everything comes back as it was."
+msgstr "Siku hiyo wasifu, picha, ujumbe na waliokupenda vitafutwa kabisa. Umebadilisha mawazo? Chagua kuendelea na akaunti yako na kila kitu kitarudi kama kilivyokuwa."
+
+msgid "Keep my account"
+msgstr "Usifute akaunti yangu"
+
+msgid "Hidden at once, deleted for good after 30 days"
+msgstr "Inafichwa mara moja, inafutwa kabisa baada ya siku 30"
+
+msgid "Your account will be hidden from all members now and deleted for good after 30 days, with your profile, messages and likes. Continue?"
+msgstr "Akaunti yako itafichwa kwa wanachama wote sasa na kufutwa kabisa baada ya siku 30, pamoja na wasifu, ujumbe na waliokupenda. Endelea?"
+
+msgid "Your profile is hidden from all members at once. After 30 days your account, profile, messages and likes are deleted for good. Until then you can sign in and keep your account. Enter your password to confirm."
+msgstr "Wasifu wako unafichwa kwa wanachama wote mara moja. Baada ya siku 30 akaunti, wasifu, ujumbe na waliokupenda vinafutwa kabisa. Hadi wakati huo unaweza kuingia na kuchagua kuendelea na akaunti yako. Weka nenosiri lako kuthibitisha."

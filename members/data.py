@@ -11,10 +11,10 @@ def blocked_ids(user):
 def liked_me(member):
     """Users who liked this member, as Member rows (members without a login cannot like)."""
     if member is None: return Member.objects.none()
-    return Member.objects.filter(user__likes__member=member).distinct()
+    return Member.objects.filter(user__likes__member=member).exclude(status="deleting").distinct()
 
 def i_liked(user):
-    return Member.objects.filter(likes__user=user).distinct()
+    return Member.objects.filter(likes__user=user).exclude(status="deleting").distinct()   # accounts waiting to be deleted are hidden
 
 def mutual(user, member):
     if member is None: return Member.objects.none()
@@ -30,13 +30,14 @@ def counts(user, member):
     return user._member_counts
 
 def _counts(user, member):
-    unread = Message.objects.filter(to__user=user, read=False).count()
+    unread = Message.objects.filter(to__user=user, read=False).exclude(sender__member__status="deleting").count()
     n_notes = user.notifications.filter(read=False).count()
     if member is None: return {"unread": unread, "new_likes": 0, "n_notes": n_notes, "n_matches": 0}
     since = member.likes_seen_at
     matched, new_likes = set(), 0
     # likes I gave and likes I received, in one query
-    for liker, liked, liker_member, created in Like.objects.filter(Q(user=user) | Q(member=member)).values_list("user_id", "member_id", "user__member", "created"):
+    likes = Like.objects.filter(Q(user=user) | Q(member=member)).exclude(member__status="deleting").exclude(user__member__status="deleting")
+    for liker, liked, liker_member, created in likes.values_list("user_id", "member_id", "user__member", "created"):
         if liker == user.id: matched.add(liked)
         if liked == member.pk and liker != user.id:
             if liker_member: matched.add(liker_member)
