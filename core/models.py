@@ -566,6 +566,8 @@ class Advert(models.Model):
     availability = models.CharField(max_length=200, blank=True)
     details = models.TextField(blank=True, help_text=_("Extra details, one per line as Label|Value."))
     map_query = models.CharField(max_length=160, blank=True, help_text=_("Address used for the map, e.g. Kariakoo, Dar es Salaam"))
+    video_url = models.URLField(_("Video link"), blank=True, help_text=_("A YouTube, TikTok, Instagram or Facebook video."))
+    link = models.CharField(_("Website or WhatsApp"), max_length=300, blank=True, help_text=_("A website address, or a WhatsApp number."))
     views = models.PositiveIntegerField(default=0)
     active = models.BooleanField(default=True)
     expires = models.DateField(null=True, blank=True, help_text=_("Last day on the site. Leave empty for no end date."))
@@ -586,6 +588,25 @@ class Advert(models.Model):
     def extra_list(self): return self._lines(self.extras)
     @property
     def detail_list(self): return [l.split("|", 1) for l in self._lines(self.details) if "|" in l]
+    @property
+    def link_target(self):
+        """The link as a real address: a phone number becomes a WhatsApp chat."""
+        from .links import as_url
+        return as_url(self.link)
+    @property
+    def is_whatsapp(self): return "wa.me/" in self.link_target
+    @property
+    def whatsapp_url(self):
+        """A WhatsApp chat with the vendor's phone number (packages with a website / WhatsApp link)."""
+        from .links import as_url
+        url = as_url(self.vendor.phone) if self.vendor_id and self.vendor.phone else ""
+        return url if "wa.me/" in url else ""
+    @property
+    def youtube_id(self):
+        """The YouTube video id, so the video can play on the advert page; other sites get a link."""
+        import re
+        m = re.search(r"(?:youtube\.com/(?:watch\?(?:.*&)?v=|shorts/|embed/|live/)|youtu\.be/)([\w-]{11})", self.video_url or "")
+        return m.group(1) if m else ""
 
 class AdvertPhoto(models.Model):
     advert = models.ForeignKey(Advert, on_delete=models.CASCADE, related_name="photos")

@@ -19673,3 +19673,187 @@ msgstr "Faragha na imani yako ni muhimu kwetu."
 #: templates/partials/footer.html:13
 msgid "Advertiser Privacy"
 msgstr "Faragha ya Watangazaji"
+
+msgid "One advert on Sakinah"
+msgstr "Tangazo moja kwenye Sakinah"
+
+msgid "One advert photo"
+msgstr "Picha moja ya tangazo"
+
+msgid "A description of your service"
+msgstr "Maelezo ya huduma"
+
+msgid "Shown on the adverts page"
+msgstr "Kuonekana kwenye ukurasa wa matangazo"
+
+msgid "Advertiser's contact details"
+msgstr "Mawasiliano ya mtangazaji"
+
+msgid "One advert"
+msgstr "Tangazo moja"
+
+msgid "A detailed description of your service"
+msgstr "Maelezo ya kina ya huduma"
+
+msgid "Website or WhatsApp link"
+msgstr "Kiungo cha website au WhatsApp"
+
+msgid "Standard priority in the list"
+msgstr "Kipaumbele cha kawaida kwenye orodha"
+
+msgid "One Premium advert"
+msgstr "Tangazo moja la Premium"
+
+msgid "Up to 5 photos"
+msgstr "Hadi picha 5"
+
+msgid "Advert video"
+msgstr "Video ya matangazo"
+
+msgid "Shown above standard adverts"
+msgstr "Kuonekana juu ya matangazo ya kawaida"
+
+msgid "Website and WhatsApp link"
+msgstr "Kiungo cha website na WhatsApp"
+
+msgid "Promotion in a special section of Sakinah"
+msgstr "Promotion kwenye sehemu maalumu ya Sakinah"
+
+msgid "VIP advert"
+msgstr "Tangazo la VIP"
+
+msgid "Up to 10 photos"
+msgstr "Hadi picha 10"
+
+msgid "Top priority in the list"
+msgstr "Kipaumbele cha juu kwenye orodha"
+
+msgid "Featured Gold badge"
+msgstr "Featured Gold badge"
+
+msgid "Promotion on the adverts page"
+msgstr "Promotion kwenye ukurasa wa matangazo"
+
+msgid "One social media promotion"
+msgstr "Social media promotion moja"
+
+msgid "Advert visit statistics"
+msgstr "Takwimu za kutembelewa kwa tangazo"
+
+msgid "Top Homepage Banner"
+msgstr "Banner ya Juu ya Ukurasa wa Mwanzo"
+
+msgid "Middle Homepage Banner"
+msgstr "Banner ya Katikati ya Ukurasa wa Mwanzo"
+
+msgid "Bottom Homepage Banner"
+msgstr "Banner ya Chini ya Ukurasa wa Mwanzo"
+
+msgid "Homepage Banner - 1 Week"
+msgstr "Banner ya Ukurasa wa Mwanzo - Wiki 1"
+
+msgid "A wide banner at the top of the home page, the first thing every visitor sees."
+msgstr "Banner pana juu kabisa ya ukurasa wa mwanzo, kitu cha kwanza kila mgeni anachokiona."
+
+msgid "A wide banner in the middle of the home page."
+msgstr "Banner pana katikati ya ukurasa wa mwanzo."
+
+msgid "A wide banner near the end of the home page."
+msgstr "Banner pana karibu na mwisho wa ukurasa wa mwanzo."
+
+msgid "A wide banner at the top of the home page for one week."
+msgstr "Banner pana juu ya ukurasa wa mwanzo kwa wiki moja."
+
+msgid "Home page, top"
+msgstr "Ukurasa wa mwanzo, juu"
+
+msgid "Home page, middle"
+msgstr "Ukurasa wa mwanzo, katikati"
+
+msgid "Home page, bottom"
+msgstr "Ukurasa wa mwanzo, chini"
+
+msgid "Home page, one week"
+msgstr "Ukurasa wa mwanzo, wiki moja"
+
+msgid "Photos the vendor may upload (1 to 10)."
+msgstr "Picha ambazo mtangazaji anaweza kupakia (1 hadi 10)."
+
+msgid "Video"
+msgstr "Video"
+
+msgid "The vendor may add a video link (YouTube, TikTok, Instagram...)."
+msgstr "Mtangazaji anaweza kuweka kiungo cha video (YouTube, TikTok, Instagram...)."
+
+msgid "Website / WhatsApp link"
+msgstr "Kiungo cha website / WhatsApp"
+
+msgid "The advert shows a button to the vendor's website or WhatsApp."
+msgstr "Tangazo linaonyesha kitufe cha website au WhatsApp ya mtangazaji."
+
+msgid "Gold badge"
+msgstr "Beji ya Gold"
+
+msgid "A gold badge instead of the plain Featured badge."
+msgstr "Beji ya dhahabu badala ya beji ya kawaida ya Featured."
+
+msgid "Video link (optional)"
+msgstr "Kiungo cha video (si lazima)"
+
+msgid "A YouTube, TikTok, Instagram or Facebook video."
+msgstr "Video ya YouTube, TikTok, Instagram au Facebook."
+
+msgid "Website or WhatsApp (optional)"
+msgstr "Website au WhatsApp (si lazima)"
+
+msgid "Your website address, or a WhatsApp number."
+msgstr "Anwani ya website yako, au namba ya WhatsApp."
+
+msgid "Video link"
+msgstr "Kiungo cha video"
+
+msgid "Website or WhatsApp"
+msgstr "Website au WhatsApp"
+
+msgid "A website address, or a WhatsApp number."
+msgstr "Anwani ya website, au namba ya WhatsApp."
+
+msgid "e.g. https://youtu.be/..."
+msgstr "mfano https://youtu.be/..."
+
+msgid "Video and links"
+msgstr "Video na viungo"
+
+msgid "Included in bigger packages."
+msgstr "Vimo kwenye vifurushi vikubwa."
+
+msgid "Featured Gold"
+msgstr "Featured Gold"
+
+msgid "Visit website"
+msgstr "Tembelea website"
+
+msgid "Watch the video"
+msgstr "Tazama video"
+
+#, python-format
+msgid "The %(name)s package is no longer offered. Choose one of our new packages:"
+msgstr "Kifurushi cha %(name)s hakitolewi tena. Chagua moja ya vifurushi vyetu vipya:"
+
+msgid "Please choose one of the packages."
+msgstr "Tafadhali chagua moja ya vifurushi."
+
+msgid "This banner place is no longer offered, so it cannot be paid for or renewed. A banner already running stays up until its last day."
+msgstr "Nafasi hii ya banner haitolewi tena, kwa hiyo haiwezi kulipiwa wala kuhuishwa. Banner ambayo tayari iko hewani itabaki hadi siku yake ya mwisho."
+
+msgid "Book one of the new home page places"
+msgstr "Weka nafasi moja kati ya nafasi mpya za ukurasa wa mwanzo"
+
+msgid "This package includes one photo. Choose a bigger package for up to 10."
+msgstr "Kifurushi hiki kina picha moja. Chagua kifurushi kikubwa zaidi kwa hadi picha 10."
+
+msgid "Choose Manyara or bigger for a website or WhatsApp link, and Ngorongoro or Gold for a video."
+msgstr "Chagua Manyara au zaidi kwa kiungo cha website au WhatsApp, na Ngorongoro au Gold kwa video."
+
+msgid "Book this place"
+msgstr "Agiza nafasi hii"

@@ -320,7 +320,7 @@ class Inquiries(Resource):
 class Adverts(Resource):
     title, icon, nav, model = _l("Adverts"), "i-mega", "marketing", Advert
     form = model_form(Advert, ["title", "slug", "category", "vendor", "city", "price", "price_unit", "negotiable", "image", "description", "highlights",
-                               "includes", "extras", "availability", "details", "map_query", "featured", "active", "expires", "package"],
+                               "includes", "extras", "availability", "details", "map_query", "video_url", "link", "featured", "active", "expires", "package"],
                       widgets={"expires": DATE, "description": AREA(5), "highlights": AREA(3), "includes": AREA(3), "extras": AREA(3), "details": AREA(3)}, slug_from="title")
     search = ["title", "city", "vendor__name"]
     filters = [("category", _l("All categories"), lambda: [(str(c.pk), c.name) for c in ServiceCategory.objects.all()], lambda qs, v: qs.filter(category_id=v)),
@@ -361,7 +361,8 @@ AD_TONES = {"awaiting_payment": "warn", "paid": "info", "live": "ok", "rejected"
 class AdOrders(Resource):
     title, icon, nav, model = _l("Advert Requests"), "i-mega", "marketing", AdOrder
     form = model_form(AdOrder, ["package", "business_name", "contact_name", "phone", "email", "category", "city", "title", "description",
-                                "price", "price_unit", "negotiable", "image", "photo2", "photo3", "photo4", "admin_note"],
+                                "price", "price_unit", "negotiable", "image", "photo2", "photo3", "photo4", "photo5", "photo6", "photo7",
+                                "photo8", "photo9", "photo10", "video_url", "link", "admin_note"],
                       widgets={"description": AREA(5), "admin_note": AREA(3)})
     can_add = False
     note = _l("Vendors who used Advertise with us. Confirm the payment to publish the advert; it then runs for the package's days.")
@@ -380,7 +381,8 @@ class AdOrders(Resource):
 @register("ad-packages")
 class AdPackages(Resource):
     title, icon, nav, model = _l("Advert Packages"), "i-tag", "marketing", AdPackage
-    form = model_form(AdPackage, ["name", "slug", "tagline", "price", "days", "max_photos", "features", "featured", "home_page", "popular", "active", "order"],
+    form = model_form(AdPackage, ["name", "slug", "tagline", "price", "days", "max_photos", "features", "featured", "home_page", "popular",
+                                    "video", "link", "gold_badge", "active", "order"],
                       widgets={"features": AREA(6)})
     note = _l("The packages vendors choose on the Advertise with us page.")
     search, ordering = ["name"], ["order", "price"]

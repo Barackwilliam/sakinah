@@ -948,6 +948,32 @@ class AdvertiseTests(TestCase):
         self.submit(website="http://spam.example")
         self.assertEqual(AdOrder.objects.count(), 1)
 
+    def test_gold_takes_ten_photos_a_video_and_a_link_and_mikumi_keeps_none(self):
+        gold = AdPackage.objects.get(slug="gold")
+        extra = {f"photo{i}": self.photo(f"{i}.jpg") for i in range(3, 11)}
+        self.submit(package=gold, video_url="https://youtu.be/dQw4w9WgXcQ", link="https://baraka.co.tz", **extra)
+        o = AdOrder.objects.get(); o.publish()
+        ad = o.advert
+        self.assertEqual(ad.photos.count(), 9)          # the cover plus nine more = 10
+        self.assertEqual((ad.youtube_id, ad.link_target), ("dQw4w9WgXcQ", "https://baraka.co.tz"))
+        r = self.client.get(reverse("advert", args=[ad.slug]))
+        self.assertContains(r, "youtube-nocookie.com/embed/dQw4w9WgXcQ"); self.assertContains(r, "https://baraka.co.tz")
+        self.assertContains(r, "https://wa.me/255713222333"); self.assertContains(r, "Featured Gold")
+        mikumi = AdPackage.objects.get(slug="mikumi")
+        self.submit(package=mikumi, video_url="https://youtu.be/dQw4w9WgXcQ", link="https://baraka.co.tz")
+        o2 = AdOrder.objects.latest("pk")
+        self.assertEqual((o2.video_url, o2.link, bool(o2.photo2)), ("", "", False))
+
+    def test_an_order_on_a_package_no_longer_offered_picks_a_new_one_to_pay(self):
+        self.submit(); order = AdOrder.objects.get()
+        AdPackage.objects.filter(pk=self.spot.pk).update(active=False)
+        r = self.client.get(order.get_absolute_url())
+        self.assertContains(r, "no longer offered"); self.assertContains(r, "Ngorongoro")
+        manyara = AdPackage.objects.get(slug="manyara")
+        self.client.post(order.get_absolute_url(), {"package": manyara.pk, "gateway": "mpesa", "phone": "0713222333", "reference": "NEW1"})
+        order.refresh_from_db()
+        self.assertEqual((order.package, order.payment.amount), (manyara, 40000))
+
     def test_a_transaction_reference_cannot_be_used_twice(self):
         self.submit(); self.submit()
         a, b = AdOrder.objects.order_by("pk")
@@ -1274,6 +1300,26 @@ class BannerTests(TestCase):
         BannerOrder.objects.filter(pk=b.pk).update(expires=timezone.localdate() - timedelta(days=1))
         self.assertNotContains(self.client.get("/"), reverse("banner_click", args=[b.token]))
 
+    def test_the_home_page_has_top_middle_and_bottom_places_and_the_week_banner_shows_at_the_top(self):
+        week = BannerSlot.objects.get(place="home_week")
+        self.book(slot=week); b = self.pay_and_approve(BannerOrder.objects.get())
+        self.assertEqual(b.expires, timezone.localdate() + timedelta(days=week.run_days - 1))
+        self.client.logout()
+        r = self.client.get("/")
+        self.assertContains(r, reverse("banner_click", args=[b.token]))
+        self.assertContains(r, 'class="sbanner sb-home"')   # shown in the top spot
+
+    def test_a_closed_place_takes_no_payment_but_a_paid_banner_runs_to_its_end(self):
+        side = BannerSlot.objects.get(place="sidebar")
+        b = BannerOrder.objects.create(user=self.user, slot=side, business_name="Old", title="Old", link="0712345678",
+                                       image="banners/x.jpg", status="live", starts=timezone.localdate(), expires=timezone.localdate() + timedelta(days=5))
+        self.assertContains(self.client.get(reverse("articles")), reverse("banner_click", args=[b.token]))
+        r = self.client.get(b.get_absolute_url())
+        self.assertContains(r, "no longer offered")
+        self.client.post(b.get_absolute_url(), {"gateway": "mpesa", "phone": "0712345678", "reference": "OLD1"})
+        self.assertEqual(b.payments.count(), 0)
+        self.assertNotContains(self.client.get(reverse("ad_banner_new")), f'value="{side.pk}"')
+
     def test_a_full_place_cannot_be_booked_and_a_paused_banner_is_hidden(self):
         self.book(); b = self.pay_and_approve(BannerOrder.objects.get())
         self.assertContains(self.book(), "fully booked")
@@ -1304,15 +1350,28 @@ class BannerTests(TestCase):
 
 
 class AdPackageDaysTests(TestCase):
+    def test_the_clients_packages_replace_the_old_ones(self):
+        live = [(p.name, p.price, p.days, p.max_photos) for p in AdPackage.objects.filter(active=True)]
+        self.assertEqual(live, [("Mikumi", 20000, 30, 1), ("Manyara", 40000, 30, 3), ("Ngorongoro", 100000, 30, 5), ("Gold", 200000, 30, 10)])
+        self.assertFalse(AdPackage.objects.filter(active=True, slug__in=["standard-featured", "platinum-featured", "premium-featured"]).exists())
+        gold = AdPackage.objects.get(slug="gold")
+        self.assertTrue(gold.featured and gold.video and gold.link and gold.gold_badge)
+        self.assertFalse(AdPackage.objects.get(slug="mikumi").link)
+
+    def test_the_clients_banner_prices_and_old_places_closed(self):
+        from core.models import BannerSlot
+        live = {s.place: (s.price, s.days) for s in BannerSlot.objects.filter(active=True)}
+        self.assertEqual(live, {"home": (250000, 30), "home_middle": (150000, 30), "home_bottom": (100000, 30), "home_week": (50000, 7)})
+        self.assertFalse(BannerSlot.objects.filter(place__in=["sidebar", "dashboard"], active=True).exists())
+
     def test_packages_run_for_days_squeezed_while_testing(self):
-        p = AdPackage.objects.get(slug="premium-featured")
-        self.assertEqual((p.name, p.days, p.price), ("Premium Featured", 30, 150))
-        SiteSetting.objects.update_or_create(pk=1, defaults={"days_per_month": 3})
         from django.core.cache import cache
-        cache.clear()
-        self.assertEqual([x.run_days for x in AdPackage.objects.order_by("days")], [1, 2, 3])
-        SiteSetting.objects.filter(pk=1).update(days_per_month=30); cache.clear()
-        self.assertEqual([x.run_days for x in AdPackage.objects.order_by("days")], [7, 15, 30])
+        SiteSetting.objects.update_or_create(pk=1, defaults={"days_per_month": 3}); cache.clear()
+        try:
+            self.assertEqual(AdPackage.objects.get(slug="gold").run_days, 3)
+        finally:
+            SiteSetting.objects.filter(pk=1).update(days_per_month=30); cache.clear()
+        self.assertEqual(AdPackage.objects.get(slug="gold").run_days, 30)
 
     def test_general_categories_exist(self):
         self.assertTrue(ServiceCategory.objects.filter(slug="business-shops").exists())

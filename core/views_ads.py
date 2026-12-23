@@ -28,7 +28,7 @@ def advertise(request):
         stats = {"members": Member.objects.count(), "views": Advert.objects.aggregate(v=Sum("views"))["v"] or 0,
                  "vendors": Vendor.objects.count(), "categories": ServiceCategory.objects.count(), "regions": len(LOCATIONS)}
         cache.set("advertise-stats", stats, 600)
-    examples = (Advert.objects.live().select_related("vendor", "category")
+    examples = (Advert.objects.live().select_related("vendor", "category", "package")
                 .annotate(rating=Avg("reviews__rating"), n_reviews=Count("reviews")).order_by("-featured", "-views")[:3])
     mine = (AdOrder.objects.filter(user=request.user).select_related("package", "advert")[:5]
             if request.user.is_authenticated and hasattr(request.user, "advertiser") else [])
@@ -181,7 +181,14 @@ def advert_detail(request, token):
     can_pay = not order.payment_pending and order.status in ("awaiting_payment", "rejected", "live")
     online = pesapal.configured()
     form = None if online else AdPaymentForm(request.POST or None, initial={"phone": order.phone})
+    choices = None if order.package.active else AdPackage.objects.filter(active=True)   # its package is no longer offered
     if request.method == "POST" and can_pay:
+        if choices is not None:
+            new = choices.filter(pk=request.POST.get("package") or 0).first()
+            if new is None:
+                messages.error(request, _("Please choose one of the packages."))
+                return redirect("ad_detail", token=order.token)
+            order.package = new; order.save(update_fields=["package"])
         renewal = order.status == "live"
         desc = f"{'Renewal' if renewal else 'Advert'}: {order.title} ({order.package.name}, {order.package.days} days)"[:160]
         if online:
@@ -209,5 +216,5 @@ def advert_detail(request, token):
             return redirect("ad_detail", token=order.token)
         messages.error(request, _("Please check the payment details."))
     ad = order.advert
-    return _page(request, "advertise/dash_detail.html", {"o": order, "form": form, "can_pay": can_pay, "online": online, "ad": ad,
+    return _page(request, "advertise/dash_detail.html", {"o": order, "form": form, "can_pay": can_pay, "online": online, "ad": ad, "choices": choices,
         "inquiries": ad.inquiries.count() if ad else 0, "history": order.payments.order_by("-created", "-pk")})

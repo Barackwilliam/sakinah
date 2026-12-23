@@ -17,7 +17,22 @@ PLANS = [  # name, price, period, tagline, popular, features ("-" = not included
 # messages a day and call minutes a month for each plan (-1 = unlimited); every paid plan has unlimited messages
 PLAN_ALLOWANCES = {"Free": (0, 0), "Basic": (-1, 60), "Silver": (-1, 120), "Gold": (-1, 240), "Tanzanite": (-1, -1)}
 
-AD_PACKAGES = [  # slug, name, tagline, price, days, photos, featured, home page, popular, features (small test prices; edit them in the dashboard)
+AD_PACKAGES = [  # slug, name, tagline, price, days, photos, featured, home page, popular, features, video, link, gold badge (client's list, Dec 2026)
+    ("mikumi", "Mikumi", "", 20000, 30, 1, False, False, False,
+     "One advert on Sakinah\nOne advert photo\nA description of your service\nShown on the adverts page\nAdvertiser's contact details",
+     False, False, False),
+    ("manyara", "Manyara", "", 40000, 30, 3, False, False, False,
+     "One advert\nUp to 3 photos\nA detailed description of your service\nShown on the adverts page\nWebsite or WhatsApp link\nStandard priority in the list",
+     False, True, False),
+    ("ngorongoro", "Ngorongoro", "", 100000, 30, 5, True, True, False,
+     "One Premium advert\nUp to 5 photos\nAdvert video\nShown above standard adverts\nFeatured badge\nWebsite and WhatsApp link\nPromotion in a special section of Sakinah",
+     True, True, False),
+    ("gold", "Gold", "", 200000, 30, 10, True, True, False,
+     "VIP advert\nUp to 10 photos\nAdvert video\nTop priority in the list\nFeatured Gold badge\nPromotion on the adverts page\nOne social media promotion\nAdvert visit statistics",
+     True, True, True),
+]
+
+LEGACY_AD_PACKAGES = [  # the earlier starter set, kept only for migration 0028 (slug, name, tagline, price, days, photos, featured, home page, popular, features)
     ("standard-featured", "Standard Featured", "A week at the top of your category.", 50, 7, 2, True, False, False,
      "Featured for 7 days\nFeatured badge\nTop of your category\nInquiries and WhatsApp button\nUp to 2 photos\n-Home page spotlight"),
     ("platinum-featured", "Platinum Featured", "Two weeks of strong visibility.", 100, 15, 3, True, True, True,

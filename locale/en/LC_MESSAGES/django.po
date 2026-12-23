@@ -18574,3 +18574,187 @@ msgstr ""
 #: templates/partials/footer.html:13
 msgid "Advertiser Privacy"
 msgstr ""
+
+msgid "One advert on Sakinah"
+msgstr ""
+
+msgid "One advert photo"
+msgstr ""
+
+msgid "A description of your service"
+msgstr ""
+
+msgid "Shown on the adverts page"
+msgstr ""
+
+msgid "Advertiser's contact details"
+msgstr ""
+
+msgid "One advert"
+msgstr ""
+
+msgid "A detailed description of your service"
+msgstr ""
+
+msgid "Website or WhatsApp link"
+msgstr ""
+
+msgid "Standard priority in the list"
+msgstr ""
+
+msgid "One Premium advert"
+msgstr ""
+
+msgid "Up to 5 photos"
+msgstr ""
+
+msgid "Advert video"
+msgstr ""
+
+msgid "Shown above standard adverts"
+msgstr ""
+
+msgid "Website and WhatsApp link"
+msgstr ""
+
+msgid "Promotion in a special section of Sakinah"
+msgstr ""
+
+msgid "VIP advert"
+msgstr ""
+
+msgid "Up to 10 photos"
+msgstr ""
+
+msgid "Top priority in the list"
+msgstr ""
+
+msgid "Featured Gold badge"
+msgstr ""
+
+msgid "Promotion on the adverts page"
+msgstr ""
+
+msgid "One social media promotion"
+msgstr ""
+
+msgid "Advert visit statistics"
+msgstr ""
+
+msgid "Top Homepage Banner"
+msgstr ""
+
+msgid "Middle Homepage Banner"
+msgstr ""
+
+msgid "Bottom Homepage Banner"
+msgstr ""
+
+msgid "Homepage Banner - 1 Week"
+msgstr ""
+
+msgid "A wide banner at the top of the home page, the first thing every visitor sees."
+msgstr ""
+
+msgid "A wide banner in the middle of the home page."
+msgstr ""
+
+msgid "A wide banner near the end of the home page."
+msgstr ""
+
+msgid "A wide banner at the top of the home page for one week."
+msgstr ""
+
+msgid "Home page, top"
+msgstr ""
+
+msgid "Home page, middle"
+msgstr ""
+
+msgid "Home page, bottom"
+msgstr ""
+
+msgid "Home page, one week"
+msgstr ""
+
+msgid "Photos the vendor may upload (1 to 10)."
+msgstr ""
+
+msgid "Video"
+msgstr ""
+
+msgid "The vendor may add a video link (YouTube, TikTok, Instagram...)."
+msgstr ""
+
+msgid "Website / WhatsApp link"
+msgstr ""
+
+msgid "The advert shows a button to the vendor's website or WhatsApp."
+msgstr ""
+
+msgid "Gold badge"
+msgstr ""
+
+msgid "A gold badge instead of the plain Featured badge."
+msgstr ""
+
+msgid "Video link (optional)"
+msgstr ""
+
+msgid "A YouTube, TikTok, Instagram or Facebook video."
+msgstr ""
+
+msgid "Website or WhatsApp (optional)"
+msgstr ""
+
+msgid "Your website address, or a WhatsApp number."
+msgstr ""
+
+msgid "Video link"
+msgstr ""
+
+msgid "Website or WhatsApp"
+msgstr ""
+
+msgid "A website address, or a WhatsApp number."
+msgstr ""
+
+msgid "e.g. https://youtu.be/..."
+msgstr ""
+
+msgid "Video and links"
+msgstr ""
+
+msgid "Included in bigger packages."
+msgstr ""
+
+msgid "Featured Gold"
+msgstr ""
+
+msgid "Visit website"
+msgstr ""
+
+msgid "Watch the video"
+msgstr ""
+
+#, python-format
+msgid "The %(name)s package is no longer offered. Choose one of our new packages:"
+msgstr ""
+
+msgid "Please choose one of the packages."
+msgstr ""
+
+msgid "This banner place is no longer offered, so it cannot be paid for or renewed. A banner already running stays up until its last day."
+msgstr ""
+
+msgid "Book one of the new home page places"
+msgstr ""
+
+msgid "This package includes one photo. Choose a bigger package for up to 10."
+msgstr ""
+
+msgid "Choose Manyara or bigger for a website or WhatsApp link, and Ngorongoro or Gold for a video."
+msgstr ""
+
+msgid "Book this place"
+msgstr ""

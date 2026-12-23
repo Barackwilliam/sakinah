@@ -51,7 +51,10 @@ class AdPackage(models.Model):
     features = models.TextField(blank=True, help_text=_("One per line. Start a line with - for something the package does not include."))
     featured = models.BooleanField(default=False, help_text=_("Featured badge and first place in its category."))
     home_page = models.BooleanField(default=False, help_text=_("Also shown in Featured Vendors on the home page."))
-    max_photos = models.PositiveSmallIntegerField(default=1, help_text=_("Photos the vendor may upload (1 to 4)."))
+    max_photos = models.PositiveSmallIntegerField(default=1, help_text=_("Photos the vendor may upload (1 to 10)."))
+    video = models.BooleanField(default=False, verbose_name=_("Video"), help_text=_("The vendor may add a video link (YouTube, TikTok, Instagram...)."))
+    link = models.BooleanField(default=False, verbose_name=_("Website / WhatsApp link"), help_text=_("The advert shows a button to the vendor's website or WhatsApp."))
+    gold_badge = models.BooleanField(default=False, verbose_name=_("Gold badge"), help_text=_("A gold badge instead of the plain Featured badge."))
     popular = models.BooleanField(default=False, verbose_name=_("Most popular"))
     active = models.BooleanField(default=True)
     order = models.PositiveSmallIntegerField(default=0)
@@ -72,6 +75,9 @@ class AdPackage(models.Model):
         from .models import SiteSetting
         per = SiteSetting.load().days_per_month
         return self.days if per >= 30 else max(1, -(-self.days * per // 30))
+
+
+EXTRA_PHOTOS = ["photo%d" % i for i in range(2, 11)]   # photos after the cover; a package allows up to 10 in all
 
 
 class AdOrder(models.Model):
@@ -96,6 +102,15 @@ class AdOrder(models.Model):
     photo2 = models.ImageField(upload_to="adverts/", blank=True)
     photo3 = models.ImageField(upload_to="adverts/", blank=True)
     photo4 = models.ImageField(upload_to="adverts/", blank=True)
+    photo5 = models.ImageField(upload_to="adverts/", blank=True)
+    photo6 = models.ImageField(upload_to="adverts/", blank=True)
+    photo7 = models.ImageField(upload_to="adverts/", blank=True)
+    photo8 = models.ImageField(upload_to="adverts/", blank=True)
+    photo9 = models.ImageField(upload_to="adverts/", blank=True)
+    photo10 = models.ImageField(upload_to="adverts/", blank=True)
+    video_url = models.URLField(_("Video link (optional)"), blank=True, help_text=_("A YouTube, TikTok, Instagram or Facebook video."))
+    link = models.CharField(_("Website or WhatsApp (optional)"), max_length=300, blank=True,
+                            help_text=_("Your website address, or a WhatsApp number."))
     status = models.CharField(max_length=20, choices=STATUS, default="awaiting_payment", db_index=True)
     advert = models.ForeignKey("core.Advert", on_delete=models.SET_NULL, null=True, blank=True, related_name="orders")
     admin_note = models.TextField(_("Note to the vendor"), blank=True, help_text=_("Shown on the vendor's order page, e.g. why it was not approved."))
@@ -107,7 +122,7 @@ class AdOrder(models.Model):
     def get_absolute_url(self): return reverse("ad_detail", args=[self.token])
 
     @property
-    def photos(self): return [p for p in (self.image, self.photo2, self.photo3, self.photo4) if p]
+    def photos(self): return [p for p in [self.image] + [getattr(self, f) for f in EXTRA_PHOTOS] if p]
     @property
     def expires(self): return self.advert.expires if self.advert_id else None
     @property
@@ -138,12 +153,15 @@ class AdOrder(models.Model):
             ad = Advert.objects.create(category=self.category, vendor=vendor, title=self.title, slug=unique_slug(Advert, self.title),
                                        city=self.city, price=self.price, price_unit=self.price_unit, negotiable=self.negotiable,
                                        description=self.description, image=self.image.name, map_query=f"{self.city}, Tanzania")
-            for i, p in enumerate([self.photo2, self.photo3, self.photo4]):
+            for i, f in enumerate(EXTRA_PHOTOS[:max(self.package.max_photos - 1, 0)]):
+                p = getattr(self, f)
                 if p: AdvertPhoto.objects.create(advert=ad, image=p.name, order=i)
         start = max(ad.expires or today, today) if self.advert_id else today
         ad.expires, ad.active, ad.package = start + timedelta(days=days or self.package.run_days), True, self.package
         ad.featured = ad.featured or self.package.featured
-        ad.save(update_fields=["expires", "active", "package", "featured"])
+        ad.video_url = self.video_url if self.package.video else ""
+        ad.link = self.link if self.package.link else ""
+        ad.save(update_fields=["expires", "active", "package", "featured", "video_url", "link"])
         first = not self.advert_id
         self.advert, self.status, self.published = ad, "live", self.published or timezone.now()
         self.save(update_fields=["advert", "status", "published"])

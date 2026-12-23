@@ -47,7 +47,7 @@ def home(request):
         "perks": PremiumPerk.objects.all(),
         "from_price": gold.price if gold else 0,
         "strip": FeatureStrip.objects.all(),
-        "spotlight": Advert.objects.live().filter(package__home_page=True).select_related("vendor", "category")
+        "spotlight": Advert.objects.live().filter(package__home_page=True).select_related("vendor", "category", "package")
                      .annotate(rating=Avg("reviews__rating"), n_reviews=Count("reviews")).order_by("?")[:4],   # the Spotlight package
         "locations": LOCATIONS,
         "liked": liked_ids(request),

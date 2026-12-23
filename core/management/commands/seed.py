@@ -69,9 +69,10 @@ class Command(BaseCommand):
             if not plan.features:
                 plan.period, plan.tagline, plan.popular, plan.features = period, tagline, popular, features; plan.save()
             attach(plan, "icon", IMG / "v3" / f"plan_icon{i + 1}.jpg")
-        for i, (slug, n, tag, price, days, photos, feat, home, pop, features) in enumerate(AD_PACKAGES):
+        for i, (slug, n, tag, price, days, photos, feat, home, pop, features, video, link, gold) in enumerate(AD_PACKAGES):
             AdPackage.objects.get_or_create(slug=slug, defaults=dict(name=n, tagline=tag, price=price, days=days, max_photos=photos, featured=feat,
-                                                                     home_page=home, popular=pop, features=features, order=i))
+                                                                     home_page=home, popular=pop, features=features, order=i,
+                                                                     video=video, link=link, gold_badge=gold))
         for i,t in enumerate(["See who likes you","Advanced matching","Unlimited messaging","Incognito mode","Voice & video calls","Priority support"]):
             PremiumPerk.objects.get_or_create(text=t,defaults=dict(order=i))
         ecats = {slug: EventCategory.objects.get_or_create(slug=slug, defaults=dict(name=n, order=i))[0] for i, (n, slug) in enumerate(EVENT_CATEGORIES)}

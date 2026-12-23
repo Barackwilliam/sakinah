@@ -44,6 +44,7 @@
     </div>
     {% endif %}
 
+    {% if not b.slot.active and b.status != "rejected" %}<p class="av-howpay"><svg><use href="{{ micons }}#m-info"/></svg>{% translate "This banner place is no longer offered, so it cannot be paid for or renewed. A banner already running stays up until its last day." %} <a href="{% url 'ad_banner_new' %}">{% translate "Book one of the new home page places" %}</a></p>{% endif %}
     {% if can_pay and not b.is_expired and b.status != "rejected" %}
     <section class="av-card av-pay" id="pay">
       <header><span><svg><use href="{{ micons }}#m-card"/></svg></span><div><h2>{% if b.is_live %}{% translate "Renew your banner" %}{% else %}{% translate "Pay for your banner" %}{% endif %}</h2>

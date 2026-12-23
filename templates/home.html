@@ -29,7 +29,7 @@
   </div>
 </section>
 
-{% banner "home" %}
+{% banner "home" "home_week" %}
 <section class="wrap steps reveal" id="how">
   <div class="sec-h center"><span class="eyebrow">{% translate "Jinsi inavyofanya kazi" %}</span><h2>{% translate "Four steps to your Nikah" %}</h2></div>
   <ol class="step-list">
@@ -47,6 +47,7 @@
     <button class="arr r" aria-label="{% translate 'Next' %}" data-dir="1"><svg><use href="{{ icons }}#i-chev-r"/></svg></button></div>
 </section>
 
+{% banner "home_middle" %}
 <section class="svc-band reveal">
   <div class="wrap sect">
     <div class="sec-h"><div><span class="eyebrow">{% translate "Nikah &amp; wedding" %}</span><h2>{% translate "Everything you need for your Nikah" %}</h2><p>{% translate "Discover trusted vendors and services to make your special day perfect." %}</p></div><a class="more" href="{% url 'services' %}">{% translate "View All Services" %} <svg><use href="{{ icons }}#i-arrow"/></svg></a></div>
@@ -99,6 +100,7 @@
   </aside>
 </div>
 
+{% banner "home_bottom" %}
 <section class="wrap why reveal">
   {% for s in strip %}<div class="why-i"><span class="ic ic-{{ s.icon }}"><svg><use href="{{ icons }}#i-{{ s.icon }}"/></svg></span><b>{{ s.title|tr }}</b><small>{{ s.text|tr }}</small></div>{% endfor %}
 </section>
