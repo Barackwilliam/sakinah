@@ -4518,10 +4518,10 @@ msgstr "غاية سكينة"
 msgid ""
 "Sakinah is an online matrimonial platform designed to help individuals find "
 "suitable marriage partners with sincere intentions, respect, dignity and "
-"Islamic values."
+"religious values."
 msgstr ""
 "سكينة منصة زواج إلكترونية صُممت لمساعدة الأفراد على إيجاد شركاء زواج مناسبين"
-" بنية صادقة واحترام وكرامة وقيم إسلامية."
+" بنية صادقة واحترام وكرامة وقيم دينية."
 
 #: core/legal.py:15
 msgid ""

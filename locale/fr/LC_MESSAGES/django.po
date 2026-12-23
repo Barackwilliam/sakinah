@@ -4704,10 +4704,10 @@ msgstr "Objet de Sakinah"
 msgid ""
 "Sakinah is an online matrimonial platform designed to help individuals find "
 "suitable marriage partners with sincere intentions, respect, dignity and "
-"Islamic values."
+"religious values."
 msgstr ""
 "Sakinah est une plateforme matrimoniale en ligne conçue pour aider chacun à "
-"trouver un conjoint avec sincérité, respect, dignité et valeurs islamiques."
+"trouver un conjoint avec sincérité, respect, dignité et valeurs religieuses."
 
 #: core/legal.py:15
 msgid ""

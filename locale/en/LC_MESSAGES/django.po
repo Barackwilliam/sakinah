@@ -4338,7 +4338,7 @@ msgstr ""
 msgid ""
 "Sakinah is an online matrimonial platform designed to help individuals find "
 "suitable marriage partners with sincere intentions, respect, dignity and "
-"Islamic values."
+"religious values."
 msgstr ""
 
 #: core/legal.py:15

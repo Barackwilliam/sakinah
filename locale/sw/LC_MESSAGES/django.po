@@ -4665,11 +4665,11 @@ msgstr "Lengo la Sakinah"
 msgid ""
 "Sakinah is an online matrimonial platform designed to help individuals find "
 "suitable marriage partners with sincere intentions, respect, dignity and "
-"Islamic values."
+"religious values."
 msgstr ""
 "Sakinah ni jukwaa la mtandaoni la ndoa lililoundwa kuwasaidia watu kupata "
 "wenzi wanaofaa wa ndoa kwa nia ya dhati, heshima, utu na maadili ya "
-"Kiislamu."
+"kidini."
 
 #: core/legal.py:15
 msgid ""
