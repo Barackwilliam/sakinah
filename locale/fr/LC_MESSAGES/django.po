@@ -20458,3 +20458,64 @@ msgstr[1] "Votre bannière sur la page d'accueil pendant %(days)s jours : %(curr
 
 msgid "First day"
 msgstr "Premier jour"
+
+#: core/login_alert.py templates/registration/login_alert.html
+#, python-format
+msgid "%(browser)s on %(system)s"
+msgstr "%(browser)s sur %(system)s"
+
+#: core/login_alert.py templates/registration/login_alert.html
+msgid "Unknown device"
+msgstr "Appareil inconnu"
+
+#: core/login_alert.py templates/registration/login_alert.html
+#, python-format
+msgid "New sign-in to your %(brand)s account"
+msgstr "Nouvelle connexion à votre compte %(brand)s"
+
+#: core/login_alert.py templates/registration/login_alert.html
+#, python-format
+msgid "Hello %(name)s,"
+msgstr "Bonjour %(name)s,"
+
+#: core/login_alert.py templates/registration/login_alert.html
+#, python-format
+msgid "Hello <b>%(name)s</b>,"
+msgstr "Bonjour <b>%(name)s</b>,"
+
+#: core/login_alert.py templates/registration/login_alert.html
+msgid "Someone just signed in to your account."
+msgstr "Quelqu’un vient de se connecter à votre compte."
+
+#: core/login_alert.py templates/registration/login_alert.html
+msgid "If this was you, there is nothing to do."
+msgstr "Si c’était vous, vous n’avez rien à faire."
+
+#: core/login_alert.py templates/registration/login_alert.html
+msgid "IP address"
+msgstr "Adresse IP"
+
+#: core/login_alert.py templates/registration/login_alert.html
+msgid "Device"
+msgstr "Appareil"
+
+#: core/login_alert.py templates/registration/login_alert.html
+msgid "Not you? Change your password now:"
+msgstr "Ce n’était pas vous ? Changez votre mot de passe maintenant :"
+
+#: core/login_alert.py templates/registration/login_alert.html
+msgid "Then tell us in the Help Centre:"
+msgstr "Ensuite, prévenez-nous dans le Centre d’aide :"
+
+#: core/login_alert.py templates/registration/login_alert.html
+msgid "New sign-in to your account"
+msgstr "Nouvelle connexion à votre compte"
+
+#: core/login_alert.py templates/registration/login_alert.html
+msgid "Change my password"
+msgstr "Changer mon mot de passe"
+
+#: templates/registration/login_alert.html
+msgctxt "sign-in"
+msgid "Time"
+msgstr "Heure"

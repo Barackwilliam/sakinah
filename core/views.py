@@ -18,6 +18,7 @@ from .places import country_choices, filter_place
 from .forms import LOCATIONS, LoginForm, MemberLoginForm, SignupForm, ProfileForm, ConversationForm, ReportForm
 from .models import *
 from .models_ads import is_advertiser
+from .login_alert import LoginAlertMixin
 
 AGES = {"20-35": (20, 35), "25-40": (25, 40), "35+": (35, 99)}
 
@@ -146,7 +147,7 @@ def my_likes(request):
     shortlisted = Member.objects.filter(shortlisted_by__user=request.user).exclude(status="deleting").order_by("-shortlisted_by__created")
     return render(request, "likes.html", {"members": members, "shortlisted": shortlisted, "liked": liked_ids(request)})
 
-class LoginView(auth_views.LoginView):
+class LoginView(LoginAlertMixin, auth_views.LoginView):
     """Django's LoginView puts the current Site object in the context as "site"; restore our SiteSetting."""
     redirect_authenticated_user = True
     authentication_form = MemberLoginForm

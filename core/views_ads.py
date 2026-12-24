@@ -18,6 +18,7 @@ from .forms import LOCATIONS
 from .forms_ads import AdOrderForm, AdPaymentForm, AdvertiserAccountForm, AdvertiserLoginForm, AdvertiserSignupForm
 from .models import AdOrder, AdPackage, Advert, Advertiser, Member, Notification, Payment, ServiceCategory, SiteSetting, Vendor
 from .views import safe_next
+from .login_alert import LoginAlertMixin
 
 log = logging.getLogger(__name__)
 
@@ -90,7 +91,7 @@ def register(request):
                                                        "packages": AdPackage.objects.filter(active=True)})
 
 
-class LoginView(auth_views.LoginView):
+class LoginView(LoginAlertMixin, auth_views.LoginView):
     """The advertisers' own login. Members log in on /login/."""
     template_name = "advertise/login.html"
     authentication_form = AdvertiserLoginForm

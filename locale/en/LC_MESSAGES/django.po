@@ -19101,3 +19101,64 @@ msgstr ""
 msgctxt "christian marriage"
 msgid "Proverbs 31:10–31; Ephesians 5:22–24; 1 Peter 3:1–4."
 msgstr ""
+
+#: core/login_alert.py templates/registration/login_alert.html
+#, python-format
+msgid "%(browser)s on %(system)s"
+msgstr ""
+
+#: core/login_alert.py templates/registration/login_alert.html
+msgid "Unknown device"
+msgstr ""
+
+#: core/login_alert.py templates/registration/login_alert.html
+#, python-format
+msgid "New sign-in to your %(brand)s account"
+msgstr ""
+
+#: core/login_alert.py templates/registration/login_alert.html
+#, python-format
+msgid "Hello %(name)s,"
+msgstr ""
+
+#: core/login_alert.py templates/registration/login_alert.html
+#, python-format
+msgid "Hello <b>%(name)s</b>,"
+msgstr ""
+
+#: core/login_alert.py templates/registration/login_alert.html
+msgid "Someone just signed in to your account."
+msgstr ""
+
+#: core/login_alert.py templates/registration/login_alert.html
+msgid "If this was you, there is nothing to do."
+msgstr ""
+
+#: core/login_alert.py templates/registration/login_alert.html
+msgid "IP address"
+msgstr ""
+
+#: core/login_alert.py templates/registration/login_alert.html
+msgid "Device"
+msgstr ""
+
+#: core/login_alert.py templates/registration/login_alert.html
+msgid "Not you? Change your password now:"
+msgstr ""
+
+#: core/login_alert.py templates/registration/login_alert.html
+msgid "Then tell us in the Help Centre:"
+msgstr ""
+
+#: core/login_alert.py templates/registration/login_alert.html
+msgid "New sign-in to your account"
+msgstr ""
+
+#: core/login_alert.py templates/registration/login_alert.html
+msgid "Change my password"
+msgstr ""
+
+#: templates/registration/login_alert.html
+msgctxt "sign-in"
+msgid "Time"
+msgstr ""
