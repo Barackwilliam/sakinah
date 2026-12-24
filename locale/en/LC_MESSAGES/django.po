@@ -4447,7 +4447,7 @@ msgid ""
 msgstr ""
 
 #: core/legal.py:30
-msgid "Respectful Communication and Islamic Values"
+msgid "Respectful Communication and Values"
 msgstr ""
 
 #: core/legal.py:31
@@ -4459,7 +4459,7 @@ msgid "Communicate respectfully and responsibly."
 msgstr ""
 
 #: core/legal.py:32
-msgid "Maintain appropriate Islamic manners."
+msgid "Maintain respectful conduct aligned with your faith and values."
 msgstr ""
 
 #: core/legal.py:32
@@ -18837,4 +18837,267 @@ msgstr ""
 
 msgctxt "home page button"
 msgid "Get verified badge"
+msgstr ""
+
+#: templates/christian_marriage.html
+msgid "Christian Marriage Guidelines"
+msgstr ""
+
+#: templates/christian_marriage.html
+msgid "Christian Marriage"
+msgstr ""
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Christian Guidelines on Marriage"
+msgstr ""
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "A guide to preparing for, entering into and growing a Christian marriage on Biblical foundations."
+msgstr ""
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Love"
+msgstr ""
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Faithfulness"
+msgstr ""
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Respect"
+msgstr ""
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Forgiveness"
+msgstr ""
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Communication"
+msgstr ""
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Partnership"
+msgstr ""
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Fear of God"
+msgstr ""
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Responsibility"
+msgstr ""
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Spouses should love each other sincerely (1 Corinthians 13:4–7)."
+msgstr ""
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Avoiding adultery and staying faithful (Hebrews 13:4)."
+msgstr ""
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Husband and wife should respect each other (Ephesians 5:33)."
+msgstr ""
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Forgiving and bearing with one another (Colossians 3:13)."
+msgstr ""
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Solving challenges through wise conversation."
+msgstr ""
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Working together in raising children and growing the family."
+msgstr ""
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Making God the foundation of the marriage."
+msgstr ""
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Fulfilling family duties with love."
+msgstr ""
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "The foundation of Christian marriage:"
+msgstr ""
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "“What therefore God hath joined together, let not man put asunder.”"
+msgstr ""
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "— Matthew 19:6."
+msgstr ""
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Motto:"
+msgstr ""
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "God First, Love Always, Faithfulness Forever."
+msgstr ""
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Christian marriage is a holy covenant between a man and a woman before God, built on love, faithfulness, respect, patience and responsibility."
+msgstr ""
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Foundations of Christian marriage"
+msgstr ""
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Spouses should love each other sincerely. (1 Corinthians 13:4–7)."
+msgstr ""
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Avoiding adultery and being faithful in marriage. (Hebrews 13:4)."
+msgstr ""
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Husband and wife should respect each other. (Ephesians 5:33)."
+msgstr ""
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Learning to forgive and resolve differences. (Colossians 3:13)."
+msgstr ""
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Making decisions together."
+msgstr ""
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Making God the foundation of the family."
+msgstr ""
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Guidance before marriage"
+msgstr ""
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Getting to know each other with the intention of marriage."
+msgstr ""
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Discussing faith and spiritual foundations."
+msgstr ""
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Preparing for marriage with the counsel of church leaders."
+msgstr ""
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Discussing children and their upbringing."
+msgstr ""
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Discussing finances and spending."
+msgstr ""
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Understanding each other's history and expectations."
+msgstr ""
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Taking health tests voluntarily and openly."
+msgstr ""
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Getting counselling before marriage."
+msgstr ""
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Scripture:"
+msgstr ""
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Genesis 2:24."
+msgstr ""
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Guidance for the wife"
+msgstr ""
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Respecting her husband."
+msgstr ""
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Being a faithful partner in the family."
+msgstr ""
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Sharing in decisions."
+msgstr ""
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Building peace and love at home."
+msgstr ""
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Taking part in raising the children and growing the family."
+msgstr ""
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Being wise in her conduct."
+msgstr ""
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "References:"
+msgstr ""
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Proverbs 31:10–31; Ephesians 5:22–24; 1 Peter 3:1–4."
 msgstr ""

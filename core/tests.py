@@ -1568,6 +1568,28 @@ class InfoPagesTests(TestCase):
         self.client.cookies["django_language"] = "fr"
         self.assertContains(self.client.get(reverse("about")), "Notre mission")
 
+    def test_terms_item_6_asks_for_conduct_aligned_with_ones_faith(self):
+        self.client.cookies["django_language"] = "en"
+        r = self.client.get(reverse("terms"))
+        self.assertContains(r, "Maintain respectful conduct aligned with your faith and values.")
+        self.assertNotContains(r, "Islamic manners")
+        self.assertNotContains(r, "Islamic Values")
+        self.client.cookies["django_language"] = "sw"
+        self.assertContains(self.client.get(reverse("terms")), "Weka mwenendo wa heshima unaoendana na imani na maadili yako.")
+
+    def test_christian_marriage_guidelines_open_in_every_language_and_the_footer_links_them(self):
+        url = reverse("christian_marriage")
+        self.assertContains(self.client.get(reverse("home")), f'href="{url}"')
+        expected = {"sw": ("Miongozo ya Kikristo Kuhusu Ndoa", "Basi aliowaunganisha Mungu, mwanadamu asiwatenganishe.", "Mithali 31:10–31; Waefeso 5:22–24; 1 Petro 3:1–4."),
+                    "en": ("Christian Guidelines on Marriage", "What therefore God hath joined together", "Proverbs 31:10–31; Ephesians 5:22–24; 1 Peter 3:1–4."),
+                    "ar": ("إرشادات مسيحية حول الزواج", "فَالَّذِي جَمَعَهُ اللهُ لاَ يُفَرِّقُهُ إِنْسَانٌ", "إرشادات للزوجة"),
+                    "fr": ("Repères chrétiens sur le mariage", "Que l'homme donc ne sépare pas ce que Dieu a joint.", "Conseils pour l'épouse")}
+        for lang, texts in expected.items():
+            self.client.cookies["django_language"] = lang
+            r = self.client.get(url)
+            for text in texts: self.assertContains(r, text, html=False) if "'" not in text else self.assertContains(r, text.replace("'", "&#x27;"))
+            self.assertContains(r, "img/christian-marriage/wanandoa")
+
     def test_advertiser_privacy_policy_opens_in_every_language_and_is_linked_from_the_footer_and_advertiser_signup(self):
         url = reverse("ad_privacy")
         self.assertContains(self.client.get(reverse("home")), f'href="{url}"')

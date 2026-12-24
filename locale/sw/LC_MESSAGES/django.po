@@ -4782,8 +4782,8 @@ msgid ""
 msgstr "Ni marufuku kutoa taarifa za uongo au kujifanya mtu mwingine."
 
 #: core/legal.py:30
-msgid "Respectful Communication and Islamic Values"
-msgstr "Mawasiliano ya Heshima na Maadili ya Kiislamu"
+msgid "Respectful Communication and Values"
+msgstr "Mawasiliano ya Heshima na Maadili"
 
 #: core/legal.py:31
 msgid "All members must:"
@@ -4794,8 +4794,8 @@ msgid "Communicate respectfully and responsibly."
 msgstr "Kuwasiliana kwa heshima na uwajibikaji."
 
 #: core/legal.py:32
-msgid "Maintain appropriate Islamic manners."
-msgstr "Kudumisha adabu zinazofaa za Kiislamu."
+msgid "Maintain respectful conduct aligned with your faith and values."
+msgstr "Weka mwenendo wa heshima unaoendana na imani na maadili yako."
 
 #: core/legal.py:32
 msgid "Avoid sexual, abusive or inappropriate messages."
@@ -19937,3 +19937,266 @@ msgstr "Huna akaunti bado?"
 msgctxt "home page button"
 msgid "Get verified badge"
 msgstr "Pata beji ya uthibitisho"
+
+#: templates/christian_marriage.html
+msgid "Christian Marriage Guidelines"
+msgstr "Miongozo ya Ndoa ya Kikristo"
+
+#: templates/christian_marriage.html
+msgid "Christian Marriage"
+msgstr "Ndoa ya Kikristo"
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Christian Guidelines on Marriage"
+msgstr "Miongozo ya Kikristo Kuhusu Ndoa"
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "A guide to preparing for, entering into and growing a Christian marriage on Biblical foundations."
+msgstr "Mwongozo wa maandalizi, kufunga na kuendeleza ndoa ya Kikristo kwa misingi ya Biblia."
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Love"
+msgstr "Upendo"
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Faithfulness"
+msgstr "Uaminifu"
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Respect"
+msgstr "Heshima"
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Forgiveness"
+msgstr "Msamaha"
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Communication"
+msgstr "Mawasiliano"
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Partnership"
+msgstr "Ushirikiano"
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Fear of God"
+msgstr "Kumcha Mungu"
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Responsibility"
+msgstr "Uwajibikaji"
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Spouses should love each other sincerely (1 Corinthians 13:4–7)."
+msgstr "Wanandoa wapendane kwa dhati (1 Wakorintho 13:4–7)."
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Avoiding adultery and staying faithful (Hebrews 13:4)."
+msgstr "Kuepuka uzinzi na kuwa waaminifu (Waebrania 13:4)."
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Husband and wife should respect each other (Ephesians 5:33)."
+msgstr "Mume na mke waheshimiane (Waefeso 5:33)."
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Forgiving and bearing with one another (Colossians 3:13)."
+msgstr "Kusameheana na kuvumiliana (Wakolosai 3:13)."
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Solving challenges through wise conversation."
+msgstr "Kutatua changamoto kwa mazungumzo ya hekima."
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Working together in raising children and growing the family."
+msgstr "Kushirikiana katika malezi na maendeleo ya familia."
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Making God the foundation of the marriage."
+msgstr "Kumweka Mungu kuwa msingi wa ndoa."
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Fulfilling family duties with love."
+msgstr "Kutimiza majukumu ya kifamilia kwa upendo."
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "The foundation of Christian marriage:"
+msgstr "Msingi wa ndoa ya Kikristo:"
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "“What therefore God hath joined together, let not man put asunder.”"
+msgstr "“Basi aliowaunganisha Mungu, mwanadamu asiwatenganishe.”"
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "— Matthew 19:6."
+msgstr "— Mathayo 19:6."
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Motto:"
+msgstr "Kauli mbiu:"
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "God First, Love Always, Faithfulness Forever."
+msgstr "Mungu Kwanza, Upendo Daima, Uaminifu Milele."
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Christian marriage is a holy covenant between a man and a woman before God, built on love, faithfulness, respect, patience and responsibility."
+msgstr "Ndoa ya Kikristo ni agano takatifu kati ya mwanamume na mwanamke mbele za Mungu, linalojengwa katika upendo, uaminifu, heshima, uvumilivu na uwajibikaji."
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Foundations of Christian marriage"
+msgstr "Misingi ya ndoa ya Kikristo"
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Spouses should love each other sincerely. (1 Corinthians 13:4–7)."
+msgstr "Wanandoa wanapaswa kupendana kwa dhati. (1 Wakorintho 13:4–7)."
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Avoiding adultery and being faithful in marriage. (Hebrews 13:4)."
+msgstr "Kuepuka uzinzi na kuwa waaminifu katika ndoa. (Waebrania 13:4)."
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Husband and wife should respect each other. (Ephesians 5:33)."
+msgstr "Mume na mke waheshimiane. (Waefeso 5:33)."
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Learning to forgive and resolve differences. (Colossians 3:13)."
+msgstr "Kujifunza kusamehe na kutatua tofauti. (Wakolosai 3:13)."
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Making decisions together."
+msgstr "Kufanya maamuzi kwa pamoja."
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Making God the foundation of the family."
+msgstr "Kumweka Mungu kuwa msingi wa familia."
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Guidance before marriage"
+msgstr "Miongozo kabla ya ndoa"
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Getting to know each other with the intention of marriage."
+msgstr "Kufahamiana kwa nia ya ndoa."
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Discussing faith and spiritual foundations."
+msgstr "Kujadili imani na misingi ya kiroho."
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Preparing for marriage with the counsel of church leaders."
+msgstr "Kufanya maandalizi ya ndoa kwa ushauri wa viongozi wa kanisa."
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Discussing children and their upbringing."
+msgstr "Kujadili masuala ya watoto na malezi."
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Discussing finances and spending."
+msgstr "Kujadili uchumi na matumizi ya fedha."
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Understanding each other's history and expectations."
+msgstr "Kufahamu historia na matarajio ya kila mmoja."
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Taking health tests voluntarily and openly."
+msgstr "Kufanya vipimo vya afya kwa hiari na kwa uwazi."
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Getting counselling before marriage."
+msgstr "Kupata ushauri nasaha kabla ya ndoa."
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Scripture:"
+msgstr "Andiko:"
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Genesis 2:24."
+msgstr "Mwanzo 2:24."
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Guidance for the wife"
+msgstr "Miongozo kwa mke"
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Respecting her husband."
+msgstr "Kumheshimu mume wake."
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Being a faithful partner in the family."
+msgstr "Kuwa mshirika mwaminifu katika familia."
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Sharing in decisions."
+msgstr "Kushirikiana katika maamuzi."
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Building peace and love at home."
+msgstr "Kujenga amani na upendo nyumbani."
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Taking part in raising the children and growing the family."
+msgstr "Kushiriki malezi na maendeleo ya familia."
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Being wise in her conduct."
+msgstr "Kuwa na hekima katika mwenendo wake."
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "References:"
+msgstr "Marejeo:"
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Proverbs 31:10–31; Ephesians 5:22–24; 1 Peter 3:1–4."
+msgstr "Mithali 31:10–31; Waefeso 5:22–24; 1 Petro 3:1–4."
