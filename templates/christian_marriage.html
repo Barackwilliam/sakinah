@@ -1,20 +1,19 @@
 {% extends "base.html" %}{% load i18n static assets %}
 {% block title %}{% translate "Christian Marriage Guidelines" %} - {{ site.brand }}{% endblock %}
 {% block head %}<link rel="stylesheet" href="{% asset 'css/legal.css' %}">{% endblock %}
-{% block content %}{% get_current_language as lang %}
+{% block content %}
 <section class="lg-hero cm-hero">
   <div class="lg-hero-in cm-hero-in">
     <div>
       <span class="lg-eyebrow"><svg><use href="{{ icons }}#i-cross"/></svg>{% translate "Christian Marriage" %}</span>
-      <h1 lang="sw" dir="ltr">{{ cm.TITLE }}</h1>
-      <p lang="sw" dir="ltr">{{ cm.LEAD }}</p>
-      {% if lang != "sw" %}<p class="cm-lang"><svg><use href="{{ icons }}#i-globe"/></svg>{% translate "This guide is written in Kiswahili." %}</p>{% endif %}
+      <h1>{{ cm.TITLE }}</h1>
+      <p>{{ cm.LEAD }}</p>
     </div>
     <figure class="cm-frame"><img src="{% static 'img/christian-marriage/harusi-kanisani.webp' %}" alt="" width="1280" height="854" decoding="async" fetchpriority="high"></figure>
   </div>
 </section>
 
-<div class="ab-wrap cm-wrap" lang="sw" dir="ltr">
+<div class="ab-wrap cm-wrap">
   <section class="cm-values">
     {% for icon, name, text in cm.VALUES %}<div class="lx-card"><span class="ab-ic"><svg><use href="{{ icons }}#i-{{ icon }}"/></svg></span><b>{{ name }}</b><p>{{ text }}</p></div>{% endfor %}
   </section>

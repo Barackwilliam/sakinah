@@ -99,8 +99,6 @@ html{scroll-behavior:smooth}
 .cm-hero-in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:36px;align-items:center;padding-bottom:84px}
 .cm-frame{margin:0;border-radius:22px;overflow:hidden;border:2px solid #d4a62a;box-shadow:0 0 0 5px rgba(255,255,255,.12),0 20px 50px rgba(0,0,0,.25);aspect-ratio:4/3}
 .cm-frame img{width:100%;height:100%;object-fit:cover;object-position:center 35%;display:block}
-.cm-lang{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:7px 12px;border-radius:10px;background:rgba(255,255,255,.1);border:1px solid rgba(243,210,122,.45);font-size:13.5px!important}
-.cm-lang svg{width:16px;height:16px;color:#f3d27a;flex:none}
 .cm-wrap{margin-top:-44px}
 .cm-values{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
 .cm-values .lx-card{text-align:center;padding:22px 18px}
