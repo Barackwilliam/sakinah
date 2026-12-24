@@ -18809,3 +18809,32 @@ msgstr ""
 
 msgid "Your profile is hidden from all members at once. After 30 days your account, profile, messages and likes are deleted for good. Until then you can sign in and keep your account. Enter your password to confirm."
 msgstr ""
+
+msgid "Verified Member badge"
+msgstr ""
+
+msgid "Get your verification badge"
+msgstr ""
+
+msgid "Send a photo of your ID. Once our team has checked it, the badge shows on your photo and profile."
+msgstr ""
+
+msgid "More trust from other members"
+msgstr ""
+
+msgid "More replies to your messages"
+msgstr ""
+
+msgid "Found in verified-only searches"
+msgstr ""
+
+
+msgid "You log in first, then send your ID."
+msgstr ""
+
+msgid "No account yet?"
+msgstr ""
+
+msgctxt "home page button"
+msgid "Get verified badge"
+msgstr ""

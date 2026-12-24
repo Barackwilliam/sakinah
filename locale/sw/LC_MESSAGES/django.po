@@ -19908,3 +19908,32 @@ msgstr "Akaunti yako itafichwa kwa wanachama wote sasa na kufutwa kabisa baada y
 
 msgid "Your profile is hidden from all members at once. After 30 days your account, profile, messages and likes are deleted for good. Until then you can sign in and keep your account. Enter your password to confirm."
 msgstr "Wasifu wako unafichwa kwa wanachama wote mara moja. Baada ya siku 30 akaunti, wasifu, ujumbe na waliokupenda vinafutwa kabisa. Hadi wakati huo unaweza kuingia na kuchagua kuendelea na akaunti yako. Weka nenosiri lako kuthibitisha."
+
+msgid "Verified Member badge"
+msgstr "Beji ya Mwanachama Aliyethibitishwa"
+
+msgid "Get your verification badge"
+msgstr "Pata beji yako ya uthibitisho"
+
+msgid "Send a photo of your ID. Once our team has checked it, the badge shows on your photo and profile."
+msgstr "Tuma picha ya kitambulisho chako. Timu yetu ikishakikagua, beji itaonekana kwenye picha na wasifu wako."
+
+msgid "More trust from other members"
+msgstr "Wanachama wengine wanakuamini zaidi"
+
+msgid "More replies to your messages"
+msgstr "Unapata majibu mengi zaidi"
+
+msgid "Found in verified-only searches"
+msgstr "Unaonekana kwenye utafutaji wa waliothibitishwa pekee"
+
+
+msgid "You log in first, then send your ID."
+msgstr "Utaingia kwanza, kisha utatuma kitambulisho chako."
+
+msgid "No account yet?"
+msgstr "Huna akaunti bado?"
+
+msgctxt "home page button"
+msgid "Get verified badge"
+msgstr "Pata beji ya uthibitisho"

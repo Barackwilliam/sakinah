@@ -20131,3 +20131,32 @@ msgstr "Votre compte sera masqué pour tous les membres dès maintenant et suppr
 
 msgid "Your profile is hidden from all members at once. After 30 days your account, profile, messages and likes are deleted for good. Until then you can sign in and keep your account. Enter your password to confirm."
 msgstr "Votre profil est masqué pour tous les membres tout de suite. Après 30 jours, votre compte, votre profil, vos messages et vos j’aime sont supprimés définitivement. D’ici là, vous pouvez vous connecter et garder votre compte. Saisissez votre mot de passe pour confirmer."
+
+msgid "Verified Member badge"
+msgstr "Badge de membre vérifié"
+
+msgid "Get your verification badge"
+msgstr "Obtenez votre badge de vérification"
+
+msgid "Send a photo of your ID. Once our team has checked it, the badge shows on your photo and profile."
+msgstr "Envoyez une photo de votre pièce d’identité. Une fois vérifiée par notre équipe, le badge apparaît sur votre photo et votre profil."
+
+msgid "More trust from other members"
+msgstr "Plus de confiance de la part des autres membres"
+
+msgid "More replies to your messages"
+msgstr "Plus de réponses à vos messages"
+
+msgid "Found in verified-only searches"
+msgstr "Visible dans les recherches « vérifiés uniquement »"
+
+
+msgid "You log in first, then send your ID."
+msgstr "Vous vous connectez d’abord, puis vous envoyez votre pièce d’identité."
+
+msgid "No account yet?"
+msgstr "Pas encore de compte ?"
+
+msgctxt "home page button"
+msgid "Get verified badge"
+msgstr "Obtenir le badge vérifié"
