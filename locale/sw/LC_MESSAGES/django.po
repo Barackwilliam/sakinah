@@ -19882,3 +19882,7 @@ msgstr "Utaingia kwanza, kisha utatuma kitambulisho chako."
 
 msgid "No account yet?"
 msgstr "Huna akaunti bado?"
+
+msgctxt "home page button"
+msgid "Get verified badge"
+msgstr "Pata beji ya uthibitisho"

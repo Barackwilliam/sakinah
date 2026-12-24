@@ -18783,3 +18783,7 @@ msgstr ""
 
 msgid "No account yet?"
 msgstr ""
+
+msgctxt "home page button"
+msgid "Get verified badge"
+msgstr ""

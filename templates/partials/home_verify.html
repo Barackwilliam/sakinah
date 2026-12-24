@@ -18,12 +18,12 @@
   </div>
   <div class="vband-b">
     {% if verify == "guest" %}
-    <a class="btn btn-s btn-lg" href="{% url 'login' %}?next={{ verify_url|urlencode }}">{% translate "Get verified badge" %} <svg><use href="{{ icons }}#i-arrow"/></svg></a>
+    <a class="btn btn-s btn-lg" href="{% url 'login' %}?next={{ verify_url|urlencode }}">{% translate "Get verified badge" context "home page button" %} <svg><use href="{{ icons }}#i-arrow"/></svg></a>
     <small>{% translate "You log in first, then send your ID." %}<br>{% translate "No account yet?" %} <a href="{% url 'signup' %}">{% translate "Join Free" %}</a></small>
     {% elif verify == "pending" %}
     <a class="btn btn-o btn-lg" href="{{ verify_url }}">{% translate "View request" %}</a>
     {% else %}
-    <a class="btn btn-s btn-lg" href="{{ verify_url }}">{% translate "Get verified badge" %} <svg><use href="{{ icons }}#i-arrow"/></svg></a>
+    <a class="btn btn-s btn-lg" href="{{ verify_url }}">{% translate "Get verified badge" context "home page button" %} <svg><use href="{{ icons }}#i-arrow"/></svg></a>
     {% endif %}
   </div>
 </div></section>

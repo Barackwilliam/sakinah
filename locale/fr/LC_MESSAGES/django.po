@@ -20105,3 +20105,7 @@ msgstr "Vous vous connectez d’abord, puis vous envoyez votre pièce d’identi
 
 msgid "No account yet?"
 msgstr "Pas encore de compte ?"
+
+msgctxt "home page button"
+msgid "Get verified badge"
+msgstr "Obtenir le badge vérifié"
