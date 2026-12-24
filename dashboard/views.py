@@ -170,6 +170,7 @@ def last_active(m):
 def member_state(m):
     if m.status == "suspended": return (_l("Suspended"), "bad")
     if m.status == "rejected": return (_l("Rejected"), "bad")
+    if m.status == "deleting": return (_l("Pending deletion"), "bad")
     return (_l("Verified"), "ok") if m.verified else (_l("Pending"), "warn")
 
 # ---------- overview ----------
@@ -554,7 +555,7 @@ def report_csv(request):
 
 # ---------- communications ----------
 def recipients(filters):
-    qs = Member.objects.filter(user__isnull=False, user__is_active=True)
+    qs = Member.objects.filter(user__isnull=False, user__is_active=True).exclude(status="deleting")   # leaving: no more mailings
     g = filters.get("gender")
     if g in ("M", "F"): qs = qs.filter(gender=g)
     if filters.get("verified") == "yes": qs = qs.filter(verified=True)
