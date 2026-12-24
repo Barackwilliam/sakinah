@@ -4632,8 +4632,8 @@ msgid ""
 msgstr "يُحظر تقديم معلومات كاذبة أو انتحال شخصية شخص آخر."
 
 #: core/legal.py:30
-msgid "Respectful Communication and Islamic Values"
-msgstr "التواصل المحترم والقيم الإسلامية"
+msgid "Respectful Communication and Values"
+msgstr "التواصل المحترم والقيم"
 
 #: core/legal.py:31
 msgid "All members must:"

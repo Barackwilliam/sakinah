@@ -4782,8 +4782,8 @@ msgid ""
 msgstr "Ni marufuku kutoa taarifa za uongo au kujifanya mtu mwingine."
 
 #: core/legal.py:30
-msgid "Respectful Communication and Islamic Values"
-msgstr "Mawasiliano ya Heshima na Maadili ya Kiislamu"
+msgid "Respectful Communication and Values"
+msgstr "Mawasiliano ya Heshima na Maadili"
 
 #: core/legal.py:31
 msgid "All members must:"

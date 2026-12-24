@@ -1573,6 +1573,7 @@ class InfoPagesTests(TestCase):
         r = self.client.get(reverse("terms"))
         self.assertContains(r, "Maintain respectful conduct aligned with your faith and values.")
         self.assertNotContains(r, "Islamic manners")
+        self.assertNotContains(r, "Islamic Values")
         self.client.cookies["django_language"] = "sw"
         self.assertContains(self.client.get(reverse("terms")), "Weka mwenendo wa heshima unaoendana na imani na maadili yako.")
 

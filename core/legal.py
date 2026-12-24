@@ -27,7 +27,7 @@ TERMS = [
         (UL, [_("Full name and age."), _("Marital status."), _("Education and occupation."), _("Location and background."), _("Marriage intentions."),
               _("Personal and family information.")]),
         (P, _("Providing false information or impersonating another person is prohibited."))]),
-    ("conduct", _("Respectful Communication and Islamic Values"), [
+    ("conduct", _("Respectful Communication and Values"), [
         (P, _("All members must:")),
         (UL, [_("Communicate respectfully and responsibly."), _("Maintain respectful conduct aligned with your faith and values."), _("Avoid sexual, abusive or inappropriate messages."),
               _("Respect the decisions and boundaries of other members."), _("Avoid pressuring anyone into accepting a marriage proposal."),

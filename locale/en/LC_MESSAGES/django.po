@@ -4447,7 +4447,7 @@ msgid ""
 msgstr ""
 
 #: core/legal.py:30
-msgid "Respectful Communication and Islamic Values"
+msgid "Respectful Communication and Values"
 msgstr ""
 
 #: core/legal.py:31

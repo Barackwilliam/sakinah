@@ -4823,8 +4823,8 @@ msgstr ""
 "d'autrui."
 
 #: core/legal.py:30
-msgid "Respectful Communication and Islamic Values"
-msgstr "Communication respectueuse et valeurs islamiques"
+msgid "Respectful Communication and Values"
+msgstr "Communication respectueuse et valeurs"
 
 #: core/legal.py:31
 msgid "All members must:"
