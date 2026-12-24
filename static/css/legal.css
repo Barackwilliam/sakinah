@@ -118,7 +118,7 @@ html{scroll-behavior:smooth}
 .cm-motto b{color:#f3d27a}
 .cm-body{display:grid;grid-template-columns:330px minmax(0,1fr);gap:24px;align-items:start}
 .cm-side{position:sticky;top:96px;border-radius:22px;overflow:hidden;border:1.5px solid rgba(212,166,42,.7);box-shadow:0 0 0 4px #fff,0 0 0 5px rgba(212,166,42,.3),0 18px 48px rgba(0,51,12,.10)}
-.cm-side img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:42% center;display:block}
+.cm-side img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:52% center;display:block}
 .lg-list li b{color:var(--green)}
 .cm-ref{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px!important;padding:10px 14px;border-radius:12px;background:#fffbf2;border:1px dashed rgba(212,166,42,.8);font-size:15px!important}
 .cm-ref svg{width:18px;height:18px;color:#b8861b;flex:none}.cm-ref b{color:#8a6410}
