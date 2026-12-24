@@ -1011,3 +1011,45 @@ a.chip-go{color:inherit;text-decoration:none;cursor:pointer;z-index:3;transition
 a.chip-go:hover,a.chip-go:focus-visible{background:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.95),0 0 0 5px rgba(212,166,42,.75),var(--sh-2)}
 a.chip-go:focus-visible{outline:2px solid var(--mag);outline-offset:4px}
 @media(max-width:760px){img.vbdg.vb-chip{width:38px;height:38px}}
+
+/* Home page ad spaces: big sliders, one per place (partials/banner_slider.html, {% banner_slider %}).
+   Banners are 1200x450; an older picture of another shape shows whole over a blurred copy of itself. */
+.adsl{position:relative;max-width:1240px;width:calc(100% - 32px);margin:36px auto 0}
+.adsl-home_bottom{margin-bottom:36px}
+.adsl-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:22px;
+  border:2px solid var(--gold-s,#d4a62a);box-shadow:0 0 0 4px #fff,0 0 0 5.5px rgba(212,166,42,.55),0 18px 40px rgba(26,34,30,.14);outline:0}
+.adsl-track::-webkit-scrollbar{display:none}
+.adsl-s{position:relative;flex:0 0 100%;aspect-ratio:1200/450;scroll-snap-align:start;overflow:hidden;color:#fff;text-decoration:none}
+.adsl-bg{position:absolute;inset:-20px;width:calc(100% + 40px);height:calc(100% + 40px);object-fit:cover;filter:blur(18px) saturate(1.2);opacity:.85}
+.adsl-fg{position:relative;display:block;width:100%;height:100%;object-fit:contain}
+.adsl-b .sb-tag{z-index:2}
+/* "Advertise here" slides: each place has its own colours */
+.adsl-i{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:clamp(14px,3vw,40px);padding:clamp(18px,4vw,56px);
+  background:radial-gradient(circle at 85% 20%,rgba(255,255,255,.18),transparent 45%),linear-gradient(120deg,#9e0f52,#d0186b 55%,#e8458f)}
+.adsl-i:before{content:"";position:absolute;inset:12px;border:1.5px dashed rgba(243,210,122,.75);border-radius:14px;pointer-events:none}
+.adsl-i:after{content:"";position:absolute;width:46%;aspect-ratio:1;inset-inline-end:-12%;bottom:-55%;border-radius:50%;background:rgba(255,255,255,.08);pointer-events:none}
+.adsl-home_middle .adsl-i{background:radial-gradient(circle at 85% 20%,rgba(255,255,255,.16),transparent 45%),linear-gradient(120deg,#004d12,#00831e 55%,#1aa33c)}
+.adsl-home_bottom .adsl-i{background:radial-gradient(circle at 85% 20%,rgba(243,210,122,.22),transparent 45%),linear-gradient(120deg,#17120a,#3a2c0c 55%,#6b4e12)}
+.adsl-i.v2{background-position:0 0}
+.adsl-ic{position:relative;z-index:1;width:clamp(56px,9vw,120px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;
+  background:linear-gradient(145deg,#f7d98a,#d4a62a);color:#5a1030;box-shadow:0 0 0 6px rgba(255,255,255,.18),0 10px 26px rgba(0,0,0,.25)}
+.adsl-ic svg{width:48%;height:48%;color:inherit!important}
+.adsl-home_middle .adsl-ic{color:#004d12}.adsl-home_bottom .adsl-ic{color:#17120a}
+.adsl-t{position:relative;z-index:1;display:flex;flex-direction:column;gap:6px;min-width:0}
+.adsl-k{font-size:clamp(10px,1.2vw,13px);font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#f3d27a}
+.adsl-t b{font:800 clamp(28px,5.6vw,68px)/1.02 var(--serif,serif);letter-spacing:-.01em;text-shadow:0 3px 14px rgba(0,0,0,.22)}
+.adsl-p{font-size:clamp(12.5px,1.6vw,18px);line-height:1.45;opacity:.95;max-width:620px}
+.adsl-go{position:relative;z-index:1;display:inline-flex;align-items:center;gap:8px;white-space:nowrap;padding:14px 24px;border-radius:999px;
+  background:linear-gradient(145deg,#f7d98a,#d4a62a);color:#2b1a05;font-weight:800;font-size:15px;box-shadow:0 8px 22px rgba(0,0,0,.25);transition:transform .2s}
+.adsl-go svg{width:17px;height:17px;color:inherit!important}.adsl-i:hover .adsl-go{transform:translateX(4px)}[dir=rtl] .adsl-i:hover .adsl-go{transform:translateX(-4px)}[dir=rtl] .adsl-go svg{transform:scaleX(-1)}
+.adsl-dots{display:flex;justify-content:center;gap:8px;margin-top:14px}
+.adsl-dots button{width:9px;height:9px;padding:0;border:0;border-radius:99px;background:#d9cfd3;cursor:pointer;transition:width .25s,background .25s}
+.adsl-dots button[aria-selected=true]{width:26px;background:#d0186b}
+.adsl-home_middle .adsl-dots button[aria-selected=true]{background:#00831e}.adsl-home_bottom .adsl-dots button[aria-selected=true]{background:#d4a62a}
+@media(max-width:760px){
+  .adsl{width:calc(100% - 24px);margin-top:28px}.adsl-track{border-radius:18px}
+  .adsl-i{grid-template-columns:auto 1fr;grid-template-rows:1fr auto;gap:8px 14px;aspect-ratio:auto;min-height:210px;padding:22px 20px}
+  .adsl-i:before{inset:8px;border-radius:12px}
+  .adsl-ic{grid-row:1;align-self:start;width:54px}
+  .adsl-go{grid-column:1/-1;justify-self:start;padding:11px 18px;font-size:14px}
+}
