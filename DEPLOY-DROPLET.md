@@ -128,10 +128,19 @@ Wape **IP ya Droplet** (ipv4 kutoka Hatua 1). Maombi yote yanayotoka kwenye site
 
 ## Kila toleo jipya (baada ya `merge`)
 
-Fungua console, kisha:
+Inajiweka yenyewe. Kila dakika 2 seva inaangalia `main` kwenye GitHub (kwa deploy key ile ile, ya kusoma tu). Ukiunganisha PR, ndani ya dakika 2 hadi 5 inaendesha `sakinah-deploy` yenyewe. Hakuna siri kwenye GitHub wala port mpya.
+
+Deploy ikishindwa, inajaribu mara 3 tu, kisha inasubiri commit mpya (au uiendeshe mwenyewe). Bado unaweza kuendesha deploy mwenyewe kwenye console wakati wowote:
 ```bash
 sakinah-deploy
 ```
+
+| Unataka | Command |
+|---|---|
+| Kuona deploy za moja kwa moja | `journalctl -u sakinah-autodeploy -n 50 --no-pager` |
+| Kuzima deploy ya moja kwa moja | `touch /etc/sakinah/autodeploy-off` |
+| Kuiwasha tena | `rm /etc/sakinah/autodeploy-off` |
+| Muda wa ukaguzi ujao | `systemctl list-timers sakinah-autodeploy.timer` |
 
 ## Commands za msaada
 
