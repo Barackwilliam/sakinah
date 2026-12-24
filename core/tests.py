@@ -1568,6 +1568,27 @@ class InfoPagesTests(TestCase):
         self.client.cookies["django_language"] = "fr"
         self.assertContains(self.client.get(reverse("about")), "Notre mission")
 
+    def test_terms_item_6_asks_for_conduct_aligned_with_ones_faith(self):
+        self.client.cookies["django_language"] = "en"
+        r = self.client.get(reverse("terms"))
+        self.assertContains(r, "Maintain respectful conduct aligned with your faith and values.")
+        self.assertNotContains(r, "Islamic manners")
+        self.client.cookies["django_language"] = "sw"
+        self.assertContains(self.client.get(reverse("terms")), "Weka mwenendo wa heshima unaoendana na imani na maadili yako.")
+
+    def test_christian_marriage_guidelines_show_in_kiswahili_in_every_language_and_the_footer_links_them(self):
+        url = reverse("christian_marriage")
+        self.assertContains(self.client.get(reverse("home")), f'href="{url}"')
+        for lang, note in {"en": "This guide is written in Kiswahili.", "ar": "هذا الدليل مكتوب باللغة السواحيلية.", "fr": "Ce guide est rédigé en kiswahili.", "sw": ""}.items():
+            self.client.cookies["django_language"] = lang
+            r = self.client.get(url)
+            self.assertContains(r, "Miongozo ya Kikristo Kuhusu Ndoa")
+            self.assertContains(r, "Basi aliowaunganisha Mungu, mwanadamu asiwatenganishe.")
+            self.assertContains(r, "Mithali 31:10–31; Waefeso 5:22–24; 1 Petro 3:1–4.")
+            self.assertContains(r, "img/christian-marriage/wanandoa")
+            if note: self.assertContains(r, note)
+            else: self.assertNotContains(r, "Mwongozo huu umeandikwa kwa Kiswahili.")
+
     def test_advertiser_privacy_policy_opens_in_every_language_and_is_linked_from_the_footer_and_advertiser_signup(self):
         url = reverse("ad_privacy")
         self.assertContains(self.client.get(reverse("home")), f'href="{url}"')

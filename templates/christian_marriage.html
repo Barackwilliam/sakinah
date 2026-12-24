@@ -1,0 +1,47 @@
+{% extends "base.html" %}{% load i18n static assets %}
+{% block title %}{% translate "Christian Marriage Guidelines" %} - {{ site.brand }}{% endblock %}
+{% block head %}<link rel="stylesheet" href="{% asset 'css/legal.css' %}">{% endblock %}
+{% block content %}{% get_current_language as lang %}
+<section class="lg-hero cm-hero">
+  <div class="lg-hero-in cm-hero-in">
+    <div>
+      <span class="lg-eyebrow"><svg><use href="{{ icons }}#i-cross"/></svg>{% translate "Christian Marriage" %}</span>
+      <h1 lang="sw" dir="ltr">{{ cm.TITLE }}</h1>
+      <p lang="sw" dir="ltr">{{ cm.LEAD }}</p>
+      {% if lang != "sw" %}<p class="cm-lang"><svg><use href="{{ icons }}#i-globe"/></svg>{% translate "This guide is written in Kiswahili." %}</p>{% endif %}
+    </div>
+    <figure class="cm-frame"><img src="{% static 'img/christian-marriage/harusi-kanisani.webp' %}" alt="" width="1280" height="854" decoding="async" fetchpriority="high"></figure>
+  </div>
+</section>
+
+<div class="ab-wrap cm-wrap" lang="sw" dir="ltr">
+  <section class="cm-values">
+    {% for icon, name, text in cm.VALUES %}<div class="lx-card"><span class="ab-ic"><svg><use href="{{ icons }}#i-{{ icon }}"/></svg></span><b>{{ name }}</b><p>{{ text }}</p></div>{% endfor %}
+  </section>
+
+  <section class="cm-quote lx-card">
+    <img src="{% static 'img/christian-marriage/maharusi-msalaba.webp' %}" alt="" width="1280" height="853" loading="lazy" decoding="async">
+    <div>
+      <span class="cm-label">{{ cm.FOUNDATION_LABEL }}</span>
+      <svg class="ab-quote"><use href="{{ icons }}#i-quote"/></svg>
+      <blockquote>{{ cm.FOUNDATION }}</blockquote>
+      <cite>{{ cm.FOUNDATION_REF }}</cite>
+      <p class="cm-motto"><b>{{ cm.MOTTO_LABEL }}</b> {{ cm.MOTTO }}</p>
+    </div>
+  </section>
+
+  <div class="cm-body">
+    <aside class="cm-side"><img src="{% static 'img/christian-marriage/wanandoa.webp' %}" alt="" width="1280" height="853" loading="lazy" decoding="async"></aside>
+    <article class="lg-doc">
+      <div class="lg-note"><svg><use href="{{ icons }}#i-heart-f"/></svg><p>{{ cm.INTRO }}</p></div>
+      {% for num, title, items, ref in cm.SECTIONS %}
+      <section class="lg-sec">
+        <h2><span class="lg-n">{{ num }}</span>{{ title }}</h2>
+        <ul class="lg-list">{% for name, text in items %}<li>{% if name %}<b>{{ name }}:</b> {% endif %}{{ text }}</li>{% endfor %}</ul>
+        {% if ref %}<p class="cm-ref"><svg><use href="{{ icons }}#i-book"/></svg><b>{{ ref.0 }}</b> {{ ref.1 }}</p>{% endif %}
+      </section>
+      {% endfor %}
+    </article>
+  </div>
+</div>
+{% endblock %}

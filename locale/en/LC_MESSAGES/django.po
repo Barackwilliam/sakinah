@@ -4459,7 +4459,7 @@ msgid "Communicate respectfully and responsibly."
 msgstr ""
 
 #: core/legal.py:32
-msgid "Maintain appropriate Islamic manners."
+msgid "Maintain respectful conduct aligned with your faith and values."
 msgstr ""
 
 #: core/legal.py:32
@@ -18837,4 +18837,16 @@ msgstr ""
 
 msgctxt "home page button"
 msgid "Get verified badge"
+msgstr ""
+
+#: templates/christian_marriage.html
+msgid "Christian Marriage Guidelines"
+msgstr ""
+
+#: templates/christian_marriage.html
+msgid "Christian Marriage"
+msgstr ""
+
+#: templates/christian_marriage.html
+msgid "This guide is written in Kiswahili."
 msgstr ""

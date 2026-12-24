@@ -29,7 +29,7 @@ TERMS = [
         (P, _("Providing false information or impersonating another person is prohibited."))]),
     ("conduct", _("Respectful Communication and Islamic Values"), [
         (P, _("All members must:")),
-        (UL, [_("Communicate respectfully and responsibly."), _("Maintain appropriate Islamic manners."), _("Avoid sexual, abusive or inappropriate messages."),
+        (UL, [_("Communicate respectfully and responsibly."), _("Maintain respectful conduct aligned with your faith and values."), _("Avoid sexual, abusive or inappropriate messages."),
               _("Respect the decisions and boundaries of other members."), _("Avoid pressuring anyone into accepting a marriage proposal."),
               _("Consider involving a Wali or trusted family member in the marriage process.")]),
         (P, _("Harassment, intimidation, discrimination and inappropriate behaviour are prohibited."))]),
