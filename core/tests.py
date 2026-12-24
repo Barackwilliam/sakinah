@@ -2026,7 +2026,7 @@ class LoginAlertTests(TestCase):
 
     def test_a_wrong_password_sends_nothing(self):
         from django.core import mail
-        self.client.post(reverse("login"), {"username": "amina", "password": "not-it"})
+        self.client.post(reverse("login"), {"username": "amina", "password": self.pw + "-wrong"})
         self.assertEqual(len(mail.outbox), 0)
 
     def test_it_is_written_in_the_members_language(self):
