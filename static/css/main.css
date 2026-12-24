@@ -1005,18 +1005,9 @@ img.vbdg.vb-in{display:inline-block;width:26px;height:26px;filter:drop-shadow(0 
 .ad-video{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000}.ad-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .ad-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.ad-links .btn svg{width:16px;height:16px}
 
-/* home page: request the Verified Member badge (partials/home_verify.html) */
-.vband{max-width:1240px;margin:52px auto 0;padding:0 24px}
-.vband-in{display:grid;grid-template-columns:auto 1fr auto;gap:26px;align-items:center;padding:24px 30px;border-radius:24px;
-  background:linear-gradient(120deg,#fff,#fffaf0 55%,#fdf2d6);border:1.5px solid var(--gold);box-shadow:0 0 0 4px #fff,0 0 0 5.5px rgba(212,166,42,.5),var(--sh-2)}
-.vband-in.wait{background:linear-gradient(120deg,#fff,#f6fbf7)}
-img.vbdg.vb-band{width:118px;height:118px}
-.vband .eyebrow{margin-bottom:6px}
-.vband h2{font-size:clamp(22px,2.6vw,30px);color:var(--green)}.vband p{color:#4a4f5c;margin-top:4px;max-width:600px}
-.vband-l{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:12px;font-size:13.5px;font-weight:600;color:var(--ink)}
-.vband-l li{display:inline-flex;align-items:center;gap:7px}.vband-l svg{width:17px;height:17px;color:var(--gold)}
-.vband-b{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
-.vband-b small{font-size:12.5px;color:var(--mut);line-height:1.45}.vband-b small a{color:var(--emerald);font-weight:700;text-decoration:underline}
-@media(max-width:900px){.vband-in{grid-template-columns:auto 1fr}.vband-b{grid-column:1/-1}}
-@media(max-width:560px){.vband{padding:0 16px;margin-top:40px}.vband-in{grid-template-columns:1fr;justify-items:center;text-align:center;gap:14px;padding:22px 18px}
-  img.vbdg.vb-band{width:92px;height:92px}.vband-l{justify-content:center;flex-direction:column;align-items:center;gap:6px}.vband-b{width:100%}.vband-b .btn{width:100%}}
+/* Hero "Verified" card: the Verified Member badge, and a link to the verification page (home.html) */
+img.vbdg.vb-chip{width:46px;height:46px;margin:-4px 0}
+a.chip-go{color:inherit;text-decoration:none;cursor:pointer;z-index:3;transition:box-shadow .2s,background .2s}
+a.chip-go:hover,a.chip-go:focus-visible{background:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.95),0 0 0 5px rgba(212,166,42,.75),var(--sh-2)}
+a.chip-go:focus-visible{outline:2px solid var(--mag);outline-offset:4px}
+@media(max-width:760px){img.vbdg.vb-chip{width:38px;height:38px}}

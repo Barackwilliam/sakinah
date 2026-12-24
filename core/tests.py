@@ -24,17 +24,20 @@ class FlowTests(TestCase):
         self.assertRedirects(self.client.get(url), f"{reverse('login')}?next={url}")
 
     def test_home_offers_the_verification_badge(self):
+        """The hero's Verified card is the way in: visitors log in first, unverified members go straight to the request page."""
         from urllib.parse import quote
         verify = reverse("m_verify")
-        r = self.client.get(reverse("home"))   # visitors log in first, then land on the request page
-        self.assertContains(r, 'id="verify"'); self.assertContains(r, f'{reverse("login")}?next={quote(verify)}')
+        r = self.client.get(reverse("home"))
+        self.assertContains(r, f'class="chip c1 chip-go" href="{reverse("login")}?next={quote(verify)}"')
+        self.assertNotContains(r, 'id="verify"')                       # the old band below Featured matches is gone
         u = User.objects.create_user("omar", "omar@example.com", "pw"); self.omar.user = u; self.omar.save()
         self.client.force_login(u)
-        self.assertContains(self.client.get(reverse("home")), f'href="{verify}"')
+        self.assertContains(self.client.get(reverse("home")), f'class="chip c1 chip-go" href="{verify}"')
         SupportTicket.objects.create(user=u, kind="verification", status="open", subject="ID", message="ID")
-        self.assertContains(self.client.get(reverse("home")), "Your verification request is being reviewed")
+        self.assertContains(self.client.get(reverse("home")), f'class="chip c1 chip-go" href="{verify}"')   # request open: still leads to it
         self.omar.verified = True; self.omar.save()
-        self.assertNotContains(self.client.get(reverse("home")), 'id="verify"')   # already verified: nothing to ask for
+        r = self.client.get(reverse("home"))
+        self.assertNotContains(r, "chip-go"); self.assertContains(r, "vbdg vb-chip")   # already verified: the badge, no link
 
     def test_signup_creates_member_and_logs_in(self):
         r = self.signup()
