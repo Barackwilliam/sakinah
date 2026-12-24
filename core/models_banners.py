@@ -13,7 +13,7 @@ from .models_ads import new_token
 class BannerSlot(models.Model):
     PLACES = [("home", _("Home page, top")), ("home_middle", _("Home page, middle")), ("home_bottom", _("Home page, bottom")),
               ("home_week", _("Home page, one week")), ("sidebar", _("Sidebar square")), ("dashboard", _("Member dashboard"))]
-    SIZES = {"home": (1200, 300), "home_middle": (1200, 300), "home_bottom": (1200, 300), "home_week": (1200, 300),
+    SIZES = {"home": (1200, 450), "home_middle": (1200, 450), "home_bottom": (1200, 450), "home_week": (1200, 450),
              "sidebar": (600, 600), "dashboard": (1200, 250)}   # pictures are cropped to these
     place = models.CharField(max_length=12, choices=PLACES, unique=True)
     name = models.CharField(max_length=60)

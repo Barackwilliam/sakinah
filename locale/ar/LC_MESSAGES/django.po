@@ -19921,6 +19921,45 @@ msgctxt "christian marriage"
 msgid "Proverbs 31:10–31; Ephesians 5:22–24; 1 Peter 3:1–4."
 msgstr "الأمثال 31: 10–31؛ أفسس 5: 22–24؛ 1 بطرس 3: 1–4."
 
+msgid "Ad space"
+msgstr "مساحة إعلانية"
+
+msgid "Advertise here"
+msgstr "أعلن هنا"
+
+msgid "Wedding halls, photographers, decor, bridal wear, catering: be the first name people see."
+msgstr "قاعات الأفراح، المصورون، الديكور، فساتين العرس، الضيافة: كن أول اسم يراه الناس."
+
+msgid "Put your business in front of thousands of people planning their marriage."
+msgstr "ضع عملك أمام آلاف الأشخاص الذين يخططون لزواجهم."
+
+msgid "Book this space"
+msgstr "احجز هذه المساحة"
+
+msgid "Leave empty to start today."
+msgstr "اتركه فارغًا ليبدأ اليوم."
+
+msgid "Leave empty to run for the place's number of days."
+msgstr "اتركه فارغًا ليُعرض لعدد أيام هذا المكان."
+
+msgid "Home page places: 1200 × 450 px. Another size is cropped to fit."
+msgstr "أماكن الصفحة الرئيسية: 1200 × 450 بكسل. تُقص الصورة ذات الحجم الآخر لتناسب."
+
+msgid "Banners booked by advertisers: check the picture, then approve it to publish; it runs for the place's days. Got a banner some other way (paid by phone or cash)? Press Add: it goes live as soon as you save it."
+msgstr "لافتات حجزها المعلنون: راجع الصورة ثم وافق عليها لنشرها، وتُعرض لعدد أيام مكانها. حصلت على لافتة بطريقة أخرى (دُفعت بالهاتف أو نقدًا)؟ اضغط إضافة: تظهر فور حفظها."
+
+msgid "Your banner on the home page for %(days)s day: %(currency)s %(price)s."
+msgid_plural "Your banner on the home page for %(days)s days: %(currency)s %(price)s."
+msgstr[0] "لافتتك على الصفحة الرئيسية لمدة %(days)s يومًا: %(currency)s %(price)s."
+msgstr[1] "لافتتك على الصفحة الرئيسية لمدة %(days)s يومًا: %(currency)s %(price)s."
+msgstr[2] "لافتتك على الصفحة الرئيسية لمدة %(days)s يومًا: %(currency)s %(price)s."
+msgstr[3] "لافتتك على الصفحة الرئيسية لمدة %(days)s يومًا: %(currency)s %(price)s."
+msgstr[4] "لافتتك على الصفحة الرئيسية لمدة %(days)s يومًا: %(currency)s %(price)s."
+msgstr[5] "لافتتك على الصفحة الرئيسية لمدة %(days)s يومًا: %(currency)s %(price)s."
+
+msgid "First day"
+msgstr "اليوم الأول"
+
 #: core/login_alert.py templates/registration/login_alert.html
 #, python-format
 msgid "%(browser)s on %(system)s"

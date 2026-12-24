@@ -1,0 +1,18 @@
+{% load i18n lang humanize %}{% if banners or invites %}<section class="adsl adsl-{{ place }}" data-slider aria-roledescription="carousel" aria-label="{% translate 'Adverts' %}">
+  <div class="adsl-track" tabindex="-1">
+    {% for b in banners %}<a class="adsl-s adsl-b" href="{% url 'banner_click' b.token %}" target="_blank" rel="sponsored noopener" aria-label="{{ b.title|tr }}">
+      <img class="adsl-bg" src="{{ b.image.url }}" alt="" aria-hidden="true" loading="lazy" decoding="async">
+      <img class="adsl-fg" src="{{ b.image.url }}" alt="{{ b.title|tr }}" loading="lazy" decoding="async"><span class="sb-tag">{% translate "Ad" %}</span></a>{% endfor %}
+    {% for i in invites %}<a class="adsl-s adsl-i v{{ i }}" href="{% url 'advertise' %}#banners">
+      <span class="adsl-ic"><svg><use href="{{ icons }}#i-mega"/></svg></span>
+      <span class="adsl-t">
+        <small class="adsl-k">{% translate "Ad space" %}{% if slot %} &middot; {{ slot.size_text }}{% endif %}</small>
+        <b>{% translate "Advertise here" %}</b>
+        {% if i == 2 %}<span class="adsl-p">{% translate "Wedding halls, photographers, decor, bridal wear, catering: be the first name people see." %}</span>
+        {% elif i == 3 and slot %}<span class="adsl-p">{% blocktranslate count days=slot.days with currency=site.currency price=slot.price|intcomma %}Your banner on the home page for {{ days }} day: {{ currency }} {{ price }}.{% plural %}Your banner on the home page for {{ days }} days: {{ currency }} {{ price }}.{% endblocktranslate %}</span>
+        {% else %}<span class="adsl-p">{% translate "Put your business in front of thousands of people planning their marriage." %}</span>{% endif %}
+      </span>
+      <span class="adsl-go">{% translate "Book this space" %} <svg><use href="{{ icons }}#i-arrow"/></svg></span></a>{% endfor %}
+  </div>
+  <div class="adsl-dots" role="tablist" aria-label="{% translate 'Adverts' %}"></div>
+</section>{% endif %}

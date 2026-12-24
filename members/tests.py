@@ -189,6 +189,19 @@ class MemberAreaTests(TestCase):
         self.assertContains(self.client.get(reverse("m_find")), "img/verified-badge-sm.webp")   # Amina is verified
         self.assertContains(self.client.get(reverse("member", args=[self.amina.pk])), "img/verified-badge.webp")
 
+    def test_home_hero_verified_card_leads_to_verification(self):
+        from urllib.parse import quote
+        card = 'class="chip c1 chip-go" href="%s"'
+        home = self.client.get(reverse("home"))                       # an unverified member goes straight to the request page
+        self.assertContains(home, card % reverse("m_verify")); self.assertContains(home, "vbdg vb-chip")
+        self.assertNotContains(home, 'class="vband')                     # the old band below Featured matches is gone
+        self.me.verified = True; self.me.save()                          # a verified member sees the badge, with no link
+        home = self.client.get(reverse("home"))
+        self.assertNotContains(home, "chip-go"); self.assertContains(home, "vbdg vb-chip")
+        self.client.logout()                                             # a visitor logs in first, then lands on the request page
+        home = self.client.get(reverse("home"))
+        self.assertContains(home, card % (reverse("login") + "?next=" + quote(reverse("m_verify"))))
+
     def test_event_registration_rules(self):
         past = Event.objects.create(title="Old", date=date.today() - timedelta(days=3), city="Arusha")
         full = Event.objects.create(title="Full", date=date.today() + timedelta(days=3), city="Arusha", capacity=1)

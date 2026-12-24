@@ -417,15 +417,42 @@ def pause_banner(o, r):
     if o.status != "live": return "is not live"
     o.status = "paused"; o.save(update_fields=["status"]); return "is paused"
 
+class BannerStaffForm(forms.ModelForm):
+    """A banner our team puts up itself, e.g. one a business paid for by phone or in cash: it goes live as soon as it is
+    saved, for the place's days unless dates are given. The picture is cropped to the place's size, like advertisers' own."""
+    class Meta:
+        model = BannerOrder
+        fields = ["slot", "business_name", "title", "link", "image", "starts", "expires", "admin_note"]
+        widgets = {"starts": DATE, "expires": DATE, "admin_note": AREA(3)}
+        labels = {"starts": _l("First day")}
+        help_texts = {"starts": _l("Leave empty to start today."),
+                      "expires": _l("Leave empty to run for the place's number of days."),
+                      "image": _l("Home page places: 1200 × 450 px. Another size is cropped to fit.")}
+    def clean_link(self):
+        from core.forms_ads import BannerOrderForm
+        return BannerOrderForm.clean_link(self)
+    def save(self, commit=True):
+        from datetime import timedelta
+        from core.forms_ads import fit_banner
+        o = super().save(commit=False)
+        if "image" in self.changed_data and self.cleaned_data.get("image"):
+            o.image = fit_banner(self.cleaned_data["image"], o.slot.size)
+        if o.pk is None:                                          # new: live at once
+            o.starts = o.starts or timezone.localdate()
+            o.expires = o.expires or o.starts + timedelta(days=o.slot.run_days - 1)
+            o.status, o.published = "live", timezone.now()
+        if commit: o.save()
+        return o
+pretty_files(BannerStaffForm)
+
 BANNER_TONES = {"awaiting_payment": "warn", "review": "info", "live": "ok", "paused": "mut", "rejected": "bad"}
 
 @register("banners")
 class Banners(Resource):
     title, icon, nav, model = _l("Banners"), "i-image", "marketing", BannerOrder
-    form = model_form(BannerOrder, ["slot", "business_name", "title", "link", "image", "starts", "expires", "admin_note"],
-                      widgets={"starts": DATE, "expires": DATE, "admin_note": AREA(3)})
-    can_add = False
-    note = _l("Banners booked by advertisers. Check the picture, then approve it to publish; it runs for the place's days.")
+    form = BannerStaffForm
+    note = _l("Banners booked by advertisers: check the picture, then approve it to publish; it runs for the place's days. "
+              "Got a banner some other way (paid by phone or cash)? Press Add: it goes live as soon as you save it.")
     search = ["business_name", "title", "link"]
     filters = [("status", _l("All statuses"), lambda: BannerOrder.STATUS, lambda qs, v: qs.filter(status=v)),
                ("slot", _l("All places"), lambda: [(str(s.pk), s.name) for s in BannerSlot.objects.all()], lambda qs, v: qs.filter(slot_id=v))]

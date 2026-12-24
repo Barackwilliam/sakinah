@@ -38,7 +38,7 @@ def faces():
     return Member.objects.exclude(photo="").filter(verified=True, status="active").order_by("joined", "pk")[:5]
 
 def home_verify(user):
-    """What the home page's verification band shows: "guest", "member", "pending", or None (verified members, staff, advertisers)."""
+    """Where the home hero's Verified card leads: "guest" (log in first), "member" or "pending" (the verification page), or None (verified members, staff, advertisers: badge only, no link)."""
     if not user.is_authenticated: return "guest"
     if user.is_staff or is_advertiser(user): return None
     m = getattr(user, "member", None)

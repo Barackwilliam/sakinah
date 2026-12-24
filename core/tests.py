@@ -24,17 +24,20 @@ class FlowTests(TestCase):
         self.assertRedirects(self.client.get(url), f"{reverse('login')}?next={url}")
 
     def test_home_offers_the_verification_badge(self):
+        """The hero's Verified card is the way in: visitors log in first, unverified members go straight to the request page."""
         from urllib.parse import quote
         verify = reverse("m_verify")
-        r = self.client.get(reverse("home"))   # visitors log in first, then land on the request page
-        self.assertContains(r, 'id="verify"'); self.assertContains(r, f'{reverse("login")}?next={quote(verify)}')
+        r = self.client.get(reverse("home"))
+        self.assertContains(r, f'class="chip c1 chip-go" href="{reverse("login")}?next={quote(verify)}"')
+        self.assertNotContains(r, 'id="verify"')                       # the old band below Featured matches is gone
         u = User.objects.create_user("omar", "omar@example.com", "pw"); self.omar.user = u; self.omar.save()
         self.client.force_login(u)
-        self.assertContains(self.client.get(reverse("home")), f'href="{verify}"')
+        self.assertContains(self.client.get(reverse("home")), f'class="chip c1 chip-go" href="{verify}"')
         SupportTicket.objects.create(user=u, kind="verification", status="open", subject="ID", message="ID")
-        self.assertContains(self.client.get(reverse("home")), "Your verification request is being reviewed")
+        self.assertContains(self.client.get(reverse("home")), f'class="chip c1 chip-go" href="{verify}"')   # request open: still leads to it
         self.omar.verified = True; self.omar.save()
-        self.assertNotContains(self.client.get(reverse("home")), 'id="verify"')   # already verified: nothing to ask for
+        r = self.client.get(reverse("home"))
+        self.assertNotContains(r, "chip-go"); self.assertContains(r, "vbdg vb-chip")   # already verified: the badge, no link
 
     def test_signup_creates_member_and_logs_in(self):
         r = self.signup()
@@ -1297,7 +1300,7 @@ class BannerTests(TestCase):
         r = self.book()
         b = BannerOrder.objects.get()
         self.assertRedirects(r, b.get_absolute_url())
-        self.assertEqual(Image.open(b.image.path).size, (1200, 300))
+        self.assertEqual(Image.open(b.image.path).size, (1200, 450))
         self.assertEqual(b.target, "https://wa.me/255712345678")
         self.assertContains(self.book(link="not a link"), "website address or a WhatsApp number")
 
@@ -1320,7 +1323,44 @@ class BannerTests(TestCase):
         self.client.logout()
         r = self.client.get("/")
         self.assertContains(r, reverse("banner_click", args=[b.token]))
-        self.assertContains(r, 'class="sbanner sb-home"')   # shown in the top spot
+        html = r.content.decode()
+        top = html[html.index('class="adsl adsl-home"'):html.index('id="how"')]   # the top space, above How it works
+        self.assertIn(reverse("banner_click", args=[b.token]), top)
+
+    def test_empty_home_places_slide_through_advertise_here(self):
+        from django.test import Client
+        html = Client().get("/").content.decode()
+        for place in ("home", "home_middle", "home_bottom"):
+            part = html.split(f'class="adsl adsl-{place}"')[1].split("</section>")[0]
+            self.assertEqual(part.count('class="adsl-s adsl-i'), 3, place)
+            self.assertIn(reverse("advertise") + "#banners", part)
+        self.assertLess(html.index('class="adsl adsl-home"'), html.index('id="how"'))
+        BannerSlot.objects.filter(place="home_bottom").update(active=False)       # hidden in the dashboard: nothing shows
+        self.assertNotContains(Client().get("/"), 'adsl-home_bottom')
+
+    def test_a_place_with_room_keeps_one_advertise_here_slide(self):
+        from django.test import Client
+        BannerSlot.objects.filter(pk=self.home.pk).update(max_live=2)
+        self.book(); b = self.pay_and_approve(BannerOrder.objects.get())
+        part = Client().get("/").content.decode().split('class="adsl adsl-home"')[1].split("</section>")[0]
+        self.assertIn(reverse("banner_click", args=[b.token]), part); self.assertEqual(part.count("adsl-i "), 1)
+        BannerSlot.objects.filter(pk=self.home.pk).update(max_live=1)              # full now: only the banner
+        part = Client().get("/").content.decode().split('class="adsl adsl-home"')[1].split("</section>")[0]
+        self.assertEqual(part.count("adsl-i "), 0)
+
+    def test_staff_can_put_up_a_banner_from_the_dashboard(self):
+        from PIL import Image
+        from django.test import Client
+        staff = Client(); staff.force_login(self.staff)
+        mid = BannerSlot.objects.get(place="home_middle")
+        r = staff.post(reverse("dash_manage_add", args=["banners"]), {"slot": mid.pk, "business_name": "Al-Noor Hall", "title": "Wedding hall",
+                                                                       "link": "https://alnoor.co.tz", "image": self.picture((1600, 400))})
+        self.assertEqual(r.status_code, 302)
+        b = BannerOrder.objects.get(business_name="Al-Noor Hall")
+        self.assertEqual((b.status, b.starts), ("live", timezone.localdate()))
+        self.assertEqual(b.expires, timezone.localdate() + timedelta(days=mid.run_days - 1))
+        self.assertEqual(Image.open(b.image.path).size, (1200, 450))
+        self.assertContains(Client().get("/"), reverse("banner_click", args=[b.token]))
 
     def test_a_closed_place_takes_no_payment_but_a_paid_banner_runs_to_its_end(self):
         side = BannerSlot.objects.get(place="sidebar")
