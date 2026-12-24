@@ -20200,3 +20200,64 @@ msgstr "Marejeo:"
 msgctxt "christian marriage"
 msgid "Proverbs 31:10–31; Ephesians 5:22–24; 1 Peter 3:1–4."
 msgstr "Mithali 31:10–31; Waefeso 5:22–24; 1 Petro 3:1–4."
+
+#: core/login_alert.py templates/registration/login_alert.html
+#, python-format
+msgid "%(browser)s on %(system)s"
+msgstr "%(browser)s kwenye %(system)s"
+
+#: core/login_alert.py templates/registration/login_alert.html
+msgid "Unknown device"
+msgstr "Kifaa kisichojulikana"
+
+#: core/login_alert.py templates/registration/login_alert.html
+#, python-format
+msgid "New sign-in to your %(brand)s account"
+msgstr "Mtu ameingia kwenye akaunti yako ya %(brand)s"
+
+#: core/login_alert.py templates/registration/login_alert.html
+#, python-format
+msgid "Hello %(name)s,"
+msgstr "Habari %(name)s,"
+
+#: core/login_alert.py templates/registration/login_alert.html
+#, python-format
+msgid "Hello <b>%(name)s</b>,"
+msgstr "Habari <b>%(name)s</b>,"
+
+#: core/login_alert.py templates/registration/login_alert.html
+msgid "Someone just signed in to your account."
+msgstr "Mtu ameingia kwenye akaunti yako sasa hivi."
+
+#: core/login_alert.py templates/registration/login_alert.html
+msgid "If this was you, there is nothing to do."
+msgstr "Kama ni wewe, huhitaji kufanya chochote."
+
+#: core/login_alert.py templates/registration/login_alert.html
+msgid "IP address"
+msgstr "Anwani ya IP"
+
+#: core/login_alert.py templates/registration/login_alert.html
+msgid "Device"
+msgstr "Kifaa"
+
+#: core/login_alert.py templates/registration/login_alert.html
+msgid "Not you? Change your password now:"
+msgstr "Si wewe? Badilisha nenosiri lako sasa:"
+
+#: core/login_alert.py templates/registration/login_alert.html
+msgid "Then tell us in the Help Centre:"
+msgstr "Kisha tujulishe kwenye Kituo cha Msaada:"
+
+#: core/login_alert.py templates/registration/login_alert.html
+msgid "New sign-in to your account"
+msgstr "Kuingia kupya kwenye akaunti yako"
+
+#: core/login_alert.py templates/registration/login_alert.html
+msgid "Change my password"
+msgstr "Badilisha nenosiri langu"
+
+#: templates/registration/login_alert.html
+msgctxt "sign-in"
+msgid "Time"
+msgstr "Saa"

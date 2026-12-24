@@ -1,0 +1,15 @@
+{% load i18n %}{% blocktranslate %}Hello {{ name }},{% endblocktranslate %}
+
+{% translate "Someone just signed in to your account." %}
+{% translate "If this was you, there is nothing to do." %}
+
+{% translate "Time" context "sign-in" %}: {{ time }}
+{% translate "IP address" %}: {{ ip }}
+{% translate "Device" %}: {{ device }}
+
+{% translate "Not you? Change your password now:" %}
+{{ reset_link }}
+
+{% translate "Then tell us in the Help Centre:" %} {{ help_link }}
+
+{{ site.brand }}
