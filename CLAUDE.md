@@ -130,6 +130,7 @@ python manage.py makemessages -l sw -l ar -l fr -l en && msgfmt --check (compile
 - **On phones the search filters fold away behind their header (`/account/find/` green header, `/matches/` "Vichujio" button) with a count of active filters,** so the members found show near the top. Desktop is unchanged.
 - **Verified members carry the client's "Verified Member" badge image (`static/img/verified-badge.webp` 256 px and `verified-badge-sm.webp` 64 px, transparent; `partials/vbadge.html`), not a green tick.** It sits on the photo of every card and profile and beside the name in chats, My Profile and Settings; who is verified is unchanged.
 - **The admin dashboard is on its own subdomain (`ADMIN_HOST`, `AdminHostMiddleware`).** This keeps it away from the public site.
+- **"Delete my account" waits 30 days (client's request; `members/leaving.py`, migration 0043): `Member.status = "deleting"` + `delete_after`, signed out everywhere, an email with the day; hidden from every member at once (status is not "active", plus likes, chats, counts, views and activity skip it).** Signing in again does not cancel it by itself: `LeavingAccountMiddleware` shows only `/account/deleting/` with a "Keep my account" button (a suspended account stays suspended). `manage.py purge_deleted_accounts` removes the expired ones daily (systemd `sakinah-purge.timer`, 03:00, `deploy/droplet/timers.sh`).
 
 ## 📐 Conventions
 - **Naming:**
@@ -172,6 +173,7 @@ python manage.py makemessages -l sw -l ar -l fr -l en && msgfmt --check (compile
 - Info pages, all in four languages and linked from the footer: About (`/about/`), Terms (`/terms/`), Privacy Policy (`/privacy/`), Privacy Policy for Advertisers (`/advertise/privacy/`, also linked from the advertiser sign-up form) and Safety Center (`/safety/`). Their text lives in `core/legal.py`; Terms, both privacy policies and Safety share `templates/legal/page.html`, and their styles are in `static/css/legal.css`.
 
 - Verification: `/account/profile/verification/` has a clear form (`members/forms.py` VerificationForm: type of ID, photo or PDF up to 10 MB, optional note) that saves a verification ticket; unverified members see a "Get the Verified Member badge" card (`members/_verify_cta.html`) on the Dashboard and My Profile, the home page has a "Get your verification badge" band after Featured matches (`partials/home_verify.html`; visitors log in first and land on the request page, verified members, staff and advertisers do not see it), and the profile tabs scroll the open tab into view on phones. Staff approve in Support Tickets ("Verify … when I save") or Members ("Approve & verify").
+- Account deletion with 30 days' grace: hidden at once, email + on-screen day, keep-my-account page, daily purge timer on the Droplet.
 - Country and region for members anywhere: signup, Edit Profile, Settings and the dashboard ask the country, then the region under its local name; search, matches and the dashboard filter by country; CSV export/import carry the country.
 
 **In progress:**

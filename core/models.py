@@ -167,9 +167,14 @@ class Member(models.Model):
     call_credit = models.IntegerField(default=0, editable=False)
     calls_out_noticed = models.BooleanField(default=False, editable=False)
     plan_end_noticed = models.DateField(null=True, blank=True, editable=False)
-    STATUS = [("active", _("Active")), ("rejected", _("Rejected")), ("suspended", _("Suspended"))]
+    STATUS = [("active", _("Active")), ("rejected", _("Rejected")), ("suspended", _("Suspended")), ("deleting", _("Pending deletion"))]
     status = models.CharField(max_length=10, choices=STATUS, default="active", db_index=True,
                               help_text=_("Rejected and suspended members are hidden from everyone and cannot use the member area."))
+    # "Delete my account": the account waits DELETE_AFTER_DAYS hidden from everyone, then purge_deleted_accounts removes it
+    DELETE_AFTER_DAYS = 30
+    delete_after = models.DateTimeField(null=True, blank=True, editable=False,
+        help_text=_("When an account waiting for deletion is removed for good."))
+    status_before_delete = models.CharField(max_length=10, blank=True, editable=False)
     # quick info and lifestyle
     height_cm = models.PositiveSmallIntegerField(null=True, blank=True, verbose_name=_("Height (cm)"))
     body_type = models.CharField(max_length=40, blank=True)
@@ -281,6 +286,20 @@ class Member(models.Model):
         return f"{parts[0]} {parts[1][0]}." if len(parts) > 1 else self.name
     @property
     def is_active_member(self): return self.status == "active"
+    @property
+    def is_leaving(self): return self.status == "deleting"
+    def schedule_deletion(self):
+        """Hide the account at once; it is removed for good DELETE_AFTER_DAYS later unless the member keeps it."""
+        if not self.is_leaving: self.status_before_delete = self.status
+        self.status = "deleting"
+        self.delete_after = timezone.now() + timedelta(days=self.DELETE_AFTER_DAYS)
+        self.save(update_fields=["status", "status_before_delete", "delete_after"])
+    def cancel_deletion(self):
+        """Keep the account: back to how it was (a suspended account stays suspended)."""
+        if not self.is_leaving: return
+        self.status = self.status_before_delete or "active"
+        self.status_before_delete, self.delete_after = "", None
+        self.save(update_fields=["status", "status_before_delete", "delete_after"])
     def can_message(self, sender_member):
         if self.status != "active": return False
         rule = self.allow_messages_from

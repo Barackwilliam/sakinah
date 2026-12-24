@@ -17,6 +17,7 @@ runuser -u sakinah -- env -i HOME=/home/sakinah PATH="$VENV/bin:/usr/local/bin:/
   cd /home/sakinah/app && ./build.sh'
 echo "==> Restarting"
 systemctl restart sakinah
+bash "$APP/deploy/droplet/timers.sh"     # daily jobs (systemd timers); safe to run every time
 for i in $(seq 1 20); do
   code=$(curl -s -o /dev/null -w '%{http_code}' -H "Host: $(grep '^ALLOWED_HOSTS=' "$ENVF" | cut -d= -f2 | cut -d, -f1)" \
          -H 'X-Forwarded-Proto: https' http://127.0.0.1:8000/ || true)

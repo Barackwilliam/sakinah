@@ -20081,6 +20081,57 @@ msgstr "Choisissez Manyara ou plus pour un lien site web ou WhatsApp, et Ngorong
 msgid "Book this place"
 msgstr "Réserver cet emplacement"
 
+# Account deletion that waits 30 days (members/leaving.py)
+msgid "Pending deletion"
+msgstr "Suppression en attente"
+
+msgid "When an account waiting for deletion is removed for good."
+msgstr "Date à laquelle un compte en attente de suppression est supprimé définitivement."
+
+msgid "Your %(brand)s account will be deleted on %(date)s"
+msgstr "Votre compte %(brand)s sera supprimé le %(date)s"
+
+msgid "Hello %(name)s,\n\nWe received your request to delete your %(brand)s account. Your profile is now hidden from all members, and your account will be deleted for good on %(date)s (in %(days)d days), together with your profile, photos, messages and likes.\n\nChanged your mind? Sign in before that day and choose \"Keep my account\":\n%(link)s\n\nIf you did not ask for this, sign in now, keep your account and change your password.\n\n%(brand)s"
+msgstr "Bonjour %(name)s,\n\nNous avons reçu votre demande de suppression de votre compte %(brand)s. Votre profil est maintenant masqué pour tous les membres, et votre compte sera supprimé définitivement le %(date)s (dans %(days)d jours), avec votre profil, vos photos, vos messages et vos j’aime.\n\nVous avez changé d’avis ? Connectez-vous avant cette date et choisissez « Garder mon compte » :\n%(link)s\n\nSi vous n’avez rien demandé, connectez-vous maintenant, gardez votre compte et changez votre mot de passe.\n\n%(brand)s"
+
+msgid "Your account will be deleted for good on %(date)s. Until then it is hidden from all members. Changed your mind? Sign in before that day and choose Keep my account."
+msgstr "Votre compte sera supprimé définitivement le %(date)s. D’ici là, il est masqué pour tous les membres. Vous avez changé d’avis ? Connectez-vous avant cette date et choisissez Garder mon compte."
+
+msgid "Welcome back! Your account will not be deleted."
+msgstr "Bon retour ! Votre compte ne sera pas supprimé."
+
+msgid "This account is waiting to be deleted."
+msgstr "Ce compte est en attente de suppression."
+
+msgid "Your account is waiting to be deleted"
+msgstr "Votre compte est en attente de suppression"
+
+msgid "Your account will be deleted on %(date)s"
+msgstr "Votre compte sera supprimé le %(date)s"
+
+msgid "%(days)s day left"
+msgid_plural "%(days)s days left"
+msgstr[0] "%(days)s jour restant"
+msgstr[1] "%(days)s jours restants"
+
+msgid "You asked to delete your account. Until that day your profile is hidden from all members: nobody can find you, see your profile or send you messages."
+msgstr "Vous avez demandé la suppression de votre compte. Jusqu’à cette date, votre profil est masqué pour tous les membres : personne ne peut vous trouver, voir votre profil ni vous écrire."
+
+msgid "On that day your profile, photos, messages and likes are deleted for good. Changed your mind? Keep your account and everything comes back as it was."
+msgstr "À cette date, votre profil, vos photos, vos messages et vos j’aime sont supprimés définitivement. Vous avez changé d’avis ? Gardez votre compte et tout redevient comme avant."
+
+msgid "Keep my account"
+msgstr "Garder mon compte"
+
+msgid "Hidden at once, deleted for good after 30 days"
+msgstr "Masqué tout de suite, supprimé définitivement après 30 jours"
+
+msgid "Your account will be hidden from all members now and deleted for good after 30 days, with your profile, messages and likes. Continue?"
+msgstr "Votre compte sera masqué pour tous les membres dès maintenant et supprimé définitivement après 30 jours, avec votre profil, vos messages et vos j’aime. Continuer ?"
+
+msgid "Your profile is hidden from all members at once. After 30 days your account, profile, messages and likes are deleted for good. Until then you can sign in and keep your account. Enter your password to confirm."
+msgstr "Votre profil est masqué pour tous les membres tout de suite. Après 30 jours, votre compte, votre profil, vos messages et vos j’aime sont supprimés définitivement. D’ici là, vous pouvez vous connecter et garder votre compte. Saisissez votre mot de passe pour confirmer."
+
 msgid "Verified Member badge"
 msgstr "Badge de membre vérifié"
 

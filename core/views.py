@@ -89,7 +89,7 @@ def member_detail(request, pk):
             viewer=request.user, member=m, created__gte=timezone.now() - timedelta(minutes=30)).exists():
         ProfileView.objects.create(viewer=request.user, member=m)
     # previous / next follow the Find a Match order for the same gender
-    ids = list(Member.objects.filter(gender=m.gender).exclude(pk=getattr(mine, "pk", None)).values_list("pk", flat=True))
+    ids = list(Member.objects.filter(gender=m.gender).exclude(status="deleting").exclude(pk=getattr(mine, "pk", None)).values_list("pk", flat=True))
     i = ids.index(m.pk) if m.pk in ids else -1
     return render(request, "member.html", {"m": m, "liked": liked_ids(request), "is_me": m == mine, "gallery": m.photos.all(),
         "prev_id": ids[i - 1] if i > 0 else None, "next_id": ids[i + 1] if 0 <= i < len(ids) - 1 else None,
@@ -142,8 +142,8 @@ def like(request, pk):
 
 @login_required
 def my_likes(request):
-    members = Member.objects.filter(likes__user=request.user).order_by("-likes__created")
-    shortlisted = Member.objects.filter(shortlisted_by__user=request.user).order_by("-shortlisted_by__created")
+    members = Member.objects.filter(likes__user=request.user).exclude(status="deleting").order_by("-likes__created")
+    shortlisted = Member.objects.filter(shortlisted_by__user=request.user).exclude(status="deleting").order_by("-shortlisted_by__created")
     return render(request, "likes.html", {"members": members, "shortlisted": shortlisted, "liked": liked_ids(request)})
 
 class LoginView(auth_views.LoginView):
@@ -211,7 +211,7 @@ def conversation_rows(user, mine):
     q = Q(sender=user) | (Q(to=mine) if mine else Q(pk__in=[]))
     for msg in Message.objects.filter(q).select_related("to", "sender__member").order_by("-created"):
         other = msg.to if msg.sender_id == user.id else getattr(msg.sender, "member", None)
-        if other is None or (mine and other.pk == mine.pk): continue
+        if other is None or (mine and other.pk == mine.pk) or other.is_leaving: continue   # waiting to be deleted: hidden
         row = rows.setdefault(other.pk, {"member": other, "last": msg, "unread": 0})
         if mine and msg.to_id == mine.pk and not msg.read: row["unread"] += 1
     return list(rows.values())
@@ -293,6 +293,7 @@ def liked_blocked(user):
 @login_required
 def thread(request, pk):
     other, mine = get_object_or_404(Member, pk=pk), me(request)
+    if other.is_leaving and not request.user.is_staff: raise Http404        # waiting to be deleted: hidden from everyone
     if mine and other.pk == mine.pk: return redirect("inbox")
     form = None
     if request.method == "POST":
@@ -327,6 +328,7 @@ def thread(request, pk):
 def thread_feed(request, pk):
     """New messages since ?after=, so an open chat updates itself without reloading the page."""
     other, mine = get_object_or_404(Member, pk=pk), me(request)
+    if other.is_leaving and not request.user.is_staff: raise Http404
     after = int(request.GET.get("after") or 0) if (request.GET.get("after") or "0").isdigit() else 0
     before = thread_qs(request.user, mine, other).filter(pk__lte=after).last() if after else None
     msgs = mark_groups(list(thread_qs(request.user, mine, other).filter(pk__gt=after)[:50]), before)

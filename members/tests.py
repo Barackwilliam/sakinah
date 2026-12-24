@@ -201,9 +201,9 @@ class MemberAreaTests(TestCase):
 
     def test_delete_account_needs_password(self):
         self.client.post(reverse("m_delete"), {"password": "wrong"})
-        self.assertTrue(User.objects.filter(username="juma").exists())
+        self.me.refresh_from_db(); self.assertEqual(self.me.status, "active")
         self.client.post(reverse("m_delete"), {"password": "S3cure-pass-123"})
-        self.assertFalse(User.objects.filter(username="juma").exists())
+        self.me.refresh_from_db(); self.assertEqual(self.me.status, "deleting")   # waits 30 days (AccountDeletionTests)
 
     def test_export_and_deactivate(self):
         r = self.client.get(reverse("m_export"))
@@ -381,3 +381,94 @@ class CallTests(TestCase):
             m = Message.objects.get(); self.assertEqual((m.duration, m.audio.name.endswith(".webm")), (4, True))
             self.assertEqual(m.preview, "🎤 Voice message (0:04)")
             self.assertContains(self.client.get(url), "data-voice")
+
+
+class AccountDeletionTests(TestCase):
+    """"Delete my account": hidden from everyone at once, removed for good 30 days later, unless the member keeps it."""
+    PW = "S3cure-pass-123"
+
+    def setUp(self):
+        self.user = User.objects.create_user("juma", "juma@example.com", self.PW)
+        self.me = Member.objects.create(user=self.user, name="Juma Ali", age=30, gender="M", city="Arusha", occupation="Teacher")
+        self.amina_user = User.objects.create_user("amina", "amina@example.com", self.PW)
+        self.amina = Member.objects.create(user=self.amina_user, name="Amina Hassan", age=27, gender="F", city="Arusha", occupation="Nurse")
+        from core.testing import ready_all; ready_all(self)
+        # Amina and Juma know each other: a like each way and a message each way
+        Like.objects.create(user=self.amina_user, member=self.me); Like.objects.create(user=self.user, member=self.amina)
+        Message.objects.create(sender=self.user, to=self.amina, body="Salaam Amina")
+        Message.objects.create(sender=self.amina_user, to=self.me, body="Salaam Juma")
+        self.client.login(username="juma", password=self.PW)
+
+    def delete(self):
+        return self.client.post(reverse("m_delete"), {"password": self.PW}, follow=True)
+
+    def test_delete_hides_the_account_tells_the_member_and_signs_out(self):
+        from django.core import mail
+        r = self.delete()
+        self.me.refresh_from_db()
+        self.assertEqual(self.me.status, "deleting")
+        self.assertAlmostEqual((self.me.delete_after - timezone.now()).days, 29, delta=1)
+        self.assertTrue(User.objects.filter(username="juma").exists())        # nothing removed yet
+        day = timezone.localtime(self.me.delete_after).strftime("%d/%m/%Y")
+        self.assertContains(r, day)                                          # told on screen, with the day
+        self.assertEqual(len(mail.outbox), 1)                                # and by email
+        self.assertEqual(mail.outbox[0].to, ["juma@example.com"]); self.assertIn(day, mail.outbox[0].body)
+        self.assertNotIn("_auth_user_id", self.client.session)               # signed out
+
+    def test_hidden_from_other_members_everywhere(self):
+        self.delete()
+        self.client.login(username="amina", password=self.PW)
+        self.assertEqual(self.client.get(reverse("member", args=[self.me.pk])).status_code, 404)
+        self.assertNotContains(self.client.get(reverse("m_find"), {"seek": "M", "age_min": 18, "age_max": 60}), "Juma Ali")
+        self.assertNotContains(self.client.get(reverse("matches")), "Juma Ali")
+        for tab in ("all", "mutual", "liked_you", "you_liked"):
+            self.assertNotContains(self.client.get(reverse("m_matches"), {"tab": tab}), "Juma Ali")
+        self.assertNotContains(self.client.get(reverse("m_messages")), "Juma Ali")
+        self.assertNotContains(self.client.get(reverse("inbox")), "Juma Ali")
+        self.assertNotContains(self.client.get(reverse("m_activity")), "Juma Ali")
+        self.assertNotContains(self.client.get(reverse("my_likes")), "Juma Ali")
+        self.assertEqual(self.client.get(reverse("thread", args=[self.me.pk])).status_code, 404)
+        self.assertRedirects(self.client.get(reverse("m_messages_with", args=[self.me.pk])), reverse("m_messages"))
+        from members.data import counts
+        c = counts(self.amina_user, self.amina)
+        self.assertEqual((c["unread"], c["new_likes"], c["n_matches"]), (0, 0, 0))
+
+    def test_signing_in_again_offers_to_keep_the_account(self):
+        self.delete()
+        self.client.login(username="juma", password=self.PW)
+        for name in ("m_dashboard", "m_find", "m_messages", "inbox", "m_settings"):
+            self.assertRedirects(self.client.get(reverse(name)), reverse("m_leaving"), msg_prefix=name)
+        self.assertContains(self.client.get(reverse("m_leaving")), "Keep my account")
+        # nothing they send reaches anyone while they wait
+        r = self.client.post(reverse("m_messages_with", args=[self.amina.pk]), {"body": "Hello"})
+        self.assertEqual(r.status_code, 403); self.assertFalse(Message.objects.filter(body="Hello").exists())
+        self.me.refresh_from_db(); self.assertEqual(self.me.status, "deleting")   # signing in alone does not cancel
+        self.assertRedirects(self.client.post(reverse("m_keep")), reverse("m_dashboard"), fetch_redirect_response=False)
+        self.me.refresh_from_db()
+        self.assertEqual((self.me.status, self.me.delete_after), ("active", None))
+        self.assertEqual(self.client.get(reverse("m_dashboard")).status_code, 200)
+
+    def test_keeping_a_suspended_account_leaves_it_suspended(self):
+        Member.objects.filter(pk=self.me.pk).update(status="suspended")
+        self.delete()
+        self.me.refresh_from_db(); self.assertEqual(self.me.status, "deleting")
+        self.client.login(username="juma", password=self.PW)
+        self.client.post(reverse("m_keep"))
+        self.me.refresh_from_db(); self.assertEqual(self.me.status, "suspended")
+
+    def test_purge_removes_only_accounts_past_30_days(self):
+        from django.core.management import call_command
+        self.delete()
+        call_command("purge_deleted_accounts", stdout=open("/dev/null", "w"))
+        self.assertTrue(User.objects.filter(username="juma").exists())       # still inside the 30 days
+        Member.objects.filter(pk=self.me.pk).update(delete_after=timezone.now() - timedelta(minutes=1))
+        call_command("purge_deleted_accounts", stdout=open("/dev/null", "w"))
+        self.assertFalse(User.objects.filter(username="juma").exists())
+        self.assertFalse(Member.objects.filter(pk=self.me.pk).exists())
+        self.assertFalse(Message.objects.filter(body="Salaam Amina").exists())
+        self.assertTrue(User.objects.filter(username="amina").exists())     # nobody else touched
+
+    def test_staff_see_it_as_pending_deletion(self):
+        from dashboard.views import member_state
+        self.delete(); self.me.refresh_from_db()
+        self.assertEqual(str(member_state(self.me)[0]), "Pending deletion")
