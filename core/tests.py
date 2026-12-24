@@ -1985,3 +1985,70 @@ class CountryRegionTests(TestCase):
         pc.hold(m, "country", new_value="AE"); c2 = pc.hold(m, "city", new_value="Dubai")
         pc.reject(c2, boss, "Proof please")
         m.refresh_from_db(); self.assertEqual(m.place, "Muscat, Oman"); self.assertFalse(ProfileChange.objects.filter(status="pending").exists())
+
+
+@override_settings(EMAIL_BACKEND="django.core.mail.backends.locmem.EmailBackend")
+class LoginAlertTests(TestCase):
+    """Every sign-in emails the account's owner the time, IP and device, except a repeat from a browser seen in the last hours."""
+    def setUp(self):
+        import secrets
+        self.pw = secrets.token_urlsafe(16)
+        self.user = User.objects.create_user("amina", "amina@example.com", self.pw)
+        self.me = Member.objects.create(user=self.user, name="Amina Hassan", age=27, gender="F", city="Dodoma", occupation="Teacher")
+        self.ua = "Mozilla/5.0 (Linux; Android 14; SM-A145F) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Mobile Safari/537.36"
+
+    def sign_in(self, client=None, **extra):
+        return (client or self.client).post(reverse("login"), {"username": "amina", "password": self.pw},
+                                            HTTP_USER_AGENT=self.ua, HTTP_X_FORWARDED_FOR="10.0.0.9, 196.43.230.249", **extra)
+
+    def test_a_sign_in_emails_the_owner_with_time_ip_and_device(self):
+        from django.core import mail
+        self.sign_in()
+        self.assertEqual(len(mail.outbox), 1)
+        m = mail.outbox[0]
+        self.assertEqual(m.to, ["amina@example.com"])
+        self.assertIn("New sign-in", m.subject)
+        self.assertIn("Amina", m.body)
+        self.assertIn("196.43.230.249", m.body)          # the address nginx added, not the one the visitor sent
+        self.assertNotIn("10.0.0.9", m.body)
+        self.assertIn("Chrome on Android", m.body)
+        self.assertIn("EAT", m.body)
+        self.assertIn("/account/password-reset/", m.body)
+        self.assertIn("196.43.230.249", m.alternatives[0][0])
+
+    def test_the_same_browser_signing_in_again_soon_gets_no_second_email_but_a_new_one_does(self):
+        from django.core import mail
+        from django.test import Client
+        self.sign_in(); self.client.post(reverse("logout")); self.sign_in()   # the site's own sign-out keeps the cookie
+        self.assertEqual(len(mail.outbox), 1)
+        self.sign_in(Client())                              # another phone or computer
+        self.assertEqual(len(mail.outbox), 2)
+
+    def test_a_wrong_password_sends_nothing(self):
+        from django.core import mail
+        self.client.post(reverse("login"), {"username": "amina", "password": "not-it"})
+        self.assertEqual(len(mail.outbox), 0)
+
+    def test_it_is_written_in_the_members_language(self):
+        from django.core import mail
+        self.me.ui_language = "sw"; self.me.save(update_fields=["ui_language"])
+        self.sign_in()
+        self.assertIn("Saa: ", mail.outbox[0].body); self.assertIn("Chrome kwenye Android", mail.outbox[0].body)
+
+    def test_a_mail_error_never_stops_the_sign_in(self):
+        with mock.patch("django.core.mail.EmailMultiAlternatives.send", side_effect=OSError("mail down")):
+            r = self.sign_in()
+        self.assertEqual(r.status_code, 302)
+        self.assertEqual(int(self.client.session["_auth_user_id"]), self.user.pk)
+
+    def test_advertisers_and_staff_get_it_too(self):
+        from django.core import mail
+        from django.test import Client
+        User.objects.create_user("boss", "boss@example.com", self.pw, is_staff=True)
+        Client().post(reverse("dash_login"), {"username": "boss", "password": self.pw})
+        self.assertEqual(mail.outbox[-1].to, ["boss@example.com"])
+        ad = User.objects.create_user("duka", "duka@example.com", self.pw)
+        Advertiser.objects.create(user=ad, name="Duka la Harusi", phone="0712000000")
+        Client().post(reverse("ad_login"), {"username": "duka", "password": self.pw})
+        self.assertEqual(mail.outbox[-1].to, ["duka@example.com"])
+        self.assertIn("Duka", mail.outbox[-1].body)

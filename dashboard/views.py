@@ -15,6 +15,7 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.utils import timezone
 from django.views.decorators.http import require_POST
+from core.login_alert import LoginAlertMixin
 from core.models import (Advert, ProfileView, SupportTicket, Article, Broadcast, Event, EventRegistration, Inquiry, Like, Member, Message, MessageTemplate,
                          Notification, Payment, Plan, Report, SiteSetting, Booking)
 from .charts import bar_chart, donut, line_chart
@@ -776,7 +777,7 @@ class AdminLoginForm(LoginForm):
             raise forms.ValidationError(_("This login is for Sakinah administrators only. Members sign in on the main site."), code="not_staff")
 
 
-class AdminLoginView(auth_views.LoginView):
+class AdminLoginView(LoginAlertMixin, auth_views.LoginView):
     """The admin dashboard's own sign-in page. Members and advertisers have theirs on the main site."""
     template_name = "dashboard/login.html"
     authentication_form = AdminLoginForm

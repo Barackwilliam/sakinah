@@ -130,6 +130,7 @@ python manage.py makemessages -l sw -l ar -l fr -l en && msgfmt --check (compile
 - **On phones the search filters fold away behind their header (`/account/find/` green header, `/matches/` "Vichujio" button) with a count of active filters,** so the members found show near the top. Desktop is unchanged.
 - **Verified members carry the client's "Verified Member" badge image (`static/img/verified-badge.webp` 256 px and `verified-badge-sm.webp` 64 px, transparent; `partials/vbadge.html`), not a green tick.** It sits on the photo of every card and profile and beside the name in chats, My Profile and Settings; who is verified is unchanged.
 - **The Christian marriage guidelines (`/christian-marriage/`, footer "Explore") live in `core/christian_marriage.py` with English msgids and context "christian marriage"; the sw catalogue holds the client's own words unchanged, ar/fr are translations (client's request, Dec 2026).** The three photos are `static/img/christian-marriage/`. Terms item 6 is faith-neutral: heading "Respectful Communication and Values", conduct "aligned with your faith and values"; the Wali bullet stays (client's choice).
+- **Every sign-in emails the account owner (client's request, Dec 2026; `core/login_alert.py` `LoginAlertMixin` on the member, advertiser and admin login views): time (EAT), IP (last X-Forwarded-For entry, which nginx adds), device ("Chrome on Android"), a "Change my password" button, in the owner's language.** A browser that signed in to the same account in the last 12 hours (signed cookie `sk_known`) gets no repeat, because the 7-minute idle sign-out would flood inboxes; the mail goes on a background thread and a mail error never blocks the sign-in. No location (would need an outside service).
 - **The admin dashboard is on its own subdomain (`ADMIN_HOST`, `AdminHostMiddleware`).** This keeps it away from the public site.
 - **"Delete my account" waits 30 days (client's request; `members/leaving.py`, migration 0043): `Member.status = "deleting"` + `delete_after`, signed out everywhere, an email with the day; hidden from every member at once (status is not "active", plus likes, chats, counts, views and activity skip it).** Signing in again does not cancel it by itself: `LeavingAccountMiddleware` shows only `/account/deleting/` with a "Keep my account" button (a suspended account stays suspended). `manage.py purge_deleted_accounts` removes the expired ones daily (systemd `sakinah-purge.timer`, 03:00, `deploy/droplet/timers.sh`).
 
@@ -175,6 +176,7 @@ python manage.py makemessages -l sw -l ar -l fr -l en && msgfmt --check (compile
 
 - Verification: `/account/profile/verification/` has a clear form (`members/forms.py` VerificationForm: type of ID, photo or PDF up to 10 MB, optional note) that saves a verification ticket; unverified members see a "Get the Verified Member badge" card (`members/_verify_cta.html`) on the Dashboard and My Profile, the home page has a "Get your verification badge" band after Featured matches (`partials/home_verify.html`; visitors log in first and land on the request page, verified members, staff and advertisers do not see it), and the profile tabs scroll the open tab into view on phones. Staff approve in Support Tickets ("Verify … when I save") or Members ("Approve & verify").
 - Account deletion with 30 days' grace: hidden at once, email + on-screen day, keep-my-account page, daily purge timer on the Droplet.
+- Sign-in alert emails (time, IP, device) for members, advertisers and staff, four languages.
 - Country and region for members anywhere: signup, Edit Profile, Settings and the dashboard ask the country, then the region under its local name; search, matches and the dashboard filter by country; CSV export/import carry the country.
 
 **In progress:**
@@ -189,4 +191,4 @@ python manage.py makemessages -l sw -l ar -l fr -l en && msgfmt --check (compile
 3. Refund Policy page for Pesapal approval (same template as Terms/Privacy).
 4. Social media links in the footer (Facebook, Instagram, YouTube, WhatsApp) still point to `#`.
 
-Last updated: 2026-12-23.
+Last updated: 2026-12-25.

@@ -19920,3 +19920,64 @@ msgstr "المراجع:"
 msgctxt "christian marriage"
 msgid "Proverbs 31:10–31; Ephesians 5:22–24; 1 Peter 3:1–4."
 msgstr "الأمثال 31: 10–31؛ أفسس 5: 22–24؛ 1 بطرس 3: 1–4."
+
+#: core/login_alert.py templates/registration/login_alert.html
+#, python-format
+msgid "%(browser)s on %(system)s"
+msgstr "%(browser)s على %(system)s"
+
+#: core/login_alert.py templates/registration/login_alert.html
+msgid "Unknown device"
+msgstr "جهاز غير معروف"
+
+#: core/login_alert.py templates/registration/login_alert.html
+#, python-format
+msgid "New sign-in to your %(brand)s account"
+msgstr "تسجيل دخول جديد إلى حسابك في %(brand)s"
+
+#: core/login_alert.py templates/registration/login_alert.html
+#, python-format
+msgid "Hello %(name)s,"
+msgstr "مرحبًا %(name)s،"
+
+#: core/login_alert.py templates/registration/login_alert.html
+#, python-format
+msgid "Hello <b>%(name)s</b>,"
+msgstr "مرحبًا <b>%(name)s</b>،"
+
+#: core/login_alert.py templates/registration/login_alert.html
+msgid "Someone just signed in to your account."
+msgstr "قام شخص ما بتسجيل الدخول إلى حسابك للتو."
+
+#: core/login_alert.py templates/registration/login_alert.html
+msgid "If this was you, there is nothing to do."
+msgstr "إذا كنت أنت، فلا داعي لفعل أي شيء."
+
+#: core/login_alert.py templates/registration/login_alert.html
+msgid "IP address"
+msgstr "عنوان IP"
+
+#: core/login_alert.py templates/registration/login_alert.html
+msgid "Device"
+msgstr "الجهاز"
+
+#: core/login_alert.py templates/registration/login_alert.html
+msgid "Not you? Change your password now:"
+msgstr "لست أنت؟ غيّر كلمة المرور الآن:"
+
+#: core/login_alert.py templates/registration/login_alert.html
+msgid "Then tell us in the Help Centre:"
+msgstr "ثم أخبرنا في مركز المساعدة:"
+
+#: core/login_alert.py templates/registration/login_alert.html
+msgid "New sign-in to your account"
+msgstr "تسجيل دخول جديد إلى حسابك"
+
+#: core/login_alert.py templates/registration/login_alert.html
+msgid "Change my password"
+msgstr "تغيير كلمة المرور الخاصة بي"
+
+#: templates/registration/login_alert.html
+msgctxt "sign-in"
+msgid "Time"
+msgstr "الوقت"

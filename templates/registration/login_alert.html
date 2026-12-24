@@ -1,0 +1,21 @@
+{% load i18n lang %}{% get_current_language as LANG %}{% get_current_language_bidi as BIDI %}<!doctype html><html lang="{{ LANG }}" dir="{% if BIDI %}rtl{% else %}ltr{% endif %}"><body style="margin:0;padding:0;background:#fdf1f3;font-family:Arial,Helvetica,sans-serif;color:#1b1f2e">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#fdf1f3;padding:28px 12px"><tr><td align="center">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#ffffff;border-radius:16px;overflow:hidden;border:1px solid #e5ebe8">
+  <tr><td style="background:#a1054e;background:linear-gradient(135deg,#f20d78,#a1054e);padding:22px 28px;color:#ffffff">
+    <div style="font:bold 26px Georgia,serif">{{ site.brand }}</div><div style="font-size:12px;letter-spacing:2px;opacity:.85;text-transform:uppercase">{{ site.tagline|tr }}</div></td></tr>
+  <tr><td style="padding:28px">
+    <p style="margin:0 0 6px;font:bold 19px Georgia,serif;color:#00831e">{% translate "New sign-in to your account" %}</p>
+    <p style="margin:0 0 14px;font-size:16px">{% blocktranslate %}Hello <b>{{ name }}</b>,{% endblocktranslate %}</p>
+    <p style="margin:0 0 6px;font-size:15px;line-height:1.55">{% translate "Someone just signed in to your account." %}</p>
+    <p style="margin:0 0 18px;font-size:15px;line-height:1.55">{% translate "If this was you, there is nothing to do." %}</p>
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#fdf6f4;border:1px solid #d4a62a;border-radius:12px;margin:0 0 22px">
+      <tr><td style="padding:14px 18px 6px;font-size:14.5px"><b>{% translate "Time" context "sign-in" %}:</b> <span dir="ltr">{{ time }}</span></td></tr>
+      <tr><td style="padding:6px 18px;font-size:14.5px"><b>{% translate "IP address" %}:</b> <span dir="ltr">{{ ip }}</span></td></tr>
+      <tr><td style="padding:6px 18px 14px;font-size:14.5px"><b>{% translate "Device" %}:</b> {{ device }}</td></tr>
+    </table>
+    <p style="margin:0 0 14px;font-size:15px;text-align:center"><b>{% translate "Not you? Change your password now:" %}</b></p>
+    <p style="margin:0 0 22px;text-align:center"><a href="{{ reset_link }}" style="display:inline-block;background:#d50767;color:#ffffff;text-decoration:none;font-weight:bold;padding:14px 28px;border-radius:12px;font-size:15px;border:2px solid #d4a62a">{% translate "Change my password" %}</a></p>
+    <p style="margin:0;font-size:12.5px;color:#6b6f7b;line-height:1.5">{% translate "Then tell us in the Help Centre:" %} <a href="{{ help_link }}" style="color:#d50767">{{ help_link }}</a></p>
+  </td></tr>
+  <tr><td style="padding:16px 28px;background:#fdf6f4;font-size:12px;color:#6b6f7b;text-align:center">{{ site.brand }} &middot; {{ site.tagline|tr }}</td></tr>
+</table></td></tr></table></body></html>
