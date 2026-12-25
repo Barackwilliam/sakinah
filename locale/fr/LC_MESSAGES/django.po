@@ -19951,8 +19951,8 @@ msgstr "Jusqu'à 10 photos"
 msgid "Top priority in the list"
 msgstr "Priorité maximale dans la liste"
 
-msgid "Featured Gold badge"
-msgstr "Badge Featured Gold"
+msgid "Featured Serengeti badge"
+msgstr "Badge Featured Serengeti"
 
 msgid "Promotion on the adverts page"
 msgstr "Promotion sur la page des annonces"
@@ -20014,11 +20014,11 @@ msgstr "Lien site web / WhatsApp"
 msgid "The advert shows a button to the vendor's website or WhatsApp."
 msgstr "L'annonce affiche un bouton vers le site web ou le WhatsApp de l'annonceur."
 
-msgid "Gold badge"
-msgstr "Badge Gold"
+msgid "Serengeti badge"
+msgstr "Badge Serengeti"
 
-msgid "A gold badge instead of the plain Featured badge."
-msgstr "Un badge doré au lieu du badge Featured simple."
+msgid "A Serengeti badge instead of the plain Featured badge."
+msgstr "Un badge Serengeti au lieu du badge Featured simple."
 
 msgid "Video link (optional)"
 msgstr "Lien vidéo (facultatif)"
@@ -20050,8 +20050,8 @@ msgstr "Vidéo et liens"
 msgid "Included in bigger packages."
 msgstr "Inclus dans les forfaits supérieurs."
 
-msgid "Featured Gold"
-msgstr "Featured Gold"
+msgid "Featured Serengeti"
+msgstr "Featured Serengeti"
 
 msgid "Visit website"
 msgstr "Visiter le site web"
@@ -20075,8 +20075,8 @@ msgstr "Réservez l'un des nouveaux emplacements de l'accueil"
 msgid "This package includes one photo. Choose a bigger package for up to 10."
 msgstr "Ce forfait comprend une photo. Choisissez un forfait supérieur pour en avoir jusqu'à 10."
 
-msgid "Choose Manyara or bigger for a website or WhatsApp link, and Ngorongoro or Gold for a video."
-msgstr "Choisissez Manyara ou plus pour un lien site web ou WhatsApp, et Ngorongoro ou Gold pour une vidéo."
+msgid "Choose Manyara or bigger for a website or WhatsApp link, and Ngorongoro or Serengeti for a video."
+msgstr "Choisissez Manyara ou plus pour un lien site web ou WhatsApp, et Ngorongoro ou Serengeti pour une vidéo."
 
 msgid "Book this place"
 msgstr "Réserver cet emplacement"

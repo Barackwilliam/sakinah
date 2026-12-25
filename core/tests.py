@@ -965,8 +965,8 @@ class AdvertiseTests(TestCase):
         self.submit(website="http://spam.example")
         self.assertEqual(AdOrder.objects.count(), 1)
 
-    def test_gold_takes_ten_photos_a_video_and_a_link_and_mikumi_keeps_none(self):
-        gold = AdPackage.objects.get(slug="gold")
+    def test_serengeti_takes_ten_photos_a_video_and_a_link_and_mikumi_keeps_none(self):
+        gold = AdPackage.objects.get(slug="serengeti")
         extra = {f"photo{i}": self.photo(f"{i}.jpg") for i in range(3, 11)}
         self.submit(package=gold, video_url="https://youtu.be/dQw4w9WgXcQ", link="https://baraka.co.tz", **extra)
         o = AdOrder.objects.get(); o.publish()
@@ -975,7 +975,7 @@ class AdvertiseTests(TestCase):
         self.assertEqual((ad.youtube_id, ad.link_target), ("dQw4w9WgXcQ", "https://baraka.co.tz"))
         r = self.client.get(reverse("advert", args=[ad.slug]))
         self.assertContains(r, "youtube-nocookie.com/embed/dQw4w9WgXcQ"); self.assertContains(r, "https://baraka.co.tz")
-        self.assertContains(r, "https://wa.me/255713222333"); self.assertContains(r, "Featured Gold")
+        self.assertContains(r, "https://wa.me/255713222333"); self.assertContains(r, "Featured Serengeti")
         mikumi = AdPackage.objects.get(slug="mikumi")
         self.submit(package=mikumi, video_url="https://youtu.be/dQw4w9WgXcQ", link="https://baraka.co.tz")
         o2 = AdOrder.objects.latest("pk")
@@ -1406,9 +1406,9 @@ class BannerTests(TestCase):
 class AdPackageDaysTests(TestCase):
     def test_the_clients_packages_replace_the_old_ones(self):
         live = [(p.name, p.price, p.days, p.max_photos) for p in AdPackage.objects.filter(active=True)]
-        self.assertEqual(live, [("Mikumi", 20000, 30, 1), ("Manyara", 40000, 30, 3), ("Ngorongoro", 100000, 30, 5), ("Gold", 200000, 30, 10)])
+        self.assertEqual(live, [("Mikumi", 20000, 30, 1), ("Manyara", 40000, 30, 3), ("Ngorongoro", 100000, 30, 5), ("Serengeti", 200000, 30, 10)])
         self.assertFalse(AdPackage.objects.filter(active=True, slug__in=["standard-featured", "platinum-featured", "premium-featured"]).exists())
-        gold = AdPackage.objects.get(slug="gold")
+        gold = AdPackage.objects.get(slug="serengeti")
         self.assertTrue(gold.featured and gold.video and gold.link and gold.gold_badge)
         self.assertFalse(AdPackage.objects.get(slug="mikumi").link)
 
@@ -1422,10 +1422,10 @@ class AdPackageDaysTests(TestCase):
         from django.core.cache import cache
         SiteSetting.objects.update_or_create(pk=1, defaults={"days_per_month": 3}); cache.clear()
         try:
-            self.assertEqual(AdPackage.objects.get(slug="gold").run_days, 3)
+            self.assertEqual(AdPackage.objects.get(slug="serengeti").run_days, 3)
         finally:
             SiteSetting.objects.filter(pk=1).update(days_per_month=30); cache.clear()
-        self.assertEqual(AdPackage.objects.get(slug="gold").run_days, 30)
+        self.assertEqual(AdPackage.objects.get(slug="serengeti").run_days, 30)
 
     def test_general_categories_exist(self):
         self.assertTrue(ServiceCategory.objects.filter(slug="business-shops").exists())

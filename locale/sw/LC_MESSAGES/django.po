@@ -19728,8 +19728,8 @@ msgstr "Hadi picha 10"
 msgid "Top priority in the list"
 msgstr "Kipaumbele cha juu kwenye orodha"
 
-msgid "Featured Gold badge"
-msgstr "Featured Gold badge"
+msgid "Featured Serengeti badge"
+msgstr "Beji ya Featured Serengeti"
 
 msgid "Promotion on the adverts page"
 msgstr "Promotion kwenye ukurasa wa matangazo"
@@ -19791,11 +19791,11 @@ msgstr "Kiungo cha website / WhatsApp"
 msgid "The advert shows a button to the vendor's website or WhatsApp."
 msgstr "Tangazo linaonyesha kitufe cha website au WhatsApp ya mtangazaji."
 
-msgid "Gold badge"
-msgstr "Beji ya Gold"
+msgid "Serengeti badge"
+msgstr "Beji ya Serengeti"
 
-msgid "A gold badge instead of the plain Featured badge."
-msgstr "Beji ya dhahabu badala ya beji ya kawaida ya Featured."
+msgid "A Serengeti badge instead of the plain Featured badge."
+msgstr "Beji ya Serengeti badala ya beji ya kawaida ya Featured."
 
 msgid "Video link (optional)"
 msgstr "Kiungo cha video (si lazima)"
@@ -19827,8 +19827,8 @@ msgstr "Video na viungo"
 msgid "Included in bigger packages."
 msgstr "Vimo kwenye vifurushi vikubwa."
 
-msgid "Featured Gold"
-msgstr "Featured Gold"
+msgid "Featured Serengeti"
+msgstr "Featured Serengeti"
 
 msgid "Visit website"
 msgstr "Tembelea website"
@@ -19852,8 +19852,8 @@ msgstr "Weka nafasi moja kati ya nafasi mpya za ukurasa wa mwanzo"
 msgid "This package includes one photo. Choose a bigger package for up to 10."
 msgstr "Kifurushi hiki kina picha moja. Chagua kifurushi kikubwa zaidi kwa hadi picha 10."
 
-msgid "Choose Manyara or bigger for a website or WhatsApp link, and Ngorongoro or Gold for a video."
-msgstr "Chagua Manyara au zaidi kwa kiungo cha website au WhatsApp, na Ngorongoro au Gold kwa video."
+msgid "Choose Manyara or bigger for a website or WhatsApp link, and Ngorongoro or Serengeti for a video."
+msgstr "Chagua Manyara au zaidi kwa kiungo cha website au WhatsApp, na Ngorongoro au Serengeti kwa video."
 
 msgid "Book this place"
 msgstr "Agiza nafasi hii"

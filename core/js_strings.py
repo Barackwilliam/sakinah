@@ -48,7 +48,7 @@ JS_STRINGS = [
     N('Andika ujumbe wako hapa...'),
     N('not sent'),
     N('This package includes one photo. Choose a bigger package for up to 10.'),
-    N('Choose Manyara or bigger for a website or WhatsApp link, and Ngorongoro or Gold for a video.'),
+    N('Choose Manyara or bigger for a website or WhatsApp link, and Ngorongoro or Serengeti for a video.'),
     N('Best size: %s × %s pixels'),
     N('Payment received'),
     N('Payment failed'),

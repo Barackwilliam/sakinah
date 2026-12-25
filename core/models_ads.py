@@ -54,7 +54,7 @@ class AdPackage(models.Model):
     max_photos = models.PositiveSmallIntegerField(default=1, help_text=_("Photos the vendor may upload (1 to 10)."))
     video = models.BooleanField(default=False, verbose_name=_("Video"), help_text=_("The vendor may add a video link (YouTube, TikTok, Instagram...)."))
     link = models.BooleanField(default=False, verbose_name=_("Website / WhatsApp link"), help_text=_("The advert shows a button to the vendor's website or WhatsApp."))
-    gold_badge = models.BooleanField(default=False, verbose_name=_("Gold badge"), help_text=_("A gold badge instead of the plain Featured badge."))
+    gold_badge = models.BooleanField(default=False, verbose_name=_("Serengeti badge"), help_text=_("A Serengeti badge instead of the plain Featured badge."))
     popular = models.BooleanField(default=False, verbose_name=_("Most popular"))
     active = models.BooleanField(default=True)
     order = models.PositiveSmallIntegerField(default=0)
