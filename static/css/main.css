@@ -1007,10 +1007,19 @@ img.vbdg.vb-in{display:inline-block;width:26px;height:26px;filter:drop-shadow(0 
 
 /* Hero "Verified" card: the Verified Member badge, and a link to the verification page (home.html) */
 img.vbdg.vb-chip{width:46px;height:46px;margin:-4px 0}
-a.chip-go{color:inherit;text-decoration:none;cursor:pointer;z-index:3;transition:box-shadow .2s,background .2s}
+a.chip-go{color:inherit;text-decoration:none;cursor:pointer;z-index:3;transition:box-shadow .2s,background .2s,transform .2s}
 a.chip-go:hover,a.chip-go:focus-visible{background:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.95),0 0 0 5px rgba(212,166,42,.75),var(--sh-2)}
 a.chip-go:focus-visible{outline:2px solid var(--mag);outline-offset:4px}
-@media(max-width:760px){img.vbdg.vb-chip{width:38px;height:38px}}
+/* the card invites a tap: bigger badge, a soft gold glow that comes and goes, and "Tap to get your badge" with an arrow */
+a.chip-go{padding:10px 16px 10px 10px;animation:float 6s ease-in-out infinite,chip-glow 2.4s ease-in-out infinite}
+a.chip-go b{font-size:15px}a.chip-go img.vbdg.vb-chip{width:64px;height:64px;margin:-10px 0;filter:drop-shadow(0 3px 8px rgba(212,166,42,.6))}
+a.chip-go small.chip-cta{display:flex;align-items:center;gap:4px;color:#d0186b;font-weight:700;font-size:13.5px;margin-top:1px}
+a.chip-go small.chip-cta svg{width:14px;height:14px;color:inherit!important;transition:transform .2s}
+a.chip-go:hover small.chip-cta svg{transform:translateX(3px)}[dir=rtl] a.chip-go small.chip-cta svg{transform:scaleX(-1)}
+@keyframes chip-glow{0%,100%{box-shadow:0 0 0 3px rgba(255,255,255,.9),0 0 0 4px rgba(212,166,42,.45),var(--sh-2)}
+  50%{box-shadow:0 0 0 3px rgba(255,255,255,.95),0 0 0 8px rgba(212,166,42,.7),0 0 34px 10px rgba(212,166,42,.7),var(--sh-2)}}
+@media(prefers-reduced-motion:reduce){a.chip-go{animation:none}}
+@media(max-width:760px){img.vbdg.vb-chip{width:38px;height:38px}a.chip-go b{font-size:13px}a.chip-go img.vbdg.vb-chip{width:48px;height:48px;margin:-6px 0}a.chip-go small.chip-cta{font-size:12px}}
 
 /* Home page ad spaces: sliders, one per place (partials/banner_slider.html, {% banner_slider %}).
    Banners are 1200x300; a picture of another shape shows whole over a blurred copy of itself. */
@@ -1046,10 +1055,11 @@ a.chip-go:focus-visible{outline:2px solid var(--mag);outline-offset:4px}
 .adsl-dots button{width:9px;height:9px;padding:0;border:0;border-radius:99px;background:#d9cfd3;cursor:pointer;transition:width .25s,background .25s}
 .adsl-dots button[aria-selected=true]{width:26px;background:#d0186b}
 .adsl-home_middle .adsl-dots button[aria-selected=true]{background:#00831e}.adsl-home_bottom .adsl-dots button[aria-selected=true]{background:#d4a62a}
-@media(max-width:760px){
-  .adsl{width:calc(100% - 24px);margin-top:22px}.adsl-track{border-radius:18px}
-  .adsl-i{grid-template-columns:auto 1fr;grid-template-rows:1fr auto;gap:6px 12px;aspect-ratio:auto;min-height:150px;padding:16px 18px}
+@media(max-width:760px){   /* phones keep the first, taller size (client's choice); only desktops got shorter */
+  .adsl{width:calc(100% - 24px);margin-top:28px}.adsl-track{border-radius:18px}
+  .adsl-s{aspect-ratio:1200/450}
+  .adsl-i{grid-template-columns:auto 1fr;grid-template-rows:1fr auto;gap:8px 14px;aspect-ratio:auto;min-height:210px;padding:22px 20px}
   .adsl-i:before{inset:8px;border-radius:12px}
-  .adsl-ic{grid-row:1;align-self:start;width:42px}.adsl-t b{font-size:24px}.adsl-p{font-size:12.5px;line-height:1.35}
-  .adsl-go{grid-column:1/-1;justify-self:start;padding:8px 16px;font-size:13px}
+  .adsl-ic{grid-row:1;align-self:start;width:54px}.adsl-t{gap:6px}.adsl-t b{font-size:28px}.adsl-p{font-size:12.5px;line-height:1.45}
+  .adsl-go{grid-column:1/-1;justify-self:start;padding:11px 18px;font-size:14px}
 }

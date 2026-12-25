@@ -30,6 +30,7 @@ class FlowTests(TestCase):
         r = self.client.get(reverse("home"))
         self.assertContains(r, f'class="chip c1 chip-go" href="{reverse("login")}?next={quote(verify)}"')
         self.assertNotContains(r, 'id="verify"')                       # the old band below Featured matches is gone
+        self.assertContains(r, 'class="chip-cta">Get verified')        # the card invites the tap
         u = User.objects.create_user("omar", "omar@example.com", "pw"); self.omar.user = u; self.omar.save()
         self.client.force_login(u)
         self.assertContains(self.client.get(reverse("home")), f'class="chip c1 chip-go" href="{verify}"')
@@ -825,7 +826,7 @@ class LanguageTests(TestCase):
 
     def test_swahili_written_in_the_templates_stays_swahili_and_english_gets_english(self):
         self.assertContains(self.home("sw"), "Imethibitishwa")     # written in Swahili; must not fall back to English
-        self.assertContains(self.home("en"), "Verified members")
+        self.assertContains(self.home("en"), "<b>Verified</b>")                 # its English, on the hero card
         self.assertNotContains(self.home("en"), "Imethibitishwa")
 
     def test_kiswahili_is_the_default_whatever_the_browser_asks_for(self):

@@ -20519,3 +20519,10 @@ msgstr "Changer mon mot de passe"
 msgctxt "sign-in"
 msgid "Time"
 msgstr "Heure"
+
+msgctxt "home hero card"
+msgid "Get verified"
+msgstr "Faites-vous vérifier"
+
+msgid "View your request"
+msgstr "Voir votre demande"
