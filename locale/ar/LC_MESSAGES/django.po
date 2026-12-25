@@ -20020,3 +20020,10 @@ msgstr "تغيير كلمة المرور الخاصة بي"
 msgctxt "sign-in"
 msgid "Time"
 msgstr "الوقت"
+
+msgctxt "home hero card"
+msgid "Get verified"
+msgstr "احصل على التوثيق"
+
+msgid "View your request"
+msgstr "اطلع على طلبك"

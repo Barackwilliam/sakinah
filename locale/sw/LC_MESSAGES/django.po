@@ -20296,3 +20296,10 @@ msgstr "Badilisha nenosiri langu"
 msgctxt "sign-in"
 msgid "Time"
 msgstr "Saa"
+
+msgctxt "home hero card"
+msgid "Get verified"
+msgstr "Pata uthibitisho"
+
+msgid "View your request"
+msgstr "Tazama ombi lako"
