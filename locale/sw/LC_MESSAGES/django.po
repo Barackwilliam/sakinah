@@ -20222,8 +20222,8 @@ msgstr "Acha wazi ili lianze leo."
 msgid "Leave empty to run for the place's number of days."
 msgstr "Acha wazi ili lionyeshwe kwa siku za nafasi hii."
 
-msgid "Home page places: 1200 × 450 px. Another size is cropped to fit."
-msgstr "Nafasi za ukurasa wa mwanzo: 1200 × 450 px. Picha ya ukubwa mwingine hukatwa ili itoshe."
+msgid "Home page places: 1200 × 300 px. Another size is cropped to fit."
+msgstr "Nafasi za ukurasa wa mwanzo: 1200 × 300 px. Picha ya ukubwa mwingine hukatwa ili itoshe."
 
 msgid "Banners booked by advertisers: check the picture, then approve it to publish; it runs for the place's days. Got a banner some other way (paid by phone or cash)? Press Add: it goes live as soon as you save it."
 msgstr "Mabango yaliyowekwa na watangazaji: kagua picha, kisha uidhinishe ili lichapishwe; linaonyeshwa kwa siku za nafasi yake. Umepata bango kwa njia nyingine (limelipwa kwa simu au taslimu)? Bonyeza Ongeza: litaonekana mara tu ukihifadhi."

@@ -19942,8 +19942,8 @@ msgstr "اتركه فارغًا ليبدأ اليوم."
 msgid "Leave empty to run for the place's number of days."
 msgstr "اتركه فارغًا ليُعرض لعدد أيام هذا المكان."
 
-msgid "Home page places: 1200 × 450 px. Another size is cropped to fit."
-msgstr "أماكن الصفحة الرئيسية: 1200 × 450 بكسل. تُقص الصورة ذات الحجم الآخر لتناسب."
+msgid "Home page places: 1200 × 300 px. Another size is cropped to fit."
+msgstr "أماكن الصفحة الرئيسية: 1200 × 300 بكسل. تُقص الصورة ذات الحجم الآخر لتناسب."
 
 msgid "Banners booked by advertisers: check the picture, then approve it to publish; it runs for the place's days. Got a banner some other way (paid by phone or cash)? Press Add: it goes live as soon as you save it."
 msgstr "لافتات حجزها المعلنون: راجع الصورة ثم وافق عليها لنشرها، وتُعرض لعدد أيام مكانها. حصلت على لافتة بطريقة أخرى (دُفعت بالهاتف أو نقدًا)؟ اضغط إضافة: تظهر فور حفظها."
