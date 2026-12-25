@@ -20445,8 +20445,8 @@ msgstr "Laissez vide pour commencer aujourd'hui."
 msgid "Leave empty to run for the place's number of days."
 msgstr "Laissez vide pour la durée prévue pour cet emplacement."
 
-msgid "Home page places: 1200 × 450 px. Another size is cropped to fit."
-msgstr "Emplacements de la page d'accueil : 1200 × 450 px. Une autre taille est recadrée."
+msgid "Home page places: 1200 × 300 px. Another size is cropped to fit."
+msgstr "Emplacements de la page d'accueil : 1200 × 300 px. Une autre taille est recadrée."
 
 msgid "Banners booked by advertisers: check the picture, then approve it to publish; it runs for the place's days. Got a banner some other way (paid by phone or cash)? Press Add: it goes live as soon as you save it."
 msgstr "Bannières réservées par les annonceurs : vérifiez l'image, puis approuvez-la pour la publier ; elle reste le nombre de jours de son emplacement. Une bannière reçue autrement (payée par téléphone ou en espèces) ? Cliquez sur Ajouter : elle est en ligne dès l'enregistrement."

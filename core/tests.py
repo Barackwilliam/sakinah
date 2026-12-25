@@ -1300,7 +1300,7 @@ class BannerTests(TestCase):
         r = self.book()
         b = BannerOrder.objects.get()
         self.assertRedirects(r, b.get_absolute_url())
-        self.assertEqual(Image.open(b.image.path).size, (1200, 450))
+        self.assertEqual(Image.open(b.image.path).size, (1200, 300))
         self.assertEqual(b.target, "https://wa.me/255712345678")
         self.assertContains(self.book(link="not a link"), "website address or a WhatsApp number")
 
@@ -1359,7 +1359,7 @@ class BannerTests(TestCase):
         b = BannerOrder.objects.get(business_name="Al-Noor Hall")
         self.assertEqual((b.status, b.starts), ("live", timezone.localdate()))
         self.assertEqual(b.expires, timezone.localdate() + timedelta(days=mid.run_days - 1))
-        self.assertEqual(Image.open(b.image.path).size, (1200, 450))
+        self.assertEqual(Image.open(b.image.path).size, (1200, 300))
         self.assertContains(Client().get("/"), reverse("banner_click", args=[b.token]))
 
     def test_a_closed_place_takes_no_payment_but_a_paid_banner_runs_to_its_end(self):

@@ -427,7 +427,7 @@ class BannerStaffForm(forms.ModelForm):
         labels = {"starts": _l("First day")}
         help_texts = {"starts": _l("Leave empty to start today."),
                       "expires": _l("Leave empty to run for the place's number of days."),
-                      "image": _l("Home page places: 1200 × 450 px. Another size is cropped to fit.")}
+                      "image": _l("Home page places: 1200 × 300 px. Another size is cropped to fit.")}
     def clean_link(self):
         from core.forms_ads import BannerOrderForm
         return BannerOrderForm.clean_link(self)
