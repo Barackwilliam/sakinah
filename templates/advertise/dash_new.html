@@ -24,7 +24,7 @@
                  {% if form.package.value|stringformat:"s" == p.pk|stringformat:"s" or not form.package.value and p == chosen %}checked{% endif %}>
           <span class="av-pick-b">{% if p.popular %}<em>{% translate "Most popular" %}</em>{% endif %}<b>{{ p.name }}</b>
             <span class="av-pick-p">{{ site.currency }} {{ p.price|intcomma }}</span>
-            <small>{% blocktranslate count days=p.days %}{{ days }} day{% plural %}{{ days }} days{% endblocktranslate %} &middot; {% blocktranslate count n=p.max_photos %}{{ n }} photo{% plural %}{{ n }} photos{% endblocktranslate %}{% if p.video %} &middot; {% translate "Video" %}{% endif %}{% if p.gold_badge %} &middot; {% translate "Gold badge" %}{% elif p.featured %} &middot; {% translate "Featured" %}{% endif %}</small></span>
+            <small>{% blocktranslate count days=p.days %}{{ days }} day{% plural %}{{ days }} days{% endblocktranslate %} &middot; {% blocktranslate count n=p.max_photos %}{{ n }} photo{% plural %}{{ n }} photos{% endblocktranslate %}{% if p.video %} &middot; {% translate "Video" %}{% endif %}{% if p.gold_badge %} &middot; {% translate "Serengeti badge" %}{% elif p.featured %} &middot; {% translate "Featured" %}{% endif %}</small></span>
           <svg class="av-pick-ok"><use href="{{ micons }}#m-check-c"/></svg>
         </label>
         {% endfor %}
@@ -68,7 +68,7 @@
   <aside class="av-side"><div class="av-side-in">
     <h3>{% translate "Live preview" %}</h3>
     <article class="adc av-prev">
-      <span class="adc-img"><img id="pv-img" alt="" hidden><span class="av-prev-ph"><svg><use href="{{ micons }}#m-image"/></svg></span><span class="av-badge" id="pv-feat" hidden><svg><use href="{{ micons }}#m-star"/></svg>{% translate "Featured" %}</span><span class="av-badge gold" id="pv-gold" hidden><svg><use href="{{ micons }}#m-star"/></svg>{% translate "Featured Gold" %}</span></span>
+      <span class="adc-img"><img id="pv-img" alt="" hidden><span class="av-prev-ph"><svg><use href="{{ micons }}#m-image"/></svg></span><span class="av-badge" id="pv-feat" hidden><svg><use href="{{ micons }}#m-star"/></svg>{% translate "Featured" %}</span><span class="av-badge gold" id="pv-gold" hidden><svg><use href="{{ micons }}#m-star"/></svg>{% translate "Featured Serengeti" %}</span></span>
       <div class="adc-b"><h4 id="pv-title" data-empty="{% translate 'Your advert title' %}">{% translate "Your advert title" %}</h4>
         <p><svg><use href="{{ micons }}#m-pin"/></svg><span id="pv-city">—</span></p>
         <b class="adc-p" id="pv-price" data-cur="{{ site.currency }}">{{ site.currency }} 0</b></div>
@@ -94,7 +94,7 @@
     const n=+r.dataset.photos; f.querySelectorAll('.av-ph.extra').forEach((el,i)=>{el.classList.toggle('locked',i+2>n); el.hidden=i+2>n+1; el.querySelector('input').disabled=i+2>n});
     $('phnote').textContent=n>1?'':gettext('This package includes one photo. Choose a bigger package for up to 10.');
     [['x-video',r.dataset.video],['x-link',r.dataset.link]].forEach(([id,on])=>{const el=$(id); el.classList.toggle('locked',!on); el.querySelectorAll('input').forEach(i=>i.disabled=!on)});
-    $('xnote').textContent=(r.dataset.video&&r.dataset.link)?'':gettext('Choose Manyara or bigger for a website or WhatsApp link, and Ngorongoro or Gold for a video.');}
+    $('xnote').textContent=(r.dataset.video&&r.dataset.link)?'':gettext('Choose Manyara or bigger for a website or WhatsApp link, and Ngorongoro or Serengeti for a video.');}
   function text(){const t=f.elements.title.value.trim(); $('pv-title').textContent=t||$('pv-title').dataset.empty;
     $('pv-city').textContent=f.elements.city.value||'—'; $('pv-price').textContent=$('pv-price').dataset.cur+' '+fmt(f.elements.price.value);}
   f.addEventListener('change',e=>{if(e.target.name==='package')pkg(); text();

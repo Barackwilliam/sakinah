@@ -8,7 +8,7 @@
 <div class="wrap ad-top">
   <div class="ad-gal">
     <div class="ad-main">{% if ad.image %}<img id="ad-img" src="{{ ad.image.url }}" alt="{{ ad.title|tr }}">{% endif %}
-      {% if ad.package.gold_badge %}<span class="ad-feat gold"><svg><use href="{{ icons }}#i-crown"/></svg>{% translate "Featured Gold" %}</span>
+      {% if ad.package.gold_badge %}<span class="ad-feat gold"><svg><use href="{{ icons }}#i-crown"/></svg>{% translate "Featured Serengeti" %}</span>
       {% elif ad.featured %}<span class="ad-feat"><svg><use href="{{ icons }}#i-crown"/></svg>{% translate "Featured" %}</span>{% endif %}
       <span class="ad-cnt"><svg><use href="{{ icons }}#i-camera-f"/></svg><span id="ad-n">1</span>/{{ photos|length|add:1 }}</span></div>
     <div class="ad-thumbs" id="ad-thumbs">

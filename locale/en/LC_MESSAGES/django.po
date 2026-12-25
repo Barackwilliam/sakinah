@@ -18629,7 +18629,7 @@ msgstr ""
 msgid "Top priority in the list"
 msgstr ""
 
-msgid "Featured Gold badge"
+msgid "Featured Serengeti badge"
 msgstr ""
 
 msgid "Promotion on the adverts page"
@@ -18692,10 +18692,10 @@ msgstr ""
 msgid "The advert shows a button to the vendor's website or WhatsApp."
 msgstr ""
 
-msgid "Gold badge"
+msgid "Serengeti badge"
 msgstr ""
 
-msgid "A gold badge instead of the plain Featured badge."
+msgid "A Serengeti badge instead of the plain Featured badge."
 msgstr ""
 
 msgid "Video link (optional)"
@@ -18728,7 +18728,7 @@ msgstr ""
 msgid "Included in bigger packages."
 msgstr ""
 
-msgid "Featured Gold"
+msgid "Featured Serengeti"
 msgstr ""
 
 msgid "Visit website"
@@ -18753,7 +18753,7 @@ msgstr ""
 msgid "This package includes one photo. Choose a bigger package for up to 10."
 msgstr ""
 
-msgid "Choose Manyara or bigger for a website or WhatsApp link, and Ngorongoro or Gold for a video."
+msgid "Choose Manyara or bigger for a website or WhatsApp link, and Ngorongoro or Serengeti for a video."
 msgstr ""
 
 msgid "Book this place"
