@@ -27,7 +27,6 @@ INVITES = 3   # "Advertise here" slides a home place shows while nobody has book
 # and still has room, one of these (picked at random) slides after them. "until" hides a seasonal one after that day.
 HOUSE_ADS = [
     # (place, picture, alt text (the picture is in Swahili), last day or None)
-    ("home", "burudani-krismas.jpg", "Sakinah inawatakia Heri ya Krismas na Mwaka Mpya 2027: tangaza huduma za burudani za harusi", date(2027, 1, 15)),
     ("home", "honeymoon-krismas.jpg", "Sakinah inawatakia Heri ya Krismas na Mwaka Mpya 2027: tangaza huduma za honeymoon", date(2027, 1, 15)),
     ("home", "chakula-harusi.jpg", "Chakula wakati wa harusi: tangaza huduma za upishi na Sakinah", None),
     ("home_middle", "honeymoon-zawadi.jpg", "Sakinah inawatakia Heri ya Krismas na Mwaka Mpya 2027: tangaza huduma za honeymoon na mapumziko", date(2027, 1, 15)),

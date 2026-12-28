@@ -1356,7 +1356,7 @@ class BannerTests(TestCase):
         from django.contrib.staticfiles import finders
         from core.templatetags.banners import HOUSE_ADS, house_ads
         for place, pic, alt, until in HOUSE_ADS: self.assertTrue(finders.find(f"img/house-ads/{pic}"), pic)
-        self.assertEqual([len(house_ads(p, date(2026, 12, 28))) for p in ("home", "home_middle", "home_bottom")], [3, 2, 2])
+        self.assertEqual([len(house_ads(p, date(2026, 12, 28))) for p in ("home", "home_middle", "home_bottom")], [2, 2, 2])
         self.assertEqual([len(house_ads(p, date(2027, 1, 16))) for p in ("home", "home_middle", "home_bottom")], [1, 1, 1])   # Christmas ones end
         html = Client().get("/").content.decode()
         for place in ("home", "home_middle", "home_bottom"):
