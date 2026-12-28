@@ -35,6 +35,10 @@ def site(request):
            "icons": _sprite("icons.svg"), "micons": _sprite("micons.svg"),
            "current": request.resolver_match.url_name if request.resolver_match else "",
            "nav_categories": SimpleLazyObject(_nav_categories)}
+    # Meta Pixel (partials/meta_pixel.html): only a numeric id, and never on the admin dashboard's address
+    pixel = getattr(settings, "META_PIXEL_ID", "")
+    if pixel.isdigit() and not (settings.ADMIN_HOST and request.get_host().split(":")[0].lower() == settings.ADMIN_HOST):
+        ctx["meta_pixel_id"] = pixel
     user = getattr(request, "user", None)
     if user is None: return ctx
     if user.is_authenticated:

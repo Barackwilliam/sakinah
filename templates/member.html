@@ -1,4 +1,4 @@
-{% extends "base.html" %}{% load i18n lang %}{% block title %}{{ m.name|tr }} - {{ site.brand }}{% endblock %}
+{% extends "base.html" %}{% load i18n lang %}{% block meta_pixel %}{% endblock %}{% block title %}{{ m.name|tr }} - {{ site.brand }}{% endblock %}
 {% block content %}
 {% url 'member' m.pk as m_url %}
 {% include "partials/crumbs.html" with c1=_("Find a Match") c1u="matches" c2=_("Search Results") c2u="matches" here=_("View Profile") %}

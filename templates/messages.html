@@ -1,4 +1,4 @@
-{% extends "base.html" %}{% load i18n %}{% load assets %}{% block title %}{% if other %}{% blocktranslate with name=other.name %}{{ name }} - Ujumbe{% endblocktranslate %}{% else %}{% blocktranslate with brand=site.brand %}Ujumbe - {{ brand }}{% endblocktranslate %}{% endif %}{% endblock %}
+{% extends "base.html" %}{% load i18n %}{% load assets %}{% block meta_pixel %}{% endblock %}{% block title %}{% if other %}{% blocktranslate with name=other.name %}{{ name }} - Ujumbe{% endblocktranslate %}{% else %}{% blocktranslate with brand=site.brand %}Ujumbe - {{ brand }}{% endblocktranslate %}{% endif %}{% endblock %}
 {% block bodyclass %}chatpage{% if other %} chatopen{% endif %}{% endblock %}
 {% block head %}<link rel="stylesheet" href="{% asset 'css/chat.css' %}">{% endblock %}
 {% block content %}

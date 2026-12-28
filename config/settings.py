@@ -44,6 +44,7 @@ MIDDLEWARE = [
     "core.middleware.LastSeenMiddleware",
     "core.middleware.HideDjangoAdminMiddleware",
     "core.middleware.AdminHostMiddleware",     # the dashboard lives on admin.sakinah.co.tz (when ADMIN_HOST is set)
+    "core.meta_capi.ClickIdMiddleware",       # keeps a Meta ad click id (?fbclid=) in the _fbc cookie, only when Meta is set up
 ]
 ROOT_URLCONF = "config.urls"
 # The admin dashboard on its own address, e.g. admin.sakinah.co.tz. Set ADMIN_HOST on the server only once that address
@@ -96,6 +97,15 @@ TURN_CREDENTIAL = os.getenv("TURN_CREDENTIAL", "")
 PESAPAL_CONSUMER_KEY = os.getenv("PESAPAL_CONSUMER_KEY", "").strip()
 PESAPAL_CONSUMER_SECRET = os.getenv("PESAPAL_CONSUMER_SECRET", "").strip()
 PESAPAL_SANDBOX = os.getenv("PESAPAL_SANDBOX", "False") == "True"
+
+# Meta Conversions API (core/meta_capi.py): signups and confirmed payments go to Meta for ad measurement.
+# Nothing is sent until META_PIXEL_ID (Events Manager dataset id) and META_CAPI_TOKEN are set. META_TEST_EVENT_CODE
+# sends to Events Manager > Test events instead. META_CAPI_EXTRA_FIELDS=True also sends gender and date of birth (hashed).
+META_PIXEL_ID = os.getenv("META_PIXEL_ID", "").strip()
+META_CAPI_TOKEN = os.getenv("META_CAPI_TOKEN", "").strip()
+META_TEST_EVENT_CODE = os.getenv("META_TEST_EVENT_CODE", "").strip()
+META_CAPI_EXTRA_FIELDS = os.getenv("META_CAPI_EXTRA_FIELDS", "False") == "True"
+META_GRAPH_VERSION = os.getenv("META_GRAPH_VERSION", "v24.0").strip()
 
 # Text stamped on every uploaded picture (members, adverts, events, honeymoon, articles). Empty turns it off.
 WATERMARK_TEXT = os.getenv("WATERMARK_TEXT", "sakinah.co.tz")
