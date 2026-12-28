@@ -4093,7 +4093,7 @@ msgid "Tell us what happened, what you expected, and on which page."
 msgstr ""
 
 #: core/forms_support.py:24
-msgid "A short title, e.g. I can't pay for Gold"
+msgid "A short title, e.g. I can't pay for Premium"
 msgstr ""
 
 #: core/forms_support.py:28 templates/support/support.html:21
