@@ -4413,8 +4413,8 @@ msgid "Tell us what happened, what you expected, and on which page."
 msgstr "Tueleze kilichotokea, ulichotarajia, na ni ukurasa gani."
 
 #: core/forms_support.py:24
-msgid "A short title, e.g. I can't pay for Gold"
-msgstr "Kichwa kifupi, mfano Siwezi kulipia Gold"
+msgid "A short title, e.g. I can't pay for Premium"
+msgstr "Kichwa kifupi, mfano Siwezi kulipia Premium"
 
 #: core/forms_support.py:28 templates/support/support.html:21
 msgid "What is it about?"

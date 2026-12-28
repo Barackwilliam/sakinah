@@ -4441,8 +4441,8 @@ msgstr ""
 "Dites-nous ce qui s'est passé, ce que vous attendiez et sur quelle page."
 
 #: core/forms_support.py:24
-msgid "A short title, e.g. I can't pay for Gold"
-msgstr "Un titre court, par ex. Je n'arrive pas à payer Gold"
+msgid "A short title, e.g. I can't pay for Premium"
+msgstr "Un titre court, par ex. Je n'arrive pas à payer Premium"
 
 #: core/forms_support.py:28 templates/support/support.html:21
 msgid "What is it about?"
