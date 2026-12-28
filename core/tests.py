@@ -2117,3 +2117,151 @@ class LoginAlertTests(TestCase):
         Client().post(reverse("ad_login"), {"username": "duka", "password": self.pw})
         self.assertEqual(mail.outbox[-1].to, ["duka@example.com"])
         self.assertIn("Duka", mail.outbox[-1].body)
+
+
+META = dict(META_PIXEL_ID="1234567890", META_CAPI_TOKEN="test-token", META_TEST_EVENT_CODE="", META_CAPI_EXTRA_FIELDS=False,
+            PESAPAL_CONSUMER_KEY="key", PESAPAL_CONSUMER_SECRET="secret")
+
+
+@override_settings(**META)
+class MetaConversionsTests(TestCase):
+    """Signups and confirmed payments go to Meta's Conversions API: hashed, after the commit, never in the way."""
+    UA = "Mozilla/5.0 (Linux; Android 14) Chrome/131.0 Mobile"
+
+    def setUp(self):
+        from django.core.cache import cache
+        cache.clear()
+        self.sent = []
+        self.patch = mock.patch("core.meta_capi._start", self.sent.append); self.patch.start()
+
+    def tearDown(self): self.patch.stop()
+
+    def sha(self, v):
+        import hashlib
+        return hashlib.sha256(v.encode()).hexdigest()
+
+    def member_signup(self):
+        import secrets
+        pw = secrets.token_urlsafe(12) + "aA1!"
+        data = dict(username="juma", name="Juma Ali", email="Juma@Example.com", gender="M", age=30, city="Arusha", religion="Islam",
+                    occupation="Teacher", password1=pw, password2=pw)
+        with self.captureOnCommitCallbacks(execute=True):
+            return self.client.post(reverse("signup") + "?fbclid=AbC123", data, HTTP_USER_AGENT=self.UA, REMOTE_ADDR="41.59.1.2")
+
+    def test_member_signup_sends_complete_registration(self):
+        r = self.member_signup()
+        self.assertEqual(r.status_code, 302)
+        user = User.objects.get(username="juma")
+        (payload,) = self.sent
+        (e,) = payload["data"]
+        self.assertEqual((e["event_name"], e["event_id"], e["action_source"]), ("CompleteRegistration", f"reg-{user.pk}", "website"))
+        self.assertTrue(e["event_source_url"].startswith("http://testserver/signup/"))
+        ud = e["user_data"]
+        self.assertEqual(ud["em"], self.sha("juma@example.com"))           # lowercased, then hashed
+        self.assertEqual(ud["fn"], self.sha("juma")); self.assertEqual(ud["ln"], self.sha("ali"))
+        self.assertEqual(ud["ct"], self.sha("arusha")); self.assertEqual(ud["country"], self.sha("tz"))
+        self.assertEqual(ud["external_id"], self.sha(str(user.pk)))
+        self.assertEqual((ud["client_ip_address"], ud["client_user_agent"]), ("41.59.1.2", self.UA))   # not hashed, Meta's rule
+        self.assertTrue(ud["fbc"].startswith("fb.1.") and ud["fbc"].endswith(".AbC123"))
+        self.assertNotIn("ge", ud); self.assertNotIn("db", ud)           # gender and birth date stay off unless switched on
+        self.assertNotIn("access_token", payload)                         # the token is added only when posting
+        self.assertNotIn("test_event_code", payload)
+
+    def test_advertiser_signup_sends_complete_registration(self):
+        import secrets
+        with self.captureOnCommitCallbacks(execute=True):
+            self.client.post(reverse("ad_register"), dict(name="Amina Hassan", phone="0712 345 678", email="amina@example.com",
+                                                          password=secrets.token_urlsafe(12) + "aA1!", agree="on"), HTTP_USER_AGENT=self.UA)
+        (e,) = self.sent[0]["data"]
+        self.assertEqual(e["custom_data"]["content_name"], "Advertiser account")
+        self.assertEqual(e["user_data"]["ph"], self.sha("255712345678"))   # 0712... becomes 255712...
+
+    def test_extra_fields_and_test_code_when_switched_on(self):
+        with override_settings(META_CAPI_EXTRA_FIELDS=True, META_TEST_EVENT_CODE="TEST123"):
+            self.member_signup()
+        payload = self.sent[0]
+        self.assertEqual(payload["test_event_code"], "TEST123")
+        self.assertEqual(payload["data"][0]["user_data"]["ge"], self.sha("m"))
+
+    def test_nothing_is_sent_without_the_pixel_id_and_token(self):
+        with override_settings(META_PIXEL_ID="", META_CAPI_TOKEN=""):
+            r = self.member_signup()
+        self.assertEqual(r.status_code, 302)
+        self.assertEqual(self.sent, [])
+        self.assertNotIn("_fbc", r.cookies)
+
+    def test_click_id_is_kept_in_a_cookie(self):
+        r = self.client.get(reverse("home") + "?fbclid=XyZ789")
+        self.assertTrue(r.cookies["_fbc"].value.endswith(".XyZ789"))
+
+    def test_a_meta_error_never_breaks_signup(self):
+        from core import meta_capi
+        with mock.patch("core.meta_capi.event", side_effect=RuntimeError("boom")):
+            r = self.member_signup()
+        self.assertEqual(r.status_code, 302)
+        self.assertTrue(User.objects.filter(username="juma").exists())
+        with mock.patch("urllib.request.urlopen", side_effect=OSError("network down")):
+            self.assertIsNone(meta_capi._post({"data": []}))               # only logged
+
+    def test_post_puts_the_token_in_the_body(self):
+        from core import meta_capi
+        resp = mock.MagicMock(); resp.__enter__.return_value.read.return_value = b'{"events_received": 1}'
+        with mock.patch("urllib.request.urlopen", return_value=resp) as urlopen:
+            self.assertEqual(meta_capi._post({"data": [{"event_name": "Purchase", "event_id": "pay-1"}]}), {"events_received": 1})
+        req = urlopen.call_args[0][0]
+        self.assertEqual(req.full_url, "https://graph.facebook.com/v24.0/1234567890/events")
+        self.assertNotIn("test-token", req.full_url)
+        import json
+        self.assertEqual(json.loads(req.data)["access_token"], "test-token")
+
+    def test_confirmed_payment_sends_purchase_once_with_the_payers_browser(self):
+        import secrets
+        user = User.objects.create_user("omar", "omar@example.com", secrets.token_urlsafe(16))
+        me = Member.objects.create(user=user, name="Omar Said", age=30, gender="M", city="Dar es Salaam", occupation="Engineer", phone="0712000111")
+        from core.testing import packages_ready; packages_ready(me)
+        gold = Plan.objects.create(name="Gold", price=150, order=3)
+        SiteSetting.objects.update_or_create(pk=1, defaults={"days_per_month": 3})
+        from django.core.cache import cache
+        cache.clear()
+        fake = FakePesapal()
+        self.client.force_login(user)
+        with mock.patch("core.pesapal._call", fake):
+            self.client.post(reverse("m_membership"), {"plan": gold.pk, "months": 3}, HTTP_USER_AGENT=self.UA, REMOTE_ADDR="41.59.9.9")
+            p = Payment.objects.get()
+            self.client.logout()          # Pesapal's IPN comes from Pesapal's servers, not from the payer
+            with self.captureOnCommitCallbacks(execute=True):
+                self.client.get(reverse("pesapal_ipn"), {"OrderTrackingId": p.tracking_id}, HTTP_USER_AGENT="Pesapal", REMOTE_ADDR="1.1.1.1")
+            with self.captureOnCommitCallbacks(execute=True):    # told again: no second event
+                self.client.get(reverse("pesapal_ipn"), {"OrderTrackingId": p.tracking_id})
+        purchases = [e for payload in self.sent for e in payload["data"] if e["event_name"] == "Purchase"]
+        self.assertEqual(len(purchases), 1)
+        e = purchases[0]
+        self.assertEqual(e["event_id"], f"pay-{p.invoice_no}")
+        self.assertEqual(e["custom_data"], {"value": 450, "currency": "TZS", "content_name": "Gold", "content_category": "premium",
+                                            "order_id": p.invoice_no})
+        ud = e["user_data"]
+        self.assertEqual((ud["client_ip_address"], ud["client_user_agent"]), ("41.59.9.9", self.UA))   # the payer, not Pesapal
+        self.assertEqual(ud["ph"], self.sha("255712000111"))
+        self.assertEqual(ud["em"], self.sha("omar@example.com"))
+        self.assertEqual(ud["ln"], self.sha("said"))
+
+
+class MetaPixelTests(TestCase):
+    """The client's Meta Pixel: PageView on public pages once META_PIXEL_ID is set, never on private member pages."""
+    def test_pixel_only_when_set_and_only_on_public_pages(self):
+        self.assertNotContains(self.client.get(reverse("home")), "fbevents.js")
+        with override_settings(META_PIXEL_ID="1125486087179567"):
+            r = self.client.get(reverse("home"))
+            self.assertContains(r, "fbq('init','1125486087179567')")
+            self.assertContains(r, "fbq('track','PageView')")
+            m = Member.objects.create(name="Amina", age=28, gender="F", city="Arusha", occupation="Accountant")
+            import secrets
+            u = User.objects.create_user("omar", "omar@example.com", secrets.token_urlsafe(16))
+            Member.objects.create(user=u, name="Omar", age=30, gender="M", city="Arusha", occupation="Engineer")
+            from core.testing import ready_all; ready_all(self)
+            self.client.force_login(u)
+            for name, args in (("member", [m.pk]), ("notifications", [])):
+                r = self.client.get(reverse(name, args=args))
+                self.assertNotContains(r, "fbevents.js", msg_prefix=name)
+        with override_settings(META_PIXEL_ID="12<script>"):
+            self.assertNotContains(self.client.get(reverse("home")), "fbevents.js")   # only a numeric id is used

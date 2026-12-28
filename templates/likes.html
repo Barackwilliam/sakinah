@@ -1,4 +1,4 @@
-{% extends "base.html" %}{% load i18n %}{% block title %}{% blocktranslate with brand=site.brand %}My Likes - {{ brand }}{% endblocktranslate %}{% endblock %}
+{% extends "base.html" %}{% load i18n %}{% block meta_pixel %}{% endblock %}{% block title %}{% blocktranslate with brand=site.brand %}My Likes - {{ brand }}{% endblocktranslate %}{% endblock %}
 {% block content %}
 {% include "partials/crumbs.html" with c1=_("Find a Match") c1u="matches" here=_("My Likes & Shortlist") %}
 <div class="wrap page">

@@ -171,6 +171,8 @@ def signup(request):
     form = SignupForm(request.POST or None)
     if form.is_valid():
         user = form.save(); login(request, user)
+        from . import meta_capi
+        meta_capi.registration(request, user, "member")
         from .verify import start
         # signup -> verify email -> complete the whole profile -> choose a package (ProfileGateMiddleware shows it)
         nxt = safe_next(request) or reverse("m_setup")
