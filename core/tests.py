@@ -2141,8 +2141,10 @@ class MetaConversionsTests(TestCase):
         return hashlib.sha256(v.encode()).hexdigest()
 
     def member_signup(self):
+        import secrets
+        pw = secrets.token_urlsafe(12) + "aA1!"
         data = dict(username="juma", name="Juma Ali", email="Juma@Example.com", gender="M", age=30, city="Arusha", religion="Islam",
-                    occupation="Teacher", password1="S3cure-pass-123", password2="S3cure-pass-123")
+                    occupation="Teacher", password1=pw, password2=pw)
         with self.captureOnCommitCallbacks(execute=True):
             return self.client.post(reverse("signup") + "?fbclid=AbC123", data, HTTP_USER_AGENT=self.UA, REMOTE_ADDR="41.59.1.2")
 
@@ -2253,7 +2255,8 @@ class MetaPixelTests(TestCase):
             self.assertContains(r, "fbq('init','1125486087179567')")
             self.assertContains(r, "fbq('track','PageView')")
             m = Member.objects.create(name="Amina", age=28, gender="F", city="Arusha", occupation="Accountant")
-            u = User.objects.create_user("omar", "omar@example.com", "x-Pass-12345")
+            import secrets
+            u = User.objects.create_user("omar", "omar@example.com", secrets.token_urlsafe(16))
             Member.objects.create(user=u, name="Omar", age=30, gender="M", city="Arusha", occupation="Engineer")
             from core.testing import ready_all; ready_all(self)
             self.client.force_login(u)
