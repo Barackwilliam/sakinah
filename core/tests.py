@@ -1328,6 +1328,7 @@ class BannerTests(TestCase):
         top = html[html.index('class="adsl adsl-home"'):html.index('id="how"')]   # the top space, above How it works
         self.assertIn(reverse("banner_click", args=[b.token]), top)
 
+    @mock.patch("core.templatetags.banners.HOUSE_ADS", [])
     def test_empty_home_places_slide_through_advertise_here(self):
         from django.test import Client
         html = Client().get("/").content.decode()
@@ -1339,6 +1340,7 @@ class BannerTests(TestCase):
         BannerSlot.objects.filter(place="home_bottom").update(active=False)       # hidden in the dashboard: nothing shows
         self.assertNotContains(Client().get("/"), 'adsl-home_bottom')
 
+    @mock.patch("core.templatetags.banners.HOUSE_ADS", [])
     def test_a_place_with_room_keeps_one_advertise_here_slide(self):
         from django.test import Client
         BannerSlot.objects.filter(pk=self.home.pk).update(max_live=2)
@@ -1348,6 +1350,28 @@ class BannerTests(TestCase):
         BannerSlot.objects.filter(pk=self.home.pk).update(max_live=1)              # full now: only the banner
         part = Client().get("/").content.decode().split('class="adsl adsl-home"')[1].split("</section>")[0]
         self.assertEqual(part.count("adsl-i "), 0)
+
+    def test_our_own_tangaza_nasi_banners_stand_in_for_advertise_here(self):
+        from django.test import Client
+        from django.contrib.staticfiles import finders
+        from core.templatetags.banners import HOUSE_ADS, house_ads
+        for place, pic, alt, until in HOUSE_ADS: self.assertTrue(finders.find(f"img/house-ads/{pic}"), pic)
+        self.assertEqual([len(house_ads(p, date(2026, 12, 28))) for p in ("home", "home_middle", "home_bottom")], [3, 2, 2])
+        self.assertEqual([len(house_ads(p, date(2027, 1, 16))) for p in ("home", "home_middle", "home_bottom")], [1, 1, 1])   # Christmas ones end
+        html = Client().get("/").content.decode()
+        for place in ("home", "home_middle", "home_bottom"):
+            part = html.split(f'class="adsl adsl-{place}"')[1].split("</section>")[0]
+            self.assertEqual(part.count("adsl-i "), 0, place)
+            self.assertEqual(part.count("adsl-h"), len(house_ads(place)), place)
+            self.assertIn(f'href="{reverse("advertise")}#banners"', part)
+        BannerSlot.objects.filter(pk=self.home.pk).update(max_live=2)               # a paid banner comes first, then one of ours
+        self.book(); b = self.pay_and_approve(BannerOrder.objects.get())
+        part = Client().get("/").content.decode().split('class="adsl adsl-home"')[1].split("</section>")[0]
+        self.assertLess(part.index(reverse("banner_click", args=[b.token])), part.index("adsl-h"))
+        self.assertEqual(part.count("adsl-h"), 1)
+        BannerSlot.objects.filter(pk=self.home.pk).update(max_live=1)              # full: only the paid banner
+        part = Client().get("/").content.decode().split('class="adsl adsl-home"')[1].split("</section>")[0]
+        self.assertEqual(part.count("adsl-h"), 0)
 
     def test_staff_can_put_up_a_banner_from_the_dashboard(self):
         from PIL import Image

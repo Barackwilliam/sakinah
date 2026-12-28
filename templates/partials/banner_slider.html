@@ -1,8 +1,11 @@
-{% load i18n lang humanize %}{% if banners or invites %}<section class="adsl adsl-{{ place }}" data-slider aria-roledescription="carousel" aria-label="{% translate 'Adverts' %}">
+{% load i18n lang humanize static %}{% if banners or house or invites %}<section class="adsl adsl-{{ place }}" data-slider aria-roledescription="carousel" aria-label="{% translate 'Adverts' %}">
   <div class="adsl-track" tabindex="-1">
     {% for b in banners %}<a class="adsl-s adsl-b" href="{% url 'banner_click' b.token %}" target="_blank" rel="sponsored noopener" aria-label="{{ b.title|tr }}">
       <img class="adsl-bg" src="{{ b.image.url }}" alt="" aria-hidden="true" loading="lazy" decoding="async">
       <img class="adsl-fg" src="{{ b.image.url }}" alt="{{ b.title|tr }}" loading="lazy" decoding="async"><span class="sb-tag">{% translate "Ad" %}</span></a>{% endfor %}
+    {% for h in house %}<a class="adsl-s adsl-b adsl-h" href="{% url 'advertise' %}#banners" aria-label="{{ h.alt }}">
+      <img class="adsl-bg" src="{% static h.image %}" alt="" aria-hidden="true" loading="lazy" decoding="async">
+      <img class="adsl-fg" src="{% static h.image %}" alt="{{ h.alt }}" loading="lazy" decoding="async"></a>{% endfor %}
     {% for i in invites %}<a class="adsl-s adsl-i v{{ i }}" href="{% url 'advertise' %}#banners">
       <span class="adsl-ic"><svg><use href="{{ icons }}#i-mega"/></svg></span>
       <span class="adsl-t">
