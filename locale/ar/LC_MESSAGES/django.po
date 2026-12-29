@@ -20152,3 +20152,22 @@ msgstr "تُفتح الباقات عندما يصل ملفك إلى %(need)s%%"
 #, python-format
 msgid "You have used this week's call minutes. They come back on %(when)s, or upgrade for more."
 msgstr "لقد استخدمت دقائق مكالمات هذا الأسبوع. ستعود في %(when)s، أو قم بالترقية للمزيد."
+
+#, python-format
+msgid "Free trial: %(n)d message"
+msgid_plural "Free trial: %(n)d messages"
+msgstr[0] "تجربة مجانية: %(n)d رسالة"
+msgstr[1] "تجربة مجانية: %(n)d رسالة"
+msgstr[2] "تجربة مجانية: %(n)d رسالة"
+msgstr[3] "تجربة مجانية: %(n)d رسالة"
+msgstr[4] "تجربة مجانية: %(n)d رسالة"
+msgstr[5] "تجربة مجانية: %(n)d رسالة"
+
+msgid "Modest dress that reflects your religious values"
+msgstr "لباس محتشم يعكس قيمك الدينية"
+
+msgid "Umetumia dakika za simu za wiki hii. Zitarudi wiki ijayo, au ongeza kifurushi."
+msgstr "لقد استخدمت دقائق مكالمات هذا الأسبوع. ستعود الأسبوع القادم، أو قم بترقية باقتك."
+
+msgid "Umetumia dakika zako za bure za simu. Chagua kifurushi ili uendelee kupiga simu."
+msgstr "لقد استخدمت دقائق المكالمات المجانية. اختر باقة لمواصلة الاتصال."

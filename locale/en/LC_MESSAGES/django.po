@@ -19271,3 +19271,18 @@ msgstr ""
 #, python-format
 msgid "You have used this week's call minutes. They come back on %(when)s, or upgrade for more."
 msgstr ""
+
+#, python-format
+msgid "Free trial: %(n)d message"
+msgid_plural "Free trial: %(n)d messages"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Modest dress that reflects your religious values"
+msgstr ""
+
+msgid "Umetumia dakika za simu za wiki hii. Zitarudi wiki ijayo, au ongeza kifurushi."
+msgstr "You have used this week's call minutes. They come back next week, or upgrade your plan."
+
+msgid "Umetumia dakika zako za bure za simu. Chagua kifurushi ili uendelee kupiga simu."
+msgstr "You have used your free call minutes. Choose a package to keep calling."

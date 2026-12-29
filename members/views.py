@@ -177,6 +177,7 @@ def message_block_en(me, other=None):
     """
     if me is None or not me.profile_complete: return _l("Complete your profile before sending messages.")
     has_plan = me.allowance("daily_messages") != 0
+    if not has_plan and me.free_messages_left: return ""          # the one-time free messages after the trial
     sent, got = Message.thread_counts(me.user, other) if other is not None else (0, 0)
     if other is not None and (sent or got):                       # the conversation is already going
         if has_plan or sent < got: return ""
@@ -239,9 +240,11 @@ def messages_page(request, pk=None):
             messages.error(request, message_block_en(me, other))
         elif form.is_valid():
             d = form.cleaned_data
+            free = me.needs_free_message(other)
             msg = Message.objects.create(sender=request.user, to=other, body=d["body"], image=d.get("image"), audio=d.get("voice"),
                                          duration=min(d.get("duration") or 0, 120) if d.get("voice") else 0,
                                          opens=Message.starts_conversation(request.user, other))
+            if free: me.spend_free_message()
             if other.user_id and other.notify_messages:
                 Notification.objects.create(user=other.user, title=f"New {'voice message' if d.get('voice') else 'message'} from {me.name}",
                                             link=reverse("m_messages_with", args=[me.pk]))
@@ -615,10 +618,9 @@ def membership(request):
     current = next((p for p in plans if me.is_premium and p.pk == me.plan_id), free)
     if request.method == "POST" and online and form.is_valid():
         d = form.cleaned_data
-        months, weeks, amount = form.bill()
-        pay = Payment.objects.create(user=request.user, payer_name=me.name, payer_phone=me.phone, kind="premium", plan=d["plan"], months=months,
-                                     weeks=weeks, amount=amount, gateway="pesapal", status="pending",
-                                     description=f"{d['plan'].name} plan, " + ("1 week" if weeks else f"{months} month(s)"))
+        pay = Payment.objects.create(user=request.user, payer_name=me.name, payer_phone=me.phone, kind="premium", plan=d["plan"], months=d["months"],
+                                     amount=d["plan"].price * d["months"], gateway="pesapal", status="pending",
+                                     description=f"{d['plan'].name} plan, {d['months']} month(s)")
         try:
             pesapal.checkout(pay, request, email=request.user.email, phone=me.phone, name=me.name)
             return redirect(pesapal.pay_page(pay))
@@ -629,10 +631,9 @@ def membership(request):
             return redirect(reverse("m_membership") + f"?pay={d['plan'].pk}")
     if request.method == "POST" and not online and form.is_valid():
         d = form.cleaned_data
-        months, weeks, amount = form.bill()
-        Payment.objects.create(user=request.user, payer_name=me.name, payer_phone=d["phone"], kind="premium", plan=d["plan"], months=months,
-            weeks=weeks, amount=amount, gateway=d["gateway"], reference=d["reference"], status="pending",
-            description=f"{d['plan'].name} plan, " + ("1 week" if weeks else f"{months} month(s)") + " (member request)")
+        Payment.objects.create(user=request.user, payer_name=me.name, payer_phone=d["phone"], kind="premium", plan=d["plan"], months=d["months"],
+            amount=d["plan"].price * d["months"], gateway=d["gateway"], reference=d["reference"], status="pending",
+            description=f"{d['plan'].name} plan, {d['months']} month(s) (member request)")
         messages.success(request, _("Asante! We received your payment details. Your plan will be activated once our team confirms the payment."))
         return redirect(reverse("m_membership") + "?tab=history")
     faq = [(_l("How do I pay?"), SiteSetting.load().payment_instructions),
@@ -652,7 +653,7 @@ def membership(request):
     compare = [(t, [t in inc for inc in included]) for t in feats]
     return page(request, "members/membership.html", {"me": me, "plans": plans, "tab": tab, "form": form, "faq": faq, "benefits": benefits,
         "history": Payment.objects.filter(user=request.user).select_related("plan"), "compare": compare, "show_pay": request.method == "POST" or "pay" in request.GET,
-        "current": current, "chosen": chosen, "prices": {str(p.pk): [p.price, p.price_week] for p in plans}, "online": online, "pending": Payment.objects.filter(user=request.user, status="pending").select_related("plan").first()}, "membership", search_hint=_l("Search members, events, topics..."))
+        "current": current, "chosen": chosen, "prices": {str(p.pk): p.price for p in plans}, "online": online, "pending": Payment.objects.filter(user=request.user, status="pending").select_related("plan").first()}, "membership", search_hint=_l("Search members, events, topics..."))
 
 @login_required
 def receipt(request, pk):

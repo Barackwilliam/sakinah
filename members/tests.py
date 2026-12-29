@@ -368,12 +368,12 @@ class CallTests(TestCase):
         self.assertEqual(r.status_code, 403)
         self.assertIn("this week's call minutes", r.json()["error"])
 
-    def test_free_members_get_fifteen_minutes_once(self):
+    def test_free_members_get_ten_minutes_once(self):
         from core.models import Call
         self.client.force_login(self.b)                                              # Aisha: trial over, no plan
         Message.objects.create(sender=self.b, to=self.ma, body="Salaam")
         self.assertEqual(self.start(self.ma).status_code, 200)
-        Call.objects.all().update(status="ended", billed_seconds=15 * 60)
+        Call.objects.all().update(status="ended", billed_seconds=10 * 60)
         r = self.start(self.ma); self.assertEqual(r.status_code, 403)
         self.assertTrue(r.json()["premium"]); self.assertIn("free call minutes", r.json()["error"])
 

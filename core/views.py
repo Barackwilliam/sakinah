@@ -221,7 +221,8 @@ def call_why(mine, other, ok, reason):
     """Why the call buttons are off, in Swahili, so the chat can say it instead of hiding them."""
     if ok or reason == "premium": return ""
     if mine is None: return _l("Kamilisha wasifu wako ili uweze kupiga simu.")
-    if reason == "spent": return _l("Umetumia muda wako wote wa simu leo. Utapata mwingine baada ya masaa 24, au ongeza kifurushi.")
+    if reason == "spent": return _l("Umetumia dakika za simu za wiki hii. Zitarudi wiki ijayo, au ongeza kifurushi.")
+    if reason == "free_spent": return _l("Umetumia dakika zako za bure za simu. Chagua kifurushi ili uendelee kupiga simu.")
     if not other.user_id: return f"{other.first_name} bado hajaanza kutumia simu za Sakinah."
     if reason.startswith("You can't call"): return _l("Huwezi kumpigia simu mwanachama huyu.")
     return _l("Simu haipatikani kwa akaunti hii kwa sasa.")
@@ -237,7 +238,8 @@ def call_block(mine):
     if mine is None: return _l("Kamilisha wasifu wako ili uweze kupiga simu.")
     if mine.call_allowance == 0: return "premium"
     if mine.call_seconds_left == 0:
-        return _l("Umetumia dakika zote za simu za kifurushi chako. Rudia au ongeza kifurushi ili upige tena.")
+        if mine.free_calls: return _l("Umetumia dakika zako za bure za simu. Chagua kifurushi ili uendelee kupiga simu.")
+        return _l("Umetumia dakika za simu za wiki hii. Zitarudi wiki ijayo, au ongeza kifurushi.")
     return ""
 
 def message_block(mine, other=None):
@@ -248,6 +250,7 @@ def message_block(mine, other=None):
     """
     if mine is None or not mine.profile_complete: return _l("Kamilisha wasifu wako ili uweze kutuma ujumbe.")
     has_plan = mine.allowance("daily_messages") != 0
+    if not has_plan and mine.free_messages_left: return ""        # the one-time free messages after the trial
     sent, got = Message.thread_counts(mine.user, other) if other is not None else (0, 0)
     if other is not None and (sent or got):                       # the conversation is already going
         if has_plan or sent < got: return ""
@@ -309,9 +312,11 @@ def thread(request, pk):
             messages.error(request, message_block(mine, other))
         elif form.is_valid():
             d = form.cleaned_data
+            free = bool(mine and mine.needs_free_message(other))
             msg = Message.objects.create(sender=request.user, to=other, body=d["body"], image=d.get("image"), audio=d.get("voice"),
                                          duration=min(d.get("duration") or 0, 120) if d.get("voice") else 0,
                                          opens=Message.starts_conversation(request.user, other))
+            if free: mine.spend_free_message()
             if other.user_id and other.notify_messages and mine:
                 Notification.objects.create(user=other.user, title=f"Ujumbe mpya kutoka {mine.name}", link=reverse("thread", args=[mine.pk]))
             if request.headers.get("x-requested-with") == "fetch":

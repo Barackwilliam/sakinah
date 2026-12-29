@@ -71,8 +71,6 @@ class Plan(models.Model):
     call_minutes = models.IntegerField(default=0, verbose_name=_("Call minutes per week"),
                                        help_text=_("Voice and video call minutes for each week of the plan. 0 = none, -1 = unlimited. "
                                                    "When they are used up the member cannot call until the next week starts; everything else keeps working."))
-    price_week = models.PositiveIntegerField(default=0, verbose_name=_("Price for one week"),
-                                             help_text=_("Members can also pay for a single week of this plan. 0 = monthly only."))
     @property
     def allowance_lines(self):
         """The daily messaging and call allowance, written out for the plan cards."""
@@ -80,6 +78,9 @@ class Plan(models.Model):
         n, mins = self.daily_messages, self.call_minutes
         msgs = (gettext("Start as many chats as you like") if n < 0 else
                 ngettext("Start %(n)d new chat a day", "Start %(n)d new chats a day", n) % {"n": n} if n else gettext("Cannot start a chat"))
+        if not n and not self.price:   # the free plan: a one-time taste once the 7-day trial is over (client's request)
+            n = Member.FREE_MESSAGES
+            msgs = ngettext("Free trial: %(n)d message", "Free trial: %(n)d messages", n) % {"n": n}
         free = 0
         if mins < 0: calls = gettext("Unlimited voice and video calls")
         elif mins: calls = ngettext("%(n)d minute of voice and video calls a week", "%(n)d minutes of voice and video calls a week", mins) % {"n": mins}
@@ -173,6 +174,7 @@ class Member(models.Model):
     calls_from = models.DateTimeField(null=True, blank=True, editable=False)
     call_credit = models.IntegerField(default=0, editable=False)
     calls_out_noticed = models.BooleanField(default=False, editable=False)
+    free_messages_used = models.PositiveSmallIntegerField(default=0, editable=False)   # of Member.FREE_MESSAGES
     plan_end_noticed = models.DateField(null=True, blank=True, editable=False)
     STATUS = [("active", _("Active")), ("rejected", _("Rejected")), ("suspended", _("Suspended")), ("deleting", _("Pending deletion"))]
     status = models.CharField(max_length=10, choices=STATUS, default="active", db_index=True,
@@ -351,8 +353,9 @@ class Member(models.Model):
     # every new account gets a free trial (from the day its profile is complete): unlimited messages with up to TRIAL_PARTNERS people it writes to first,
     # and TRIAL_CALL_MINUTES of voice and video calls each day; when it ends the member is asked to choose a package
     TRIAL_DAYS, TRIAL_PARTNERS, TRIAL_CALL_MINUTES = 7, 5, 60
-    # after the trial, a member without a paid plan still gets FREE_CALL_MINUTES of calls once, ever (client's request, Dec 2026)
-    FREE_CALL_MINUTES = 15
+    # after the trial, a member without a paid plan still gets FREE_CALL_MINUTES of calls and FREE_MESSAGES messages once,
+    # ever: they do not come back (client's request, 29 Dec 2026)
+    FREE_CALL_MINUTES, FREE_MESSAGES = 10, 10
     @property
     def profile_complete(self): return self.profile_completed_at is not None
     @property
@@ -399,6 +402,21 @@ class Member(models.Model):
     def free_calls(self):
         """The one-time free call minutes: the trial is over and there is no paid plan."""
         return self.trial_over
+
+    @property
+    def free_messages_left(self):
+        """The one-time free messages still unused (0 while on the trial or a paid plan)."""
+        return max(0, self.FREE_MESSAGES - self.free_messages_used) if self.trial_over else 0
+
+    def needs_free_message(self, other):
+        """True when writing to `other` now spends one of the free messages: no plan, and not an answer the reply rule allows."""
+        if not self.trial_over or self.allowance("daily_messages") != 0: return False
+        sent, got = Message.thread_counts(self.user, other)
+        return not ((sent or got) and sent < got)
+
+    def spend_free_message(self):
+        type(self).objects.filter(pk=self.pk).update(free_messages_used=models.F("free_messages_used") + 1)
+        self.free_messages_used += 1
 
     CALL_WEEK = timedelta(days=7)
 
@@ -740,7 +758,6 @@ class Payment(models.Model):
     kind = models.CharField(max_length=12, choices=KINDS, default="premium")
     plan = models.ForeignKey(Plan, on_delete=models.SET_NULL, null=True, blank=True)
     months = models.PositiveSmallIntegerField(default=1)
-    weeks = models.PositiveSmallIntegerField(default=0, help_text=_("Set for a weekly plan payment (then months is 0)."))
     description = models.CharField(max_length=160, blank=True)
     amount = models.PositiveIntegerField()
     gateway = models.CharField(max_length=10, choices=GATEWAYS, default="mpesa")
@@ -769,9 +786,7 @@ class Payment(models.Model):
         if self.status != "completed" or self.kind != "premium" or not self.plan_id or member is None: return False
         start = max(member.premium_until or timezone.localdate(), timezone.localdate())
         per = SiteSetting.load().days_per_month
-        if self.weeks:  # a weekly plan
-            end = start + timedelta(days=7 * self.weeks)
-        elif per == 30:   # real months: same day next month
+        if per == 30:   # real months: same day next month
             y, m = divmod(start.month - 1 + self.months, 12)
             y, m = start.year + y, m + 1
             end = start.replace(year=y, month=m, day=min(start.day, calendar.monthrange(y, m)[1]))

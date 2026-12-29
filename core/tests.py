@@ -531,7 +531,7 @@ class PublicChatTests(TestCase):
         Call.objects.create(caller=self.me, callee=self.her_user, status="ended", billed_seconds=300)
         r = self.client.get(self.url(self.her))
         self.assertContains(r, 'class="ch-ib off"', count=2)
-        self.assertContains(r, "Umetumia muda wako wote wa simu leo")
+        self.assertContains(r, "Umetumia dakika za simu za wiki hii")
         # a plan with no call time at all points at the plans instead
         Plan.objects.filter(pk=self.plan.pk).update(call_minutes=0)
         self.assertContains(self.client.get(self.url(self.her)), "ch-ib up")
@@ -627,6 +627,7 @@ class PlanAllowanceTests(TestCase):
         return self.client.post(reverse("thread", args=[self.her.pk]), {"body": body})
 
     def test_a_member_without_a_plan_can_read_but_not_send(self):
+        Member.objects.filter(pk=self.mine.pk).update(free_messages_used=Member.FREE_MESSAGES)   # the free messages are used
         r = self.client.get(reverse("thread", args=[self.her.pk]))
         self.assertContains(r, "hakikuruhusu kuanzisha mazungumzo")
         self.send()
@@ -714,19 +715,26 @@ class PlanAllowanceTests(TestCase):
         self.mine.refresh_from_db()
         self.assertEqual(self.mine.call_seconds_left, 300)                  # a new week, the full minutes again
 
-    def test_one_week_of_a_plan(self):
-        plan = Plan.objects.create(name="Bronze", price=30000, price_week=10000, daily_messages=-1, call_minutes=60)
-        pay = Payment.objects.create(user=self.me, payer_name="Juma", amount=10000, kind="premium", plan=plan, months=0, weeks=1, status="completed")
-        pay.activate(); self.mine.refresh_from_db()
-        self.assertEqual(self.mine.premium_until, timezone.localdate() + timedelta(days=7))
-        self.assertEqual(self.mine.call_minutes_left, 60)
+    def test_after_the_trial_ten_free_messages_once(self):
+        """No plan, trial over: 10 messages that can start or keep a chat going, then only the free answers; they never come back."""
+        self.assertEqual(self.mine.free_messages_left, 10)
+        for i in range(10): self.send(f"Ujumbe {i}")
+        self.assertEqual(Message.objects.filter(sender=self.me).count(), 10)
+        self.mine.refresh_from_db(); self.assertEqual(self.mine.free_messages_left, 0)
+        self.send("wa kumi na moja")
+        self.assertEqual(Message.objects.filter(sender=self.me).count(), 10)
+        other = Member.objects.create(user=User.objects.create_user("zuhura3"), name="Zuhura Ali", age=26, gender="F", city="Arusha")
+        Message.objects.create(sender=other.user, to=self.mine, body="Salaam")
+        self.client.post(reverse("thread", args=[other.pk]), {"body": "Waalaikum salaam"})   # answering is still free
+        self.assertEqual(Message.objects.filter(sender=self.me).count(), 11)
+        self.mine.refresh_from_db(); self.assertEqual(self.mine.free_messages_used, 10)
 
     @override_settings(LANGUAGE_CODE="en")
     def test_the_plan_card_prints_the_allowance(self):
         plan = Plan.objects.create(name="Gold test", price=50000, daily_messages=100, call_minutes=5)
         self.assertEqual(plan.allowance_lines, [(True, "Start 100 new chats a day"), (True, "5 minutes of voice and video calls a week")])
         free = Plan.objects.create(name="Free test", price=0)
-        self.assertEqual(free.allowance_lines, [(False, "Cannot start a chat"), (True, "Free trial: 15 minutes of voice and video calls")])
+        self.assertEqual(free.allowance_lines, [(True, "Free trial: 10 messages"), (True, "Free trial: 10 minutes of voice and video calls")])
 
 
 @override_settings(LANGUAGE_CODE="sw")   # these check the Swahili wording, so they browse the site in Swahili
@@ -740,6 +748,8 @@ class ReplyRuleTests(TestCase):
         self.plan = Plan.objects.create(name="Gold", price=50000, daily_messages=2, call_minutes=5)
         self.client.force_login(self.me)                      # Hamisi has no plan
         from core.testing import ready_all; ready_all(self)
+        Member.objects.filter(pk=self.mine.pk).update(free_messages_used=Member.FREE_MESSAGES)   # and has used his 10 free messages
+        self.mine.refresh_from_db()
 
     def url(self, m): return reverse("thread", args=[m.pk])
     def paid(self, member):
@@ -1126,17 +1136,6 @@ class PesapalTests(TestCase):
         self.assertEqual((order["id"], order["currency"], order["amount"], order["notification_id"]), (p.invoice_no, "TZS", 450, "ipn-123"))
         self.assertTrue(order["callback_url"].endswith(reverse("pesapal_callback")))
         self.assertEqual(order["billing_address"]["phone_number"], "0712000111")
-
-    def test_one_week_is_paid_at_the_weekly_price(self):
-        Plan.objects.filter(pk=self.gold.pk).update(price_week=60)
-        self.buy_gold(months=0)
-        p = Payment.objects.get()
-        self.assertEqual((p.amount, p.months, p.weeks), (60, 0, 1))
-        self.assertContains(self.client.get(reverse("pay", args=[p.invoice_no])), "1 week of membership")
-
-    def test_a_plan_without_a_weekly_price_is_monthly_only(self):
-        r = self.buy_gold(months=0)
-        self.assertEqual(r.status_code, 200); self.assertFalse(Payment.objects.exists())
 
     def test_a_completed_payment_activates_the_plan_for_three_days_a_month(self):
         self.buy_gold()
@@ -1736,9 +1735,10 @@ class FreeTrialTests(TestCase):
         self.write(self.others[0])
         Member.objects.filter(pk=self.mine.pk).update(profile_completed_at=timezone.now() - timedelta(days=8))   # the trial counts from here
         self.mine.refresh_from_db()
-        self.assertTrue(self.mine.trial_over); self.assertEqual(self.mine.call_allowance, 15 * 60)   # the one-time free call minutes
-        self.write(self.others[0], "bado nipo")
-        self.assertEqual(Message.objects.filter(sender=self.me).count(), 1)
+        self.assertTrue(self.mine.trial_over); self.assertEqual(self.mine.call_allowance, 10 * 60)   # the one-time free call minutes
+        self.write(self.others[0], "bado nipo")                          # one of the 10 free messages
+        self.assertEqual(Message.objects.filter(sender=self.me).count(), 2)
+        self.mine.refresh_from_db(); self.assertEqual(self.mine.free_messages_left, 9)
         r = self.client.get(reverse("m_dashboard"))
         self.assertContains(r, reverse("m_membership")); self.assertContains(r, "trialbar over")
 

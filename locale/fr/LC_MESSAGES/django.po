@@ -20635,3 +20635,18 @@ msgstr "Les forfaits s'ouvrent quand votre profil atteint %(need)s %%"
 #, python-format
 msgid "You have used this week's call minutes. They come back on %(when)s, or upgrade for more."
 msgstr "Vous avez utilisé les minutes d'appel de cette semaine. Elles reviennent le %(when)s, ou passez à un forfait supérieur."
+
+#, python-format
+msgid "Free trial: %(n)d message"
+msgid_plural "Free trial: %(n)d messages"
+msgstr[0] "Essai gratuit : %(n)d message"
+msgstr[1] "Essai gratuit : %(n)d messages"
+
+msgid "Modest dress that reflects your religious values"
+msgstr "Tenue modeste qui reflète vos valeurs religieuses"
+
+msgid "Umetumia dakika za simu za wiki hii. Zitarudi wiki ijayo, au ongeza kifurushi."
+msgstr "Vous avez utilisé les minutes d'appel de cette semaine. Elles reviennent la semaine prochaine, ou passez à un forfait supérieur."
+
+msgid "Umetumia dakika zako za bure za simu. Chagua kifurushi ili uendelee kupiga simu."
+msgstr "Vous avez utilisé vos minutes d'appel gratuites. Choisissez un forfait pour continuer à appeler."

@@ -20412,3 +20412,18 @@ msgstr "Vifurushi vinafunguka profile yako ikifika %(need)s%%"
 #, python-format
 msgid "You have used this week's call minutes. They come back on %(when)s, or upgrade for more."
 msgstr "Umetumia dakika za simu za wiki hii. Zitarudi tarehe %(when)s, au panda kifurushi upate zaidi."
+
+#, python-format
+msgid "Free trial: %(n)d message"
+msgid_plural "Free trial: %(n)d messages"
+msgstr[0] "Majaribio ya bure: ujumbe %(n)d"
+msgstr[1] "Majaribio ya bure: jumbe %(n)d"
+
+msgid "Modest dress that reflects your religious values"
+msgstr "Mavazi ya staha yanayoakisi maadili yako ya kidini"
+
+msgid "Umetumia dakika za simu za wiki hii. Zitarudi wiki ijayo, au ongeza kifurushi."
+msgstr "Umetumia dakika za simu za wiki hii. Zitarudi wiki ijayo, au ongeza kifurushi."
+
+msgid "Umetumia dakika zako za bure za simu. Chagua kifurushi ili uendelee kupiga simu."
+msgstr "Umetumia dakika zako za bure za simu. Chagua kifurushi ili uendelee kupiga simu."

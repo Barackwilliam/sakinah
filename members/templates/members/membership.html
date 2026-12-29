@@ -22,12 +22,12 @@
     <section class="box paybox" id="pay">
       <h3 class="bh"><svg class="mag"><use href="{{ micons }}#m-card"/></svg>{% translate "Upgrade your plan" %}<a class="ed" href="?tab={{ tab }}">{% translate "Close" %}</a></h3>
       {% if chosen %}<div class="pchosen {{ chosen.style }}">{% if chosen.icon %}<img src="{{ chosen.icon.url }}" alt="">{% else %}<img src="{% static 'img/member/plan' %}{{ chosen.icon_n }}.jpg" alt="">{% endif %}
-        <div><h4>{{ chosen.name|tr }}</h4><div class="pp"><b>{% blocktranslate with price=chosen.price|intcomma %}TSh {{ price }}{% endblocktranslate %}</b><span>{{ chosen.period|tr }}</span>{% if chosen.price_week %}<small class="pwk">{% blocktranslate with price=chosen.price_week|intcomma %}or TSh {{ price }} for one week{% endblocktranslate %}</small>{% endif %}</div>
+        <div><h4>{{ chosen.name|tr }}</h4><div class="pp"><b>{% blocktranslate with price=chosen.price|intcomma %}TSh {{ price }}{% endblocktranslate %}</b><span>{{ chosen.period|tr }}</span></div>
         <ul class="tlist">{% for ok, t in chosen.feature_list %}{% if ok %}<li><svg><use href="{{ micons }}#m-check-c"/></svg>{{ t }}</li>{% endif %}{% endfor %}</ul></div></div>{% endif %}
       <div class="pay-g">
         {% if online %}
-        <div class="pay-how"><b>{% translate "Pay for a week or several months" %}</b>
-          <ol><li>{% translate "Choose your plan and how long: one week, or one or more months." %}</li><li>{% translate "Pay on Pesapal's secure page with M-Pesa, Airtel Money, Mixx by Yas, HaloPesa or card." %}</li><li>{% translate "Your plan is activated automatically as soon as the payment is complete." %}</li></ol></div>
+        <div class="pay-how"><b>{% translate "Pay for several months" %}</b>
+          <ol><li>{% translate "Choose your plan and how many months." %}</li><li>{% translate "Pay on Pesapal's secure page with M-Pesa, Airtel Money, Mixx by Yas, HaloPesa or card." %}</li><li>{% translate "Your plan is activated automatically as soon as the payment is complete." %}</li></ol></div>
         {% else %}
         <div class="pay-how"><b>{% translate "How to pay" %}</b><p>{{ site.payment_instructions|tr|linebreaksbr }}</p>
           <ol><li>{% translate "Pay the amount for your plan by mobile money or bank." %}</li><li>{% translate "Enter the phone number and the transaction reference below." %}</li><li>{% translate "Our team confirms the payment and activates your plan." %}</li></ol></div>
@@ -50,7 +50,7 @@
         {% if p.popular %}<span class="pop-tag">{% translate "Most Popular" %}</span>{% endif %}
         {% if p.icon %}<img loading="lazy" decoding="async" src="{{ p.icon.url }}" alt="">{% else %}<img loading="lazy" decoding="async" src="{% static 'img/member/plan' %}{{ p.icon_n }}.jpg" alt="">{% endif %}
         <h3>{{ p.name|tr }}</h3><small>{{ p.tagline|tr|default:"&nbsp;" }}</small>
-        <div class="pp"><b>{% blocktranslate with price=p.price|intcomma %}TSh {{ price }}{% endblocktranslate %}</b><span>{{ p.period|tr }}</span>{% if p.price_week %}<small class="pwk">{% blocktranslate with price=p.price_week|intcomma %}or TSh {{ price }} for one week{% endblocktranslate %}</small>{% endif %}</div>
+        <div class="pp"><b>{% blocktranslate with price=p.price|intcomma %}TSh {{ price }}{% endblocktranslate %}</b><span>{{ p.period|tr }}</span></div>
         <ul class="tlist">{% for ok, t in p.feature_list %}{% if ok %}<li><svg><use href="{{ micons }}#m-check-c"/></svg>{{ t }}</li>{% endif %}{% endfor %}</ul>
         {% if not p.price %}<span class="btn pbtn curb">{% if p.pk == current.pk %}{% translate "Current Plan" %}{% else %}{% translate "Free Plan" %}{% endif %}</span>
         {% elif p.pk == current.pk and not online %}<span class="btn pbtn curb">{% translate "Current Plan" %}</span>
@@ -94,7 +94,7 @@
 
     {% if tab == 'history' %}
     <section class="box tbl-wrap"><table class="ctable hist"><thead><tr><th>{% translate "Invoice" %}</th><th>{% translate "Date" %}</th><th>{% translate "Plan" %}</th><th>{% translate "Amount" %}</th><th>{% translate "Paid with" %}</th><th>{% translate "Status" %}</th><th></th></tr></thead>
-      <tbody>{% for p in history %}<tr><td>{{ p.invoice_no }}</td><td>{{ p.created|date:"j M Y" }}</td><td>{{ p.plan.name|tr|default:p.get_kind_display }}{% if p.weeks %} {% translate "&middot; 1 week" %}{% elif p.months %} {% blocktranslate with months=p.months %}&middot; {{ months }} mo{% endblocktranslate %}{% endif %}</td><td>{% blocktranslate with amount=p.amount|intcomma %}TSh {{ amount }}{% endblocktranslate %}</td>
+      <tbody>{% for p in history %}<tr><td>{{ p.invoice_no }}</td><td>{{ p.created|date:"j M Y" }}</td><td>{{ p.plan.name|tr|default:p.get_kind_display }}{% if p.months %} {% blocktranslate with months=p.months %}&middot; {{ months }} mo{% endblocktranslate %}{% endif %}</td><td>{% blocktranslate with amount=p.amount|intcomma %}TSh {{ amount }}{% endblocktranslate %}</td>
         <td>{{ p.get_gateway_display }}</td><td><span class="stt {{ p.status }}">{{ p.get_status_display }}</span></td><td>{% if p.status == 'completed' %}<a class="mag" href="{% url 'm_receipt' p.pk %}" target="_blank">{% translate "Receipt" %}</a>{% endif %}</td></tr>
       {% empty %}<tr><td colspan="7" class="empty">{% translate "No payments yet." %}</td></tr>{% endfor %}</tbody></table></section>
     {% endif %}
@@ -121,9 +121,7 @@
 {% block scripts %}{{ prices|json_script:"plan-prices" }}<script>
 (function(){var f=document.querySelector('.paybox form');if(!f)return;var prices=JSON.parse(document.getElementById('plan-prices').textContent);
 var pl=f.querySelector('[name=plan]'),mo=f.querySelector('[name=months]'),out=document.getElementById('paytotal');
-// prices[plan] = [per month, per week (0 = monthly only)]; "0" in the length list means one week
-function upd(){var p=prices[pl.value]||[0,0],w=mo.querySelector('option[value="0"]');if(w){w.disabled=!p[1];if(!p[1]&&mo.value==='0')mo.value='1'}
-  var v=mo.value==='0'?p[1]:p[0]*(+mo.value||1);out.textContent=v?'TSh '+v.toLocaleString('en-US'):'—'}pl.onchange=mo.onchange=upd;upd();
+function upd(){var v=(prices[pl.value]||0)*(+mo.value||1);out.textContent=v?'TSh '+v.toLocaleString('en-US'):'—'}pl.onchange=mo.onchange=upd;upd();
 var b=document.getElementById('pay');if(b)b.scrollIntoView({block:'start'});})();
 // one tap on Pay starts the payment: stop double taps and show that the payment page is opening
 document.querySelectorAll('form.buy').forEach(function(f){f.addEventListener('submit',function(e){var btn=f.querySelector('button');
