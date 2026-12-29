@@ -20445,3 +20445,21 @@ msgstr "Sheria zetu kwa jamii ya heshima inayozingatia maadili ya kiimani na kid
 
 msgid "Be seen next to services that share faith and family values, on a respectful platform."
 msgstr "Onekana pamoja na huduma zinazoshiriki maadili ya kiimani na ya familia, kwenye jukwaa la heshima."
+
+msgid "Your profile is complete - welcome to Sakinah! Choose a package now, or start with your 3-day free trial."
+msgstr "Wasifu wako umekamilika - karibu Sakinah! Chagua kifurushi sasa, au anza na siku 3 za majaribio bure."
+
+msgid "Your 3-day free trial has ended. Choose a package to keep calling."
+msgstr "Siku 3 zako za majaribio bure zimeisha. Chagua kifurushi ili uendelee kupiga simu."
+
+msgid "Your 3-day free trial has ended"
+msgstr "Siku 3 zako za majaribio bure zimeisha"
+
+msgid "Your 3-day free trial has ended. Choose a package to keep starting conversations - answering someone is always free."
+msgstr "Siku 3 zako za majaribio bure zimeisha. Chagua kifurushi ili uendelee kuanzisha mazungumzo - kumjibu mtu ni bure daima."
+
+msgid "Well done! Your 3-day free trial has started"
+msgstr "Hongera! Majaribio yako ya bure ya siku 3 yameanza"
+
+msgid "Pick a package now, or start with your 3-day free trial and upgrade any time."
+msgstr "Chagua kifurushi sasa, au anza na siku 3 za majaribio bure kisha upandishe wakati wowote."

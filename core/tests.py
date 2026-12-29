@@ -1711,7 +1711,7 @@ class FreeTrialTests(TestCase):
         return self.client.post(reverse("thread", args=[other.pk]), {"body": body})
 
     def test_five_people_then_ask_for_a_package(self):
-        self.assertTrue(self.mine.on_trial); self.assertEqual(self.mine.trial_days_left, 7)
+        self.assertTrue(self.mine.on_trial); self.assertEqual(self.mine.trial_days_left, 3)   # 3 days (client, 29 Dec 2026)
         for o in self.others[:5]: self.write(o)
         for _ in range(10): self.write(self.others[0], "tena")           # messages in a started chat are unlimited
         self.assertEqual(Message.objects.filter(sender=self.me).count(), 15)
@@ -2358,3 +2358,17 @@ class OtherGenderOnlyTests(TestCase):
         from members.calls import call_permission
         self.assertFalse(call_permission(self.juma, self.ali)[0])
         self.assertEqual(self.client.get(reverse("member", args=[self.amina.pk])).status_code, 200)
+
+    def test_partner_preferences_decide_who_comes_first(self):
+        """The preferred age range filters and the preferred place comes first (client's request, 29 Dec 2026)."""
+        mk = lambda n, age, city: Member.objects.create(user=User.objects.create_user(n), name=n.title() + " Pref", age=age, gender="F",
+                                                         city=city, profile_completed_at=timezone.now() - timedelta(days=30))
+        old, near, far = mk("mzee", 45, "Arusha"), mk("karibu", 27, "Mwanza"), mk("mbali", 28, "Arusha")
+        Member.objects.filter(pk=self.juma.pk).update(pref_age_min=22, pref_age_max=32, pref_location="Mwanza")
+        r = self.client.get(reverse("m_find"))
+        names = [m.name for m in r.context["members"]]
+        self.assertNotIn("Mzee Pref", names)
+        self.assertLess(names.index("Karibu Pref"), names.index("Mbali Pref"))
+        r = self.client.get(reverse("matches"))
+        names = [m.name for m in r.context["page"]]
+        self.assertNotIn("Mzee Pref", names); self.assertEqual(names[0], "Karibu Pref")

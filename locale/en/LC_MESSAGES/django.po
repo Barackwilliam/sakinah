@@ -19304,3 +19304,21 @@ msgstr ""
 
 msgid "Be seen next to services that share faith and family values, on a respectful platform."
 msgstr ""
+
+msgid "Your profile is complete - welcome to Sakinah! Choose a package now, or start with your 3-day free trial."
+msgstr ""
+
+msgid "Your 3-day free trial has ended. Choose a package to keep calling."
+msgstr ""
+
+msgid "Your 3-day free trial has ended"
+msgstr ""
+
+msgid "Your 3-day free trial has ended. Choose a package to keep starting conversations - answering someone is always free."
+msgstr ""
+
+msgid "Well done! Your 3-day free trial has started"
+msgstr ""
+
+msgid "Pick a package now, or start with your 3-day free trial and upgrade any time."
+msgstr "Pick a package to get more matches and features, or continue for free and upgrade any time."

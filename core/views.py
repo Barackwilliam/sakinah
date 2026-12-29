@@ -72,10 +72,14 @@ def matches(request):
     if seek in ("F", "M"): qs = qs.filter(gender=seek)
     if q.get("age") in AGES:
         lo, hi = AGES[q["age"]]; qs = qs.filter(age__gte=lo, age__lte=hi)
+    elif mine and mine.pref_age_min and mine.pref_age_max:   # a member's partner preferences decide by default (client's request)
+        qs = qs.filter(age__gte=mine.pref_age_min, age__lte=mine.pref_age_max)
     qs = filter_place(qs, q)
     if q.get("religion"): qs = qs.filter(religion=q["religion"])
     if q.get("verified"): qs = qs.filter(verified=True)
-    qs = qs.annotate(extra_photos=Count("photos")).order_by(*Member._meta.ordering, "pk")
+    from members.data import by_preference
+    qs, pref = by_preference(qs, mine) if mine and not (q.get("city") or q.get("country")) else (qs, False)
+    qs = qs.annotate(extra_photos=Count("photos")).order_by(*(["pref_place"] if pref else []), *Member._meta.ordering, "pk")
     page = Paginator(qs, 12).get_page(q.get("page"))
     params = q.copy(); params.pop("page", None)
     return render(request, "matches.html", {"page": page, "locations": LOCATIONS, "countries": country_choices(), "ages": AGES, "f": q, "seek": seek, "religions": Member.RELIGION,

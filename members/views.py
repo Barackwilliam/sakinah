@@ -116,7 +116,8 @@ def find(request):
     if g.get("verified") == "1": qs = qs.filter(verified=True)
     if g.get("online") == "1": qs = qs.filter(show_online=True, last_seen__gte=timezone.now() - timedelta(minutes=5))
     sort = g.get("sort", "newest")
-    qs = qs.order_by({"newest": "-joined", "age": "age", "compat": "-compatibility", "active": "-last_seen"}.get(sort, "-joined"), "pk")
+    qs, pref = data.by_preference(qs, me) if not (g.get("city") or g.get("country")) else (qs, False)   # preferred place first
+    qs = qs.order_by(*(["pref_place"] if pref else []), {"newest": "-joined", "age": "age", "compat": "-compatibility", "active": "-last_seen"}.get(sort, "-joined"), "pk")
     if "page" not in g and any(g.get(k) for k in ("q", "country", "city", "marital", "education", "profession", "practice", "body", "age_min")):
         parts = ([f"\u201c{g['q']}\u201d"] if g.get("q") else []) + [f"{g.get('age_min')}-{g.get('age_max', '')} yrs"] * bool(g.get("age_min"))
         if g.get("country") in COUNTRY_CODES: parts.append(country_name(g["country"]))
@@ -187,7 +188,7 @@ def message_block_en(me, other=None):
         return f"You have answered their message. Wait for {other.first_name} to write again, or upgrade to write whenever you like."
     if not has_plan:
         if me.trial_over:
-            return _l("Your 7-day free trial has ended. Choose a package to keep starting conversations - answering someone is always free.")
+            return _l("Your 3-day free trial has ended. Choose a package to keep starting conversations - answering someone is always free.")
         return _l("Your plan cannot start a conversation. Upgrade to write first - answering someone is always free.")
     if me.on_trial and me.messages_left == 0:
         return _l("Your free trial lets you start conversations with 5 people, and you have reached them. Choose a package to write to more.")
@@ -199,7 +200,7 @@ def call_block_en(me):
     """Why this member may not place a call right now, or "" when they may."""
     if me is None or not me.profile_complete: return _l("Complete your profile before calling.")
     if me.call_allowance == 0:
-        if me.trial_over: return _l("Your 7-day free trial has ended. Choose a package to keep calling.")
+        if me.trial_over: return _l("Your 3-day free trial has ended. Choose a package to keep calling.")
         return _l("Your plan does not include calls. Upgrade to call other members.")
     if me.on_trial and me.call_seconds_left == 0:
         return _l("You have used today's free hour of calls. It starts again at midnight, or choose a package.")

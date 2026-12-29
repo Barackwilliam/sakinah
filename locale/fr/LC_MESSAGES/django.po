@@ -20668,3 +20668,21 @@ msgstr "Nos règles pour une communauté respectueuse des valeurs de foi et reli
 
 msgid "Be seen next to services that share faith and family values, on a respectful platform."
 msgstr "Soyez visible à côté de services qui partagent des valeurs de foi et de famille, sur une plateforme respectueuse."
+
+msgid "Your profile is complete - welcome to Sakinah! Choose a package now, or start with your 3-day free trial."
+msgstr "Votre profil est complet - bienvenue sur Sakinah ! Choisissez un forfait maintenant, ou commencez par votre essai gratuit de 3 jours."
+
+msgid "Your 3-day free trial has ended. Choose a package to keep calling."
+msgstr "Votre essai gratuit de 3 jours est terminé. Choisissez un forfait pour continuer à appeler."
+
+msgid "Your 3-day free trial has ended"
+msgstr "Votre essai gratuit de 3 jours est terminé"
+
+msgid "Your 3-day free trial has ended. Choose a package to keep starting conversations - answering someone is always free."
+msgstr "Votre essai gratuit de 3 jours est terminé. Choisissez un forfait pour continuer à lancer des conversations - répondre reste toujours gratuit."
+
+msgid "Well done! Your 3-day free trial has started"
+msgstr "Bravo ! Votre essai gratuit de 3 jours a commencé"
+
+msgid "Pick a package now, or start with your 3-day free trial and upgrade any time."
+msgstr "Choisissez un forfait maintenant, ou commencez par l’essai gratuit de 3 jours et passez à un forfait quand vous voulez."

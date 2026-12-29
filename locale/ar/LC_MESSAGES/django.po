@@ -20189,3 +20189,21 @@ msgstr "قواعدنا لمجتمع محترم يحافظ على القيم ال
 
 msgid "Be seen next to services that share faith and family values, on a respectful platform."
 msgstr "اظهر بجانب خدمات تشاركك القيم الإيمانية والعائلية، على منصة محترمة."
+
+msgid "Your profile is complete - welcome to Sakinah! Choose a package now, or start with your 3-day free trial."
+msgstr "اكتمل ملفك - مرحبًا بك في سكينة! اختر باقة الآن، أو ابدأ بالتجربة المجانية لمدة 3 أيام."
+
+msgid "Your 3-day free trial has ended. Choose a package to keep calling."
+msgstr "انتهت فترتك التجريبية المجانية لمدة 3 أيام. اختر باقة لمواصلة الاتصال."
+
+msgid "Your 3-day free trial has ended"
+msgstr "انتهت فترتك التجريبية المجانية لمدة 3 أيام"
+
+msgid "Your 3-day free trial has ended. Choose a package to keep starting conversations - answering someone is always free."
+msgstr "انتهت فترتك التجريبية المجانية لمدة 3 أيام. اختر باقة لمواصلة بدء المحادثات - الرد على أي شخص مجاني دائمًا."
+
+msgid "Well done! Your 3-day free trial has started"
+msgstr "أحسنت! بدأت تجربتك المجانية لمدة 3 أيام"
+
+msgid "Pick a package now, or start with your 3-day free trial and upgrade any time."
+msgstr "اختر باقة الآن، أو ابدأ بالتجربة المجانية لمدة 3 أيام وقم بالترقية في أي وقت."

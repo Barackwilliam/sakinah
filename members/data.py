@@ -112,6 +112,14 @@ def check_complete(member):
     type(member).objects.filter(pk=member.pk).update(profile_completed_at=member.profile_completed_at)
     return True
 
+def by_preference(qs, member):
+    """Partner preferences first (client's request, 29 Dec 2026): people in the member's preferred place come first.
+    Returns (queryset, True) when it added the `pref_place` sort key, (queryset, False) when there is no preferred place."""
+    from django.db.models import Case, IntegerField, Value, When
+    loc = (getattr(member, "pref_location", "") or "").strip()
+    if not loc or loc.lower() in ("anywhere", "popote", "any", "yoyote", "mahali popote"): return qs, False
+    return qs.annotate(pref_place=Case(When(city__iexact=loc, then=Value(0)), default=Value(1), output_field=IntegerField())), True
+
 def suggestions(user, member, limit=8):
     qs = Member.objects.exclude(pk=getattr(member, "pk", None)).exclude(pk__in=blocked_ids(user)).exclude(profile_visibility="hidden")
     qs = qs.filter(show_in_search=True, status="active")
@@ -119,7 +127,8 @@ def suggestions(user, member, limit=8):
         qs = qs.filter(gender="M" if member.gender == "F" else "F", religion=member.religion).exclude(pk__in=i_liked(user).values("pk"))
         if member.pref_age_min: qs = qs.filter(age__gte=member.pref_age_min)
         if member.pref_age_max: qs = qs.filter(age__lte=member.pref_age_max)
-    return qs.order_by("-verified", "-compatibility", "-joined")[:limit]
+    qs, pref = by_preference(qs, member)
+    return qs.order_by(*(["pref_place"] if pref else []), "-verified", "-compatibility", "-joined")[:limit]
 
 def period_filter(qs, field, key):
     now = timezone.now()

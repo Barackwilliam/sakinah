@@ -78,13 +78,13 @@ class Plan(models.Model):
         n, mins = self.daily_messages, self.call_minutes
         msgs = (gettext("Start as many chats as you like") if n < 0 else
                 ngettext("Start %(n)d new chat a day", "Start %(n)d new chats a day", n) % {"n": n} if n else gettext("Cannot start a chat"))
-        if not n and not self.price:   # the free plan: a one-time taste once the 7-day trial is over (client's request)
+        if not n and not self.price:   # the free plan: a one-time taste once the 3-day trial is over (client's request)
             n = Member.FREE_MESSAGES
             msgs = ngettext("Free trial: %(n)d message", "Free trial: %(n)d messages", n) % {"n": n}
         free = 0
         if mins < 0: calls = gettext("Unlimited voice and video calls")
         elif mins: calls = ngettext("%(n)d minute of voice and video calls a week", "%(n)d minutes of voice and video calls a week", mins) % {"n": mins}
-        elif not self.price:   # the free plan: a one-time taste of calls once the 7-day trial is over (client's request)
+        elif not self.price:   # the free plan: a one-time taste of calls once the 3-day trial is over (client's request)
             free = Member.FREE_CALL_MINUTES
             calls = ngettext("Free trial: %(n)d minute of voice and video calls", "Free trial: %(n)d minutes of voice and video calls", free) % {"n": free}
         else: calls = gettext("No voice or video calls")
@@ -355,7 +355,7 @@ class Member(models.Model):
 
     # every new account gets a free trial (from the day its profile is complete): unlimited messages with up to TRIAL_PARTNERS people it writes to first,
     # and TRIAL_CALL_MINUTES of voice and video calls each day; when it ends the member is asked to choose a package
-    TRIAL_DAYS, TRIAL_PARTNERS, TRIAL_CALL_MINUTES = 7, 5, 60
+    TRIAL_DAYS, TRIAL_PARTNERS, TRIAL_CALL_MINUTES = 3, 5, 60   # 3 days (client's request, 29 Dec 2026; it was 7)
     # after the trial, a member without a paid plan still gets FREE_CALL_MINUTES of calls and FREE_MESSAGES messages once,
     # ever: they do not come back (client's request, 29 Dec 2026)
     FREE_CALL_MINUTES, FREE_MESSAGES = 10, 10

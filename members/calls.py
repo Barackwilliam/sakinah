@@ -90,7 +90,7 @@ def start(request, pk):
     if not ok:
         if reason == "premium":
             return JsonResponse({"ok": False, "premium": True, "url": reverse("m_membership"),
-                                 "error": _("Your 7-day free trial has ended. Choose a package to keep calling.") if me.trial_over
+                                 "error": _("Your 3-day free trial has ended. Choose a package to keep calling.") if me.trial_over
                                           else _("Your plan does not include calls. Upgrade to call other members.")}, status=403)
         if reason == "spent":
             from members.views import spent_text

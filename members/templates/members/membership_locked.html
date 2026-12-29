@@ -3,7 +3,7 @@
 {% include "members/_banner.html" with icon="crown" title=_("Membership") sub=_("Choose a membership plan to unlock more features and find your life partner easily.") quote=_("Na Mwenyezi Mungu aliwaumba kwa jozi.") ref=_("Qur'an 78:8") art="mosque" %}
 {% if welcome %}<div class="wstep">
   <span class="wstep-ic"><svg><use href="{{ micons }}#m-crown"/></svg></span>
-  <div class="wstep-t"><b>{% translate "Well done! Your 7-day free trial has started" %}</b>
+  <div class="wstep-t"><b>{% translate "Well done! Your 3-day free trial has started" %}</b>
     <p>{% blocktranslate %}You can now search, send messages and call. Packages open once your profile reaches {{ need }}%.{% endblocktranslate %}</p></div>
   <a class="btn" href="{% url 'm_find' %}">{% translate "Start my free trial" %}</a>
 </div>{% endif %}
