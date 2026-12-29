@@ -100,6 +100,11 @@ class ProfileForm(PlaceFormMixin, forms.ModelForm):
                   "phone", "whatsapp_ok"]
         labels = {"goal": _l("Lengo (your marriage goal)"), "bio": _l("Kuhusu Mimi (about me)"), "origin": _l("Asili / ethnicity")}
         widgets = {"bio": forms.Textarea(attrs={"rows": 4, "placeholder": _l("Tell others about yourself and what you are looking for.")})}
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        f = self.fields.get("practice")
+        if f is not None and self.instance.religion != "Christian":   # "Recently baptised" is for Christians (the saved religion; a change waits for approval)
+            f.choices = [c for c in f.choices if c[0] != "baptised"]
     def clean(self):
         d = super().clean()
         if d.get("whatsapp_ok") and not d.get("phone"): self.add_error("phone", _("Add your WhatsApp number or untick WhatsApp messages."))

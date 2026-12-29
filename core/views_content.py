@@ -91,8 +91,7 @@ def event_register(request, pk):
 def premium(request):
     if not request.user.is_authenticated:   # prices are shown only after signing up, so they don't scare visitors away
         return redirect("signup")   # packages come after signing up and completing the profile
-    from members import data
     member = getattr(request.user, "member", None)
-    if member is not None and not data.packages_open(member):   # packages open at 85% of the profile
+    if member is not None:   # members meet the packages and prices inside their own area, never on the public pages (client's request)
         return redirect("m_membership")
     return render(request, "premium.html", {"plans": Plan.objects.all(), "perks": PremiumPerk.objects.all()})

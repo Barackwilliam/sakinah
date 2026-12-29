@@ -87,7 +87,7 @@ class Plan(models.Model):
         """Features as written by the admin. The starter wording is translated (core/content_strings.py); new wording shows as typed."""
         from django.utils.translation import gettext
         return self.allowance_lines + [(not l.startswith("-"), gettext(l.lstrip("-+ ").strip())) for l in self.features.splitlines() if l.strip()]
-    class Meta: ordering = ["price", "order"]   # smallest to biggest: Free, Basic, Silver, Gold, Tanzanite
+    class Meta: ordering = ["price", "order"]   # smallest to biggest: Free, Bronze, Silver, Gold, Tanzanite
     def __str__(self): return self.name
 
 class PremiumPerk(models.Model):
@@ -126,7 +126,8 @@ class Member(models.Model):
         help_text=_("When the member first filled in every required part of the profile. Until then they cannot message, call or search."))
     last_seen = models.DateTimeField(null=True, blank=True)
     plan = models.ForeignKey("Plan", on_delete=models.SET_NULL, null=True, blank=True, related_name="members")
-    PRACTICE = [("practising", _("Practising")), ("moderate", _("Moderately practising")), ("learning", _("Learning / revert"))]
+    PRACTICE = [("practising", _("Practising")), ("moderate", _("Moderately practising")), ("learning", _("Learning / revert")),
+                ("baptised", _("Recently baptised"))]   # Christians only (client's request, Dec 2026)
     practice = models.CharField(max_length=12, choices=PRACTICE, default="practising", verbose_name=_("Religiosity"))
     headline = models.CharField(max_length=120, blank=True)
     birth_date = models.DateField(null=True, blank=True)
@@ -247,6 +248,7 @@ class Member(models.Model):
     @property
     def practice_label(self):
         from django.utils.translation import gettext
+        if self.practice == "baptised": return gettext("Recently baptised Christian")
         if self.religion == "Islam":
             return {"practising": gettext("Practising Muslim"), "moderate": gettext("Moderately practising Muslim"),
                     "learning": gettext("Learning Muslim")}[self.practice]

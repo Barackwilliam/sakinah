@@ -172,8 +172,8 @@ msgid "Priority support"
 msgstr "Msaada wa kipaumbele"
 
 #: core/content_strings.py:43
-msgid "Basic"
-msgstr "Msingi"
+msgid "Bronze"
+msgstr "Shaba"
 
 #: core/content_strings.py:44
 msgid "per month"
@@ -216,8 +216,8 @@ msgid "Connect more and get better matches."
 msgstr "Ungana zaidi na upate wenza bora."
 
 #: core/content_strings.py:54
-msgid "All Basic features"
-msgstr "Vipengele vyote vya Basic"
+msgid "All Bronze features"
+msgstr "Vipengele vyote vya Shaba"
 
 #: core/content_strings.py:55 members/views.py:435
 msgid "Priority in search results"
@@ -20303,3 +20303,11 @@ msgstr "Pata uthibitisho"
 
 msgid "View your request"
 msgstr "Tazama ombi lako"
+
+#: core/models.py
+msgid "Recently baptised"
+msgstr "Amebatizwa karibuni"
+
+#: core/models.py
+msgid "Recently baptised Christian"
+msgstr "Mkristo aliyebatizwa karibuni"

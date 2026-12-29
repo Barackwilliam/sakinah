@@ -46,7 +46,6 @@ def home_verify(user):
     return "pending" if SupportTicket.objects.filter(user=user, kind="verification", status="open").exists() else "member"
 
 def home(request):
-    gold = Plan.objects.filter(price__gt=0).order_by("price").first()
     return render(request, "home.html", {
         "categories": ServiceCategory.objects.all()[:8],
         "destinations": Destination.objects.filter(active=True, featured=True)[:5],
@@ -54,7 +53,6 @@ def home(request):
         "faces": faces(),
         "events": Event.objects.filter(date__gte=date.today())[:3],
         "perks": PremiumPerk.objects.all(),
-        "from_price": gold.price if gold else 0,
         "strip": FeatureStrip.objects.all(),
         "spotlight": Advert.objects.live().filter(package__home_page=True).select_related("vendor", "category", "package")
                      .annotate(rating=Avg("reviews__rating"), n_reviews=Count("reviews")).order_by("?")[:4],   # the Spotlight package

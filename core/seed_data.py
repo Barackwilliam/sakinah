@@ -4,10 +4,10 @@ from datetime import date, time
 PLANS = [  # name, price, period, tagline, popular, features ("-" = not included)
     ("Free", 0, "Forever", "Get started and explore Sakinah.", False,
      "Create profile\nBrowse profiles (limited)\nSend likes (limited)\nView basic profiles\n-Messaging (limited)\n-Advanced search\n-See who likes you\n-Priority support"),
-    ("Basic", 30000, "per month", "More visibility and better connections.", False,
+    ("Bronze", 30000, "per month", "More visibility and better connections.", False,
      "All Free features\nFull profile access\nSend and receive messages\nAdvanced search filters\n-See who likes you\n-Profile boost (limited)\n-Featured in search\n-Priority support"),
     ("Silver", 50000, "per month", "Connect more and get better matches.", False,
-     "All Basic features\nSee who likes you\nPriority in search results\n5 Profile boosts per month\nRead receipts (message seen)\n-Featured profile\n-Incognito mode\n-Priority support"),
+     "All Bronze features\nSee who likes you\nPriority in search results\n5 Profile boosts per month\nRead receipts (message seen)\n-Featured profile\n-Incognito mode\n-Priority support"),
     ("Gold", 70000, "per month", "Maximum visibility and serious connections.", True,
      "All Silver features\nUnlimited messages\nFeatured profile (top results)\n10 Profile boosts per month\nAdvanced matching filters\nIncognito mode (browse privately)\nSee who viewed your profile\nPriority support"),
     ("Tanzanite", 100000, "per month", "Ultimate experience for serious marriage seekers.", False,
@@ -15,7 +15,7 @@ PLANS = [  # name, price, period, tagline, popular, features ("-" = not included
 ]
 
 # messages a day and call minutes a month for each plan (-1 = unlimited); every paid plan has unlimited messages
-PLAN_ALLOWANCES = {"Free": (0, 0), "Basic": (-1, 60), "Silver": (-1, 120), "Gold": (-1, 240), "Tanzanite": (-1, -1)}
+PLAN_ALLOWANCES = {"Free": (0, 0), "Bronze": (-1, 60), "Silver": (-1, 120), "Gold": (-1, 240), "Tanzanite": (-1, -1)}
 
 AD_PACKAGES = [  # slug, name, tagline, price, days, photos, featured, home page, popular, features, video, link, Serengeti badge (client's list, Dec 2026)
     ("mikumi", "Mikumi", "", 20000, 30, 1, False, False, False,

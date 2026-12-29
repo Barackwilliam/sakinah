@@ -170,8 +170,8 @@ msgid "Priority support"
 msgstr "دعم ذو أولوية"
 
 #: core/content_strings.py:43
-msgid "Basic"
-msgstr "أساسي"
+msgid "Bronze"
+msgstr "برونزي"
 
 #: core/content_strings.py:44
 msgid "per month"
@@ -214,8 +214,8 @@ msgid "Connect more and get better matches."
 msgstr "تواصل أكثر واحصل على تطابقات أفضل."
 
 #: core/content_strings.py:54
-msgid "All Basic features"
-msgstr "جميع ميزات الأساسي"
+msgid "All Bronze features"
+msgstr "جميع ميزات البرونزي"
 
 #: core/content_strings.py:55 members/views.py:435
 msgid "Priority in search results"
@@ -20027,3 +20027,11 @@ msgstr "احصل على التوثيق"
 
 msgid "View your request"
 msgstr "اطلع على طلبك"
+
+#: core/models.py
+msgid "Recently baptised"
+msgstr "تعمّد حديثًا"
+
+#: core/models.py
+msgid "Recently baptised Christian"
+msgstr "مسيحي تعمّد حديثًا"

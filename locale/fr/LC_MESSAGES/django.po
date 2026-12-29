@@ -174,8 +174,8 @@ msgid "Priority support"
 msgstr "Support prioritaire"
 
 #: core/content_strings.py:43
-msgid "Basic"
-msgstr "Basique"
+msgid "Bronze"
+msgstr "Bronze"
 
 #: core/content_strings.py:44
 msgid "per month"
@@ -218,8 +218,8 @@ msgid "Connect more and get better matches."
 msgstr "Plus de rencontres et de meilleures correspondances."
 
 #: core/content_strings.py:54
-msgid "All Basic features"
-msgstr "Toutes les fonctionnalités Basique"
+msgid "All Bronze features"
+msgstr "Toutes les fonctionnalités Bronze"
 
 #: core/content_strings.py:55 members/views.py:435
 msgid "Priority in search results"
@@ -20526,3 +20526,11 @@ msgstr "Faites-vous vérifier"
 
 msgid "View your request"
 msgstr "Voir votre demande"
+
+#: core/models.py
+msgid "Recently baptised"
+msgstr "Baptisé(e) récemment"
+
+#: core/models.py
+msgid "Recently baptised Christian"
+msgstr "Chrétien(ne) baptisé(e) récemment"
