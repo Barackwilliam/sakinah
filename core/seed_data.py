@@ -14,8 +14,9 @@ PLANS = [  # name, price, period, tagline, popular, features ("-" = not included
      "All Gold features\nUnlimited profile boosts\nPersonal match recommendations\nDedicated account support\nEarly access to new features\nInvitation to premium events\nProfile verification badge\nVIP priority support"),
 ]
 
-# messages a day and call minutes a month for each plan (-1 = unlimited); every paid plan has unlimited messages
+# messages a day and call minutes a week for each plan (-1 = unlimited); every paid plan has unlimited messages
 PLAN_ALLOWANCES = {"Free": (0, 0), "Bronze": (-1, 60), "Silver": (-1, 120), "Gold": (-1, 240), "Tanzanite": (-1, -1)}
+PLAN_WEEK_PRICES = {"Bronze": 10000, "Silver": 15000, "Gold": 20000, "Tanzanite": 30000}   # one week of a plan (client's list, Dec 2026)
 
 AD_PACKAGES = [  # slug, name, tagline, price, days, photos, featured, home page, popular, features, video, link, Serengeti badge (client's list, Dec 2026)
     ("mikumi", "Mikumi", "", 20000, 30, 1, False, False, False,

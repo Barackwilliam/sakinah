@@ -20035,3 +20035,120 @@ msgstr "تعمّد حديثًا"
 #: core/models.py
 msgid "Recently baptised Christian"
 msgstr "مسيحي تعمّد حديثًا"
+
+msgid "Call minutes per week"
+msgstr "دقائق المكالمات في الأسبوع"
+
+msgid "Voice and video call minutes for each week of the plan. 0 = none, -1 = unlimited. When they are used up the member cannot call until the next week starts; everything else keeps working."
+msgstr "دقائق المكالمات الصوتية والمرئية لكل أسبوع من الباقة. 0 = لا شيء، -1 = بلا حدود. عند نفادها لا يمكن للعضو الاتصال حتى يبدأ الأسبوع التالي؛ وكل شيء آخر يبقى يعمل."
+
+msgid "Price for one week"
+msgstr "سعر أسبوع واحد"
+
+msgid "Members can also pay for a single week of this plan. 0 = monthly only."
+msgstr "يمكن للأعضاء أيضًا الدفع مقابل أسبوع واحد من هذه الباقة. 0 = شهريًا فقط."
+
+msgid "Set for a weekly plan payment (then months is 0)."
+msgstr "يُضبط لدفعة باقة أسبوعية (وتكون الأشهر 0)."
+
+#, python-format
+msgid "%(n)d minute of voice and video calls a week"
+msgid_plural "%(n)d minutes of voice and video calls a week"
+msgstr[0] "%(n)d دقيقة من المكالمات الصوتية والمرئية في الأسبوع"
+msgstr[1] "%(n)d دقيقة من المكالمات الصوتية والمرئية في الأسبوع"
+msgstr[2] "%(n)d دقيقة من المكالمات الصوتية والمرئية في الأسبوع"
+msgstr[3] "%(n)d دقيقة من المكالمات الصوتية والمرئية في الأسبوع"
+msgstr[4] "%(n)d دقيقة من المكالمات الصوتية والمرئية في الأسبوع"
+msgstr[5] "%(n)d دقيقة من المكالمات الصوتية والمرئية في الأسبوع"
+
+#, python-format
+msgid "Free trial: %(n)d minute of voice and video calls"
+msgid_plural "Free trial: %(n)d minutes of voice and video calls"
+msgstr[0] "تجربة مجانية: %(n)d دقيقة من المكالمات الصوتية والمرئية"
+msgstr[1] "تجربة مجانية: %(n)d دقيقة من المكالمات الصوتية والمرئية"
+msgstr[2] "تجربة مجانية: %(n)d دقيقة من المكالمات الصوتية والمرئية"
+msgstr[3] "تجربة مجانية: %(n)d دقيقة من المكالمات الصوتية والمرئية"
+msgstr[4] "تجربة مجانية: %(n)d دقيقة من المكالمات الصوتية والمرئية"
+msgstr[5] "تجربة مجانية: %(n)d دقيقة من المكالمات الصوتية والمرئية"
+
+#, python-format
+msgid "%(n)d week of membership"
+msgid_plural "%(n)d weeks of membership"
+msgstr[0] "%(n)d أسبوع من العضوية"
+msgstr[1] "%(n)d أسبوع من العضوية"
+msgstr[2] "%(n)d أسبوع من العضوية"
+msgstr[3] "%(n)d أسبوع من العضوية"
+msgstr[4] "%(n)d أسبوع من العضوية"
+msgstr[5] "%(n)d أسبوع من العضوية"
+
+msgid "Voice and video call minutes for each week of the plan. 0 = none, -1 = unlimited."
+msgstr "دقائق المكالمات الصوتية والمرئية لكل أسبوع من الباقة. 0 = لا شيء، -1 = بلا حدود."
+
+#, python-format
+msgid "%(name)s plan (1 week)"
+msgstr "باقة %(name)s (أسبوع واحد)"
+
+#, python-format
+msgid "&middot; %(name)s plan, 1 week"
+msgstr "&middot; باقة %(name)s، أسبوع واحد"
+
+msgid "You have used this week's call minutes"
+msgstr "لقد استخدمت دقائق مكالمات هذا الأسبوع"
+
+#, python-format
+msgid "This week's voice and video call minutes on your %(plan)s plan are used. They come back on %(when)s. Messages and everything else on your plan keep working."
+msgstr "انتهت دقائق المكالمات الصوتية والمرئية لهذا الأسبوع في باقة %(plan)s. ستعود في %(when)s. الرسائل وكل شيء آخر في باقتك يبقى يعمل."
+
+msgid "You have used your free call minutes. Choose a package to keep calling."
+msgstr "لقد استخدمت دقائق المكالمات المجانية. اختر باقة لمواصلة الاتصال."
+
+msgid "1 week"
+msgstr "أسبوع واحد"
+
+msgid "This plan can only be paid by the month."
+msgstr "لا يمكن دفع هذه الباقة إلا شهريًا."
+
+msgid "How long"
+msgstr "المدة"
+
+msgid "This step takes your profile to {pct}%, which opens the packages."
+msgstr "هذه الخطوة توصل ملفك إلى {pct}%، فتُفتح الباقات."
+
+#, python-format
+msgid "or TSh %(price)s for one week"
+msgstr "أو %(price)s شلن لأسبوع واحد"
+
+msgid "Pay for a week or several months"
+msgstr "ادفع لأسبوع أو لعدة أشهر"
+
+msgid "Choose your plan and how long: one week, or one or more months."
+msgstr "اختر باقتك والمدة: أسبوع واحد، أو شهر أو أكثر."
+
+#, python-format
+msgid "All used this week - they come back on %(when)s"
+msgstr "انتهت هذا الأسبوع - تعود في %(when)s"
+
+#, python-format
+msgid "%(n)s minute this week"
+msgid_plural "%(n)s minutes this week"
+msgstr[0] "%(n)s دقيقة هذا الأسبوع"
+msgstr[1] "%(n)s دقيقة هذا الأسبوع"
+msgstr[2] "%(n)s دقيقة هذا الأسبوع"
+msgstr[3] "%(n)s دقيقة هذا الأسبوع"
+msgstr[4] "%(n)s دقيقة هذا الأسبوع"
+msgstr[5] "%(n)s دقيقة هذا الأسبوع"
+
+msgid "&middot; 1 week"
+msgstr "&middot; أسبوع واحد"
+
+#, python-format
+msgid "You can now search, send messages and call. Packages open once your profile reaches %(need)s%%."
+msgstr "يمكنك الآن البحث وإرسال الرسائل والاتصال. تُفتح الباقات عندما يصل ملفك إلى %(need)s%%."
+
+#, python-format
+msgid "Packages open when your profile reaches %(need)s%%"
+msgstr "تُفتح الباقات عندما يصل ملفك إلى %(need)s%%"
+
+#, python-format
+msgid "You have used this week's call minutes. They come back on %(when)s, or upgrade for more."
+msgstr "لقد استخدمت دقائق مكالمات هذا الأسبوع. ستعود في %(when)s، أو قم بالترقية للمزيد."

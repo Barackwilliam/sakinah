@@ -56,9 +56,10 @@ def period_counts(qs, field="created"):
     return qs.aggregate(n_all=Count("pk"), **{f"n_{k}": Count("pk", filter=Q(**{f"{field}__gte": v})) for k, v in since.items()})
 
 # (section, label, test, essential). The essentials are what a member needs before messaging, calling or searching;
-# together they make up ESSENTIAL_PCT of the profile meter, so a member with only the essentials reads 80%.
-ESSENTIAL_PCT = 80
-PACKAGES_PCT = 85   # packages and the payment buttons are shown only from here (client's request)
+# together they make up ESSENTIAL_PCT of the profile meter, so a member with only the essentials reads 90-91% (client's request, Dec 2026;
+# languages are filled in by default, which adds one point).
+ESSENTIAL_PCT = 90
+PACKAGES_PCT = 92   # packages and the payment buttons are shown only from here: the essentials plus education (client's request)
 COMPLETION = [
     (_l("Basic Information"), _l("name, age, city and occupation"), lambda m: all([m.name, m.age, m.city, m.occupation]), True),
     (_l("Basic Information"), _l("education"), lambda m: bool(m.education), False),

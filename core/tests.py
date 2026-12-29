@@ -251,12 +251,12 @@ class SiteSectionTests(TestCase):
     def test_plan_features(self):
         p = Plan.objects.create(name="Gold", price=50000, features="Priority support\n-Incognito mode", popular=True,
                                 daily_messages=-1, call_minutes=5)
-        self.assertEqual(p.feature_list, [(True, "Start as many chats as you like"), (True, "5 minutes of voice and video calls"),
+        self.assertEqual(p.feature_list, [(True, "Start as many chats as you like"), (True, "5 minutes of voice and video calls a week"),
                                           (True, "Priority support"), (False, "Incognito mode")])
         from core.testing import packages_ready; packages_ready(self.user.member)
         self.client.force_login(self.user)
-        r = self.client.get(reverse("premium"))
-        self.assertContains(r, "Most Popular"); self.assertContains(r, "Incognito mode")
+        r = self.client.get(reverse("m_membership"))
+        self.assertContains(r, "Most Popular"); self.assertContains(r, "Priority support")
 
     def test_packages_are_shown_only_to_people_who_signed_up(self):
         Plan.objects.create(name="Gold", price=50000)
@@ -267,7 +267,8 @@ class SiteSectionTests(TestCase):
         from core.testing import packages_ready; packages_ready(self.user.member)
         self.client.force_login(self.user)
         self.assertContains(self.client.get(reverse("home")), f'href="{reverse("premium")}"')
-        self.assertEqual(self.client.get(reverse("premium")).status_code, 200)
+        self.assertNotContains(self.client.get(reverse("home")), "/month")   # members meet prices inside, not on the public pages
+        self.assertRedirects(self.client.get(reverse("premium")), reverse("m_membership"), fetch_redirect_response=False)
         r = self.client.get(reverse("m_membership") + "?welcome=1")
         self.assertContains(r, "Start my free trial"); self.assertContains(r, reverse("m_find"))
         self.assertNotContains(self.client.get(reverse("m_membership")), "Start my free trial")
@@ -659,7 +660,7 @@ class PlanAllowanceTests(TestCase):
 
     def test_calls_need_call_time_on_the_plan(self):
         from members.calls import call_permission
-        self.assertEqual(call_permission(self.mine, self.her), (False, "premium"))   # no plan at all
+        self.assertFalse(call_permission(self.mine, self.her)[0])   # no plan: only the free minutes, and those need a conversation first
         self.on(10, 1)
         self.assertEqual(call_permission(self.mine, self.her), (True, ""))
         Call.objects.create(caller=self.me, callee=self.her_user, kind="voice", status="ended",
@@ -693,26 +694,39 @@ class PlanAllowanceTests(TestCase):
         self.mine.refresh_from_db()
         self.assertEqual(call_permission(self.mine, self.her), (False, "spent"))
         self.assertTrue(self.mine.can_send_messages)                       # messages and the rest keep working
-        self.assertEqual(Notification.objects.filter(user=self.me).exclude(link="").filter(link=reverse("m_membership")).count(), 1)
+        used = reverse("m_membership") + "?calls=used"
+        self.assertEqual(Notification.objects.filter(user=self.me, link=used).count(), 1)
         finish(Call.objects.create(caller=self.me, callee=self.her_user, status="accepted", answered_at=timezone.now()), "ended")
-        self.assertEqual(Notification.objects.filter(user=self.me, link=reverse("m_membership")).count(), 1)
+        self.assertEqual(Notification.objects.filter(user=self.me, link=used).count(), 1)    # once a week, not once a call
 
-    def test_paying_gives_the_plan_minutes_for_each_month_and_renewing_keeps_what_is_left(self):
-        plan = Plan.objects.create(name="Basic", price=50, daily_messages=10, call_minutes=5)
+    def test_the_plan_minutes_come_back_every_week(self):
+        plan = Plan.objects.create(name="Bronze", price=50, daily_messages=10, call_minutes=5)
         pay = Payment.objects.create(user=self.me, payer_name="Juma", amount=50, kind="premium", plan=plan, months=1, status="completed")
         pay.activate(); self.mine.refresh_from_db()
         self.assertEqual(self.mine.call_seconds_left, 300)
         Call.objects.create(caller=self.me, callee=self.her_user, status="ended", billed_seconds=120)
         again = Payment.objects.create(user=self.me, payer_name="Juma", amount=100, kind="premium", plan=plan, months=2, status="completed")
         again.activate(); self.mine.refresh_from_db()
-        self.assertEqual(self.mine.call_seconds_left, 180 + 600)
+        self.assertEqual(self.mine.call_seconds_left, 180)                  # renewing keeps the same week
+        self.assertEqual(self.mine.calls_back_at, self.mine.calls_from + timedelta(days=7))
+        Member.objects.filter(pk=self.mine.pk).update(calls_from=self.mine.calls_from - timedelta(days=7, minutes=1))
+        Call.objects.filter(caller=self.me).update(created=timezone.now() - timedelta(days=7))   # the call was last week
+        self.mine.refresh_from_db()
+        self.assertEqual(self.mine.call_seconds_left, 300)                  # a new week, the full minutes again
+
+    def test_one_week_of_a_plan(self):
+        plan = Plan.objects.create(name="Bronze", price=30000, price_week=10000, daily_messages=-1, call_minutes=60)
+        pay = Payment.objects.create(user=self.me, payer_name="Juma", amount=10000, kind="premium", plan=plan, months=0, weeks=1, status="completed")
+        pay.activate(); self.mine.refresh_from_db()
+        self.assertEqual(self.mine.premium_until, timezone.localdate() + timedelta(days=7))
+        self.assertEqual(self.mine.call_minutes_left, 60)
 
     @override_settings(LANGUAGE_CODE="en")
     def test_the_plan_card_prints_the_allowance(self):
         plan = Plan.objects.create(name="Gold test", price=50000, daily_messages=100, call_minutes=5)
-        self.assertEqual(plan.allowance_lines, [(True, "Start 100 new chats a day"), (True, "5 minutes of voice and video calls")])
+        self.assertEqual(plan.allowance_lines, [(True, "Start 100 new chats a day"), (True, "5 minutes of voice and video calls a week")])
         free = Plan.objects.create(name="Free test", price=0)
-        self.assertEqual(free.allowance_lines, [(False, "Cannot start a chat"), (False, "No voice or video calls")])
+        self.assertEqual(free.allowance_lines, [(False, "Cannot start a chat"), (True, "Free trial: 15 minutes of voice and video calls")])
 
 
 @override_settings(LANGUAGE_CODE="sw")   # these check the Swahili wording, so they browse the site in Swahili
@@ -1112,6 +1126,17 @@ class PesapalTests(TestCase):
         self.assertEqual((order["id"], order["currency"], order["amount"], order["notification_id"]), (p.invoice_no, "TZS", 450, "ipn-123"))
         self.assertTrue(order["callback_url"].endswith(reverse("pesapal_callback")))
         self.assertEqual(order["billing_address"]["phone_number"], "0712000111")
+
+    def test_one_week_is_paid_at_the_weekly_price(self):
+        Plan.objects.filter(pk=self.gold.pk).update(price_week=60)
+        self.buy_gold(months=0)
+        p = Payment.objects.get()
+        self.assertEqual((p.amount, p.months, p.weeks), (60, 0, 1))
+        self.assertContains(self.client.get(reverse("pay", args=[p.invoice_no])), "1 week of membership")
+
+    def test_a_plan_without_a_weekly_price_is_monthly_only(self):
+        r = self.buy_gold(months=0)
+        self.assertEqual(r.status_code, 200); self.assertFalse(Payment.objects.exists())
 
     def test_a_completed_payment_activates_the_plan_for_three_days_a_month(self):
         self.buy_gold()
@@ -1711,7 +1736,7 @@ class FreeTrialTests(TestCase):
         self.write(self.others[0])
         Member.objects.filter(pk=self.mine.pk).update(profile_completed_at=timezone.now() - timedelta(days=8))   # the trial counts from here
         self.mine.refresh_from_db()
-        self.assertTrue(self.mine.trial_over); self.assertEqual(self.mine.call_allowance, 0)
+        self.assertTrue(self.mine.trial_over); self.assertEqual(self.mine.call_allowance, 15 * 60)   # the one-time free call minutes
         self.write(self.others[0], "bado nipo")
         self.assertEqual(Message.objects.filter(sender=self.me).count(), 1)
         r = self.client.get(reverse("m_dashboard"))
@@ -1834,15 +1859,16 @@ class MinimumAgeTests(TestCase):
 
 
 class PackagesAt85Tests(TestCase):
-    """Packages and payment buttons appear only once the profile meter is at 85% (essentials alone give about 82%)."""
-    def test_packages_wait_for_85_percent(self):
+    """Packages and payment buttons appear only once the profile meter is at 92% (essentials alone give 90-91%)."""
+    def test_packages_wait_for_the_essentials_and_education(self):
         from members import data
         u = User.objects.create_user("pk85")
         me = Member.objects.create(user=u, name="Rashid Musa", age=31, gender="M", city="Dodoma", occupation="Engineer",
             photo="members/x.jpg", prayer="Always", bio="A calm and honest man who loves his family and his faith.",
             pref_age_min=22, pref_age_max=32, profile_completed_at=timezone.now())
         self.client.force_login(u)
-        self.assertLess(data.completion(me)["pct"], 85)
+        self.assertEqual(data.completion(me)["pct"], 91)                    # the essentials (and languages, filled by default)
+        self.assertLess(data.completion(me)["pct"], data.PACKAGES_PCT)
         r = self.client.get(reverse("m_membership"))
         self.assertTemplateUsed(r, "members/membership_locked.html"); self.assertNotContains(r, "Tanzanite")
         self.assertRedirects(self.client.get(reverse("premium")), reverse("m_membership"))
@@ -1924,7 +1950,7 @@ class ProfileSetupWizardTests(TestCase):
             buf = io.BytesIO(); Image.new("RGB", (60, 60), "green").save(buf, "JPEG")
             return SimpleUploadedFile("me.jpg", buf.getvalue(), "image/jpeg")
         u = User.objects.create_user("wiz")
-        me = Member.objects.create(user=u, name="Rashid Musa", age=31, gender="M", city="Dodoma", occupation="Engineer", languages="")
+        me = Member.objects.create(user=u, name="Rashid Musa", age=31, gender="M", city="Dodoma", occupation="Engineer")   # languages by default
         self.client.force_login(u)
         step = lambda k: reverse("m_setup_step", args=[k])
         self.assertRedirects(self.client.get(reverse("m_setup")), step("photo"))
@@ -1939,7 +1965,7 @@ class ProfileSetupWizardTests(TestCase):
         self.assertEqual(self.client.post(step("about"), {"bio": "Too short"}).status_code, 200)
         self.client.post(step("about"), {"bio": "A calm and honest man who loves his family and his faith.", "goal": ""})
         self.assertEqual(self.client.post(step("partner"), {"pref_age_min": 22}).status_code, 200)
-        r = self.client.post(step("partner"), {"pref_age_min": 22, "pref_age_max": 32, "pref_location": "Dodoma"}, follow=True)
+        r = self.client.post(step("partner"), {"pref_age_min": 22, "pref_age_max": 32}, follow=True)
         self.assertRedirects(r, step("career"))
         self.assertContains(r, "Your free trial has started")
         me.refresh_from_db(); self.assertIsNotNone(me.profile_completed_at)
@@ -2265,3 +2291,44 @@ class MetaPixelTests(TestCase):
                 self.assertNotContains(r, "fbevents.js", msg_prefix=name)
         with override_settings(META_PIXEL_ID="12<script>"):
             self.assertNotContains(self.client.get(reverse("home")), "fbevents.js")   # only a numeric id is used
+
+
+class ClientChangesDec29Tests(TestCase):
+    """The client's list of 29 Dec 2026: Kiswahili first, Bronze (Shaba), recently baptised, no prices on the public pages."""
+    def test_the_site_opens_in_kiswahili(self):
+        with override_settings(SITE_LANGUAGE="sw"):
+            self.assertEqual(self.client.get(reverse("home")).headers.get("Content-Language"), "sw")
+        import config.settings as cs                                       # the default when the server sets nothing
+        self.assertIn('os.getenv("SITE_LANGUAGE", "sw")', open(cs.__file__, encoding="utf-8").read())
+
+    def test_bronze_is_shaba_in_kiswahili(self):
+        from django.utils import translation
+        from core.templatetags.lang import tr
+        with translation.override("sw"): self.assertEqual(tr("Bronze"), "Shaba")
+        with translation.override("en"): self.assertEqual(tr("Bronze"), "Bronze")
+
+    def test_recently_baptised_is_offered_to_christians_only(self):
+        from members.forms import MemberProfileForm as ProfileForm
+        u, v = User.objects.create_user("yohana"), User.objects.create_user("ali")
+        christian = Member.objects.create(user=u, name="Yohana Paulo", age=30, gender="M", city="Arusha", religion="Christian")
+        muslim = Member.objects.create(user=v, name="Ali Juma", age=30, gender="M", city="Arusha", religion="Islam")
+        self.assertIn("baptised", dict(ProfileForm(instance=christian).fields["practice"].choices))
+        self.assertNotIn("baptised", dict(ProfileForm(instance=muslim).fields["practice"].choices))
+        christian.practice = "baptised"
+        with translation_override("en"): self.assertEqual(christian.practice_label, "Recently baptised Christian")
+
+    def test_members_meet_the_prices_inside(self):
+        u = User.objects.create_user("bei")
+        me = Member.objects.create(user=u, name="Bei Mtu", age=30, gender="M", city="Arusha")
+        Plan.objects.create(name="Bronze", price=30000)
+        from core.testing import packages_ready; packages_ready(me)
+        self.client.force_login(u)
+        home = self.client.get(reverse("home"))
+        self.assertNotContains(home, "30,000"); self.assertNotContains(home, "/month")
+        self.assertRedirects(self.client.get(reverse("premium")), reverse("m_membership"), fetch_redirect_response=False)
+
+
+def translation_override(code):
+    from django.utils import translation
+    return translation.override(code)
+

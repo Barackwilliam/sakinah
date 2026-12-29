@@ -199,9 +199,19 @@ def call_block_en(me):
         return _l("Your plan does not include calls. Upgrade to call other members.")
     if me.on_trial and me.call_seconds_left == 0:
         return _l("You have used today's free hour of calls. It starts again at midnight, or choose a package.")
+    if me.free_calls and me.call_seconds_left == 0:
+        return _l("You have used your free call minutes. Choose a package to keep calling.")
     if me.call_seconds_left == 0:
-        return _l("You have used all the call minutes on your plan. Renew or upgrade to call again.")
+        return spent_text(me)
     return ""
+
+def spent_text(me):
+    """A paid plan's weekly call minutes are used up: say when they come back."""
+    back = me.calls_back_at
+    if back is None: return _("You have used all the call minutes on your plan. Renew or upgrade to call again.")
+    from django.utils.formats import date_format
+    return _("You have used this week's call minutes. They come back on %(when)s, or upgrade for more.") % {
+        "when": date_format(timezone.localtime(back), "j M, H:i")}
 
 def messages_page(request, pk=None):
     me, g = me_or_create(request), request.GET
@@ -574,19 +584,21 @@ def event_save(request, pk):
 
 # ---------- membership ----------
 PLAN_STYLE = ["basic", "silver", "gold", "platinum", "tanzanite"]
+PLAN_NAME_STYLE = {"bronze": "bronze"}   # renamed plans keep a colour of their own
 
 @login_required
 def membership(request):
     me, tab = me_or_create(request), request.GET.get("tab", "plans")
-    if not data.packages_open(me):   # no packages and no payment buttons until the profile is at 85%
+    if not data.packages_open(me):   # no packages and no payment buttons until the profile is at PACKAGES_PCT (92%)
         comp = data.completion(me)
         return page(request, "members/membership_locked.html", {"me": me, "comp": comp, "need": data.PACKAGES_PCT,
             "gap": max(data.PACKAGES_PCT - comp["pct"], 0), "welcome": "welcome" in request.GET}, "membership",
             search_hint=_l("Search members, events, topics..."))
     plans = list(Plan.objects.all())
     for i, p in enumerate(plans):   # style by name when it is one of the mockup tiers, otherwise by rank
-        p.style = "ps-" + (p.name.lower() if p.name.lower() in PLAN_STYLE else PLAN_STYLE[min(i, 4)])
-        p.icon_n = PLAN_STYLE.index(p.style[3:]) + 1
+        n = p.name.lower()
+        p.style = "ps-" + (PLAN_NAME_STYLE.get(n) or (n if n in PLAN_STYLE else PLAN_STYLE[min(i, 4)]))
+        p.icon_n = 1 if n in PLAN_NAME_STYLE else PLAN_STYLE.index(p.style[3:]) + 1
     from core import pesapal
     online = pesapal.configured()
     for p in Payment.objects.filter(user=request.user, status="pending", gateway="pesapal").exclude(tracking_id="")[:3]:
@@ -603,9 +615,10 @@ def membership(request):
     current = next((p for p in plans if me.is_premium and p.pk == me.plan_id), free)
     if request.method == "POST" and online and form.is_valid():
         d = form.cleaned_data
-        pay = Payment.objects.create(user=request.user, payer_name=me.name, payer_phone=me.phone, kind="premium", plan=d["plan"], months=d["months"],
-                                     amount=d["plan"].price * d["months"], gateway="pesapal", status="pending",
-                                     description=f"{d['plan'].name} plan, {d['months']} month(s)")
+        months, weeks, amount = form.bill()
+        pay = Payment.objects.create(user=request.user, payer_name=me.name, payer_phone=me.phone, kind="premium", plan=d["plan"], months=months,
+                                     weeks=weeks, amount=amount, gateway="pesapal", status="pending",
+                                     description=f"{d['plan'].name} plan, " + ("1 week" if weeks else f"{months} month(s)"))
         try:
             pesapal.checkout(pay, request, email=request.user.email, phone=me.phone, name=me.name)
             return redirect(pesapal.pay_page(pay))
@@ -616,9 +629,10 @@ def membership(request):
             return redirect(reverse("m_membership") + f"?pay={d['plan'].pk}")
     if request.method == "POST" and not online and form.is_valid():
         d = form.cleaned_data
-        Payment.objects.create(user=request.user, payer_name=me.name, payer_phone=d["phone"], kind="premium", plan=d["plan"], months=d["months"],
-            amount=d["plan"].price * d["months"], gateway=d["gateway"], reference=d["reference"], status="pending",
-            description=f"{d['plan'].name} plan, {d['months']} month(s) (member request)")
+        months, weeks, amount = form.bill()
+        Payment.objects.create(user=request.user, payer_name=me.name, payer_phone=d["phone"], kind="premium", plan=d["plan"], months=months,
+            weeks=weeks, amount=amount, gateway=d["gateway"], reference=d["reference"], status="pending",
+            description=f"{d['plan'].name} plan, " + ("1 week" if weeks else f"{months} month(s)") + " (member request)")
         messages.success(request, _("Asante! We received your payment details. Your plan will be activated once our team confirms the payment."))
         return redirect(reverse("m_membership") + "?tab=history")
     faq = [(_l("How do I pay?"), SiteSetting.load().payment_instructions),
@@ -638,7 +652,7 @@ def membership(request):
     compare = [(t, [t in inc for inc in included]) for t in feats]
     return page(request, "members/membership.html", {"me": me, "plans": plans, "tab": tab, "form": form, "faq": faq, "benefits": benefits,
         "history": Payment.objects.filter(user=request.user).select_related("plan"), "compare": compare, "show_pay": request.method == "POST" or "pay" in request.GET,
-        "current": current, "chosen": chosen, "prices": {str(p.pk): p.price for p in plans}, "online": online, "pending": Payment.objects.filter(user=request.user, status="pending").select_related("plan").first()}, "membership", search_hint=_l("Search members, events, topics..."))
+        "current": current, "chosen": chosen, "prices": {str(p.pk): [p.price, p.price_week] for p in plans}, "online": online, "pending": Payment.objects.filter(user=request.user, status="pending").select_related("plan").first()}, "membership", search_hint=_l("Search members, events, topics..."))
 
 @login_required
 def receipt(request, pk):
@@ -857,7 +871,7 @@ def setup(request, key=None):
     return resp
 
 def _setup(request, key=None):
-    """One step at a time (members/setup.py). The four required steps (80%) come first, in order, and cannot be skipped;
+    """One step at a time (members/setup.py). The four required steps (90%) come first, in order, and cannot be skipped;
     the optional ones open after them and have a Skip button. Opening it without a step goes to the one to do now."""
     from . import setup as S
     me = me_or_create(request)
@@ -913,7 +927,7 @@ def _setup(request, key=None):
         "party": request.session.pop("setup_party", None)}, "profile")
 
 def setup_next(request, me, key, before):
-    """After a step: celebrate the 80% and 85% marks when they are passed, then go on to the next step to do."""
+    """After a step: celebrate the 90% and 92% marks when they are passed, then go on to the next step to do."""
     from . import setup as S
     me.refresh_from_db()
     if data.check_complete(me):

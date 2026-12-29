@@ -13,7 +13,7 @@ def ready_all(test=None):
 
 
 def packages_ready(*members):
-    """Fill in enough of these members' profiles (85% or more) for the packages and payment buttons to show."""
+    """Fill in enough of these members' profiles (92% or more) for the packages and payment buttons to show."""
     from core.models import Member
     Member.objects.filter(pk__in=[m.pk for m in members]).update(
         photo="members/x.jpg", prayer="Always", bio="A calm and honest person who loves family and faith.",

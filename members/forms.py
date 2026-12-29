@@ -133,15 +133,31 @@ class VerificationForm(forms.ModelForm):
         if commit: t.save()
         return t
 
-class PlanCheckoutForm(forms.Form):
+# how long to pay for: 0 means a single week (only for plans with a weekly price), otherwise months
+LENGTHS = [(0, _l("1 week")), (1, _l("1 month")), (3, _l("3 months")), (6, _l("6 months")), (12, _l("12 months"))]
+
+class PlanLengthMixin:
+    def clean(self):
+        d = super().clean()
+        plan = d.get("plan")
+        if plan is not None and d.get("months") == 0 and not plan.price_week:
+            self.add_error("months", _("This plan can only be paid by the month."))
+        return d
+    def bill(self):
+        """(months, weeks, amount) for the chosen plan and length."""
+        d = self.cleaned_data
+        if d["months"] == 0: return 0, 1, d["plan"].price_week
+        return d["months"], 0, d["plan"].price * d["months"]
+
+class PlanCheckoutForm(PlanLengthMixin, forms.Form):
     """Online payment with Pesapal: the member only chooses the plan and how long; Pesapal takes care of the rest."""
     plan = forms.ModelChoiceField(queryset=Plan.objects.filter(price__gt=0), label=_l("Plan"))
-    months = forms.TypedChoiceField(coerce=int, choices=[(1, _l("1 month")), (3, _l("3 months")), (6, _l("6 months")), (12, _l("12 months"))], initial=1, label=_l("Months"))
+    months = forms.TypedChoiceField(coerce=int, choices=LENGTHS, initial=1, label=_l("How long"))
     def __init__(self, *a, plans=None, **kw): super().__init__(*a, **kw)
 
-class PaymentRequestForm(forms.Form):
+class PaymentRequestForm(PlanLengthMixin, forms.Form):
     plan = forms.ModelChoiceField(queryset=Plan.objects.filter(price__gt=0))
-    months = forms.TypedChoiceField(coerce=int, choices=[(1, _l("1 month")), (3, _l("3 months")), (6, _l("6 months")), (12, _l("12 months"))], initial=1)
+    months = forms.TypedChoiceField(coerce=int, choices=LENGTHS, initial=1, label=_l("How long"))
     gateway = forms.ChoiceField(choices=[(k, v) for k, v in Payment.GATEWAYS if k in ("mpesa", "mixx", "airtel", "bank")], label=_l("Paid with"))
     phone = forms.CharField(max_length=20, label=_l("Phone number used"))
     reference = forms.CharField(max_length=60, label=_l("Transaction reference"))

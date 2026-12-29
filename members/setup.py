@@ -1,13 +1,14 @@
 """Guided profile set-up: one short step at a time, in order.
 
-The four first steps are required and cannot be skipped: together they bring the profile to 80% (search, messages and
-calls open, and the free trial starts). The other four open after them and can be skipped: education (85%, packages
+The four first steps are required and cannot be skipped: together they bring the profile to 90% (search, messages and
+calls open, and the free trial starts). The other four open after them and can be skipped: education (92%, packages
 open), lifestyle, family and more photos. Each step says when it is done from the same
 tests as the profile meter (members/data.py COMPLETION), and tells the page how much each part is worth, so the
 percentage can climb live while the member types."""
 from django.core.validators import MinLengthValidator
 from django.utils import translation
 from django.utils.translation import gettext_lazy as _l
+from django.utils.text import format_lazy
 
 from . import data
 from .forms import MemberProfileForm, PreferencesForm
@@ -39,7 +40,7 @@ STEPS = [
     ("partner", _l("Who you are looking for"), _l("The age and place you are looking for let us show you the right people."),
      "heart", ["pref_age_min", "pref_age_max", "pref_location", "pref_marital"], ["pref_age_min", "pref_age_max"],
      [("preferred age", ["all", ["pref_age_min", "pref_age_max"]]), ("preferred location", ["all", ["pref_location"]])]),
-    ("career", _l("Education & work"), _l("This step takes your profile to 85%, which opens the packages."),
+    ("career", _l("Education & work"), format_lazy(_l("This step takes your profile to {pct}%, which opens the packages."), pct=data.PACKAGES_PCT),
      "cap", ["education", "occupation", "workplace"], ["education", "occupation"], [("education", ["all", ["education"]])]),
     ("life", _l("Your lifestyle"), _l("Height, languages and what you enjoy help others find things in common."),
      "star", ["height_cm", "languages", "interests", "hobbies", "marital_status"], ["height_cm", "languages", "interests"],
@@ -51,7 +52,7 @@ STEPS = [
      "image", [], [], [("at least 3 more photos", ["photos", 3])]),
 ]
 KEYS = [s[0] for s in STEPS]
-REQUIRED = ("photo", "faith", "about", "partner")   # the 80% steps: no skipping
+REQUIRED = ("photo", "faith", "about", "partner")   # the 90% steps: no skipping
 MINUTES = {"photo": 1, "faith": 1, "about": 2, "partner": 1, "career": 1, "life": 1, "family": 1, "gallery": 2}
 EXTRA_PHOTOS = 3
 

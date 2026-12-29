@@ -61,6 +61,8 @@ def _item(p):
     """What the payment is for, for the checkout page: (title, detail, back link)."""
     from django.utils.translation import gettext as _g, ngettext
     if p.kind == "premium" and p.plan_id:
+        if p.weeks:
+            return (p.plan.name, ngettext("%(n)d week of membership", "%(n)d weeks of membership", p.weeks) % {"n": p.weeks}, reverse("m_membership"))
         months = p.months or 1
         return (p.plan.name, ngettext("%(n)d month of membership", "%(n)d months of membership", months) % {"n": months},
                 reverse("m_membership"))
