@@ -20171,3 +20171,21 @@ msgstr "لقد استخدمت دقائق مكالمات هذا الأسبوع. �
 
 msgid "Umetumia dakika zako za bure za simu. Chagua kifurushi ili uendelee kupiga simu."
 msgstr "لقد استخدمت دقائق المكالمات المجانية. اختر باقة لمواصلة الاتصال."
+
+msgid "Promoting respect, dignity and faith and religious values."
+msgstr "تعزيز الاحترام والكرامة والقيم الإيمانية والدينية."
+
+msgid "Faith and religious values."
+msgstr "القيم الإيمانية والدينية."
+
+msgid "Moderated and based on faith and religious values"
+msgstr "خاضع للإشراف وقائم على القيم الإيمانية والدينية"
+
+msgid "Building sincere and respectful connections within faith and religious values."
+msgstr "بناء علاقات صادقة ومحترمة ضمن القيم الإيمانية والدينية."
+
+msgid "Our rules for a respectful community that keeps faith and religious values."
+msgstr "قواعدنا لمجتمع محترم يحافظ على القيم الإيمانية والدينية."
+
+msgid "Be seen next to services that share faith and family values, on a respectful platform."
+msgstr "اظهر بجانب خدمات تشاركك القيم الإيمانية والعائلية، على منصة محترمة."

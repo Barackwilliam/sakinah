@@ -15,6 +15,7 @@ from core.models import Block, Call, CallSignal, Member, Message, Notification
 def call_permission(me, other):
     """(allowed, reason) for `me` calling `other`: a plan with call time left, and no block either way."""
     if other is None or not other.user_id or other.pk == me.pk: return False, _l("This member can't receive calls.")
+    if me.same_gender(other): return False, _l("You can't call this member.")
     if not me.is_active_member or not other.is_active_member: return False, _l("Calls are not available for this account.")
     if Block.objects.filter(Q(user=me.user, member=other) | Q(user=other.user, member=me)).exists():
         return False, _l("You can't call this member.")

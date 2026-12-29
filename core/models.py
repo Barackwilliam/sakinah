@@ -251,6 +251,9 @@ class Member(models.Model):
 
     @property
     def pronoun(self): return "Her" if self.gender == "F" else "His"
+    def same_gender(self, other):
+        """Members only ever see the other gender (client's request, 29 Dec 2026): a man sees no man's account, a woman no woman's."""
+        return other is not None and other.pk != self.pk and other.gender == self.gender
     @property
     def first_name(self): return (self.name.split() or [""])[0]
     @property

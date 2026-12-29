@@ -20427,3 +20427,21 @@ msgstr "Umetumia dakika za simu za wiki hii. Zitarudi wiki ijayo, au ongeza kifu
 
 msgid "Umetumia dakika zako za bure za simu. Chagua kifurushi ili uendelee kupiga simu."
 msgstr "Umetumia dakika zako za bure za simu. Chagua kifurushi ili uendelee kupiga simu."
+
+msgid "Promoting respect, dignity and faith and religious values."
+msgstr "Kukuza heshima, utu na maadili ya kiimani na kidini."
+
+msgid "Faith and religious values."
+msgstr "Maadili ya kiimani na kidini."
+
+msgid "Moderated and based on faith and religious values"
+msgstr "Inasimamiwa na kwa misingi ya maadili ya kiimani na kidini"
+
+msgid "Building sincere and respectful connections within faith and religious values."
+msgstr "Kujenga mahusiano ya dhati na ya heshima ndani ya maadili ya kiimani na kidini."
+
+msgid "Our rules for a respectful community that keeps faith and religious values."
+msgstr "Sheria zetu kwa jamii ya heshima inayozingatia maadili ya kiimani na kidini."
+
+msgid "Be seen next to services that share faith and family values, on a respectful platform."
+msgstr "Onekana pamoja na huduma zinazoshiriki maadili ya kiimani na ya familia, kwenye jukwaa la heshima."

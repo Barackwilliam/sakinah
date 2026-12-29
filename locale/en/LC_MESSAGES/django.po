@@ -19286,3 +19286,21 @@ msgstr "You have used this week's call minutes. They come back next week, or upg
 
 msgid "Umetumia dakika zako za bure za simu. Chagua kifurushi ili uendelee kupiga simu."
 msgstr "You have used your free call minutes. Choose a package to keep calling."
+
+msgid "Promoting respect, dignity and faith and religious values."
+msgstr ""
+
+msgid "Faith and religious values."
+msgstr ""
+
+msgid "Moderated and based on faith and religious values"
+msgstr ""
+
+msgid "Building sincere and respectful connections within faith and religious values."
+msgstr ""
+
+msgid "Our rules for a respectful community that keeps faith and religious values."
+msgstr ""
+
+msgid "Be seen next to services that share faith and family values, on a respectful platform."
+msgstr ""

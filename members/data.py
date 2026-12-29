@@ -11,10 +11,13 @@ def blocked_ids(user):
 def liked_me(member):
     """Users who liked this member, as Member rows (members without a login cannot like)."""
     if member is None: return Member.objects.none()
-    return Member.objects.filter(user__likes__member=member).exclude(status="deleting").distinct()
+    return Member.objects.filter(user__likes__member=member).exclude(status="deleting").exclude(gender=member.gender).distinct()
 
 def i_liked(user):
-    return Member.objects.filter(likes__user=user).exclude(status="deleting").distinct()   # accounts waiting to be deleted are hidden
+    qs = Member.objects.filter(likes__user=user).exclude(status="deleting")   # accounts waiting to be deleted are hidden
+    mine = getattr(user, "member", None)
+    if mine is not None: qs = qs.exclude(gender=mine.gender)                 # members see only the other gender
+    return qs.distinct()
 
 def mutual(user, member):
     if member is None: return Member.objects.none()

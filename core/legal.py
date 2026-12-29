@@ -180,7 +180,7 @@ SAFETY = [
         (P, _("Sakinah is committed to:")),
         (UL, [_("Promoting genuine matrimonial intentions."), _("Protecting members from harassment and abuse."), _("Encouraging honesty and responsible communication."),
               _("Protecting personal and private information."), _("Taking action against fraudulent accounts."), _("Providing channels for reporting suspicious activities."),
-              _("Promoting respect, dignity and Islamic values.")])]),
+              _("Promoting respect, dignity and faith and religious values.")])]),
     ("personal-info", _("Protect Your Personal Information"), [
         (P, _("Your personal information should remain private and protected.")),
         (P, _("We recommend that you:")),
@@ -251,7 +251,7 @@ SAFETY = [
         (P, _("Marriage decisions should be made freely, without threats, manipulation or financial pressure."))]),
     ("principle", _("Our Safety Principle"), [
         (P, _("At Sakinah, we believe that finding a marriage partner should be a process built on:")),
-        (UL, [_("Trust."), _("Honesty."), _("Respect."), _("Privacy."), _("Responsibility."), _("Islamic values.")]),
+        (UL, [_("Trust."), _("Honesty."), _("Respect."), _("Privacy."), _("Responsibility."), _("Faith and religious values.")]),
         (P, _("Your dignity matters. Your safety matters. Your future matters."))]),
     ("contact", _("Contact the Safety Team"), [
         (P, _("For safety complaints, suspicious profiles, fraud reports or assistance, please contact the Sakinah Administration through the Help Centre: choose \"Complaint\" to report a concern."))]),

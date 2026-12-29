@@ -20650,3 +20650,21 @@ msgstr "Vous avez utilisé les minutes d'appel de cette semaine. Elles reviennen
 
 msgid "Umetumia dakika zako za bure za simu. Chagua kifurushi ili uendelee kupiga simu."
 msgstr "Vous avez utilisé vos minutes d'appel gratuites. Choisissez un forfait pour continuer à appeler."
+
+msgid "Promoting respect, dignity and faith and religious values."
+msgstr "Promouvoir le respect, la dignité et les valeurs de foi et religieuses."
+
+msgid "Faith and religious values."
+msgstr "Les valeurs de foi et religieuses."
+
+msgid "Moderated and based on faith and religious values"
+msgstr "Modérée et fondée sur les valeurs de foi et religieuses"
+
+msgid "Building sincere and respectful connections within faith and religious values."
+msgstr "Créer des liens sincères et respectueux dans le respect des valeurs de foi et religieuses."
+
+msgid "Our rules for a respectful community that keeps faith and religious values."
+msgstr "Nos règles pour une communauté respectueuse des valeurs de foi et religieuses."
+
+msgid "Be seen next to services that share faith and family values, on a respectful platform."
+msgstr "Soyez visible à côté de services qui partagent des valeurs de foi et de famille, sur une plateforme respectueuse."

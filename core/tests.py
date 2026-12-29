@@ -2332,3 +2332,29 @@ def translation_override(code):
     from django.utils import translation
     return translation.override(code)
 
+
+
+class OtherGenderOnlyTests(TestCase):
+    """A man's account never sees a man's account, a woman's never a woman's (client's request, 29 Dec 2026)."""
+    def setUp(self):
+        from core.testing import ready_all
+        mk = lambda n, g: Member.objects.create(user=User.objects.create_user(n), name=n.title() + " Test", age=30, gender=g, city="Arusha",
+                                                 featured=True, verified=True, photo="members/x.jpg")
+        self.juma, self.ali, self.amina = mk("juma", "M"), mk("ali", "M"), mk("amina", "F")
+        ready_all(self)
+        self.client.force_login(self.juma.user)
+
+    def test_search_and_lists_show_only_women_to_a_man(self):
+        for url in (reverse("matches") + "?seek=M", reverse("m_find") + "?seek=M", reverse("home")):
+            r = self.client.get(url)
+            self.assertNotContains(r, "Ali Test"); self.assertContains(r, "Amina Test")
+
+    def test_a_man_cannot_open_like_or_write_to_a_man(self):
+        self.assertEqual(self.client.get(reverse("member", args=[self.ali.pk])).status_code, 404)
+        self.assertEqual(self.client.post(reverse("like", args=[self.ali.pk])).status_code, 404)
+        self.assertEqual(self.client.get(reverse("thread", args=[self.ali.pk])).status_code, 404)
+        self.client.post(reverse("m_messages_with", args=[self.ali.pk]), {"body": "Salaam"})
+        self.assertFalse(Message.objects.filter(to=self.ali).exists())
+        from members.calls import call_permission
+        self.assertFalse(call_permission(self.juma, self.ali)[0])
+        self.assertEqual(self.client.get(reverse("member", args=[self.amina.pk])).status_code, 200)
