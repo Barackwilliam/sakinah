@@ -4,7 +4,7 @@
 {% if request.GET.welcome %}<div class="wstep">
   <span class="wstep-ic"><svg><use href="{{ micons }}#m-crown"/></svg></span>
   <div class="wstep-t"><b>{% translate "Your profile is ready: choose your package" %}</b>
-    <p>{% translate "Pick a package now, or start with your 7-day free trial and upgrade any time." %}</p></div>
+    <p>{% translate "Pick a package now, or start with your 3-day free trial and upgrade any time." %}</p></div>
   <a class="btn" href="{% url 'm_find' %}">{% translate "Start my free trial" %}</a>
 </div>{% endif %}
 <div class="page-g msg-g">
@@ -83,7 +83,7 @@
         <div class="plan {{ current.style }} mini">{% if current.icon %}<img src="{{ current.icon.url }}" alt="">{% else %}<img src="{% static 'img/member/plan' %}{{ current.icon_n }}.jpg" alt="">{% endif %}<h3>{{ current.name|tr }}</h3><div class="pp"><b>{% blocktranslate with price=current.price|intcomma %}TSh {{ price }}{% endblocktranslate %}</b><span>{{ current.period|tr }}</span></div></div>
         <div><dl class="facts"><div><dt>{% translate "Plan" %}</dt><dd>{{ current.name|tr }}</dd></div><div><dt>{% translate "Status" %}</dt><dd>{% if me.is_premium %}<span class="okt">{% translate "Active" %}</span>{% else %}{% translate "Free member" %}{% endif %}</dd></div>
           {% if me.premium_until %}<div><dt>{% translate "Valid until" %}</dt><dd>{{ me.premium_until|date:"j M Y" }}{% if me.is_premium %} {% blocktranslate with premium_until=me.premium_until|timeuntil %}({{ premium_until }} left){% endblocktranslate %}{% else %} {% translate "(expired)" %}{% endif %}</dd></div>{% endif %}
-          {% if me.is_premium and me.call_allowance %}<div><dt>{% translate "Call minutes left" %}</dt><dd>{% with left=me.call_minutes_left %}{% if left < 0 %}{% translate "Unlimited" %}{% elif left == 0 %}<span style="color:#c0392b;font-weight:600">{% translate "All used - renew or upgrade to call again" %}</span>{% else %}{% blocktranslate count n=left %}{{ n }} minute{% plural %}{{ n }} minutes{% endblocktranslate %}{% endif %}{% endwith %}</dd></div>{% endif %}
+          {% if me.is_premium and me.call_allowance %}<div><dt>{% translate "Call minutes left" %}</dt><dd>{% with left=me.call_minutes_left %}{% if left < 0 %}{% translate "Unlimited" %}{% elif left == 0 %}<span style="color:#c0392b;font-weight:600">{% blocktranslate with when=me.calls_back_at|date:"j M, H:i" %}All used this week - they come back on {{ when }}{% endblocktranslate %}</span>{% else %}{% blocktranslate count n=left %}{{ n }} minute this week{% plural %}{{ n }} minutes this week{% endblocktranslate %}{% endif %}{% endwith %}</dd></div>{% endif %}
           <div><dt>{% translate "Auto-renewal" %}</dt><dd>{% translate "Off &ndash; you renew manually" %}</dd></div>{% if pending %}<div><dt>{% translate "Pending payment" %}</dt><dd>{% blocktranslate with name=pending.plan.name|tr amount=pending.amount|intcomma %}{{ name }} &middot; TSh {{ amount }} (waiting for confirmation){% endblocktranslate %}</dd></div>{% endif %}</dl>
           <p class="fnote" style="margin-top:12px">{% translate "Your plan includes:" %}</p>
           <ul class="tlist cols">{% for ok, t in current.feature_list %}{% if ok %}<li><svg><use href="{{ micons }}#m-check-c"/></svg>{{ t }}</li>{% endif %}{% endfor %}</ul>

@@ -68,9 +68,9 @@ class Plan(models.Model):
     icon = models.ImageField(upload_to="plans/", blank=True)
     daily_messages = models.IntegerField(default=0, verbose_name=_("Messages per day"),
                                          help_text=_("How many messages this plan may send in 24 hours. 0 = none, -1 = unlimited."))
-    call_minutes = models.IntegerField(default=0, verbose_name=_("Call minutes per month"),
-                                       help_text=_("Voice and video call minutes for each month of the plan. 0 = none, -1 = unlimited. "
-                                                   "When they are used up the member cannot call until the plan is renewed; everything else keeps working."))
+    call_minutes = models.IntegerField(default=0, verbose_name=_("Call minutes per week"),
+                                       help_text=_("Voice and video call minutes for each week of the plan. 0 = none, -1 = unlimited. "
+                                                   "When they are used up the member cannot call until the next week starts; everything else keeps working."))
     @property
     def allowance_lines(self):
         """The daily messaging and call allowance, written out for the plan cards."""
@@ -78,16 +78,23 @@ class Plan(models.Model):
         n, mins = self.daily_messages, self.call_minutes
         msgs = (gettext("Start as many chats as you like") if n < 0 else
                 ngettext("Start %(n)d new chat a day", "Start %(n)d new chats a day", n) % {"n": n} if n else gettext("Cannot start a chat"))
+        if not n and not self.price:   # the free plan: a one-time taste once the 3-day trial is over (client's request)
+            n = Member.FREE_MESSAGES
+            msgs = ngettext("Free trial: %(n)d message", "Free trial: %(n)d messages", n) % {"n": n}
+        free = 0
         if mins < 0: calls = gettext("Unlimited voice and video calls")
-        elif not mins: calls = gettext("No voice or video calls")
-        else: calls = ngettext("%(n)d minute of voice and video calls", "%(n)d minutes of voice and video calls", mins) % {"n": mins}
-        return [(n != 0, msgs), (mins != 0, calls)]
+        elif mins: calls = ngettext("%(n)d minute of voice and video calls a week", "%(n)d minutes of voice and video calls a week", mins) % {"n": mins}
+        elif not self.price:   # the free plan: a one-time taste of calls once the 3-day trial is over (client's request)
+            free = Member.FREE_CALL_MINUTES
+            calls = ngettext("Free trial: %(n)d minute of voice and video calls", "Free trial: %(n)d minutes of voice and video calls", free) % {"n": free}
+        else: calls = gettext("No voice or video calls")
+        return [(n != 0, msgs), (mins != 0 or free != 0, calls)]
     @property
     def feature_list(self):
         """Features as written by the admin. The starter wording is translated (core/content_strings.py); new wording shows as typed."""
         from django.utils.translation import gettext
         return self.allowance_lines + [(not l.startswith("-"), gettext(l.lstrip("-+ ").strip())) for l in self.features.splitlines() if l.strip()]
-    class Meta: ordering = ["price", "order"]   # smallest to biggest: Free, Basic, Silver, Gold, Tanzanite
+    class Meta: ordering = ["price", "order"]   # smallest to biggest: Free, Bronze, Silver, Gold, Tanzanite
     def __str__(self): return self.name
 
 class PremiumPerk(models.Model):
@@ -126,7 +133,8 @@ class Member(models.Model):
         help_text=_("When the member first filled in every required part of the profile. Until then they cannot message, call or search."))
     last_seen = models.DateTimeField(null=True, blank=True)
     plan = models.ForeignKey("Plan", on_delete=models.SET_NULL, null=True, blank=True, related_name="members")
-    PRACTICE = [("practising", _("Practising")), ("moderate", _("Moderately practising")), ("learning", _("Learning / revert"))]
+    PRACTICE = [("practising", _("Practising")), ("moderate", _("Moderately practising")), ("learning", _("Learning / revert")),
+                ("baptised", _("Recently baptised"))]   # Christians only (client's request, Dec 2026)
     practice = models.CharField(max_length=12, choices=PRACTICE, default="practising", verbose_name=_("Religiosity"))
     headline = models.CharField(max_length=120, blank=True)
     birth_date = models.DateField(null=True, blank=True)
@@ -166,6 +174,7 @@ class Member(models.Model):
     calls_from = models.DateTimeField(null=True, blank=True, editable=False)
     call_credit = models.IntegerField(default=0, editable=False)
     calls_out_noticed = models.BooleanField(default=False, editable=False)
+    free_messages_used = models.PositiveSmallIntegerField(default=0, editable=False)   # of Member.FREE_MESSAGES
     plan_end_noticed = models.DateField(null=True, blank=True, editable=False)
     STATUS = [("active", _("Active")), ("rejected", _("Rejected")), ("suspended", _("Suspended")), ("deleting", _("Pending deletion"))]
     status = models.CharField(max_length=10, choices=STATUS, default="active", db_index=True,
@@ -242,11 +251,15 @@ class Member(models.Model):
 
     @property
     def pronoun(self): return "Her" if self.gender == "F" else "His"
+    def same_gender(self, other):
+        """Members only ever see the other gender (client's request, 29 Dec 2026): a man sees no man's account, a woman no woman's."""
+        return other is not None and other.pk != self.pk and other.gender == self.gender
     @property
     def first_name(self): return (self.name.split() or [""])[0]
     @property
     def practice_label(self):
         from django.utils.translation import gettext
+        if self.practice == "baptised": return gettext("Recently baptised Christian")
         if self.religion == "Islam":
             return {"practising": gettext("Practising Muslim"), "moderate": gettext("Moderately practising Muslim"),
                     "learning": gettext("Learning Muslim")}[self.practice]
@@ -342,7 +355,10 @@ class Member(models.Model):
 
     # every new account gets a free trial (from the day its profile is complete): unlimited messages with up to TRIAL_PARTNERS people it writes to first,
     # and TRIAL_CALL_MINUTES of voice and video calls each day; when it ends the member is asked to choose a package
-    TRIAL_DAYS, TRIAL_PARTNERS, TRIAL_CALL_MINUTES = 7, 5, 60
+    TRIAL_DAYS, TRIAL_PARTNERS, TRIAL_CALL_MINUTES = 3, 5, 60   # 3 days (client's request, 29 Dec 2026; it was 7)
+    # after the trial, a member without a paid plan still gets FREE_CALL_MINUTES of calls and FREE_MESSAGES messages once,
+    # ever: they do not come back (client's request, 29 Dec 2026)
+    FREE_CALL_MINUTES, FREE_MESSAGES = 10, 10
     @property
     def profile_complete(self): return self.profile_completed_at is not None
     @property
@@ -385,20 +401,53 @@ class Member(models.Model):
         allowed = self.allowance(field)
         return -1 if allowed < 0 else max(0, allowed - self.used_today(field))
 
+    @property
+    def free_calls(self):
+        """The one-time free call minutes: the trial is over and there is no paid plan."""
+        return self.trial_over
+
+    @property
+    def free_messages_left(self):
+        """The one-time free messages still unused (0 while on the trial or a paid plan)."""
+        return max(0, self.FREE_MESSAGES - self.free_messages_used) if self.trial_over else 0
+
+    def needs_free_message(self, other):
+        """True when writing to `other` now spends one of the free messages: no plan, and not an answer the reply rule allows."""
+        if not self.trial_over or self.allowance("daily_messages") != 0: return False
+        sent, got = Message.thread_counts(self.user, other)
+        return not ((sent or got) and sent < got)
+
+    def spend_free_message(self):
+        type(self).objects.filter(pk=self.pk).update(free_messages_used=models.F("free_messages_used") + 1)
+        self.free_messages_used += 1
+
+    CALL_WEEK = timedelta(days=7)
+
     def call_period(self):
-        """(since, seconds allowed) for calls on the current plan: (None, 0) for none, (None, -1) for unlimited."""
+        """(since, seconds allowed) for calls right now: (None, 0) for none, (None, -1) for unlimited.
+        Paid plans give their minutes each week (client's request, Dec 2026); unused minutes do not carry over."""
         if self.on_trial:   # an hour a day, starting again each midnight
             midnight = timezone.localtime().replace(hour=0, minute=0, second=0, microsecond=0)
             return max(midnight, self.joined), self.TRIAL_CALL_MINUTES * 60
         plan = self.quota_plan
-        if not plan or not plan.call_minutes: return None, 0
+        if plan is None:
+            return (self.trial_ends, self.FREE_CALL_MINUTES * 60) if self.free_calls else (None, 0)
+        if not plan.call_minutes: return None, 0
         if plan.call_minutes < 0: return None, -1
-        if self.calls_from and self.call_credit > 0: return self.calls_from, self.call_credit
-        # the plan was given by hand in the dashboard: the plan's minutes for each month, counted from the current month's start
+        now, week = timezone.now(), self.CALL_WEEK
+        if self.calls_from and self.calls_from <= now:   # weeks counted from the day the plan was bought
+            return self.calls_from + week * ((now - self.calls_from) // week), plan.call_minutes * 60
+        # the plan was given by hand in the dashboard: weeks counted back from the day it ends
         from datetime import datetime, time
-        month = timedelta(days=SiteSetting.load().days_per_month)
         end = timezone.make_aware(datetime.combine(self.premium_until + timedelta(days=1), time.min))
-        return end - month * -(-(end - timezone.now()) // month), plan.call_minutes * 60
+        return end - week * -(-(end - now) // week), plan.call_minutes * 60
+
+    @property
+    def calls_back_at(self):
+        """When a paid plan's weekly call minutes start again (None when they don't)."""
+        since, allowed = self.call_period()
+        if allowed <= 0 or since is None or self.on_trial or not self.is_premium: return None
+        return since + self.CALL_WEEK
 
     @property
     def call_allowance(self): return self.call_period()[1]
@@ -747,11 +796,9 @@ class Payment(models.Model):
         else:           # testing: a "month" is a few days, so an ending plan is quick to see
             end = start + timedelta(days=per * self.months)
         mins = self.plan.call_minutes
-        if mins < 0: member.calls_from, member.call_credit = timezone.now(), -1
-        elif member.is_premium and member.calls_from and member.call_credit > 0:   # renewing early: unused minutes are kept
-            member.call_credit += mins * 60 * self.months
-        else:
-            member.calls_from, member.call_credit = timezone.now(), mins * 60 * self.months
+        if not (member.is_premium and member.calls_from):   # a new plan: its call weeks start now; renewing keeps the same weeks
+            member.calls_from = timezone.now()
+        member.call_credit = -1 if mins < 0 else mins * 60   # the weekly minutes (kept for reports; call_period reads the plan)
         member.plan, member.premium_until = self.plan, end
         member.calls_out_noticed, member.plan_end_noticed = False, None
         member.save(update_fields=["plan", "premium_until", "calls_from", "call_credit", "calls_out_noticed", "plan_end_noticed"])

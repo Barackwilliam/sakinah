@@ -34,8 +34,10 @@ def safe_next(request):
 def me(request):
     return getattr(request.user, "member", None) if request.user.is_authenticated else None
 
-def faces():
-    return Member.objects.exclude(photo="").filter(verified=True, status="active").order_by("joined", "pk")[:5]
+def faces(mine=None):
+    qs = Member.objects.exclude(photo="").filter(verified=True, status="active")
+    if mine: qs = qs.exclude(gender=mine.gender)            # members see only the other gender
+    return qs.order_by("joined", "pk")[:5]
 
 def home_verify(user):
     """Where the home hero's Verified card leads: "guest" (log in first), "member" or "pending" (the verification page), or None (verified members, staff, advertisers: badge only, no link)."""
@@ -46,15 +48,14 @@ def home_verify(user):
     return "pending" if SupportTicket.objects.filter(user=user, kind="verification", status="open").exists() else "member"
 
 def home(request):
-    gold = Plan.objects.filter(price__gt=0).order_by("price").first()
     return render(request, "home.html", {
         "categories": ServiceCategory.objects.all()[:8],
         "destinations": Destination.objects.filter(active=True, featured=True)[:5],
-        "matches": Member.objects.filter(featured=True, status="active").order_by("joined", "pk")[:4],
-        "faces": faces(),
+        "matches": (Member.objects.filter(featured=True, status="active").exclude(gender=getattr(me(request), "gender", ""))
+                    .order_by("joined", "pk")[:4]),
+        "faces": faces(me(request)),
         "events": Event.objects.filter(date__gte=date.today())[:3],
         "perks": PremiumPerk.objects.all(),
-        "from_price": gold.price if gold else 0,
         "strip": FeatureStrip.objects.all(),
         "spotlight": Advert.objects.live().filter(package__home_page=True).select_related("vendor", "category", "package")
                      .annotate(rating=Avg("reviews__rating"), n_reviews=Count("reviews")).order_by("?")[:4],   # the Spotlight package
@@ -65,16 +66,20 @@ def home(request):
 
 def matches(request):
     q, mine = request.GET, me(request)
-    seek = q.get("seek") or ({"F": "M", "M": "F"}.get(mine.gender) if mine else "")
+    seek = {"F": "M", "M": "F"}[mine.gender] if mine else q.get("seek", "")   # a member sees only the other gender
     qs = Member.objects.filter(status="active")
     if mine: qs = qs.exclude(pk=mine.pk)
     if seek in ("F", "M"): qs = qs.filter(gender=seek)
     if q.get("age") in AGES:
         lo, hi = AGES[q["age"]]; qs = qs.filter(age__gte=lo, age__lte=hi)
+    elif mine and mine.pref_age_min and mine.pref_age_max:   # a member's partner preferences decide by default (client's request)
+        qs = qs.filter(age__gte=mine.pref_age_min, age__lte=mine.pref_age_max)
     qs = filter_place(qs, q)
     if q.get("religion"): qs = qs.filter(religion=q["religion"])
     if q.get("verified"): qs = qs.filter(verified=True)
-    qs = qs.annotate(extra_photos=Count("photos")).order_by(*Member._meta.ordering, "pk")
+    from members.data import by_preference
+    qs, pref = by_preference(qs, mine) if mine and not (q.get("city") or q.get("country")) else (qs, False)
+    qs = qs.annotate(extra_photos=Count("photos")).order_by(*(["pref_place"] if pref else []), *Member._meta.ordering, "pk")
     page = Paginator(qs, 12).get_page(q.get("page"))
     params = q.copy(); params.pop("page", None)
     return render(request, "matches.html", {"page": page, "locations": LOCATIONS, "countries": country_choices(), "ages": AGES, "f": q, "seek": seek, "religions": Member.RELIGION,
@@ -85,6 +90,7 @@ def matches(request):
 def member_detail(request, pk):
     m, mine = get_object_or_404(Member, pk=pk), me(request)
     if mine and m.user_id and Block.objects.filter(user=m.user, member=mine).exists(): raise Http404
+    if mine and mine.same_gender(m) and not request.user.is_staff: raise Http404   # only the other gender
     if m.status != "active" and m != mine and not request.user.is_staff: raise Http404
     if request.user.is_authenticated and m != mine and not ProfileView.objects.filter(
             viewer=request.user, member=m, created__gte=timezone.now() - timedelta(minutes=30)).exists():
@@ -101,6 +107,7 @@ def member_detail(request, pk):
 @require_POST
 def shortlist(request, pk):
     m = get_object_or_404(Member, pk=pk)
+    if me(request) and me(request).same_gender(m): raise Http404
     obj, created = Shortlist.objects.get_or_create(user=request.user, member=m)
     if not created: obj.delete()
     messages.success(request, (_("%(name)s added to your shortlist.") if created else _("%(name)s removed from your shortlist.")) % {"name": m.name})
@@ -131,6 +138,7 @@ def notify_like(user, liker, m):
 @require_POST
 def like(request, pk):
     m = get_object_or_404(Member, pk=pk)
+    if me(request) and me(request).same_gender(m): raise Http404
     if m == me(request):
         messages.error(request, _("You cannot like your own profile."))
     else:
@@ -143,8 +151,9 @@ def like(request, pk):
 
 @login_required
 def my_likes(request):
-    members = Member.objects.filter(likes__user=request.user).exclude(status="deleting").order_by("-likes__created")
-    shortlisted = Member.objects.filter(shortlisted_by__user=request.user).exclude(status="deleting").order_by("-shortlisted_by__created")
+    g = getattr(me(request), "gender", "")
+    members = Member.objects.filter(likes__user=request.user).exclude(status="deleting").exclude(gender=g).order_by("-likes__created")
+    shortlisted = Member.objects.filter(shortlisted_by__user=request.user).exclude(status="deleting").exclude(gender=g).order_by("-shortlisted_by__created")
     return render(request, "likes.html", {"members": members, "shortlisted": shortlisted, "liked": liked_ids(request)})
 
 class LoginView(LoginAlertMixin, auth_views.LoginView):
@@ -215,6 +224,7 @@ def conversation_rows(user, mine):
     for msg in Message.objects.filter(q).select_related("to", "sender__member").order_by("-created"):
         other = msg.to if msg.sender_id == user.id else getattr(msg.sender, "member", None)
         if other is None or (mine and other.pk == mine.pk) or other.is_leaving: continue   # waiting to be deleted: hidden
+        if mine and mine.same_gender(other): continue                                       # only the other gender
         row = rows.setdefault(other.pk, {"member": other, "last": msg, "unread": 0})
         if mine and msg.to_id == mine.pk and not msg.read: row["unread"] += 1
     return list(rows.values())
@@ -223,7 +233,8 @@ def call_why(mine, other, ok, reason):
     """Why the call buttons are off, in Swahili, so the chat can say it instead of hiding them."""
     if ok or reason == "premium": return ""
     if mine is None: return _l("Kamilisha wasifu wako ili uweze kupiga simu.")
-    if reason == "spent": return _l("Umetumia muda wako wote wa simu leo. Utapata mwingine baada ya masaa 24, au ongeza kifurushi.")
+    if reason == "spent": return _l("Umetumia dakika za simu za wiki hii. Zitarudi wiki ijayo, au ongeza kifurushi.")
+    if reason == "free_spent": return _l("Umetumia dakika zako za bure za simu. Chagua kifurushi ili uendelee kupiga simu.")
     if not other.user_id: return f"{other.first_name} bado hajaanza kutumia simu za Sakinah."
     if reason.startswith("You can't call"): return _l("Huwezi kumpigia simu mwanachama huyu.")
     return _l("Simu haipatikani kwa akaunti hii kwa sasa.")
@@ -239,7 +250,8 @@ def call_block(mine):
     if mine is None: return _l("Kamilisha wasifu wako ili uweze kupiga simu.")
     if mine.call_allowance == 0: return "premium"
     if mine.call_seconds_left == 0:
-        return _l("Umetumia dakika zote za simu za kifurushi chako. Rudia au ongeza kifurushi ili upige tena.")
+        if mine.free_calls: return _l("Umetumia dakika zako za bure za simu. Chagua kifurushi ili uendelee kupiga simu.")
+        return _l("Umetumia dakika za simu za wiki hii. Zitarudi wiki ijayo, au ongeza kifurushi.")
     return ""
 
 def message_block(mine, other=None):
@@ -249,7 +261,9 @@ def message_block(mine, other=None):
     still answer whoever wrote to you, one answer for each message they send.
     """
     if mine is None or not mine.profile_complete: return _l("Kamilisha wasifu wako ili uweze kutuma ujumbe.")
+    if mine.same_gender(other): return _l("Huwezi kumtumia ujumbe mwanachama huyu.")
     has_plan = mine.allowance("daily_messages") != 0
+    if not has_plan and mine.free_messages_left: return ""        # the one-time free messages after the trial
     sent, got = Message.thread_counts(mine.user, other) if other is not None else (0, 0)
     if other is not None and (sent or got):                       # the conversation is already going
         if has_plan or sent < got: return ""
@@ -297,6 +311,7 @@ def liked_blocked(user):
 def thread(request, pk):
     other, mine = get_object_or_404(Member, pk=pk), me(request)
     if other.is_leaving and not request.user.is_staff: raise Http404        # waiting to be deleted: hidden from everyone
+    if mine and mine.same_gender(other) and not request.user.is_staff: raise Http404   # only the other gender
     if mine and other.pk == mine.pk: return redirect("inbox")
     form = None
     if request.method == "POST":
@@ -311,9 +326,11 @@ def thread(request, pk):
             messages.error(request, message_block(mine, other))
         elif form.is_valid():
             d = form.cleaned_data
+            free = bool(mine and mine.needs_free_message(other))
             msg = Message.objects.create(sender=request.user, to=other, body=d["body"], image=d.get("image"), audio=d.get("voice"),
                                          duration=min(d.get("duration") or 0, 120) if d.get("voice") else 0,
                                          opens=Message.starts_conversation(request.user, other))
+            if free: mine.spend_free_message()
             if other.user_id and other.notify_messages and mine:
                 Notification.objects.create(user=other.user, title=f"Ujumbe mpya kutoka {mine.name}", link=reverse("thread", args=[mine.pk]))
             if request.headers.get("x-requested-with") == "fetch":

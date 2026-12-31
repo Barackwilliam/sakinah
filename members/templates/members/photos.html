@@ -26,7 +26,7 @@
   </section>
   <aside>
     <div class="sumbox pink"><h3><svg class="mag"><use href="{{ micons }}#m-image"/></svg>{% translate "Photo Guidelines" %}</h3>
-      <ul class="tick-list"><li>{% translate "Use clear, recent photos of yourself" %}</li><li>{% translate "Modest dress that reflects Islamic values" %}</li><li>{% translate "No group photos as your main photo" %}</li><li>{% translate "No filters that change how you look" %}</li><li>{% translate "Up to 6 photos" %}</li><li>{% translate "Prefer privacy? Switch on <b>Hide my eyes</b> before uploading" %}</li></ul></div>
+      <ul class="tick-list"><li>{% translate "Use clear, recent photos of yourself" %}</li><li>{% translate "Modest dress that reflects your religious values" %}</li><li>{% translate "No group photos as your main photo" %}</li><li>{% translate "No filters that change how you look" %}</li><li>{% translate "Up to 6 photos" %}</li><li>{% translate "Prefer privacy? Switch on <b>Hide my eyes</b> before uploading" %}</li></ul></div>
     <div class="sumbox grn"><h3><svg class="ok"><use href="{{ micons }}#m-lock"/></svg>{% translate "Who can see my photos?" %}</h3>
       <p class="fnote">{% blocktranslate with get_photo_visibility_display=me.get_photo_visibility_display %}Currently: <b>{{ get_photo_visibility_display }}</b>.{% endblocktranslate %}</p><a class="btn g sm" href="{% url 'm_safety' %}">{% translate "Change in Privacy Settings" %}</a></div>
   </aside>

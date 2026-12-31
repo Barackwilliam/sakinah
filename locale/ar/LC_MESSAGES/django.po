@@ -170,8 +170,8 @@ msgid "Priority support"
 msgstr "دعم ذو أولوية"
 
 #: core/content_strings.py:43
-msgid "Basic"
-msgstr "أساسي"
+msgid "Bronze"
+msgstr "برونزي"
 
 #: core/content_strings.py:44
 msgid "per month"
@@ -214,8 +214,8 @@ msgid "Connect more and get better matches."
 msgstr "تواصل أكثر واحصل على تطابقات أفضل."
 
 #: core/content_strings.py:54
-msgid "All Basic features"
-msgstr "جميع ميزات الأساسي"
+msgid "All Bronze features"
+msgstr "جميع ميزات البرونزي"
 
 #: core/content_strings.py:55 members/views.py:435
 msgid "Priority in search results"
@@ -20027,3 +20027,183 @@ msgstr "احصل على التوثيق"
 
 msgid "View your request"
 msgstr "اطلع على طلبك"
+
+#: core/models.py
+msgid "Recently baptised"
+msgstr "تعمّد حديثًا"
+
+#: core/models.py
+msgid "Recently baptised Christian"
+msgstr "مسيحي تعمّد حديثًا"
+
+msgid "Call minutes per week"
+msgstr "دقائق المكالمات في الأسبوع"
+
+msgid "Voice and video call minutes for each week of the plan. 0 = none, -1 = unlimited. When they are used up the member cannot call until the next week starts; everything else keeps working."
+msgstr "دقائق المكالمات الصوتية والمرئية لكل أسبوع من الباقة. 0 = لا شيء، -1 = بلا حدود. عند نفادها لا يمكن للعضو الاتصال حتى يبدأ الأسبوع التالي؛ وكل شيء آخر يبقى يعمل."
+
+msgid "Price for one week"
+msgstr "سعر أسبوع واحد"
+
+msgid "Members can also pay for a single week of this plan. 0 = monthly only."
+msgstr "يمكن للأعضاء أيضًا الدفع مقابل أسبوع واحد من هذه الباقة. 0 = شهريًا فقط."
+
+msgid "Set for a weekly plan payment (then months is 0)."
+msgstr "يُضبط لدفعة باقة أسبوعية (وتكون الأشهر 0)."
+
+#, python-format
+msgid "%(n)d minute of voice and video calls a week"
+msgid_plural "%(n)d minutes of voice and video calls a week"
+msgstr[0] "%(n)d دقيقة من المكالمات الصوتية والمرئية في الأسبوع"
+msgstr[1] "%(n)d دقيقة من المكالمات الصوتية والمرئية في الأسبوع"
+msgstr[2] "%(n)d دقيقة من المكالمات الصوتية والمرئية في الأسبوع"
+msgstr[3] "%(n)d دقيقة من المكالمات الصوتية والمرئية في الأسبوع"
+msgstr[4] "%(n)d دقيقة من المكالمات الصوتية والمرئية في الأسبوع"
+msgstr[5] "%(n)d دقيقة من المكالمات الصوتية والمرئية في الأسبوع"
+
+#, python-format
+msgid "Free trial: %(n)d minute of voice and video calls"
+msgid_plural "Free trial: %(n)d minutes of voice and video calls"
+msgstr[0] "تجربة مجانية: %(n)d دقيقة من المكالمات الصوتية والمرئية"
+msgstr[1] "تجربة مجانية: %(n)d دقيقة من المكالمات الصوتية والمرئية"
+msgstr[2] "تجربة مجانية: %(n)d دقيقة من المكالمات الصوتية والمرئية"
+msgstr[3] "تجربة مجانية: %(n)d دقيقة من المكالمات الصوتية والمرئية"
+msgstr[4] "تجربة مجانية: %(n)d دقيقة من المكالمات الصوتية والمرئية"
+msgstr[5] "تجربة مجانية: %(n)d دقيقة من المكالمات الصوتية والمرئية"
+
+#, python-format
+msgid "%(n)d week of membership"
+msgid_plural "%(n)d weeks of membership"
+msgstr[0] "%(n)d أسبوع من العضوية"
+msgstr[1] "%(n)d أسبوع من العضوية"
+msgstr[2] "%(n)d أسبوع من العضوية"
+msgstr[3] "%(n)d أسبوع من العضوية"
+msgstr[4] "%(n)d أسبوع من العضوية"
+msgstr[5] "%(n)d أسبوع من العضوية"
+
+msgid "Voice and video call minutes for each week of the plan. 0 = none, -1 = unlimited."
+msgstr "دقائق المكالمات الصوتية والمرئية لكل أسبوع من الباقة. 0 = لا شيء، -1 = بلا حدود."
+
+#, python-format
+msgid "%(name)s plan (1 week)"
+msgstr "باقة %(name)s (أسبوع واحد)"
+
+#, python-format
+msgid "&middot; %(name)s plan, 1 week"
+msgstr "&middot; باقة %(name)s، أسبوع واحد"
+
+msgid "You have used this week's call minutes"
+msgstr "لقد استخدمت دقائق مكالمات هذا الأسبوع"
+
+#, python-format
+msgid "This week's voice and video call minutes on your %(plan)s plan are used. They come back on %(when)s. Messages and everything else on your plan keep working."
+msgstr "انتهت دقائق المكالمات الصوتية والمرئية لهذا الأسبوع في باقة %(plan)s. ستعود في %(when)s. الرسائل وكل شيء آخر في باقتك يبقى يعمل."
+
+msgid "You have used your free call minutes. Choose a package to keep calling."
+msgstr "لقد استخدمت دقائق المكالمات المجانية. اختر باقة لمواصلة الاتصال."
+
+msgid "1 week"
+msgstr "أسبوع واحد"
+
+msgid "This plan can only be paid by the month."
+msgstr "لا يمكن دفع هذه الباقة إلا شهريًا."
+
+msgid "How long"
+msgstr "المدة"
+
+msgid "This step takes your profile to {pct}%, which opens the packages."
+msgstr "هذه الخطوة توصل ملفك إلى {pct}%، فتُفتح الباقات."
+
+#, python-format
+msgid "or TSh %(price)s for one week"
+msgstr "أو %(price)s شلن لأسبوع واحد"
+
+msgid "Pay for a week or several months"
+msgstr "ادفع لأسبوع أو لعدة أشهر"
+
+msgid "Choose your plan and how long: one week, or one or more months."
+msgstr "اختر باقتك والمدة: أسبوع واحد، أو شهر أو أكثر."
+
+#, python-format
+msgid "All used this week - they come back on %(when)s"
+msgstr "انتهت هذا الأسبوع - تعود في %(when)s"
+
+#, python-format
+msgid "%(n)s minute this week"
+msgid_plural "%(n)s minutes this week"
+msgstr[0] "%(n)s دقيقة هذا الأسبوع"
+msgstr[1] "%(n)s دقيقة هذا الأسبوع"
+msgstr[2] "%(n)s دقيقة هذا الأسبوع"
+msgstr[3] "%(n)s دقيقة هذا الأسبوع"
+msgstr[4] "%(n)s دقيقة هذا الأسبوع"
+msgstr[5] "%(n)s دقيقة هذا الأسبوع"
+
+msgid "&middot; 1 week"
+msgstr "&middot; أسبوع واحد"
+
+#, python-format
+msgid "You can now search, send messages and call. Packages open once your profile reaches %(need)s%%."
+msgstr "يمكنك الآن البحث وإرسال الرسائل والاتصال. تُفتح الباقات عندما يصل ملفك إلى %(need)s%%."
+
+#, python-format
+msgid "Packages open when your profile reaches %(need)s%%"
+msgstr "تُفتح الباقات عندما يصل ملفك إلى %(need)s%%"
+
+#, python-format
+msgid "You have used this week's call minutes. They come back on %(when)s, or upgrade for more."
+msgstr "لقد استخدمت دقائق مكالمات هذا الأسبوع. ستعود في %(when)s، أو قم بالترقية للمزيد."
+
+#, python-format
+msgid "Free trial: %(n)d message"
+msgid_plural "Free trial: %(n)d messages"
+msgstr[0] "تجربة مجانية: %(n)d رسالة"
+msgstr[1] "تجربة مجانية: %(n)d رسالة"
+msgstr[2] "تجربة مجانية: %(n)d رسالة"
+msgstr[3] "تجربة مجانية: %(n)d رسالة"
+msgstr[4] "تجربة مجانية: %(n)d رسالة"
+msgstr[5] "تجربة مجانية: %(n)d رسالة"
+
+msgid "Modest dress that reflects your religious values"
+msgstr "لباس محتشم يعكس قيمك الدينية"
+
+msgid "Umetumia dakika za simu za wiki hii. Zitarudi wiki ijayo, au ongeza kifurushi."
+msgstr "لقد استخدمت دقائق مكالمات هذا الأسبوع. ستعود الأسبوع القادم، أو قم بترقية باقتك."
+
+msgid "Umetumia dakika zako za bure za simu. Chagua kifurushi ili uendelee kupiga simu."
+msgstr "لقد استخدمت دقائق المكالمات المجانية. اختر باقة لمواصلة الاتصال."
+
+msgid "Promoting respect, dignity and faith and religious values."
+msgstr "تعزيز الاحترام والكرامة والقيم الإيمانية والدينية."
+
+msgid "Faith and religious values."
+msgstr "القيم الإيمانية والدينية."
+
+msgid "Moderated and based on faith and religious values"
+msgstr "خاضع للإشراف وقائم على القيم الإيمانية والدينية"
+
+msgid "Building sincere and respectful connections within faith and religious values."
+msgstr "بناء علاقات صادقة ومحترمة ضمن القيم الإيمانية والدينية."
+
+msgid "Our rules for a respectful community that keeps faith and religious values."
+msgstr "قواعدنا لمجتمع محترم يحافظ على القيم الإيمانية والدينية."
+
+msgid "Be seen next to services that share faith and family values, on a respectful platform."
+msgstr "اظهر بجانب خدمات تشاركك القيم الإيمانية والعائلية، على منصة محترمة."
+
+msgid "Your profile is complete - welcome to Sakinah! Choose a package now, or start with your 3-day free trial."
+msgstr "اكتمل ملفك - مرحبًا بك في سكينة! اختر باقة الآن، أو ابدأ بالتجربة المجانية لمدة 3 أيام."
+
+msgid "Your 3-day free trial has ended. Choose a package to keep calling."
+msgstr "انتهت فترتك التجريبية المجانية لمدة 3 أيام. اختر باقة لمواصلة الاتصال."
+
+msgid "Your 3-day free trial has ended"
+msgstr "انتهت فترتك التجريبية المجانية لمدة 3 أيام"
+
+msgid "Your 3-day free trial has ended. Choose a package to keep starting conversations - answering someone is always free."
+msgstr "انتهت فترتك التجريبية المجانية لمدة 3 أيام. اختر باقة لمواصلة بدء المحادثات - الرد على أي شخص مجاني دائمًا."
+
+msgid "Well done! Your 3-day free trial has started"
+msgstr "أحسنت! بدأت تجربتك المجانية لمدة 3 أيام"
+
+msgid "Pick a package now, or start with your 3-day free trial and upgrade any time."
+msgstr "اختر باقة الآن، أو ابدأ بالتجربة المجانية لمدة 3 أيام وقم بالترقية في أي وقت."

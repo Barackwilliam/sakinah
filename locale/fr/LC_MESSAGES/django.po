@@ -174,8 +174,8 @@ msgid "Priority support"
 msgstr "Support prioritaire"
 
 #: core/content_strings.py:43
-msgid "Basic"
-msgstr "Basique"
+msgid "Bronze"
+msgstr "Bronze"
 
 #: core/content_strings.py:44
 msgid "per month"
@@ -218,8 +218,8 @@ msgid "Connect more and get better matches."
 msgstr "Plus de rencontres et de meilleures correspondances."
 
 #: core/content_strings.py:54
-msgid "All Basic features"
-msgstr "Toutes les fonctionnalités Basique"
+msgid "All Bronze features"
+msgstr "Toutes les fonctionnalités Bronze"
 
 #: core/content_strings.py:55 members/views.py:435
 msgid "Priority in search results"
@@ -20526,3 +20526,163 @@ msgstr "Faites-vous vérifier"
 
 msgid "View your request"
 msgstr "Voir votre demande"
+
+#: core/models.py
+msgid "Recently baptised"
+msgstr "Baptisé(e) récemment"
+
+#: core/models.py
+msgid "Recently baptised Christian"
+msgstr "Chrétien(ne) baptisé(e) récemment"
+
+msgid "Call minutes per week"
+msgstr "Minutes d'appel par semaine"
+
+msgid "Voice and video call minutes for each week of the plan. 0 = none, -1 = unlimited. When they are used up the member cannot call until the next week starts; everything else keeps working."
+msgstr "Minutes d'appels audio et vidéo pour chaque semaine du forfait. 0 = aucune, -1 = illimité. Une fois épuisées, le membre ne peut plus appeler avant la semaine suivante ; tout le reste continue de fonctionner."
+
+msgid "Price for one week"
+msgstr "Prix pour une semaine"
+
+msgid "Members can also pay for a single week of this plan. 0 = monthly only."
+msgstr "Les membres peuvent aussi payer une seule semaine de ce forfait. 0 = au mois seulement."
+
+msgid "Set for a weekly plan payment (then months is 0)."
+msgstr "Renseigné pour un paiement à la semaine (les mois valent alors 0)."
+
+#, python-format
+msgid "%(n)d minute of voice and video calls a week"
+msgid_plural "%(n)d minutes of voice and video calls a week"
+msgstr[0] "%(n)d minute d'appels audio et vidéo par semaine"
+msgstr[1] "%(n)d minutes d'appels audio et vidéo par semaine"
+
+#, python-format
+msgid "Free trial: %(n)d minute of voice and video calls"
+msgid_plural "Free trial: %(n)d minutes of voice and video calls"
+msgstr[0] "Essai gratuit : %(n)d minute d'appels audio et vidéo"
+msgstr[1] "Essai gratuit : %(n)d minutes d'appels audio et vidéo"
+
+#, python-format
+msgid "%(n)d week of membership"
+msgid_plural "%(n)d weeks of membership"
+msgstr[0] "%(n)d semaine d'abonnement"
+msgstr[1] "%(n)d semaines d'abonnement"
+
+msgid "Voice and video call minutes for each week of the plan. 0 = none, -1 = unlimited."
+msgstr "Minutes d'appels audio et vidéo pour chaque semaine du forfait. 0 = aucune, -1 = illimité."
+
+#, python-format
+msgid "%(name)s plan (1 week)"
+msgstr "Forfait %(name)s (1 semaine)"
+
+#, python-format
+msgid "&middot; %(name)s plan, 1 week"
+msgstr "&middot; Forfait %(name)s, 1 semaine"
+
+msgid "You have used this week's call minutes"
+msgstr "Vous avez utilisé les minutes d'appel de cette semaine"
+
+#, python-format
+msgid "This week's voice and video call minutes on your %(plan)s plan are used. They come back on %(when)s. Messages and everything else on your plan keep working."
+msgstr "Les minutes d'appels audio et vidéo de cette semaine sur votre forfait %(plan)s sont épuisées. Elles reviennent le %(when)s. Les messages et tout le reste de votre forfait continuent de fonctionner."
+
+msgid "You have used your free call minutes. Choose a package to keep calling."
+msgstr "Vous avez utilisé vos minutes d'appel gratuites. Choisissez un forfait pour continuer à appeler."
+
+msgid "1 week"
+msgstr "1 semaine"
+
+msgid "This plan can only be paid by the month."
+msgstr "Ce forfait se paie uniquement au mois."
+
+msgid "How long"
+msgstr "Durée"
+
+msgid "This step takes your profile to {pct}%, which opens the packages."
+msgstr "Cette étape amène votre profil à {pct} %, ce qui ouvre les forfaits."
+
+#, python-format
+msgid "or TSh %(price)s for one week"
+msgstr "ou %(price)s TSh pour une semaine"
+
+msgid "Pay for a week or several months"
+msgstr "Payez une semaine ou plusieurs mois"
+
+msgid "Choose your plan and how long: one week, or one or more months."
+msgstr "Choisissez votre forfait et la durée : une semaine, ou un mois ou plus."
+
+#, python-format
+msgid "All used this week - they come back on %(when)s"
+msgstr "Toutes utilisées cette semaine - elles reviennent le %(when)s"
+
+#, python-format
+msgid "%(n)s minute this week"
+msgid_plural "%(n)s minutes this week"
+msgstr[0] "%(n)s minute cette semaine"
+msgstr[1] "%(n)s minutes cette semaine"
+
+msgid "&middot; 1 week"
+msgstr "&middot; 1 semaine"
+
+#, python-format
+msgid "You can now search, send messages and call. Packages open once your profile reaches %(need)s%%."
+msgstr "Vous pouvez maintenant chercher, envoyer des messages et appeler. Les forfaits s'ouvrent quand votre profil atteint %(need)s %%."
+
+#, python-format
+msgid "Packages open when your profile reaches %(need)s%%"
+msgstr "Les forfaits s'ouvrent quand votre profil atteint %(need)s %%"
+
+#, python-format
+msgid "You have used this week's call minutes. They come back on %(when)s, or upgrade for more."
+msgstr "Vous avez utilisé les minutes d'appel de cette semaine. Elles reviennent le %(when)s, ou passez à un forfait supérieur."
+
+#, python-format
+msgid "Free trial: %(n)d message"
+msgid_plural "Free trial: %(n)d messages"
+msgstr[0] "Essai gratuit : %(n)d message"
+msgstr[1] "Essai gratuit : %(n)d messages"
+
+msgid "Modest dress that reflects your religious values"
+msgstr "Tenue modeste qui reflète vos valeurs religieuses"
+
+msgid "Umetumia dakika za simu za wiki hii. Zitarudi wiki ijayo, au ongeza kifurushi."
+msgstr "Vous avez utilisé les minutes d'appel de cette semaine. Elles reviennent la semaine prochaine, ou passez à un forfait supérieur."
+
+msgid "Umetumia dakika zako za bure za simu. Chagua kifurushi ili uendelee kupiga simu."
+msgstr "Vous avez utilisé vos minutes d'appel gratuites. Choisissez un forfait pour continuer à appeler."
+
+msgid "Promoting respect, dignity and faith and religious values."
+msgstr "Promouvoir le respect, la dignité et les valeurs de foi et religieuses."
+
+msgid "Faith and religious values."
+msgstr "Les valeurs de foi et religieuses."
+
+msgid "Moderated and based on faith and religious values"
+msgstr "Modérée et fondée sur les valeurs de foi et religieuses"
+
+msgid "Building sincere and respectful connections within faith and religious values."
+msgstr "Créer des liens sincères et respectueux dans le respect des valeurs de foi et religieuses."
+
+msgid "Our rules for a respectful community that keeps faith and religious values."
+msgstr "Nos règles pour une communauté respectueuse des valeurs de foi et religieuses."
+
+msgid "Be seen next to services that share faith and family values, on a respectful platform."
+msgstr "Soyez visible à côté de services qui partagent des valeurs de foi et de famille, sur une plateforme respectueuse."
+
+msgid "Your profile is complete - welcome to Sakinah! Choose a package now, or start with your 3-day free trial."
+msgstr "Votre profil est complet - bienvenue sur Sakinah ! Choisissez un forfait maintenant, ou commencez par votre essai gratuit de 3 jours."
+
+msgid "Your 3-day free trial has ended. Choose a package to keep calling."
+msgstr "Votre essai gratuit de 3 jours est terminé. Choisissez un forfait pour continuer à appeler."
+
+msgid "Your 3-day free trial has ended"
+msgstr "Votre essai gratuit de 3 jours est terminé"
+
+msgid "Your 3-day free trial has ended. Choose a package to keep starting conversations - answering someone is always free."
+msgstr "Votre essai gratuit de 3 jours est terminé. Choisissez un forfait pour continuer à lancer des conversations - répondre reste toujours gratuit."
+
+msgid "Well done! Your 3-day free trial has started"
+msgstr "Bravo ! Votre essai gratuit de 3 jours a commencé"
+
+msgid "Pick a package now, or start with your 3-day free trial and upgrade any time."
+msgstr "Choisissez un forfait maintenant, ou commencez par l’essai gratuit de 3 jours et passez à un forfait quand vous voulez."

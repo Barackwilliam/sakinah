@@ -143,8 +143,8 @@ LANGUAGE_CODE = "en"; TIME_ZONE = "Africa/Dar_es_Salaam"; USE_TZ = True
 USE_I18N = True
 LANGUAGES = [("en", "English"), ("sw", "Kiswahili"), ("ar", "العربية"), ("fr", "Français")]
 # What everyone sees until they pick a language themselves (the browser's language is not used). LANGUAGE_CODE stays
-# "en" because the texts in the code are written in English.
-SITE_LANGUAGE = os.getenv("SITE_LANGUAGE", "en")
+# "en" because the texts in the code are written in English. Kiswahili is the default (client's request, Dec 2026).
+SITE_LANGUAGE = os.getenv("SITE_LANGUAGE", "sw")
 LOCALE_PATHS = [BASE_DIR / "locale"]
 TEST_RUNNER = "config.test_runner.Runner"
 FORMAT_MODULE_PATH = ["core.formats"]   # number formats for Kiswahili and Arabic

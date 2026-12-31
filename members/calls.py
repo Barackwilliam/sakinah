@@ -15,13 +15,16 @@ from core.models import Block, Call, CallSignal, Member, Message, Notification
 def call_permission(me, other):
     """(allowed, reason) for `me` calling `other`: a plan with call time left, and no block either way."""
     if other is None or not other.user_id or other.pk == me.pk: return False, _l("This member can't receive calls.")
+    if me.same_gender(other): return False, _l("You can't call this member.")
     if not me.is_active_member or not other.is_active_member: return False, _l("Calls are not available for this account.")
     if Block.objects.filter(Q(user=me.user, member=other) | Q(user=other.user, member=me)).exists():
         return False, _l("You can't call this member.")
     if not me.profile_complete: return False, _l("Complete your profile before calling.")
     if me.call_allowance == 0: return False, "premium"
-    if me.on_trial:
-        if me.call_seconds_left == 0: return False, _l("You have used today's free hour of calls. It starts again at midnight, or choose a package.")
+    if me.on_trial or me.free_calls:
+        if me.call_seconds_left == 0:
+            if me.free_calls: return False, "free_spent"
+            return False, _l("You have used today's free hour of calls. It starts again at midnight, or choose a package.")
         if Message.thread_counts(me.user, other) == (0, 0):
             return False, _l("On the free trial, send a message first - you can call the people you are talking with.")
         return True, ""
@@ -56,12 +59,16 @@ def finish(call, status):
     return call
 
 def minutes_used_up(me):
-    """Tell the member once, when the call minutes of their plan are all used."""
-    if me is None or me.on_trial or me.calls_out_noticed or me.call_allowance <= 0 or me.call_seconds_left != 0: return
+    """Tell the member once a week, when the weekly call minutes of their paid plan are all used."""
+    if me is None or me.on_trial or not me.is_premium or me.call_allowance <= 0 or me.call_seconds_left != 0: return
+    since, back = me.call_period()[0], me.calls_back_at
+    link = reverse("m_membership") + "?calls=used"
+    if since is None or back is None or Notification.objects.filter(user=me.user, link=link, created__gte=since).exists(): return
     me.calls_out_noticed = True; me.save(update_fields=["calls_out_noticed"])
-    Notification.objects.create(user=me.user, link=reverse("m_membership"), title=_("You have used all your call minutes"),
-        body=_("All the voice and video call minutes on your %(plan)s are used. Messages and everything else on your plan keep working. "
-               "Renew or upgrade to call again.") % {"plan": me.plan.name})
+    from django.utils.formats import date_format
+    Notification.objects.create(user=me.user, link=link, title=_("You have used this week's call minutes"),
+        body=_("This week's voice and video call minutes on your %(plan)s plan are used. They come back on %(when)s. "
+               "Messages and everything else on your plan keep working.") % {"plan": me.plan.name, "when": date_format(timezone.localtime(back), "j M, H:i")})
 
 def tidy(qs):
     """Turn calls nobody answered into missed calls."""
@@ -83,11 +90,14 @@ def start(request, pk):
     if not ok:
         if reason == "premium":
             return JsonResponse({"ok": False, "premium": True, "url": reverse("m_membership"),
-                                 "error": _("Your 7-day free trial has ended. Choose a package to keep calling.") if me.trial_over
+                                 "error": _("Your 3-day free trial has ended. Choose a package to keep calling.") if me.trial_over
                                           else _("Your plan does not include calls. Upgrade to call other members.")}, status=403)
         if reason == "spent":
+            from members.views import spent_text
+            return JsonResponse({"ok": False, "premium": True, "url": reverse("m_membership"), "error": spent_text(me)}, status=403)
+        if reason == "free_spent":
             return JsonResponse({"ok": False, "premium": True, "url": reverse("m_membership"),
-                                 "error": _("You have used all the call minutes on your plan. Renew or upgrade to call again.")}, status=403)
+                                 "error": _("You have used your free call minutes. Choose a package to keep calling.")}, status=403)
         return JsonResponse({"ok": False, "error": reason}, status=403)
     tidy(Call.objects.filter(Q(caller=other.user) | Q(callee=other.user) | Q(caller=request.user) | Q(callee=request.user)))
     if Call.objects.filter(Q(caller=other.user) | Q(callee=other.user), status__in=["ringing", "accepted"]).exists():

@@ -172,8 +172,8 @@ msgid "Priority support"
 msgstr "Msaada wa kipaumbele"
 
 #: core/content_strings.py:43
-msgid "Basic"
-msgstr "Msingi"
+msgid "Bronze"
+msgstr "Shaba"
 
 #: core/content_strings.py:44
 msgid "per month"
@@ -216,8 +216,8 @@ msgid "Connect more and get better matches."
 msgstr "Ungana zaidi na upate wenza bora."
 
 #: core/content_strings.py:54
-msgid "All Basic features"
-msgstr "Vipengele vyote vya Basic"
+msgid "All Bronze features"
+msgstr "Vipengele vyote vya Shaba"
 
 #: core/content_strings.py:55 members/views.py:435
 msgid "Priority in search results"
@@ -20303,3 +20303,163 @@ msgstr "Pata uthibitisho"
 
 msgid "View your request"
 msgstr "Tazama ombi lako"
+
+#: core/models.py
+msgid "Recently baptised"
+msgstr "Amebatizwa karibuni"
+
+#: core/models.py
+msgid "Recently baptised Christian"
+msgstr "Mkristo aliyebatizwa karibuni"
+
+msgid "Call minutes per week"
+msgstr "Dakika za simu kwa wiki"
+
+msgid "Voice and video call minutes for each week of the plan. 0 = none, -1 = unlimited. When they are used up the member cannot call until the next week starts; everything else keeps working."
+msgstr "Dakika za simu za sauti na video kwa kila wiki ya kifurushi. 0 = hakuna, -1 = bila kikomo. Zikiisha, mwanachama hawezi kupiga simu hadi wiki inayofuata ianze; mengine yote yanaendelea kufanya kazi."
+
+msgid "Price for one week"
+msgstr "Bei ya wiki moja"
+
+msgid "Members can also pay for a single week of this plan. 0 = monthly only."
+msgstr "Wanachama wanaweza pia kulipia wiki moja ya kifurushi hiki. 0 = kwa mwezi tu."
+
+msgid "Set for a weekly plan payment (then months is 0)."
+msgstr "Huwekwa kwa malipo ya kifurushi cha wiki (miezi inakuwa 0)."
+
+#, python-format
+msgid "%(n)d minute of voice and video calls a week"
+msgid_plural "%(n)d minutes of voice and video calls a week"
+msgstr[0] "Dakika %(n)d ya simu za sauti na video kwa wiki"
+msgstr[1] "Dakika %(n)d za simu za sauti na video kwa wiki"
+
+#, python-format
+msgid "Free trial: %(n)d minute of voice and video calls"
+msgid_plural "Free trial: %(n)d minutes of voice and video calls"
+msgstr[0] "Majaribio ya bure: dakika %(n)d ya simu za sauti na video"
+msgstr[1] "Majaribio ya bure: dakika %(n)d za simu za sauti na video"
+
+#, python-format
+msgid "%(n)d week of membership"
+msgid_plural "%(n)d weeks of membership"
+msgstr[0] "Wiki %(n)d ya uanachama"
+msgstr[1] "Wiki %(n)d za uanachama"
+
+msgid "Voice and video call minutes for each week of the plan. 0 = none, -1 = unlimited."
+msgstr "Dakika za simu za sauti na video kwa kila wiki ya kifurushi. 0 = hakuna, -1 = bila kikomo."
+
+#, python-format
+msgid "%(name)s plan (1 week)"
+msgstr "Kifurushi %(name)s (wiki 1)"
+
+#, python-format
+msgid "&middot; %(name)s plan, 1 week"
+msgstr "&middot; Kifurushi %(name)s, wiki 1"
+
+msgid "You have used this week's call minutes"
+msgstr "Umetumia dakika za simu za wiki hii"
+
+#, python-format
+msgid "This week's voice and video call minutes on your %(plan)s plan are used. They come back on %(when)s. Messages and everything else on your plan keep working."
+msgstr "Dakika za simu za sauti na video za wiki hii kwenye kifurushi chako cha %(plan)s zimekwisha. Zitarudi tarehe %(when)s. Ujumbe na mengine yote kwenye kifurushi chako yanaendelea kufanya kazi."
+
+msgid "You have used your free call minutes. Choose a package to keep calling."
+msgstr "Umetumia dakika zako za bure za simu. Chagua kifurushi ili uendelee kupiga simu."
+
+msgid "1 week"
+msgstr "Wiki 1"
+
+msgid "This plan can only be paid by the month."
+msgstr "Kifurushi hiki kinalipiwa kwa mwezi tu."
+
+msgid "How long"
+msgstr "Muda"
+
+msgid "This step takes your profile to {pct}%, which opens the packages."
+msgstr "Hatua hii inafikisha profile yako {pct}%, na kufungua vifurushi."
+
+#, python-format
+msgid "or TSh %(price)s for one week"
+msgstr "au TSh %(price)s kwa wiki moja"
+
+msgid "Pay for a week or several months"
+msgstr "Lipia wiki moja au miezi kadhaa"
+
+msgid "Choose your plan and how long: one week, or one or more months."
+msgstr "Chagua kifurushi chako na muda: wiki moja, au mwezi mmoja au zaidi."
+
+#, python-format
+msgid "All used this week - they come back on %(when)s"
+msgstr "Zimekwisha wiki hii - zinarudi tarehe %(when)s"
+
+#, python-format
+msgid "%(n)s minute this week"
+msgid_plural "%(n)s minutes this week"
+msgstr[0] "Dakika %(n)s wiki hii"
+msgstr[1] "Dakika %(n)s wiki hii"
+
+msgid "&middot; 1 week"
+msgstr "&middot; wiki 1"
+
+#, python-format
+msgid "You can now search, send messages and call. Packages open once your profile reaches %(need)s%%."
+msgstr "Sasa unaweza kutafuta, kutuma ujumbe na kupiga simu. Vifurushi vitafunguka profile yako ikifika %(need)s%%."
+
+#, python-format
+msgid "Packages open when your profile reaches %(need)s%%"
+msgstr "Vifurushi vinafunguka profile yako ikifika %(need)s%%"
+
+#, python-format
+msgid "You have used this week's call minutes. They come back on %(when)s, or upgrade for more."
+msgstr "Umetumia dakika za simu za wiki hii. Zitarudi tarehe %(when)s, au panda kifurushi upate zaidi."
+
+#, python-format
+msgid "Free trial: %(n)d message"
+msgid_plural "Free trial: %(n)d messages"
+msgstr[0] "Majaribio ya bure: ujumbe %(n)d"
+msgstr[1] "Majaribio ya bure: jumbe %(n)d"
+
+msgid "Modest dress that reflects your religious values"
+msgstr "Mavazi ya staha yanayoakisi maadili yako ya kidini"
+
+msgid "Umetumia dakika za simu za wiki hii. Zitarudi wiki ijayo, au ongeza kifurushi."
+msgstr "Umetumia dakika za simu za wiki hii. Zitarudi wiki ijayo, au ongeza kifurushi."
+
+msgid "Umetumia dakika zako za bure za simu. Chagua kifurushi ili uendelee kupiga simu."
+msgstr "Umetumia dakika zako za bure za simu. Chagua kifurushi ili uendelee kupiga simu."
+
+msgid "Promoting respect, dignity and faith and religious values."
+msgstr "Kukuza heshima, utu na maadili ya kiimani na kidini."
+
+msgid "Faith and religious values."
+msgstr "Maadili ya kiimani na kidini."
+
+msgid "Moderated and based on faith and religious values"
+msgstr "Inasimamiwa na kwa misingi ya maadili ya kiimani na kidini"
+
+msgid "Building sincere and respectful connections within faith and religious values."
+msgstr "Kujenga mahusiano ya dhati na ya heshima ndani ya maadili ya kiimani na kidini."
+
+msgid "Our rules for a respectful community that keeps faith and religious values."
+msgstr "Sheria zetu kwa jamii ya heshima inayozingatia maadili ya kiimani na kidini."
+
+msgid "Be seen next to services that share faith and family values, on a respectful platform."
+msgstr "Onekana pamoja na huduma zinazoshiriki maadili ya kiimani na ya familia, kwenye jukwaa la heshima."
+
+msgid "Your profile is complete - welcome to Sakinah! Choose a package now, or start with your 3-day free trial."
+msgstr "Wasifu wako umekamilika - karibu Sakinah! Chagua kifurushi sasa, au anza na siku 3 za majaribio bure."
+
+msgid "Your 3-day free trial has ended. Choose a package to keep calling."
+msgstr "Siku 3 zako za majaribio bure zimeisha. Chagua kifurushi ili uendelee kupiga simu."
+
+msgid "Your 3-day free trial has ended"
+msgstr "Siku 3 zako za majaribio bure zimeisha"
+
+msgid "Your 3-day free trial has ended. Choose a package to keep starting conversations - answering someone is always free."
+msgstr "Siku 3 zako za majaribio bure zimeisha. Chagua kifurushi ili uendelee kuanzisha mazungumzo - kumjibu mtu ni bure daima."
+
+msgid "Well done! Your 3-day free trial has started"
+msgstr "Hongera! Majaribio yako ya bure ya siku 3 yameanza"
+
+msgid "Pick a package now, or start with your 3-day free trial and upgrade any time."
+msgstr "Chagua kifurushi sasa, au anza na siku 3 za majaribio bure kisha upandishe wakati wowote."

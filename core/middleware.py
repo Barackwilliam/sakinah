@@ -188,7 +188,7 @@ class ProfileGateMiddleware:
         page = request.method == "GET" and "text/html" in request.headers.get("accept", "")
         if check_complete(member):
             if page:
-                messages.success(request, _("Your profile is complete - welcome to Sakinah! Choose a package now, or start with your 7-day free trial."))
+                messages.success(request, _("Your profile is complete - welcome to Sakinah! Choose a package now, or start with your 3-day free trial."))
                 return redirect(reverse("m_membership") + "?welcome=1")
             return None
         try: name = resolve(request.path_info).url_name

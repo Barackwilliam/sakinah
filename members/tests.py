@@ -354,7 +354,8 @@ class CallTests(TestCase):
         self.assertEqual(self.start(self.mc).status_code, 200)                       # a plan with call time is enough
         Call.objects.all().delete()
         self.client.force_login(self.b)
-        r = self.start(self.ma); self.assertEqual(r.status_code, 403); self.assertTrue(r.json()["premium"])   # Aisha has no plan
+        r = self.start(self.ma); self.assertEqual(r.status_code, 403)               # Aisha has no plan: her free minutes need a chat first
+        self.assertIn("send a message first", r.json()["error"])
         self.client.force_login(self.a)
         Block.objects.create(user=self.b, member=self.ma)
         self.assertEqual(self.start(self.mb).status_code, 403)                       # blocked
@@ -365,7 +366,16 @@ class CallTests(TestCase):
         Call.objects.create(caller=self.a, callee=self.b, status="ended", billed_seconds=300)
         r = self.start(self.mb)
         self.assertEqual(r.status_code, 403)
-        self.assertIn("all the call minutes on your plan", r.json()["error"])
+        self.assertIn("this week's call minutes", r.json()["error"])
+
+    def test_free_members_get_ten_minutes_once(self):
+        from core.models import Call
+        self.client.force_login(self.b)                                              # Aisha: trial over, no plan
+        Message.objects.create(sender=self.b, to=self.ma, body="Salaam")
+        self.assertEqual(self.start(self.ma).status_code, 200)
+        Call.objects.all().update(status="ended", billed_seconds=10 * 60)
+        r = self.start(self.ma); self.assertEqual(r.status_code, 403)
+        self.assertTrue(r.json()["premium"]); self.assertIn("free call minutes", r.json()["error"])
 
     def test_unanswered_call_becomes_missed(self):
         from django.utils import timezone
