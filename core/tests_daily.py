@@ -32,7 +32,15 @@ class TeamAlertTests(TestCase):
         self.assertEqual(len(sent), 1)
         self.assertIn("Mwanachama mpya", sent[0].subject)
         self.assertIn("Juma Ali", sent[0].body); self.assertIn("juma@example.com", sent[0].body)
-        self.assertIn("/dashboard/members/?q=juma%40example.com", sent[0].body)
+        self.assertIn("https://www.sakinah.co.tz/dashboard/members/?q=juma%40example.com", sent[0].body)
+        html = sent[0].alternatives[0][0]
+        self.assertIn('href="https://www.sakinah.co.tz/dashboard/members/?q=juma%40example.com"', html)
+        self.assertIn("Mwone kwenye dashibodi", html); self.assertIn("Juma Ali", html)
+
+    @override_settings(SITE_URL="")
+    def test_links_keep_the_full_address(self):
+        from . import team_alert
+        self.assertTrue(team_alert._url("dashboard").startswith("https://www.sakinah.co.tz/"))
 
     def test_advertiser_signup_tells_info(self):
         with self.captureOnCommitCallbacks(execute=True):

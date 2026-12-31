@@ -5,17 +5,19 @@ Sign-ups: member and advertiser accounts (core/views.py signup, core/views_ads.p
 from any page (help centre, member help, verification, password-reset help) and every reply the person sends on one,
 through post_save below. Staff replies are not sent (the team wrote them). The mail goes after the database commit on a
 background thread, so a slow mail server never slows the person down, and a mail error never stops a sign-up or ticket.
-The mail is in Kiswahili: it is for the team, not the member.
+The mail is in Kiswahili (it is for the team, not the member): a branded HTML mail (templates/emails/team_alert.html)
+with a plain-text copy, and links always carry the full site address.
 """
 import logging
 import threading
 from urllib.parse import urlencode
 from django.conf import settings
-from django.core.mail import EmailMessage
+from django.core.mail import EmailMultiAlternatives
+from django.template.loader import render_to_string
 from django.db import transaction
 from django.db.models.signals import post_save
 from django.urls import reverse
-from django.utils import timezone
+from django.utils import timezone, translation
 
 log = logging.getLogger(__name__)
 
@@ -24,14 +26,38 @@ def _to():
     return (getattr(settings, "TEAM_ALERT_EMAIL", "") or "").strip()
 
 
+def _base():
+    url = (settings.SITE_URL or "").rstrip("/")
+    return url if url.startswith("http") else "https://www.sakinah.co.tz"     # links in a mail must carry the address
+
+
 def _url(name, *args, query=""):
-    return settings.SITE_URL.rstrip("/") + reverse(name, args=args, urlconf=settings.ROOT_URLCONF) + query
+    return _base() + reverse(name, args=args, urlconf=settings.ROOT_URLCONF) + query
 
 
-def _send(subject, body):
+def _logo():
+    from django.templatetags.static import static
+    try: return _base() + static("img/logo-outline.png")
+    except Exception: return ""
+
+
+BADGES = {"member": ("Mwanachama mpya", "#e6f4ea", "#00831e"), "advertiser": ("Mtangazaji mpya", "#fbf3dc", "#8a6a12"),
+          "ticket": ("Ticket mpya", "#fdeaf3", "#b0115a"), "reply": ("Jibu jipya", "#fdeaf3", "#b0115a")}
+
+
+def _send(kind, subject, heading, intro, rows, link, button, message="", message_label="Ujumbe", note=""):
+    """One alert, as a branded HTML mail with a plain-text copy for mail apps that show text only."""
     to = _to()
     if not to: return
-    msg = EmailMessage(subject[:150], body, settings.DEFAULT_FROM_EMAIL, [to])
+    rows = [(k, str(v)) for k, v in rows if v not in ("", None)]
+    badge, bg, fg = BADGES[kind]
+    ctx = {"subject": subject, "preheader": intro, "brand": "Sakinah", "logo": _logo(), "badge": badge, "badge_bg": bg, "badge_fg": fg,
+           "heading": heading, "intro": intro, "rows": rows, "message": message, "message_label": message_label, "note": note,
+           "link": link, "button": button, "when": _now()}
+    text = "\n".join([heading, "", intro, ""] + [f"{k}: {v}" for k, v in rows] + ([f"", f"{message_label}:", message] if message else []) +
+                      ([f"", note] if note else []) + ["", f"{button}: {link}"])
+    msg = EmailMultiAlternatives(subject[:150], text, settings.DEFAULT_FROM_EMAIL, [to])
+    msg.attach_alternative(render_to_string("emails/team_alert.html", ctx), "text/html")
 
     def go():
         try:
@@ -57,32 +83,34 @@ def signup(user, kind="member"):
         name = (getattr(m, "name", "") or getattr(m, "full_name", "") or user.get_full_name() or user.get_username())
         rows = [("Jina", name), ("Barua pepe", user.email), ("Simu", getattr(m, "phone", ""))]
         if kind == "member" and m is not None:
-            rows += [("Jinsia", m.get_gender_display() if hasattr(m, "get_gender_display") else m.gender),
+            with translation.override("sw"): gender = str(m.get_gender_display() if hasattr(m, "get_gender_display") else m.gender)
+            rows += [("Jinsia", gender),
                      ("Umri", m.age), ("Mahali", getattr(m, "place", "") or m.city)]
             what, link = "Mwanachama mpya", _url("dash_members", query=("?" + urlencode({"q": user.email})) if user.email else "")
+            intro, button = "Mtu mpya amejisajili kama mwanachama wa Sakinah.", "Mwone kwenye dashibodi"
         else:
             what, link = "Mtangazaji mpya", _url("dashboard")
-        body = "\n".join([f"{what} amejisajili Sakinah.", ""] + [f"{k}: {v}" for k, v in rows if v not in ("", None)] +
-                         [f"Muda: {_now()}", "", f"Mwone kwenye dashibodi: {link}"])
-        _send(f"{what}: {name}", body)
+            intro, button = "Mtangazaji mpya amefungua akaunti ya matangazo.", "Fungua dashibodi"
+        rows.append(("Muda", _now()))
+        _send(kind, f"{what}: {name}", name, intro, rows, link, button)
     except Exception as e:   # never let the alert break a sign-up
         log.error("Team sign-up alert failed: %s", e)
 
 
 def ticket(t):
-    rows = [("Namba", t.number), ("Aina", t.get_kind_display()), ("Kutoka", t.who or "Mgeni"), ("Barua pepe", t.contact_email),
-            ("Simu", t.contact_phone), ("Mada", t.subject)]
-    body = "\n".join(["Ticket mpya imetumwa Sakinah.", ""] + [f"{k}: {v}" for k, v in rows if v] +
-                     [f"Muda: {_now()}", "", "Ujumbe:", t.message or "", ""] + (["Kuna faili lililoambatishwa.", ""] if t.attachment else []) +
-                     [f"Jibu kwenye dashibodi: {_url('dash_manage_edit', 'tickets', t.pk)}"])
-    _send(f"{t.number} ({t.get_kind_display()}): {t.subject}", body)
+    with translation.override("sw"): kind = str(t.get_kind_display())
+    rows = [("Namba", t.number), ("Aina", kind), ("Kutoka", t.who or "Mgeni"), ("Barua pepe", t.contact_email),
+            ("Simu", t.contact_phone), ("Muda", _now())]
+    _send("ticket", f"{t.number} ({kind}): {t.subject}", t.subject, "Ticket mpya imetumwa kwenye Kituo cha Msaada.", rows,
+          _url("dash_manage_edit", "tickets", t.pk), "Jibu kwenye dashibodi", message=t.message or "",
+          note="Kuna faili lililoambatishwa kwenye ticket hii." if t.attachment else "")
 
 
 def ticket_reply(r):
     t = r.ticket
-    body = "\n".join([f"{t.who or 'Mgeni'} amejibu kwenye {t.number}: \"{t.subject}\".", "", r.body or "", "",
-                      f"Muda: {_now()}", f"Jibu kwenye dashibodi: {_url('dash_manage_edit', 'tickets', t.pk)}"])
-    _send(f"Jibu jipya {t.number}: {t.subject}", body)
+    rows = [("Namba", t.number), ("Kutoka", t.who or "Mgeni"), ("Mada", t.subject), ("Muda", _now())]
+    _send("reply", f"Jibu jipya {t.number}: {t.subject}", t.subject, f"{t.who or 'Mgeni'} amejibu kwenye ticket {t.number}.", rows,
+          _url("dash_manage_edit", "tickets", t.pk), "Jibu kwenye dashibodi", message=r.body or "", message_label="Jibu lake")
 
 
 def _ticket_saved(sender, instance, created, raw=False, **kw):
