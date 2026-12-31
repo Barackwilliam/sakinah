@@ -94,6 +94,7 @@ python manage.py makemessages -l sw -l ar -l fr -l en && msgfmt --check (compile
 - **Calls:** `CLOUDFLARE_TURN_KEY_ID`, `CLOUDFLARE_TURN_API_TOKEN` (or `TURN_URLS`, `TURN_USERNAME`, `TURN_CREDENTIAL`)
 - **Live updates and database pool:** `REDIS_URL` (optional; needed before running more than one server process), `DB_POOL_MAX` (default 8)
 - **Hosting:** `PRODUCTION=True` (any host but Render: DEBUG off, HTTPS on, SECRET_KEY required). On the Droplet all settings live in `/etc/sakinah/env` (names: `deploy/droplet/env.example`).
+- **Team alerts and limits:** `TEAM_ALERT_EMAIL` (default info@sakinah.co.tz, empty = off), `DAILY_PEOPLE` (default 5, 0 = no limit)
 - **Other:** `SITE_LANGUAGE`, `SEED_ON_DEPLOY`, `WATERMARK_EXISTING`
 
 ## 🧭 Key decisions
@@ -140,6 +141,9 @@ python manage.py makemessages -l sw -l ar -l fr -l en && msgfmt --check (compile
 - **Meta ads measurement (client's request, Dec 2026): conversions go server to server through the Conversions API (`core/meta_capi.py`), the browser Pixel (`partials/meta_pixel.html`) sends only PageView on public pages.** CompleteRegistration on member and advertiser signup, Purchase (TZS, `pay-<invoice>`) once Pesapal confirms (`pesapal.complete`); the payer's IP/browser are kept at checkout because the IPN comes from Pesapal. Email, phone, names, city, country and account id are SHA-256 hashed; gender and birth date only with `META_CAPI_EXTRA_FIELDS=True` (sensitive on a marriage site, client decides). Sent after commit on a thread, 5 s timeout, errors only logged; off until `META_PIXEL_ID` + `META_CAPI_TOKEN` are set. Private member pages (messages, profiles, likes, notifications, edit profile, member area, dashboard) carry no Pixel. `ClickIdMiddleware` keeps `?fbclid=` in the `_fbc` cookie.
 - **The admin dashboard is on its own subdomain (`ADMIN_HOST`, `AdminHostMiddleware`).** This keeps it away from the public site.
 - **"Delete my account" waits 30 days (client's request; `members/leaving.py`, migration 0043): `Member.status = "deleting"` + `delete_after`, signed out everywhere, an email with the day; hidden from every member at once (status is not "active", plus likes, chats, counts, views and activity skip it).** Signing in again does not cancel it by itself: `LeavingAccountMiddleware` shows only `/account/deleting/` with a "Keep my account" button (a suspended account stays suspended). `manage.py purge_deleted_accounts` removes the expired ones daily (systemd `sakinah-purge.timer`, 03:00, `deploy/droplet/timers.sh`).
+
+- **The team inbox hears about every sign-up and ticket at once (client's request, 31 Dec 2026; `core/team_alert.py`): member and advertiser sign-ups, every new `SupportTicket` (any page, via post_save) and every reply the person sends on one go to `TEAM_ALERT_EMAIL` in Kiswahili, with a dashboard link.** Staff replies are not sent; mail goes after commit on a thread and never blocks the person.
+- **A member discovers only 5 new people a day (client's request, 31 Dec 2026; `members/daily.py`, `DailyPick`, migration 0047): random, the same all day, never someone shown on an earlier day (a new round once everyone was shown); partner age first, then preferred region.** Find a Match, `/matches/`, dashboard suggestions and the home page show only today's people; other profiles show `daily_limit.html`, and like/shortlist/message are refused. People already in touch stay open (likes either way, shortlist, messages, blocks, people who viewed me). Staff and advertisers are not limited; `DAILY_PEOPLE` sets the number. Visitors (not signed in) see 20 random people on the home page (`HOME_PEOPLE`, a new draw each visit, photos first; the featured flag no longer picks them).
 
 ## 📐 Conventions
 - **Naming:**
@@ -200,4 +204,4 @@ python manage.py makemessages -l sw -l ar -l fr -l en && msgfmt --check (compile
 3. Refund Policy page for Pesapal approval (same template as Terms/Privacy).
 4. Social media links in the footer (Facebook, Instagram, YouTube, WhatsApp) still point to `#`.
 
-Last updated: 2026-12-29.
+Last updated: 2026-12-31.
