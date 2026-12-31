@@ -1,8 +1,8 @@
 /* New Year 2027 greeting: fireworks and a short message over the home page, once per browser session.
-   The template only loads this file on 1 January 2027 (Dar es Salaam time); the check below is a backup, so a page
-   that was left open stops showing it once the day is over. No library: one canvas and a little CSS. */
+   The template only loads this file from 1 to 7 January 2027 (Dar es Salaam time); the check below is a backup, so a page
+   that was left open stops showing it once the week is over. No library: one canvas and a little CSS. */
 (function () {
-  var END = Date.UTC(2027, 0, 1, 21, 0, 0);            // 2 Jan 2027 00:00 EAT
+  var END = Date.UTC(2027, 0, 7, 21, 0, 0);            // 8 Jan 2027 00:00 EAT
   if (Date.now() >= END) return;
   var KEY = "sk-newyear-2027";
   try { if (sessionStorage.getItem(KEY)) return; sessionStorage.setItem(KEY, "1"); } catch (e) {}
