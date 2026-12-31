@@ -190,6 +190,7 @@ python manage.py makemessages -l sw -l ar -l fr -l en && msgfmt --check (compile
 - Account deletion with 30 days' grace: hidden at once, email + on-screen day, keep-my-account page, daily purge timer on the Droplet.
 - Meta Pixel (PageView, public pages) and Conversions API (CompleteRegistration, Purchase); off until the env settings are filled in.
 - Sign-in alert emails (time, IP, device) for members, advertisers and staff, four languages.
+- New Year 2027 greeting on the home page (`static/js/newyear.js`, loaded by `home.html` only on 1 Jan 2027 EAT): fireworks + four-language message, once per browser session, closes by itself after 8 s; remove after the day.
 - Country and region for members anywhere: signup, Edit Profile, Settings and the dashboard ask the country, then the region under its local name; search, matches and the dashboard filter by country; CSV export/import carry the country.
 
 **In progress:**
