@@ -23,7 +23,7 @@ from core.places import COUNTRY_CODES, country_choices, country_name, filter_pla
 from core.models import (Block, ConversationState, Event, EventCategory, EventRegistration, EventSave, Like, Member, MemberPhoto,
                          Message, Notification, Payment, Plan, PremiumPerk, ProfileView, SearchLog, Shortlist, SiteSetting, SupportTicket)
 from core.views import safe_next
-from . import data, leaving
+from . import data, daily, leaving
 from .forms import (PlanCheckoutForm, AccountForm, MemberProfileForm, PaymentRequestForm, PhotoForm, PreferencesForm, PrivacyForm, ProfileSettingsForm, SettingsPrefsForm,
                     TicketForm, NotifyForm, AppearanceForm, VerificationForm)
 
@@ -92,7 +92,7 @@ def dashboard(request):
     perks = list(PremiumPerk.objects.all()[:6])
     return page(request, "members/dashboard.html", {"me": me, "comp": comp, "acts": acts, "perks": perks,
         "verify_pending": None if me.verified else verify_pending(request.user),
-        "suggested": decorate(data.suggestions(request.user, me, 8), request, me),
+        "suggested": decorate(daily.today(request.user, me) if daily.limited(request.user) else data.suggestions(request.user, me, 8), request, me),
         "events": Event.objects.filter(date__gte=date.today()).order_by("date")[:3]}, "dashboard", header="notify", hide_events_nav=True)
 
 # ---------- find a match ----------
@@ -123,9 +123,14 @@ def find(request):
         if g.get("country") in COUNTRY_CODES: parts.append(country_name(g["country"]))
         parts += [str(dict(Member.MARITAL + Member.PRACTICE).get(g[k], g[k])) for k in ("city", "marital", "education", "profession", "practice", "body") if g.get(k)]  # labels are lazy translations
         SearchLog.objects.create(user=request.user, results=qs.count(), summary=", ".join(parts)[:200])
+    limit = daily.limited(request.user)
+    if limit:   # only today's 5 people (members/daily.py), whatever the filters say
+        ids = daily.today_ids(request.user, me)
+        found = Member.objects.in_bulk(ids)
+        qs = [found[pk] for pk in ids if pk in found]
     pg = Paginator(qs, 20).get_page(g.get("page"))
     params = g.copy(); params.pop("page", None)
-    return page(request, "members/find.html", {"me": me, "page": pg, "members": decorate(pg.object_list, request, me), "f": g, "seek": seek,
+    return page(request, "members/find.html", {"daily": limit, "daily_n": daily.per_day(),"me": me, "page": pg, "members": decorate(pg.object_list, request, me), "f": g, "seek": seek,
         "a_min": a_min, "a_max": a_max, "locations": LOCATIONS, "countries": country_choices(), "marital": Member.MARITAL, "practice": Member.PRACTICE,
         "educations": ["Primary", "Secondary", "Certificate", "Diploma", "Bachelor", "Master", "PhD"],
         "professions": sorted(set(Member.objects.exclude(occupation="").values_list("occupation", flat=True)))[:40],
@@ -234,6 +239,7 @@ def messages_page(request, pk=None):
     if pk and (other is None or other.is_leaving or me.same_gender(other)):   # e.g. an old notification about someone who has since deleted their account
         messages.info(request, _("This member is no longer on Sakinah."))
         return redirect("m_messages")
+    if pk and not daily.may_see(request.user, me, other): return redirect("member", pk=other.pk)   # shows the daily-limit page
     form = ConversationForm(request.POST or None, request.FILES or None)
     if other and request.method == "POST":
         if other.pk in blocked or (other.user_id and Block.objects.filter(user=other.user, member=me).exists()):

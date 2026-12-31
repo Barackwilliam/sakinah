@@ -1,7 +1,7 @@
 {% extends "members/base.html" %}{% load i18n %}{% load static %}{% block title %}{% translate "Find a Match" %}{% endblock %}
 {% block content %}
-<div class="fm">
-  <form class="fpanel box" method="get" id="ff">
+<div class="fm{% if daily %} fm-daily{% endif %}">
+  {% if not daily %}<form class="fpanel box" method="get" id="ff">
     <div class="fp-h"><button type="button" class="fp-tog" aria-expanded="false" aria-controls="fp-b"><svg><use href="{{ micons }}#m-sliders"/></svg><h2>{% translate "Search Filters" %}</h2>{% if n_filters %}<b class="fp-n">{{ n_filters }}</b>{% endif %}<svg class="fp-chev"><use href="{{ micons }}#m-chev-d"/></svg></button><a href="{% url 'm_find' %}"><svg><use href="{{ micons }}#m-reset"/></svg>{% translate "Reset" %}</a></div>
     <div class="fp-b" id="fp-b">
       <p class="fl">{% translate "I am looking for" %}</p>
@@ -23,31 +23,32 @@
       <input type="hidden" name="sort" value="{{ sort }}"><input type="hidden" name="view" value="{{ view }}">
       <button class="btn lg block fp-go"><svg><use href="{{ micons }}#m-search"/></svg>{% translate "Search Members" %}</button>
     </div>
-  </form>
+  </form>{% endif %}
   <div class="fmain">
     <section class="fban"><span class="pban-ic"><svg><use href="{{ micons }}#m-search"/></svg></span>
       <div class="pban-t"><h1>{% translate "Find a Match" %}</h1><p>{% translate "Search and connect with genuine members for a serious and halal relationship." %}</p></div>
       <div class="pban-q"><blockquote>{% translate "&ldquo;Na katika kila kitu tumeumba kwa jozi.&rdquo;" %}<cite>{% translate "(Qur'an 51:49)" %}</cite></blockquote><img src="{% static 'img/member/banner_mosque.jpg' %}" alt=""></div></section>
-    <div class="ftop">
+    {% if daily %}{% include "partials/daily_note.html" %}{% else %}<div class="ftop">
       <form class="fq" method="get">{% for k, v in f.items %}{% if k != 'q' and k != 'page' %}<input type="hidden" name="{{ k }}" value="{{ v }}">{% endif %}{% endfor %}
         <div class="fq-in"><svg><use href="{{ micons }}#m-search"/></svg><input name="q" value="{{ f.q|default:'' }}" placeholder="{% translate 'Search by name, keyword, or location...' %}"></div><button class="btn lg">{% translate "Search" %}</button></form>
       <div class="fsort"><span>{% translate "Sort by:" %}</span><div class="fsel"><select form="ff" name="sort" onchange="this.form.submit()">
         <option value="newest" {% if sort == 'newest' %}selected{% endif %}>{% translate "Newest Members" %}</option><option value="active" {% if sort == 'active' %}selected{% endif %}>{% translate "Recently Active" %}</option>
         <option value="compat" {% if sort == 'compat' %}selected{% endif %}>{% translate "Best Match" %}</option><option value="age" {% if sort == 'age' %}selected{% endif %}>{% translate "Youngest First" %}</option></select></div>
         <a class="vw{% if view != 'list' %} on{% endif %}" href="?{{ qs }}&amp;view=grid"><svg><use href="{{ micons }}#m-grid"/></svg>{% translate "Grid" %}</a><a class="vw{% if view == 'list' %} on{% endif %}" href="?{{ qs }}&amp;view=list"><svg><use href="{{ micons }}#m-list"/></svg>{% translate "List" %}</a></div>
-    </div>
-    <div class="fcount"><span>{% blocktranslate count v_count=page.paginator.count %}{{ v_count }} member found{% plural %}{{ v_count }} members found{% endblocktranslate %}</span>
+    </div>{% endif %}
+    {% if not daily %}<div class="fcount"><span>{% blocktranslate count v_count=page.paginator.count %}{{ v_count }} member found{% plural %}{{ v_count }} members found{% endblocktranslate %}</span>
       {% if page.has_other_pages %}<nav class="pager">{% if page.has_previous %}<a href="?{{ qs }}&amp;page={{ page.previous_page_number }}" aria-label="{% translate 'Previous' %}"><svg><use href="{{ micons }}#m-chev-l"/></svg></a>{% endif %}
         {% for n in pages %}{% if n == page.number %}<span class="on">{{ n }}</span>{% elif n == page.paginator.ELLIPSIS %}<span>&hellip;</span>{% else %}<a href="?{{ qs }}&amp;page={{ n }}">{{ n }}</a>{% endif %}{% endfor %}
-        {% if page.has_next %}<a href="?{{ qs }}&amp;page={{ page.next_page_number }}" aria-label="{% translate 'Next' %}"><svg><use href="{{ micons }}#m-chev-r"/></svg></a>{% endif %}</nav>{% endif %}</div>
+        {% if page.has_next %}<a href="?{{ qs }}&amp;page={{ page.next_page_number }}" aria-label="{% translate 'Next' %}"><svg><use href="{{ micons }}#m-chev-r"/></svg></a>{% endif %}</nav>{% endif %}</div>{% endif %}
     {% if members %}<div class="mgrid{% if view == 'list' %} as-list{% endif %}">{% for m in members %}{% include "members/_card.html" with mode="find" %}{% endfor %}</div>
+    {% elif daily %}<div class="box empty"><p>{% translate "There is nobody new to show you today. Come back tomorrow." %}</p></div>
     {% else %}<div class="box empty"><p>{% translate "No members match these filters. Try widening the age range or location." %}</p></div>{% endif %}
   </div>
 </div>
 {% endblock %}
 {% block scripts %}<script>
 // On a phone the filters fold away behind their green header, so the members found show near the top
-(function(){var p=document.getElementById('ff'),b=p.querySelector('.fp-tog');b.addEventListener('click',function(){
+(function(){var p=document.getElementById('ff');if(!p)return;var b=p.querySelector('.fp-tog');b.addEventListener('click',function(){
   var o=p.classList.toggle('open');b.setAttribute('aria-expanded',o)})})();
 document.querySelectorAll('.range2').forEach(r=>{const [a,b]=r.querySelectorAll('input'),bar=r.querySelector('.r2-track i'),lo=r.querySelector('.r2-lo'),hi=r.querySelector('.r2-hi'),mn=+r.dataset.min,mx=+r.dataset.max;
   const upd=e=>{if(+a.value>+b.value){if(e&&e.target===a)a.value=b.value;else b.value=a.value}lo.textContent=a.value;hi.textContent=+b.value>=mx?mx+'+':b.value;

@@ -83,6 +83,8 @@ def register(request):
         login(request, user, backend="core.backends.EmailOrUsernameBackend")
         from . import meta_capi
         meta_capi.registration(request, user, "advertiser")
+        from . import team_alert
+        team_alert.signup(user, "advertiser")
         from .verify import start
         nxt = safe_next(request) or reverse("ad_dashboard")
         if start(request, user):   # a code and a link are on their way

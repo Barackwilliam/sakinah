@@ -6,7 +6,7 @@ from django.contrib import messages
 from django.contrib.auth import login, views as auth_views
 from django.contrib.auth.decorators import login_required
 from django.core.paginator import Paginator
-from django.db.models import Avg, Count, Q
+from django.db.models import Avg, Case, Count, IntegerField, Q, Value, When
 from django.http import Http404, JsonResponse
 from django.shortcuts import render, redirect, get_object_or_404
 from django.template.loader import render_to_string
@@ -19,6 +19,7 @@ from .forms import LOCATIONS, LoginForm, MemberLoginForm, SignupForm, ProfileFor
 from .models import *
 from .models_ads import is_advertiser
 from .login_alert import LoginAlertMixin
+from members import daily
 
 AGES = {"20-35": (20, 35), "25-40": (25, 40), "35+": (35, 99)}
 
@@ -34,10 +35,24 @@ def safe_next(request):
 def me(request):
     return getattr(request.user, "member", None) if request.user.is_authenticated else None
 
-def faces(mine=None):
+def faces(mine=None, request=None):
+    if mine is not None and request is not None and daily.limited(request.user):   # a member's hero shows today's people
+        return [m for m in daily.today(request.user, mine) if m.photo][:5]
     qs = Member.objects.exclude(photo="").filter(verified=True, status="active")
     if mine: qs = qs.exclude(gender=mine.gender)            # members see only the other gender
     return qs.order_by("joined", "pk")[:5]
+
+HOME_PEOPLE = 20   # people on the home page at a time (client's request, 31 Dec 2026)
+
+def home_people(request):
+    """Who the home page shows: a signed-in member sees today's 5 (members/daily.py); anyone else HOME_PEOPLE random
+    people, a new draw on every visit, people with a photo first."""
+    mine = me(request)
+    if mine is not None and daily.limited(request.user): return daily.today(request.user, mine)
+    qs = Member.objects.filter(status="active", show_in_search=True, profile_visibility="all")
+    if mine: qs = qs.exclude(gender=mine.gender)
+    qs = qs.annotate(no_photo=Case(When(photo="", then=Value(1)), default=Value(0), output_field=IntegerField()))
+    return list(qs.order_by("no_photo", "?")[:HOME_PEOPLE])
 
 def home_verify(user):
     """Where the home hero's Verified card leads: "guest" (log in first), "member" or "pending" (the verification page), or None (verified members, staff, advertisers: badge only, no link)."""
@@ -51,9 +66,9 @@ def home(request):
     return render(request, "home.html", {
         "categories": ServiceCategory.objects.all()[:8],
         "destinations": Destination.objects.filter(active=True, featured=True)[:5],
-        "matches": (Member.objects.filter(featured=True, status="active").exclude(gender=getattr(me(request), "gender", ""))
-                    .order_by("joined", "pk")[:4]),
-        "faces": faces(me(request)),
+        "matches": home_people(request),
+        "daily": me(request) is not None and daily.limited(request.user),
+        "faces": faces(me(request), request),
         "events": Event.objects.filter(date__gte=date.today())[:3],
         "perks": PremiumPerk.objects.all(),
         "strip": FeatureStrip.objects.all(),
@@ -80,10 +95,15 @@ def matches(request):
     from members.data import by_preference
     qs, pref = by_preference(qs, mine) if mine and not (q.get("city") or q.get("country")) else (qs, False)
     qs = qs.annotate(extra_photos=Count("photos")).order_by(*(["pref_place"] if pref else []), *Member._meta.ordering, "pk")
+    limit = mine is not None and daily.limited(request.user)
+    if limit:   # a member sees only today's 5 people (members/daily.py), whatever the filters
+        ids = daily.today_ids(request.user, mine)
+        found = Member.objects.annotate(extra_photos=Count("photos")).in_bulk(ids)
+        qs = [found[pk] for pk in ids if pk in found]
     page = Paginator(qs, 12).get_page(q.get("page"))
     params = q.copy(); params.pop("page", None)
     return render(request, "matches.html", {"page": page, "locations": LOCATIONS, "countries": country_choices(), "ages": AGES, "f": q, "seek": seek, "religions": Member.RELIGION,
-                                            "qs": params.urlencode(), "liked": liked_ids(request), "call_why": call_block(mine),
+                                            "qs": params.urlencode(), "liked": liked_ids(request), "call_why": call_block(mine), "daily": limit, "daily_n": daily.per_day(),
                                             "n_filters": sum(bool(q.get(k)) for k in ("age", "country", "city", "religion", "verified"))})
 
 @login_required
@@ -92,11 +112,15 @@ def member_detail(request, pk):
     if mine and m.user_id and Block.objects.filter(user=m.user, member=mine).exists(): raise Http404
     if mine and mine.same_gender(m) and not request.user.is_staff: raise Http404   # only the other gender
     if m.status != "active" and m != mine and not request.user.is_staff: raise Http404
+    if not daily.may_see(request.user, mine, m):   # only today's 5 people, and people already in touch
+        return render(request, "daily_limit.html", {"n": daily.per_day(), "today": daily.today(request.user, mine), "liked": liked_ids(request),
+                                                    "call_why": call_block(mine)})
     if request.user.is_authenticated and m != mine and not ProfileView.objects.filter(
             viewer=request.user, member=m, created__gte=timezone.now() - timedelta(minutes=30)).exists():
         ProfileView.objects.create(viewer=request.user, member=m)
     # previous / next follow the Find a Match order for the same gender
     ids = list(Member.objects.filter(gender=m.gender).exclude(status="deleting").exclude(pk=getattr(mine, "pk", None)).values_list("pk", flat=True))
+    if mine is not None and daily.limited(request.user): ids = daily.today_ids(request.user, mine)   # next/previous stay in today's 5
     i = ids.index(m.pk) if m.pk in ids else -1
     return render(request, "member.html", {"m": m, "liked": liked_ids(request), "is_me": m == mine, "gallery": m.photos.all(),
         "prev_id": ids[i - 1] if i > 0 else None, "next_id": ids[i + 1] if 0 <= i < len(ids) - 1 else None,
@@ -107,6 +131,7 @@ def member_detail(request, pk):
 @require_POST
 def shortlist(request, pk):
     m = get_object_or_404(Member, pk=pk)
+    if not daily.may_see(request.user, me(request), m): raise Http404
     if me(request) and me(request).same_gender(m): raise Http404
     obj, created = Shortlist.objects.get_or_create(user=request.user, member=m)
     if not created: obj.delete()
@@ -139,6 +164,7 @@ def notify_like(user, liker, m):
 def like(request, pk):
     m = get_object_or_404(Member, pk=pk)
     if me(request) and me(request).same_gender(m): raise Http404
+    if not daily.may_see(request.user, me(request), m): raise Http404
     if m == me(request):
         messages.error(request, _("You cannot like your own profile."))
     else:
@@ -182,6 +208,8 @@ def signup(request):
         user = form.save(); login(request, user)
         from . import meta_capi
         meta_capi.registration(request, user, "member")
+        from . import team_alert
+        team_alert.signup(user, "member")
         from .verify import start
         # signup -> verify email -> complete the whole profile -> choose a package (ProfileGateMiddleware shows it)
         nxt = safe_next(request) or reverse("m_setup")
@@ -313,6 +341,7 @@ def thread(request, pk):
     if other.is_leaving and not request.user.is_staff: raise Http404        # waiting to be deleted: hidden from everyone
     if mine and mine.same_gender(other) and not request.user.is_staff: raise Http404   # only the other gender
     if mine and other.pk == mine.pk: return redirect("inbox")
+    if not daily.may_see(request.user, mine, other): return redirect("member", pk=other.pk)   # shows the daily-limit page
     form = None
     if request.method == "POST":
         form = ConversationForm(request.POST, request.FILES)
