@@ -28,7 +28,7 @@
     <section class="fban"><span class="pban-ic"><svg><use href="{{ micons }}#m-search"/></svg></span>
       <div class="pban-t"><h1>{% translate "Find a Match" %}</h1><p>{% translate "Search and connect with genuine members for a serious and halal relationship." %}</p></div>
       <div class="pban-q"><blockquote>{% translate "&ldquo;Na katika kila kitu tumeumba kwa jozi.&rdquo;" %}<cite>{% translate "(Qur'an 51:49)" %}</cite></blockquote><img src="{% static 'img/member/banner_mosque.jpg' %}" alt=""></div></section>
-    {% if daily %}{% include "partials/daily_note.html" %}{% else %}<div class="ftop">
+    {% if not daily %}<div class="ftop">
       <form class="fq" method="get">{% for k, v in f.items %}{% if k != 'q' and k != 'page' %}<input type="hidden" name="{{ k }}" value="{{ v }}">{% endif %}{% endfor %}
         <div class="fq-in"><svg><use href="{{ micons }}#m-search"/></svg><input name="q" value="{{ f.q|default:'' }}" placeholder="{% translate 'Search by name, keyword, or location...' %}"></div><button class="btn lg">{% translate "Search" %}</button></form>
       <div class="fsort"><span>{% translate "Sort by:" %}</span><div class="fsel"><select form="ff" name="sort" onchange="this.form.submit()">

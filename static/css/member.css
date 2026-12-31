@@ -834,5 +834,3 @@ img.vbdg.vb-cta{width:64px;height:64px}.vcta.wait{background:var(--card)}
 .mh-menu a.mh-vb.get{background:var(--y-l);border:1px solid var(--gold);border-radius:8px;color:var(--g)}.mh-menu a.mh-vb img.vbdg.vb-in{width:26px;height:26px}
 /* five people a day (members/daily.py) */
 .fm-daily{grid-template-columns:1fr}
-.daily-note{display:flex;flex-direction:column;gap:4px;margin:0 0 14px;padding:14px 16px;border-radius:12px;background:#fff8e8;border:1px solid #d4a62a;color:#3d3420}
-.daily-note b{font-size:16px;color:#00831e}.daily-note span{font-size:14px;line-height:1.45}

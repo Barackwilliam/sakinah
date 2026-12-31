@@ -2,7 +2,7 @@
 {% block content %}<div class="wrap page">
   <div class="sec-h"><div><h2>{% translate "Find a Match" %}</h2>{% if not daily %}<p>{% blocktranslate count v_count=page.paginator.count %}{{ v_count }} member found{% plural %}{{ v_count }} members found{% endblocktranslate %}</p>{% endif %}</div>
     {% if user.is_authenticated %}<a class="more" href="{% url 'my_likes' %}">{% translate "My Likes" %} <svg><use href="{{ icons }}#i-arrow"/></svg></a>{% endif %}</div>
-  {% if daily %}{% include "partials/daily_note.html" %}{% else %}
+  {% if not daily %}
   <button type="button" class="flt-tog" aria-expanded="false" aria-controls="flt"><svg><use href="{{ icons }}#i-filter"/></svg>{% translate "Filters" %}{% if n_filters %}<b>{{ n_filters }}</b>{% endif %}<svg class="flt-chev"><use href="{{ icons }}#i-chev-d"/></svg></button>
   <form class="search filters" method="get" id="flt">
     <label>{% translate "Looking for a" %}<div class="sel"><svg><use href="{{ icons }}#i-user"/></svg><select name="seek"><option value="">{% translate "Anyone" %}</option><option value="M" {% if seek == 'M' %}selected{% endif %}>{% translate "Man" %}</option><option value="F" {% if seek == 'F' %}selected{% endif %}>{% translate "Woman" %}</option></select></div></label>
