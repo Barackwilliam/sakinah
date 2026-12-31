@@ -94,6 +94,7 @@ def in_touch_ids(user, me):
     from . import data
     ids = set(data.i_liked(user).values_list("pk", flat=True)) | set(data.liked_me(me).values_list("pk", flat=True))
     ids |= set(Member.objects.filter(shortlisted_by__user=user).values_list("pk", flat=True))
+    ids |= data.blocked_ids(user)                                  # so the chat can say "you blocked them"
     ids |= set(Message.objects.filter(sender=user).values_list("to_id", flat=True))
     ids |= set(Member.objects.filter(Q(user__sent_messages__to=me) | Q(user__profile_views_made__member=me)).values_list("pk", flat=True))
     return ids

@@ -15,6 +15,8 @@ def pw(): return secrets.token_urlsafe(12) + "aA1!"
 
 class TeamAlertTests(TestCase):
     def setUp(self):
+        from django.core.cache import cache
+        cache.clear()   # the help centre allows 5 tickets per IP an hour, and other tests share the cache
         Member.objects.create(name="Amina", age=28, gender="F", city="Arusha", occupation="Accountant", verified=True)
 
     def team_mail(self):

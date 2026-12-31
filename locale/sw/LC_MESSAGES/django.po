@@ -20463,3 +20463,39 @@ msgstr "Hongera! Majaribio yako ya bure ya siku 3 yameanza"
 
 msgid "Pick a package now, or start with your 3-day free trial and upgrade any time."
 msgstr "Chagua kifurushi sasa, au anza na siku 3 za majaribio bure kisha upandishe wakati wowote."
+
+msgid "There is nobody new to show you today. Come back tomorrow."
+msgstr "Hakuna mtu mpya wa kukuonyesha leo. Rudi kesho."
+
+msgid "Your %(n)s person for today"
+msgid_plural "Your %(n)s people for today"
+msgstr[0] "Mtu wako %(n)s wa leo"
+msgstr[1] "Watu wako %(n)s wa leo"
+
+msgid "Every day you get %(n)s new person, picked at random, and you never see the same person twice. New people come tomorrow."
+msgid_plural "Every day you get %(n)s new people, picked at random, and you never see the same person twice. New people come tomorrow."
+msgstr[0] "Kila siku unapata mtu %(n)s mpya, aliyechaguliwa kwa nasibu, na hutamwona mtu yule yule mara mbili. Watu wapya wanakuja kesho."
+msgstr[1] "Kila siku unapata watu %(n)s wapya, waliochaguliwa kwa nasibu, na hutamwona mtu yule yule mara mbili. Watu wapya wanakuja kesho."
+
+msgid "You can see %(n)s new person a day, picked at random, and never the same person twice. People you already like or talk with stay open."
+msgid_plural "You can see %(n)s new people a day, picked at random, and never the same person twice. People you already like or talk with stay open."
+msgstr[0] "Unaweza kumwona mtu %(n)s mpya kwa siku, aliyechaguliwa kwa nasibu, na hutamwona mtu yule yule mara mbili. Watu unaowapenda au unaozungumza nao wanabaki wazi."
+msgstr[1] "Unaweza kuwaona watu %(n)s wapya kwa siku, waliochaguliwa kwa nasibu, na hutamwona mtu yule yule mara mbili. Watu unaowapenda au unaozungumza nao wanabaki wazi."
+
+msgid "Today's people"
+msgstr "Watu wa leo"
+
+msgid "This profile is not among your people for today"
+msgstr "Wasifu huu si mmoja wa watu wako wa leo"
+
+msgid "Your people for today"
+msgstr "Watu wako wa leo"
+
+msgid "See today's people"
+msgstr "Waone watu wa leo"
+
+msgid "New people every day, picked at random for you."
+msgstr "Watu wapya kila siku, wamechaguliwa kwa nasibu kwa ajili yako."
+
+msgid "Meet our members"
+msgstr "Kutana na wanachama wetu"

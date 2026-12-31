@@ -20207,3 +20207,51 @@ msgstr "أحسنت! بدأت تجربتك المجانية لمدة 3 أيام"
 
 msgid "Pick a package now, or start with your 3-day free trial and upgrade any time."
 msgstr "اختر باقة الآن، أو ابدأ بالتجربة المجانية لمدة 3 أيام وقم بالترقية في أي وقت."
+
+msgid "There is nobody new to show you today. Come back tomorrow."
+msgstr "لا يوجد أحد جديد لنعرضه عليك اليوم. عد غداً."
+
+msgid "Your %(n)s person for today"
+msgid_plural "Your %(n)s people for today"
+msgstr[0] "أشخاصك الـ %(n)s لهذا اليوم"
+msgstr[1] "أشخاصك الـ %(n)s لهذا اليوم"
+msgstr[2] "أشخاصك الـ %(n)s لهذا اليوم"
+msgstr[3] "أشخاصك الـ %(n)s لهذا اليوم"
+msgstr[4] "أشخاصك الـ %(n)s لهذا اليوم"
+msgstr[5] "أشخاصك الـ %(n)s لهذا اليوم"
+
+msgid "Every day you get %(n)s new person, picked at random, and you never see the same person twice. New people come tomorrow."
+msgid_plural "Every day you get %(n)s new people, picked at random, and you never see the same person twice. New people come tomorrow."
+msgstr[0] "كل يوم تحصل على %(n)s أشخاص جدد يتم اختيارهم عشوائياً، ولن ترى الشخص نفسه مرتين. يأتي أشخاص جدد غداً."
+msgstr[1] "كل يوم تحصل على %(n)s أشخاص جدد يتم اختيارهم عشوائياً، ولن ترى الشخص نفسه مرتين. يأتي أشخاص جدد غداً."
+msgstr[2] "كل يوم تحصل على %(n)s أشخاص جدد يتم اختيارهم عشوائياً، ولن ترى الشخص نفسه مرتين. يأتي أشخاص جدد غداً."
+msgstr[3] "كل يوم تحصل على %(n)s أشخاص جدد يتم اختيارهم عشوائياً، ولن ترى الشخص نفسه مرتين. يأتي أشخاص جدد غداً."
+msgstr[4] "كل يوم تحصل على %(n)s أشخاص جدد يتم اختيارهم عشوائياً، ولن ترى الشخص نفسه مرتين. يأتي أشخاص جدد غداً."
+msgstr[5] "كل يوم تحصل على %(n)s أشخاص جدد يتم اختيارهم عشوائياً، ولن ترى الشخص نفسه مرتين. يأتي أشخاص جدد غداً."
+
+msgid "You can see %(n)s new person a day, picked at random, and never the same person twice. People you already like or talk with stay open."
+msgid_plural "You can see %(n)s new people a day, picked at random, and never the same person twice. People you already like or talk with stay open."
+msgstr[0] "يمكنك رؤية %(n)s أشخاص جدد في اليوم، يتم اختيارهم عشوائياً، ولن ترى الشخص نفسه مرتين. يبقى الأشخاص الذين تُعجب بهم أو تتحدث معهم متاحين."
+msgstr[1] "يمكنك رؤية %(n)s أشخاص جدد في اليوم، يتم اختيارهم عشوائياً، ولن ترى الشخص نفسه مرتين. يبقى الأشخاص الذين تُعجب بهم أو تتحدث معهم متاحين."
+msgstr[2] "يمكنك رؤية %(n)s أشخاص جدد في اليوم، يتم اختيارهم عشوائياً، ولن ترى الشخص نفسه مرتين. يبقى الأشخاص الذين تُعجب بهم أو تتحدث معهم متاحين."
+msgstr[3] "يمكنك رؤية %(n)s أشخاص جدد في اليوم، يتم اختيارهم عشوائياً، ولن ترى الشخص نفسه مرتين. يبقى الأشخاص الذين تُعجب بهم أو تتحدث معهم متاحين."
+msgstr[4] "يمكنك رؤية %(n)s أشخاص جدد في اليوم، يتم اختيارهم عشوائياً، ولن ترى الشخص نفسه مرتين. يبقى الأشخاص الذين تُعجب بهم أو تتحدث معهم متاحين."
+msgstr[5] "يمكنك رؤية %(n)s أشخاص جدد في اليوم، يتم اختيارهم عشوائياً، ولن ترى الشخص نفسه مرتين. يبقى الأشخاص الذين تُعجب بهم أو تتحدث معهم متاحين."
+
+msgid "Today's people"
+msgstr "أشخاص اليوم"
+
+msgid "This profile is not among your people for today"
+msgstr "هذا الملف ليس من أشخاصك لهذا اليوم"
+
+msgid "Your people for today"
+msgstr "أشخاصك لهذا اليوم"
+
+msgid "See today's people"
+msgstr "شاهد أشخاص اليوم"
+
+msgid "New people every day, picked at random for you."
+msgstr "أشخاص جدد كل يوم، يتم اختيارهم عشوائياً لك."
+
+msgid "Meet our members"
+msgstr "تعرّف على أعضائنا"

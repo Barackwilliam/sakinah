@@ -20686,3 +20686,39 @@ msgstr "Bravo ! Votre essai gratuit de 3 jours a commencé"
 
 msgid "Pick a package now, or start with your 3-day free trial and upgrade any time."
 msgstr "Choisissez un forfait maintenant, ou commencez par l’essai gratuit de 3 jours et passez à un forfait quand vous voulez."
+
+msgid "There is nobody new to show you today. Come back tomorrow."
+msgstr "Personne de nouveau à vous montrer aujourd'hui. Revenez demain."
+
+msgid "Your %(n)s person for today"
+msgid_plural "Your %(n)s people for today"
+msgstr[0] "Votre %(n)s personne du jour"
+msgstr[1] "Vos %(n)s personnes du jour"
+
+msgid "Every day you get %(n)s new person, picked at random, and you never see the same person twice. New people come tomorrow."
+msgid_plural "Every day you get %(n)s new people, picked at random, and you never see the same person twice. New people come tomorrow."
+msgstr[0] "Chaque jour, vous recevez %(n)s nouvelle personne, choisie au hasard, et vous ne voyez jamais deux fois la même personne. De nouvelles personnes arrivent demain."
+msgstr[1] "Chaque jour, vous recevez %(n)s nouvelles personnes, choisies au hasard, et vous ne voyez jamais deux fois la même personne. De nouvelles personnes arrivent demain."
+
+msgid "You can see %(n)s new person a day, picked at random, and never the same person twice. People you already like or talk with stay open."
+msgid_plural "You can see %(n)s new people a day, picked at random, and never the same person twice. People you already like or talk with stay open."
+msgstr[0] "Vous pouvez voir %(n)s nouvelle personne par jour, choisie au hasard, et jamais deux fois la même. Les personnes que vous aimez ou avec qui vous discutez restent accessibles."
+msgstr[1] "Vous pouvez voir %(n)s nouvelles personnes par jour, choisies au hasard, et jamais deux fois la même. Les personnes que vous aimez ou avec qui vous discutez restent accessibles."
+
+msgid "Today's people"
+msgstr "Les personnes du jour"
+
+msgid "This profile is not among your people for today"
+msgstr "Ce profil ne fait pas partie de vos personnes du jour"
+
+msgid "Your people for today"
+msgstr "Vos personnes du jour"
+
+msgid "See today's people"
+msgstr "Voir les personnes du jour"
+
+msgid "New people every day, picked at random for you."
+msgstr "De nouvelles personnes chaque jour, choisies au hasard pour vous."
+
+msgid "Meet our members"
+msgstr "Découvrez nos membres"

@@ -1,6 +1,6 @@
 from datetime import date, timedelta
 from django.contrib.auth.models import User
-from django.test import TestCase
+from django.test import TestCase, override_settings
 from django.urls import reverse
 from django.utils import timezone
 from core.models import (Block, Event, EventRegistration, Like, Member, Message, Notification, Payment, Plan, ProfileView,
@@ -42,6 +42,7 @@ class MemberAreaTests(TestCase):
         self.assertContains(r, "Amina"); self.assertNotContains(r, "Juma Ali,")
         self.assertEqual(self.client.get(reverse("m_views"), {"age": "abc"}).status_code, 200)
 
+    @override_settings(DAILY_PEOPLE=0)   # the search filters themselves; members/daily.py limits who shows
     def test_find_with_marital_or_religiosity_filter_works(self):
         # their labels are lazy translations: the search log used to crash joining them (500)
         r = self.client.get(reverse("m_find"), {"marital": "single", "practice": Member.PRACTICE[0][0], "city": "Arusha"})
