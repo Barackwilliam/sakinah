@@ -1064,8 +1064,6 @@ a.chip-go:hover small.chip-cta svg{transform:translateX(3px)}[dir=rtl] a.chip-go
   .adsl-go{grid-column:1/-1;justify-self:start;padding:11px 18px;font-size:14px}
 }
 /* five people a day (members/daily.py) and the 20 random people on the home page */
-.daily-note{display:flex;flex-direction:column;gap:4px;margin:0 0 18px;padding:14px 16px;border-radius:14px;background:#fff8e8;border:1px solid #d4a62a;color:#3d3420}
-.daily-note b{font-size:16px;color:#00831e}.daily-note span{font-size:14px;line-height:1.45}
 .daily-limit .box-lim{max-width:1100px;margin:0 auto;text-align:center}.daily-limit h1{font:700 28px var(--serif);color:#00831e;margin:10px 0}
 .daily-limit h2{font:700 21px var(--serif);margin:26px 0 14px}.daily-limit>.box-lim>p{color:var(--mut);max-width:640px;margin:0 auto 10px}
 .daily-limit .pgrid{text-align:start;margin-bottom:22px}
