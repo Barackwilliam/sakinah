@@ -848,6 +848,16 @@ class ProfileView(models.Model):
     created = models.DateTimeField(default=timezone.now)
     class Meta: ordering = ["-created"]
 
+class DailyPick(models.Model):
+    """The people one member may discover on one day (client's request, Dec 2026; members/daily.py): DAILY random people
+    a day, the same ones all day, never the same person twice until everyone has been shown once."""
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="daily_picks")
+    member = models.ForeignKey(Member, on_delete=models.CASCADE, related_name="+")
+    day = models.DateField(db_index=True)
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=["user", "member"], name="unique_daily_pick")]
+        indexes = [models.Index(fields=["user", "day"], name="core_dailyp_user_id_day_idx")]
+
 class Block(models.Model):
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="blocks")
     member = models.ForeignKey(Member, on_delete=models.CASCADE, related_name="blocked_by")

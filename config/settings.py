@@ -175,6 +175,10 @@ else:
     EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
 EMAIL_LIVE = "console" not in EMAIL_BACKEND
 DEFAULT_FROM_EMAIL = os.getenv("DEFAULT_FROM_EMAIL", "Sakinah <no-reply@sakinah.co.tz>")
+# the team inbox told at once about every new sign-up and support ticket (core/team_alert.py); empty = off
+TEAM_ALERT_EMAIL = os.getenv("TEAM_ALERT_EMAIL", "info@sakinah.co.tz")
+# new people a member may discover each day (members/daily.py); 0 = no limit
+DAILY_PEOPLE = int(os.getenv("DAILY_PEOPLE", "5") or 5)
 
 # --- production hardening (Render or DigitalOcean terminates HTTPS in front of the app) ---
 # HTTPS-only settings are on by default only when the site is served over HTTPS (Render). Running locally with

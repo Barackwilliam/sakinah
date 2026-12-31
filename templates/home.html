@@ -41,7 +41,7 @@
 </section>
 
 <section class="wrap sect reveal">
-  <div class="sec-h"><div><span class="eyebrow">{% translate "Featured matches" %}</span><h2>{% translate "Meet verified members" %}</h2><p>{% translate "Serious people looking for a blessed marriage." %}</p></div><a class="more" href="{% url 'matches' %}">{% translate "View More Matches" %} <svg><use href="{{ icons }}#i-arrow"/></svg></a></div>
+  <div class="sec-h"><div>{% if daily %}<span class="eyebrow">{% translate "Today's people" %}</span><h2>{% translate "Your people for today" %}</h2><p>{% translate "New people every day, picked at random for you." %}</p>{% else %}<span class="eyebrow">{% translate "Featured matches" %}</span><h2>{% translate "Meet our members" %}</h2><p>{% translate "Serious people looking for a blessed marriage." %}</p>{% endif %}</div><a class="more" href="{% url 'matches' %}">{% translate "View More Matches" %} <svg><use href="{{ icons }}#i-arrow"/></svg></a></div>
   <div class="m-wrap"><button class="arr l" aria-label="{% translate 'Previous' %}" data-dir="-1"><svg><use href="{{ icons }}#i-chev-l"/></svg></button>
     <div class="m-grid" id="mgrid">{% for m in matches %}{% include "partials/member_card.html" %}{% endfor %}</div>
     <button class="arr r" aria-label="{% translate 'Next' %}" data-dir="1"><svg><use href="{{ icons }}#i-chev-r"/></svg></button></div>

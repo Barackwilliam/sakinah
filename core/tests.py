@@ -1697,6 +1697,7 @@ class InfoPagesTests(TestCase):
         self.assertContains(r, f'<a href="{reverse("privacy")}" target="_blank" rel="noopener">')
 
 
+@override_settings(DAILY_PEOPLE=0)   # the trial rules themselves; members/daily.py limits who can be reached
 class FreeTrialTests(TestCase):
     """A new account gets 7 days: unlimited messages with up to 5 people it writes to first, and an hour of calls a day."""
     def setUp(self):
@@ -2052,6 +2053,7 @@ class CountryRegionTests(TestCase):
         self.assertEqual(list(f.fields).index("country") + 1, list(f.fields).index("city"))   # the country comes just before the region
         r = self.client.get(reverse("signup")); self.assertContains(r, 'name="country"'); self.assertContains(r, "data-region")
 
+    @override_settings(DAILY_PEOPLE=0)   # the search filters themselves; members/daily.py limits who shows
     def test_country_filter_in_search(self):
         from core.testing import ready_all
         u = User.objects.create_user("seeker", "s@example.com")
@@ -2359,6 +2361,7 @@ class OtherGenderOnlyTests(TestCase):
         self.assertFalse(call_permission(self.juma, self.ali)[0])
         self.assertEqual(self.client.get(reverse("member", args=[self.amina.pk])).status_code, 200)
 
+    @override_settings(DAILY_PEOPLE=0)   # the search filters themselves; members/daily.py limits who shows
     def test_partner_preferences_decide_who_comes_first(self):
         """The preferred age range filters and the preferred place comes first (client's request, 29 Dec 2026)."""
         mk = lambda n, age, city: Member.objects.create(user=User.objects.create_user(n), name=n.title() + " Pref", age=age, gender="F",
