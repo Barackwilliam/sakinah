@@ -1,0 +1,2 @@
+{# New Year 2027 fireworks (static/js/newyear.js), 1 to 7 Jan 2027 Dar es Salaam time; delete with the file after that. #}
+{% load assets %}{% now "Ymd" as today %}{% if today >= "20270101" and today <= "20270107" %}<script src="{% asset 'js/newyear.js' %}" defer></script>{% endif %}

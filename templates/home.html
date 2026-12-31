@@ -113,4 +113,4 @@
     <a class="btn btn-o" href="{% url 'support' %}?kind=suggestion"><svg><use href="{{ icons }}#i-bulb"/></svg>{% translate "Share an idea" %}</a>
   </div></div></section>
 {% endblock %}
-{% block scripts %}{{ block.super }}{% now "Ymd" as today %}{% if today >= "20270101" and today <= "20270107" %}<script src="{% asset 'js/newyear.js' %}" defer></script>{% endif %}{% endblock %}
+{% block scripts %}{{ block.super }}{% include "partials/newyear.html" %}{% endblock %}
