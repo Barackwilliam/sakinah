@@ -1,4 +1,4 @@
-/* New Year 2027 greeting: fireworks and a short message over the home page, once per browser session.
+/* New Year 2027 greeting: fireworks and a short message over the home, login and signup pages, once per browser session.
    The template only loads this file from 1 to 7 January 2027 (Dar es Salaam time); the check below is a backup, so a page
    that was left open stops showing it once the week is over. No library: one canvas and a little CSS. */
 (function () {
@@ -47,12 +47,13 @@
   document.body.appendChild(box);
   requestAnimationFrame(function () { box.classList.add("on"); });
 
-  var done = false, raf = 0, timer;
+  var done = false, raf = 0, timer, before = document.activeElement;
   function close() {
     if (done) return; done = true; clearTimeout(timer);
     box.classList.remove("on");
     setTimeout(function () { cancelAnimationFrame(raf); box.remove(); css.remove(); }, 550);
     document.removeEventListener("keydown", onKey);
+    if (before && before.focus && document.contains(before)) before.focus({ preventScroll: true });   // back to the form field the visitor was in
   }
   function onKey(e) { if (e.key === "Escape") close(); }
   box.querySelector(".ny-x").onclick = close; box.querySelector(".ny-b").onclick = close;
