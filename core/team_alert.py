@@ -3,7 +3,8 @@ ticket (client's request, 31 Dec 2026), so nobody waits for a staff member to op
 
 Sign-ups: member and advertiser accounts (core/views.py signup, core/views_ads.py register). Tickets: every new ticket,
 from any page (help centre, member help, verification, password-reset help) and every reply the person sends on one,
-through post_save below. Staff replies are not sent (the team wrote them). The mail goes after the database commit on a
+through post_save below. Staff answers come through staff_answer (called by core/support.answered) as a
+copy of what the person was sent, and post_save skips them so each answer is one mail. The mail goes after the database commit on a
 background thread, so a slow mail server never slows the person down, and a mail error never stops a sign-up or ticket.
 The mail is in Kiswahili (it is for the team, not the member): a branded HTML mail (templates/emails/team_alert.html)
 with a plain-text copy, and links always carry the full site address.
@@ -42,7 +43,8 @@ def _logo():
 
 
 BADGES = {"member": ("Mwanachama mpya", "#e6f4ea", "#00831e"), "advertiser": ("Mtangazaji mpya", "#fbf3dc", "#8a6a12"),
-          "ticket": ("Ticket mpya", "#fdeaf3", "#b0115a"), "reply": ("Jibu jipya", "#fdeaf3", "#b0115a")}
+          "ticket": ("Ticket mpya", "#fdeaf3", "#b0115a"), "reply": ("Jibu jipya", "#fdeaf3", "#b0115a"),
+          "answer": ("Jibu la timu", "#e6f4ea", "#00831e")}
 
 
 def _send(kind, subject, heading, intro, rows, link, button, message="", message_label="Ujumbe", note=""):
@@ -111,6 +113,21 @@ def ticket_reply(r):
     rows = [("Namba", t.number), ("Kutoka", t.who or "Mgeni"), ("Mada", t.subject), ("Muda", _now())]
     _send("reply", f"Jibu jipya {t.number}: {t.subject}", t.subject, f"{t.who or 'Mgeni'} amejibu kwenye ticket {t.number}.", rows,
           _url("dash_manage_edit", "tickets", t.pk), "Jibu kwenye dashibodi", message=r.body or "", message_label="Jibu lake")
+
+
+def staff_answer(r, staff=None):
+    """A copy of the team's answer on a ticket (client's request, 1 Jan 2027), sent from core/support.answered, so info@
+    sees every answer that went out and who wrote it. Only staff answers come here; _reply_saved skips them, so one
+    answer is never two mails."""
+    try:
+        t = r.ticket
+        by = (staff.get_full_name() or staff.get_username()) if staff is not None else ""
+        rows = [("Namba", t.number), ("Kwa", t.who or "Mgeni"), ("Barua pepe", t.contact_email or "Hana barua pepe"),
+                ("Amejibu", by), ("Muda", _now())]
+        _send("answer", f"Nakala ya jibu {t.number}: {t.subject}", t.subject, f"Timu imejibu ticket {t.number}. Hili ndilo jibu alilotumiwa.",
+              rows, _url("dash_manage_edit", "tickets", t.pk), "Fungua ticket kwenye dashibodi", message=r.body or "",
+              message_label="Jibu la timu")
+    except Exception as e: log.error("Team staff-answer copy failed: %s", e)
 
 
 def _ticket_saved(sender, instance, created, raw=False, **kw):

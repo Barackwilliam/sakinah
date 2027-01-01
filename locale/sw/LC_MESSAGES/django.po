@@ -20500,6 +20500,39 @@ msgstr "Watu wapya kila siku, wamechaguliwa kwa nasibu kwa ajili yako."
 msgid "Meet our members"
 msgstr "Kutana na wanachama wetu"
 
+#: templates/emails/ticket_answer.html
+msgid "We answered your ticket"
+msgstr "Tumejibu ticket yako"
+
+#: templates/emails/ticket_answer.html
+msgid "Answered on"
+msgstr "Tarehe ya jibu"
+
+#: templates/emails/ticket_answer.html
+msgid "Our answer"
+msgstr "Jibu letu"
+
+#: templates/emails/ticket_answer.html
+msgid "See the ticket and reply"
+msgstr "Fungua ticket na ujibu"
+
+#: templates/emails/ticket_answer.html
+msgid "If the button does not open:"
+msgstr "Kitufe kisipofunguka:"
+
+#: templates/emails/ticket_answer.html
+msgid "Keep this link private: anyone with it can read the ticket."
+msgstr "Usimpe mtu kiungo hiki: yeyote mwenye kiungo hiki anaweza kusoma ticket."
+
+#: templates/emails/ticket_answer.html
+#, python-format
+msgid "Our team answered your ticket %(number)s."
+msgstr "Timu yetu imejibu ticket yako %(number)s."
+
+#: templates/emails/ticket_answer.html
+msgid "Our team has read your message and written back. The answer is below."
+msgstr "Timu yetu imesoma ujumbe wako na imekujibu. Jibu liko hapa chini."
+
 msgid "No profile photo"
 msgstr "Hawana picha ya profile"
 

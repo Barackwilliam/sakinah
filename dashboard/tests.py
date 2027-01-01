@@ -1,6 +1,7 @@
 import os
 from datetime import timedelta
 from unittest import mock
+from django.conf import settings
 from django.contrib.auth.models import User
 from django.core import mail
 from django.core.management import call_command
@@ -286,13 +287,24 @@ class ManagePagesTests(TestCase):
     def test_ticket_reply_notifies_member(self):
         url = reverse("dash_manage_edit", args=["tickets", self.ticket.pk])
         self.assertContains(self.client.get(url), "How do I upgrade?")
-        self.client.post(url, {"answer": "Open Membership and choose a plan.", "status": "open"})
+        mail.outbox = []
+        with self.captureOnCommitCallbacks(execute=True), override_settings(SITE_LANGUAGE="sw"):
+            self.client.post(url, {"answer": "Open Membership and choose a plan.", "status": "open"})
         self.ticket.refresh_from_db()
         self.assertEqual(self.ticket.status, "answered"); self.assertIsNotNone(self.ticket.replied_at)
         self.assertTrue(self.ticket.replies.filter(staff=True, body="Open Membership and choose a plan.").exists())
         n = Notification.objects.get(user=self.mu, body="Open Membership and choose a plan.")
         self.assertEqual(n.link, self.ticket.get_absolute_url())
         self.assertContains(self.client.get(url), "Open Membership and choose a plan.")   # the conversation shows on the admin page
+        mine = [m for m in mail.outbox if self.mu.email in m.to]
+        self.assertEqual(len(mine), 1)                                   # the member: a branded HTML mail with a text copy
+        html = mine[0].alternatives[0][0]
+        self.assertIn("Open Membership and choose a plan.", html); self.assertIn("Tumejibu ticket yako", html)   # site language (sw)
+        self.assertIn(settings.SITE_URL + self.ticket.get_absolute_url(), html)
+        self.assertIn("Open Membership and choose a plan.", mine[0].body)
+        copies = [m for m in mail.outbox if m.to == ["info@sakinah.co.tz"]]
+        self.assertEqual(len(copies), 1)                                 # info@ gets one copy, not a second "reply" alert
+        self.assertIn("Nakala ya jibu", copies[0].subject); self.assertIn("Open Membership and choose a plan.", copies[0].body)
         self.client.post(url, {"answer": "", "status": "closed"})
         self.ticket.refresh_from_db(); self.assertEqual(self.ticket.status, "closed")
         self.assertEqual(self.ticket.replies.count(), 1)   # changing only the status sends nothing

@@ -1,0 +1,29 @@
+{% load i18n lang %}{% get_current_language as LANG %}{% get_current_language_bidi as BIDI %}<!doctype html><html lang="{{ LANG }}" dir="{% if BIDI %}rtl{% else %}ltr{% endif %}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>{{ subject }}</title></head>
+<body style="margin:0;padding:0;background:#f3f6f4;font-family:Arial,Helvetica,sans-serif;color:#1b1f2e">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0">{% blocktranslate with number=number %}Our team answered your ticket {{ number }}.{% endblocktranslate %}</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f3f6f4;padding:20px 10px"><tr><td align="center">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#ffffff;border-radius:16px;overflow:hidden;border:1px solid #e3e9e5">
+  <tr><td style="background:#00831e;padding:18px 24px;border-bottom:4px solid #d4a62a">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
+      <td style="vertical-align:middle">{% if logo %}<img src="{{ logo }}" alt="{{ site.brand }}" height="44" style="display:block;height:44px;width:auto;border:0">{% else %}<span style="font:bold 24px Georgia,serif;color:#ffffff">{{ site.brand }}</span>{% endif %}</td>
+      <td align="{% if BIDI %}left{% else %}right{% endif %}" style="vertical-align:middle;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#e9f7ec">{% translate "Help Centre" %}</td>
+    </tr></table></td></tr>
+  <tr><td style="padding:24px 24px 8px">
+    <span style="display:inline-block;background:#e6f4ea;color:#00831e;font-size:12px;font-weight:bold;padding:5px 12px;border-radius:999px">{% translate "Answered" %}</span>
+    <p style="margin:12px 0 4px;font:bold 22px Georgia,serif;color:#1b1f2e;line-height:1.3">{% translate "We answered your ticket" %}</p>
+    {% if name %}<p style="margin:0 0 6px;font-size:15px;line-height:1.5;color:#1b1f2e">{% blocktranslate %}Hello <b>{{ name }}</b>,{% endblocktranslate %}</p>{% endif %}
+    <p style="margin:0 0 18px;font-size:15px;line-height:1.5;color:#4a4f5c">{% translate "Our team has read your message and written back. The answer is below." %}</p>
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#fbf8ef;border:1px solid #e8d8a6;border-radius:12px;margin:0 0 18px">
+      <tr><td style="padding:14px 16px 7px;font-size:13px;color:#6b6f7b;width:34%;vertical-align:top">{% translate "Ticket" %}</td><td style="padding:14px 16px 7px 0;font-size:15px;color:#1b1f2e;font-weight:bold" dir="ltr">{{ number }}</td></tr>
+      <tr><td style="padding:7px 16px;font-size:13px;color:#6b6f7b;vertical-align:top">{% translate "Subject" %}</td><td style="padding:7px 16px 7px 0;font-size:15px;color:#1b1f2e;font-weight:bold;word-break:break-word">{{ ticket_subject }}</td></tr>
+      <tr><td style="padding:7px 16px 14px;font-size:13px;color:#6b6f7b;vertical-align:top">{% translate "Answered on" %}</td><td style="padding:7px 16px 14px 0;font-size:15px;color:#1b1f2e;font-weight:bold" dir="ltr">{{ when }}</td></tr>
+    </table>
+    <p style="margin:0 0 6px;font-size:13px;color:#6b6f7b">{% translate "Our answer" %}</p>
+    <div style="margin:0 0 20px;padding:14px 16px;border-{% if BIDI %}right{% else %}left{% endif %}:4px solid #00831e;background:#eef8f0;border-radius:8px;font-size:15px;line-height:1.55;white-space:pre-wrap;word-break:break-word">{{ body }}</div>
+    <table role="presentation" cellpadding="0" cellspacing="0" style="margin:4px auto 14px"><tr><td style="border-radius:12px;background:#d0186b;border:2px solid #d4a62a">
+      <a href="{{ link }}" style="display:inline-block;padding:14px 28px;color:#ffffff;text-decoration:none;font-weight:bold;font-size:15px">{% translate "See the ticket and reply" %}</a></td></tr></table>
+    <p style="margin:0 0 14px;font-size:12px;color:#8a8e99;text-align:center;word-break:break-all">{% translate "If the button does not open:" %} <a href="{{ link }}" style="color:#00831e">{{ link }}</a></p>
+    <p style="margin:0 0 18px;font-size:12.5px;color:#6b6f7b;text-align:center;line-height:1.5">{% translate "Keep this link private: anyone with it can read the ticket." %}</p>
+  </td></tr>
+  <tr><td style="padding:14px 24px;background:#f6f8f6;font-size:12px;color:#6b6f7b;text-align:center">{{ site.brand }}{% if site.tagline %} &middot; {{ site.tagline|tr }}{% endif %}</td></tr>
+</table></td></tr></table></body></html>
