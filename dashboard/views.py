@@ -589,7 +589,38 @@ def deliver(b, sender):
         send_mass_mail([(b.subject.replace("{name}", m.name), b.body.replace("{name}", m.name), None, [m.user.email]) for m in people if m.user.email], fail_silently=False)
     b.recipients, b.status, b.sent_at = len(people), "sent", timezone.now()
     b.save()
+    send_report(b, people, sender)
     return len(people)
+
+def describe_filters(filters):
+    """The audience in words, e.g. "Profile Photo: No profile photo; Language: Kiswahili"."""
+    fields = BroadcastForm().fields
+    out = []
+    for k, v in filters.items():
+        f = fields.get(k)
+        label = dict(getattr(f, "choices", [])).get(v, v) if f is not None else v
+        out.append(f"{(f.label if f is not None and f.label else k.replace('_', ' ').title())}: {label}")
+    return "; ".join(out) or _("All members")
+
+def send_report(b, people, sender):
+    """One summary mail to the office (BROADCAST_REPORT_EMAIL): who got the message and a short copy of it."""
+    to = getattr(settings, "BROADCAST_REPORT_EMAIL", "").strip()
+    if not to: return
+    from django.core.mail import send_mail
+    rows = "\n".join(f"{i}. {m.name} <{m.user.email or '-'}>, {_('joined')} {m.user.date_joined:%d %b %Y}" for i, m in enumerate(people[:500], 1))
+    if len(people) > 500: rows += "\n" + _("... and %(n)d more") % {"n": len(people) - 500}
+    body = "\n".join([
+        _("A message was sent from the Communication Center."), "",
+        f"{_('Channel')}: {b.get_channel_display()}",
+        f"{_('Audience')}: {describe_filters(b.filters)}",
+        f"{_('Recipients')}: {len(people)}",
+        f"{_('Sent by')}: {getattr(sender, 'email', '') or sender}",
+        f"{_('Date')}: {timezone.localtime(b.sent_at):%d %b %Y %H:%M}", "",
+        f"{_('Subject')}: {b.subject}",
+        _("Message (short copy)") + ":", "  " + (b.body if len(b.body) <= 400 else b.body[:400].rstrip() + " ...").replace("\n", "\n  "), "",
+        _("Sent to") + ":", rows or "-"])
+    try: send_mail(_("Copy: %(subject)s (sent to %(n)d members)") % {"subject": (lambda t: t[:1].upper() + t[1:])(b.subject.replace("{name}, ", "").replace("{name}", "").strip(" ,")), "n": len(people)}, body, None, [to])
+    except Exception: pass   # the members already got their message; a failed copy must not undo that
 
 @staff_required
 def communications(request):

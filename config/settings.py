@@ -164,6 +164,7 @@ else:
     EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
 EMAIL_LIVE = "console" not in EMAIL_BACKEND
 DEFAULT_FROM_EMAIL = os.getenv("DEFAULT_FROM_EMAIL", "Sakinah <no-reply@sakinah.co.tz>")
+BROADCAST_REPORT_EMAIL = os.getenv("BROADCAST_REPORT_EMAIL", "info@sakinah.co.tz")   # gets a summary of every Communication Center send; blank turns it off
 
 # --- production hardening (Render or DigitalOcean terminates HTTPS in front of the app) ---
 # HTTPS-only settings are on by default only when the site is served over HTTPS (Render). Running locally with

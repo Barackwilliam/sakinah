@@ -11,8 +11,8 @@ class BroadcastForm(forms.ModelForm):
     age_max = forms.IntegerField(required=False, min_value=18, max_value=99)
     city = forms.ChoiceField(required=False, choices=[("", _l("All Locations"))] + [(c, c) for c in LOCATIONS])
     plan = forms.ChoiceField(required=False)
-    photo = forms.ChoiceField(required=False, choices=[("", _l("All")), ("no", _l("No profile photo")), ("yes", _l("Has a profile photo"))])
-    language = forms.ChoiceField(required=False, choices=[("", _l("All languages")), ("en", "English"), ("sw", "Kiswahili"), ("ar", "العربية"), ("fr", "Français")])
+    photo = forms.ChoiceField(required=False, label=_l("Profile Photo"), choices=[("", _l("All")), ("no", _l("No profile photo")), ("yes", _l("Has a profile photo"))])
+    language = forms.ChoiceField(required=False, label=_l("Language"), choices=[("", _l("All languages")), ("en", "English"), ("sw", "Kiswahili"), ("ar", "العربية"), ("fr", "Français")])
     class Meta:
         model = Broadcast
         fields = ["channel", "subject", "body"]

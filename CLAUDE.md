@@ -93,7 +93,7 @@ python manage.py makemessages -l sw -l ar -l fr -l en && msgfmt --check (compile
 - **Calls:** `CLOUDFLARE_TURN_KEY_ID`, `CLOUDFLARE_TURN_API_TOKEN` (or `TURN_URLS`, `TURN_USERNAME`, `TURN_CREDENTIAL`)
 - **Live updates and database pool:** `REDIS_URL` (optional; needed before running more than one server process), `DB_POOL_MAX` (default 8)
 - **Hosting:** `PRODUCTION=True` (any host but Render: DEBUG off, HTTPS on, SECRET_KEY required). On the Droplet all settings live in `/etc/sakinah/env` (names: `deploy/droplet/env.example`).
-- **Other:** `SITE_LANGUAGE`, `SEED_ON_DEPLOY`, `WATERMARK_EXISTING`
+- **Other:** `BROADCAST_REPORT_EMAIL` (default info@sakinah.co.tz, blank = off), `SITE_LANGUAGE`, `SEED_ON_DEPLOY`, `WATERMARK_EXISTING`
 
 ## 🧭 Key decisions
 - **English is the default language (`SITE_LANGUAGE`, default "en"; client's request, Dec 2026), with four in total (en/sw/ar/fr).** Everyone sees English until they pick another language; the choice is kept in a cookie and on the member's profile.
@@ -171,7 +171,7 @@ python manage.py makemessages -l sw -l ar -l fr -l en && msgfmt --check (compile
 - Info pages, all in four languages and linked from the footer: About (`/about/`), Terms (`/terms/`), Privacy Policy (`/privacy/`), Privacy Policy for Advertisers (`/advertise/privacy/`, also linked from the advertiser sign-up form) and Safety Center (`/safety/`). Their text lives in `core/legal.py`; Terms, both privacy policies and Safety share `templates/legal/page.html`, and their styles are in `static/css/legal.css`.
 
 - Verification: `/account/profile/verification/` has a clear form (`members/forms.py` VerificationForm: type of ID, photo or PDF up to 10 MB, optional note) that saves a verification ticket; unverified members see a "Get the Verified Member badge" card (`members/_verify_cta.html`) on the Dashboard and My Profile, and the profile tabs scroll the open tab into view on phones. Staff approve in Support Tickets ("Verify … when I save") or Members ("Approve & verify").
-- Communication Center can target members by profile photo and by language (`dashboard/views.py` `recipients`; quick button "No profile photo"), and `{name}` works in the subject too. Seeded templates "Photo Reminder (Kiswahili)" and "Photo Reminder (English)" remind members without a photo why it matters (no religious wording, for every member whatever their signup date).
+- Communication Center can target members by profile photo and by language (`dashboard/views.py` `recipients`; quick button "No profile photo"), and `{name}` works in the subject too. Seeded templates "Photo Reminder (Kiswahili)" and "Photo Reminder (English)" remind members without a photo why it matters (no religious wording, for every member whatever their signup date). Every send also mails one summary to `BROADCAST_REPORT_EMAIL` (default info@sakinah.co.tz): audience, count, who got it (name, email, signup date) and a short copy of the message.
 - Country and region for members anywhere: signup, Edit Profile, Settings and the dashboard ask the country, then the region under its local name; search, matches and the dashboard filter by country; CSV export/import carry the country.
 
 **In progress:**
