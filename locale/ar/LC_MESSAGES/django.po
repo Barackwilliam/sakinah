@@ -20300,3 +20300,12 @@ msgstr "كل اللغات"
 
 msgid "Profile Photo"
 msgstr "صورة الملف الشخصي"
+
+msgid "Message from the team"
+msgstr "رسالة من الفريق"
+
+msgid "Open %(brand)s"
+msgstr "افتح %(brand)s"
+
+msgid "You are receiving this email because you are a member of %(brand)s."
+msgstr "تصلك هذه الرسالة لأنك عضو في %(brand)s."

@@ -6,14 +6,13 @@ from datetime import date, timedelta
 from functools import wraps
 from django.conf import settings
 from django.contrib import messages
-from django.core.mail import send_mass_mail
 from django.db import connection
 from django.db.models import Count, Q, Sum
 from django.db.models.functions import TruncMonth
 from django.http import Http404, HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
-from django.utils import timezone
+from django.utils import timezone, translation
 from django.views.decorators.http import require_POST
 from core.login_alert import LoginAlertMixin
 from core.models import (Advert, ProfileView, SupportTicket, Article, Broadcast, Event, EventRegistration, Inquiry, Like, Member, Message, MessageTemplate,
@@ -581,6 +580,26 @@ def raw_filters(data):
         if data.get(k, "").isdigit(): out[k] = data[k]
     return {k: v for k, v in out.items() if v}
 
+def send_member_mails(b, people):
+    """Communication Center emails go to each member as a branded HTML mail (templates/emails/broadcast.html: green
+    Sakinah header, the message in a box, an "Open Sakinah" button) with a plain-text copy (client's request, 1 Jan 2027).
+    The message stays exactly as the team wrote it, with {name} filled in; the words around it are in the member's language."""
+    from django.core.mail import EmailMultiAlternatives, get_connection
+    from django.template.loader import render_to_string
+    from core import team_alert
+    from core.models import SiteSetting
+    link, logo, site, mails = team_alert._base() + "/", team_alert._logo(), SiteSetting.load(), []
+    for m in people:
+        if not m.user.email: continue
+        subject, body = b.subject.replace("{name}", m.name), b.body.replace("{name}", m.name)
+        with translation.override(m.ui_language or getattr(settings, "SITE_LANGUAGE", "") or settings.LANGUAGE_CODE):
+            html = render_to_string("emails/broadcast.html", {"subject": subject, "body": body, "site": site, "logo": logo, "link": link})
+            text = f"{body}\n\n{_('Open %(brand)s') % {'brand': site.brand}}: {link}"
+        msg = EmailMultiAlternatives(subject, text, None, [m.user.email])
+        msg.attach_alternative(html, "text/html")
+        mails.append(msg)
+    if mails: get_connection(fail_silently=False).send_messages(mails)
+
 def deliver(b, sender):
     people = list(recipients(b.filters))
     if b.channel == "notification":
@@ -588,7 +607,7 @@ def deliver(b, sender):
     elif b.channel == "inapp":
         Message.objects.bulk_create([Message(sender=sender, to=m, body=f"{b.subject.replace('{name}', m.name)}\n\n{b.body.replace('{name}', m.name)}") for m in people])
     else:
-        send_mass_mail([(b.subject.replace("{name}", m.name), b.body.replace("{name}", m.name), None, [m.user.email]) for m in people if m.user.email], fail_silently=False)
+        send_member_mails(b, people)
     b.recipients, b.status, b.sent_at = len(people), "sent", timezone.now()
     b.save()
     send_report(b, people, sender)
@@ -605,23 +624,11 @@ def describe_filters(filters):
     return "; ".join(out) or _("All members")
 
 def send_report(b, people, sender):
-    """One summary mail to the team inbox (TEAM_ALERT_EMAIL): who got the message and a short copy of it."""
-    to = getattr(settings, "TEAM_ALERT_EMAIL", "").strip()
-    if not to: return
-    from django.core.mail import send_mail
-    rows = "\n".join(f"{i}. {m.name} <{m.user.email or '-'}>, {_('joined')} {m.user.date_joined:%d %b %Y}" for i, m in enumerate(people[:500], 1))
-    if len(people) > 500: rows += "\n" + _("... and %(n)d more") % {"n": len(people) - 500}
-    body = "\n".join([
-        _("A message was sent from the Communication Center."), "",
-        f"{_('Channel')}: {b.get_channel_display()}",
-        f"{_('Audience')}: {describe_filters(b.filters)}",
-        f"{_('Recipients')}: {len(people)}",
-        f"{_('Sent by')}: {getattr(sender, 'email', '') or sender}",
-        f"{_('Date')}: {timezone.localtime(b.sent_at):%d %b %Y %H:%M}", "",
-        f"{_('Subject')}: {b.subject}",
-        _("Message (short copy)") + ":", "  " + (b.body if len(b.body) <= 400 else b.body[:400].rstrip() + " ...").replace("\n", "\n  "), "",
-        _("Sent to") + ":", rows or "-"])
-    try: send_mail(_("Copy: %(subject)s (sent to %(n)d members)") % {"subject": (lambda t: t[:1].upper() + t[1:])(b.subject.replace("{name}, ", "").replace("{name}", "").strip(" ,")), "n": len(people)}, body, None, [to])
+    """One copy to the team inbox (TEAM_ALERT_EMAIL) of what was sent and to whom: branded Kiswahili mail, core/team_alert.py."""
+    from core import team_alert
+    try:
+        with translation.override("sw"): audience, channel = describe_filters(b.filters), str(b.get_channel_display())
+        team_alert.broadcast_copy(b, people, sender, audience, channel)
     except Exception: pass   # the members already got their message; a failed copy must not undo that
 
 @staff_required

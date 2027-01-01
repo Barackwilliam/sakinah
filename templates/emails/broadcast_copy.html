@@ -1,0 +1,46 @@
+<!doctype html><html lang="sw"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>{{ subject }}</title></head>
+<body style="margin:0;padding:0;background:#f3f6f4;font-family:Arial,Helvetica,sans-serif;color:#1b1f2e">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0">{{ preheader }}</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f3f6f4;padding:20px 10px"><tr><td align="center">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border-radius:16px;overflow:hidden;border:1px solid #e3e9e5">
+  <tr><td style="background:#00831e;padding:18px 24px;border-bottom:4px solid #d4a62a">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
+      <td style="vertical-align:middle">{% if logo %}<img src="{{ logo }}" alt="{{ brand }}" height="44" style="display:block;height:44px;width:auto;border:0">{% else %}<span style="font:bold 24px Georgia,serif;color:#ffffff">{{ brand }}</span>{% endif %}</td>
+      <td align="right" style="vertical-align:middle;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#e9f7ec">Nakala ya timu</td>
+    </tr></table></td></tr>
+  <tr><td style="padding:24px 24px 4px">
+    <span style="display:inline-block;background:#e6f4ea;color:#00831e;font-size:12px;font-weight:bold;padding:5px 12px;border-radius:999px">Ujumbe umetumwa</span>
+    <p style="margin:12px 0 4px;font:bold 21px Georgia,serif;color:#1b1f2e;line-height:1.35;word-break:break-word">{{ title }}</p>
+    <p style="margin:0 0 18px;font-size:15px;line-height:1.5;color:#4a4f5c">Umetumwa kutoka Kituo cha Mawasiliano.</p>
+
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 14px"><tr>
+      <td width="50%" style="padding-right:6px;vertical-align:top"><div style="background:#00831e;border-radius:12px;padding:14px 16px;color:#ffffff">
+        <div style="font:bold 28px Georgia,serif;line-height:1">{{ count }}</div><div style="font-size:13px;margin-top:6px;color:#e9f7ec">{{ count_word }} walipokea</div></div></td>
+      <td width="50%" style="padding-left:6px;vertical-align:top"><div style="background:#fbf3dc;border-radius:12px;padding:14px 16px;color:#8a6a12">
+        <div style="font:bold 17px Georgia,serif;line-height:1.2;min-height:28px">{{ channel }}</div><div style="font-size:13px;margin-top:6px">njia iliyotumika</div></div></td>
+    </tr></table>
+
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#fbf8ef;border:1px solid #e8d8a6;border-radius:12px;margin:0 0 20px">
+      {% for k, v in rows %}<tr><td style="padding:{% if forloop.first %}14px{% else %}7px{% endif %} 16px {% if forloop.last %}14px{% else %}7px{% endif %};font-size:13px;color:#6b6f7b;width:30%;vertical-align:top">{{ k }}</td><td style="padding:{% if forloop.first %}14px{% else %}7px{% endif %} 16px {% if forloop.last %}14px{% else %}7px{% endif %} 0;font-size:15px;color:#1b1f2e;font-weight:bold;word-break:break-word">{{ v }}</td></tr>{% endfor %}
+    </table>
+
+    <p style="margin:0 0 6px;font-size:13px;font-weight:bold;color:#1b1f2e;text-transform:uppercase;letter-spacing:1px">Ujumbe uliotumwa</p>
+    <div style="margin:0 0 8px;padding:16px 18px;border-left:4px solid #d0186b;background:#fdf2f7;border-radius:8px;font-size:15px;line-height:1.6;white-space:pre-wrap;word-break:break-word">{{ message }}</div>
+    {% if personal %}<p style="margin:0 0 20px;font-size:12px;color:#6b6f7b">[jina] ni mahali jina la kila mwanachama lilipowekwa.</p>{% else %}<div style="height:12px"></div>{% endif %}
+
+    <p style="margin:0 0 8px;font-size:13px;font-weight:bold;color:#1b1f2e;text-transform:uppercase;letter-spacing:1px">Waliotumiwa ({{ count }})</p>
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #e3e9e5;border-radius:12px;margin:0 0 {% if more %}8px{% else %}22px{% endif %};border-collapse:separate">
+      {% for p in people %}<tr>
+        <td style="padding:10px 0 10px 14px;width:30px;vertical-align:top;{% if not forloop.last %}border-bottom:1px solid #eef2ef;{% endif %}"><span style="display:inline-block;min-width:22px;height:22px;line-height:22px;text-align:center;border-radius:999px;background:#e6f4ea;color:#00831e;font-size:11px;font-weight:bold">{{ p.n }}</span></td>
+        <td style="padding:10px 14px 10px 10px;vertical-align:top;word-break:break-word;{% if not forloop.last %}border-bottom:1px solid #eef2ef;{% endif %}"><div style="font-size:15px;font-weight:bold;color:#1b1f2e">{{ p.name }}</div>
+          <div style="font-size:13px;color:#6b6f7b;margin-top:2px">{{ p.email }}{% if p.joined %} &middot; alijiunga {{ p.joined }}{% endif %}</div></td>
+      </tr>{% empty %}<tr><td style="padding:14px;font-size:14px;color:#6b6f7b">Hakuna mwanachama aliyepokea.</td></tr>{% endfor %}
+    </table>
+    {% if more %}<p style="margin:0 0 22px;font-size:13px;color:#6b6f7b;text-align:center">na wengine {{ more }}</p>{% endif %}
+
+    <table role="presentation" cellpadding="0" cellspacing="0" style="margin:4px auto 22px"><tr><td style="border-radius:12px;background:#d0186b;border:2px solid #d4a62a">
+      <a href="{{ link }}" style="display:inline-block;padding:14px 28px;color:#ffffff;text-decoration:none;font-weight:bold;font-size:15px">Fungua Kituo cha Mawasiliano</a></td></tr></table>
+    <p style="margin:0 0 18px;font-size:12px;color:#8a8e99;text-align:center;word-break:break-all">Kitufe kisipofunguka: <a href="{{ link }}" style="color:#00831e">{{ link }}</a></p>
+  </td></tr>
+  <tr><td style="padding:14px 24px;background:#f6f8f6;font-size:12px;color:#6b6f7b;text-align:center">{{ brand }} &middot; {{ when }}</td></tr>
+</table></td></tr></table></body></html>
