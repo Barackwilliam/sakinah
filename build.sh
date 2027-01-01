@@ -20,8 +20,10 @@ optional() {
   fi
 }
 
-# Starter content (categories, plans, articles, events, templates). Safe to run every deploy: it only fills what is missing.
-if [ "${SEED_ON_DEPLOY:-True}" = "True" ]; then optional python manage.py seed; fi
+# Starter content and demo data (sample members, events, vendors, articles). OFF by default: the live site is already filled,
+# and running it on every deploy put back demo data that had been deleted. For a brand-new site, run it once by hand
+# (python manage.py seed) or set SEED_ON_DEPLOY=True for the first deploy only. Content the live site needs goes in a data migration.
+if [ "${SEED_ON_DEPLOY:-False}" = "True" ]; then optional python manage.py seed; else echo "--> seed skipped (SEED_ON_DEPLOY is not True)"; fi
 # Render's disk is wiped on each deploy; put back starter images the database still points to (no-op with Supabase Storage).
 optional python manage.py restore_media
 # Small copies of member photos, for cards and avatars. Skips the ones already made.

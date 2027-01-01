@@ -17,7 +17,8 @@ Mradi una `render.yaml` (Render Blueprint) na `build.sh`. Database na picha zina
    | `ADMIN_EMAIL`, `ADMIN_PASSWORD` | akaunti ya **Super Admin wa mteja** itakayoundwa kwenye deploy ya kwanza (inasimamia kila kitu kupitia `/dashboard/`) |
    | `DJANGO_ADMIN_URL` | anwani ya siri ya Django admin yako wewe developer, mfano `sk-dev-7f3k2/` (usiitaje kwa mteja) |
    | `ALLOWED_HOSTS`, `CSRF_TRUSTED_ORIGINS` | domain yako, mfano `sakinah.co.tz,www.sakinah.co.tz` (acha tupu kama utatumia anwani ya `onrender.com` tu) |
-3. Bofya **Apply**. Build inaendesha `build.sh`: inasakinisha packages, `collectstatic`, `migrate`, inaunda admin, na `seed` (maudhui ya mwanzo pamoja na picha).
+3. Kwa site mpya kabisa, ongeza `SEED_ON_DEPLOY` = `True` kabla ya kubofya **Apply**. Bofya **Apply**. Build inaendesha `build.sh`: inasakinisha packages, `collectstatic`, `migrate`, inaunda admin, na `seed` (maudhui ya mwanzo pamoja na picha) pale tu `SEED_ON_DEPLOY=True`.
+   Baada ya deploy ya kwanza, futa `SEED_ON_DEPLOY` (au weka `False`), la sivyo kila deploy inarudisha demo data uliyoifuta. Njia nyingine: acha `SEED_ON_DEPLOY` na uendeshe `python manage.py seed` mara moja kwenye Render Shell.
 4. Ikimaliza, fungua `https://<jina>.onrender.com`. Ingia `/login/` → **Admin Login** kwa `ADMIN_EMAIL` na `ADMIN_PASSWORD` → utapelekwa `/dashboard/`.
 
 `SECRET_KEY` inatengenezwa na Render yenyewe. Usiiweke kwenye GitHub.
@@ -63,7 +64,7 @@ Mbadala: `RESEND_API_KEY` (resend.com), au `EMAIL_HOST`/`EMAIL_PORT`/`EMAIL_HOST
 
 ## Mambo ya kujua
 - **Free plan** ya Render inalala baada ya dakika 15 bila wageni; ombi la kwanza linachukua takriban sekunde 30–60. Plan ya kulipia haina tatizo hili.
-- Kuzima seed kwenye deploy: weka `SEED_ON_DEPLOY=False`.
+- Seed haiendeshwi kwenye deploy kwa default (`SEED_ON_DEPLOY` haipo au si `True`), ili demo data iliyofutwa isirudi. Kuiwasha kwa deploy moja: weka `SEED_ON_DEPLOY=True`, kisha iondoe.
 - Bila Supabase Storage, picha zinazopakiwa zitapotea kila deploy. Ukitumia **Render Disk** badala yake, iweke kwenye `/var/data/media` na weka `MEDIA_ROOT=/var/data/media` na `SERVE_MEDIA=True`.
 
 ## Kuendesha kwenye PC (local)

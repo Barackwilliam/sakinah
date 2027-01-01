@@ -74,7 +74,7 @@ uvicorn config.asgi:application --port 8000   # like production: live updates (W
 python manage.py test
 python manage.py makemessages -l sw -l ar -l fr -l en && msgfmt --check (compile each .po)
 ```
-- **Deploy:** the host runs `./build.sh` (`migrate`, `ensure_admin`, `seed`, `restore_media`, `make_thumbs`). On the Droplet `sakinah-deploy` pulls main, runs it with `/etc/sakinah/env` and restarts the `sakinah` service (uvicorn on 127.0.0.1:8000 behind nginx); `sakinah-autodeploy.timer` (every 2 min, `deploy/droplet/autodeploy.sh`) runs it by itself when main has a new commit (3 tries per commit, off with `touch /etc/sakinah/autodeploy-off`). Render uses `render.yaml`.
+- **Deploy:** the host runs `./build.sh` (`migrate`, `ensure_admin`, `restore_media`, `make_thumbs`; `seed` only when `SEED_ON_DEPLOY=True`, off by default since Jan 1, 2027 because every deploy put deleted demo data back). Anything the live site needs (plans, packages, templates, settings) goes in a data migration, not only in `seed_data.py`, because seed no longer runs on the Droplet; a fresh site runs `python manage.py seed` once by hand. On the Droplet `sakinah-deploy` pulls main, runs it with `/etc/sakinah/env` and restarts the `sakinah` service (uvicorn on 127.0.0.1:8000 behind nginx); `sakinah-autodeploy.timer` (every 2 min, `deploy/droplet/autodeploy.sh`) runs it by itself when main has a new commit (3 tries per commit, off with `touch /etc/sakinah/autodeploy-off`). Render uses `render.yaml`.
 
 ## 🔑 Environment variables
 - **Django:**
@@ -95,7 +95,7 @@ python manage.py makemessages -l sw -l ar -l fr -l en && msgfmt --check (compile
 - **Live updates and database pool:** `REDIS_URL` (optional; needed before running more than one server process), `DB_POOL_MAX` (default 8)
 - **Hosting:** `PRODUCTION=True` (any host but Render: DEBUG off, HTTPS on, SECRET_KEY required). On the Droplet all settings live in `/etc/sakinah/env` (names: `deploy/droplet/env.example`).
 - **Team alerts and limits:** `TEAM_ALERT_EMAIL` (default info@sakinah.co.tz, empty = off; new sign-ups, tickets and a summary of every Communication Center send), `DAILY_PEOPLE` (default 5, 0 = no limit)
-- **Other:** `SITE_LANGUAGE`, `SEED_ON_DEPLOY`, `WATERMARK_EXISTING`
+- **Other:** `SITE_LANGUAGE`, `SEED_ON_DEPLOY` (default False: seed runs on deploy only when True), `WATERMARK_EXISTING`
 
 ## 🧭 Key decisions
 - **Kiswahili is the default language (`SITE_LANGUAGE`, default "sw"; client's request, 29 Dec 2026), with four in total (en/sw/ar/fr).** Everyone sees Kiswahili until they pick another language; the choice is kept in a cookie and on the member's profile. Code texts stay English (`LANGUAGE_CODE` "en").
@@ -144,6 +144,8 @@ python manage.py makemessages -l sw -l ar -l fr -l en && msgfmt --check (compile
 
 - **The team inbox hears about every sign-up and ticket at once (client's request, 31 Dec 2026; `core/team_alert.py`): member and advertiser sign-ups, every new `SupportTicket` (any page, via post_save) and every reply the person sends on one go to `TEAM_ALERT_EMAIL` in Kiswahili as a branded HTML mail (`templates/emails/team_alert.html`, plain-text copy) with a dashboard button; links always carry the full address (an empty `SITE_URL=` now falls back to https://www.sakinah.co.tz).** Staff answers reach info@ once, as a "Nakala ya jibu" copy (`team_alert.staff_answer`, called from `core/support.answered`, with who answered); post_save skips staff replies so one answer is never two mails. Mail goes after commit on a thread and never blocks the person.
 - **A member discovers only 5 new people a day (client's request, 31 Dec 2026; `members/daily.py`, `DailyPick`, migration 0047; no note about it on the search pages, client's request): random, the same all day, never someone shown on an earlier day (a new round once everyone was shown); partner age first, then preferred region.** Find a Match, `/matches/`, dashboard suggestions and the home page show only today's people; other profiles show `daily_limit.html`, and like/shortlist/message are refused. People already in touch stay open (likes either way, shortlist, messages, blocks, people who viewed me). Staff and advertisers are not limited; `DAILY_PEOPLE` sets the number. Visitors (not signed in) see 20 random people on the home page (`HOME_PEOPLE`, a new draw each visit, photos first; the featured flag no longer picks them).
+
+- **`seed` no longer runs on deploy (client's request, 1 Jan 2027; `SEED_ON_DEPLOY` defaults to False in `build.sh`).** It used `get_or_create`, so every deploy put back demo members, events, vendors and articles that had been deleted. Existing plans, packages and settings stay as they are in the database; new required content needs a data migration.
 
 ## 📐 Conventions
 - **Naming:**
