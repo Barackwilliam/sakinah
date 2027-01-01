@@ -20722,3 +20722,36 @@ msgstr "De nouvelles personnes chaque jour, choisies au hasard pour vous."
 
 msgid "Meet our members"
 msgstr "Découvrez nos membres"
+
+#: templates/emails/ticket_answer.html
+msgid "We answered your ticket"
+msgstr "Nous avons répondu à votre ticket"
+
+#: templates/emails/ticket_answer.html
+msgid "Answered on"
+msgstr "Répondu le"
+
+#: templates/emails/ticket_answer.html
+msgid "Our answer"
+msgstr "Notre réponse"
+
+#: templates/emails/ticket_answer.html
+msgid "See the ticket and reply"
+msgstr "Voir le ticket et répondre"
+
+#: templates/emails/ticket_answer.html
+msgid "If the button does not open:"
+msgstr "Si le bouton ne s'ouvre pas :"
+
+#: templates/emails/ticket_answer.html
+msgid "Keep this link private: anyone with it can read the ticket."
+msgstr "Gardez ce lien privé : toute personne qui l'a peut lire le ticket."
+
+#: templates/emails/ticket_answer.html
+#, python-format
+msgid "Our team answered your ticket %(number)s."
+msgstr "Notre équipe a répondu à votre ticket %(number)s."
+
+#: templates/emails/ticket_answer.html
+msgid "Our team has read your message and written back. The answer is below."
+msgstr "Notre équipe a lu votre message et vous a répondu. La réponse est ci-dessous."
