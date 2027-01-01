@@ -20767,3 +20767,12 @@ msgstr "Toutes les langues"
 
 msgid "Profile Photo"
 msgstr "Photo de profil"
+
+msgid "Message from the team"
+msgstr "Message de l'équipe"
+
+msgid "Open %(brand)s"
+msgstr "Ouvrir %(brand)s"
+
+msgid "You are receiving this email because you are a member of %(brand)s."
+msgstr "Vous recevez cet e-mail parce que vous êtes membre de %(brand)s."

@@ -20544,3 +20544,12 @@ msgstr "Lugha zote"
 
 msgid "Profile Photo"
 msgstr "Picha ya Profile"
+
+msgid "Message from the team"
+msgstr "Ujumbe kutoka timu"
+
+msgid "Open %(brand)s"
+msgstr "Fungua %(brand)s"
+
+msgid "You are receiving this email because you are a member of %(brand)s."
+msgstr "Umepokea barua hii kwa sababu wewe ni mwanachama wa %(brand)s."

@@ -60,7 +60,11 @@ def _send(kind, subject, heading, intro, rows, link, button, message="", message
                       ([f"", note] if note else []) + ["", f"{button}: {link}"])
     msg = EmailMultiAlternatives(subject[:150], text, settings.DEFAULT_FROM_EMAIL, [to])
     msg.attach_alternative(render_to_string("emails/team_alert.html", ctx), "text/html")
+    _queue(msg, to)
 
+
+def _queue(msg, to):
+    """Send after the database commit, on a background thread, so a slow or broken mail server never holds anyone up."""
     def go():
         try:
             msg.send()
@@ -76,6 +80,66 @@ def _send(kind, subject, heading, intro, rows, link, button, message="", message
 
 
 def _now(): return f"{timezone.localtime():%d/%m/%Y %H:%M} EAT"
+
+
+def _dash(name, *args):
+    """A dashboard link straight to the admin address (admin.sakinah.co.tz) when ADMIN_HOST is set."""
+    path = reverse(name, args=args, urlconf=settings.ROOT_URLCONF)
+    host = (getattr(settings, "ADMIN_HOST", "") or "").strip()
+    return f"https://{host}{path}" if host else _base() + path
+
+
+NAME_CHIP = ('<span style="display:inline-block;background:#e6f4ea;color:#00831e;border:1px dashed #00831e;border-radius:6px;'
+             'padding:0 6px;font-family:Arial,Helvetica,sans-serif;font-size:0.85em;font-weight:bold">[jina]</span>')
+BROADCAST_SHOWN = 100          # recipients listed in the HTML mail; the plain-text copy lists up to 500
+
+
+def _chips(text):
+    """The text made safe for HTML, with each {name} shown as a visible [jina] chip (that is where each member's name went)."""
+    from django.utils.html import escape
+    from django.utils.safestring import mark_safe
+    return mark_safe(escape(text).replace("{name}", NAME_CHIP))
+
+
+def _plain_subject(s):
+    s = s.replace("{name}, ", "").replace("{name}", "").strip(" ,")
+    return s[:1].upper() + s[1:]
+
+
+def broadcast_copy(b, people, sender, audience, channel):
+    """One copy to the team inbox of every Communication Center send (client's request, 1 Jan 2027): what went out, to whom
+    and by whom, as a branded HTML mail (templates/emails/broadcast_copy.html) with a plain-text copy. Kiswahili, like the
+    other team alerts. audience and channel come already in words (dashboard/views.py send_report)."""
+    to = _to()
+    if not to: return
+    n = len(people)
+    count = f"{n} {'mwanachama' if n == 1 else 'wanachama'}"
+    by = ""
+    if sender is not None:
+        m = getattr(sender, "member", None)
+        by = (getattr(m, "name", "") or sender.get_full_name() or sender.get_username() or "").strip()
+        if sender.email and sender.email != by: by = f"{by} ({sender.email})" if by else sender.email
+    when = f"{timezone.localtime(b.sent_at or timezone.now()):%d/%m/%Y %H:%M} EAT"
+    body = b.body if len(b.body) <= 3000 else b.body[:3000].rstrip() + " ..."
+    people_rows = [{"n": i, "name": p.name or "-", "email": (p.user.email if p.user_id else "") or "Hana barua pepe",
+                    "joined": f"{p.user.date_joined:%d/%m/%Y}" if p.user_id else ""} for i, p in enumerate(people[:500], 1)]
+    shown, more = people_rows[:BROADCAST_SHOWN], max(n - BROADCAST_SHOWN, 0)
+    link = _dash("dash_comms")
+    subject = f"Nakala: {_plain_subject(b.subject)} (imetumwa kwa {count})"
+    personal = "{name}" in b.subject or "{name}" in b.body
+    ctx = {"subject": subject, "preheader": f"Ujumbe umetumwa kwa {count} kupitia {channel.lower()}.", "brand": "Sakinah",
+           "logo": _logo(), "title": _chips(b.subject), "count": n, "count_word": "mwanachama" if n == 1 else "wanachama",
+           "channel": channel, "rows": [(k, v) for k, v in [("Walengwa", audience), ("Ametuma", by), ("Muda", when)] if v],
+           "message": _chips(body), "personal": personal, "people": shown, "more": more, "link": link, "when": _now()}
+    text = "\n".join(
+        ["Ujumbe umetumwa kutoka Kituo cha Mawasiliano.", "", f"Njia: {channel}", f"Walengwa: {audience}", f"Waliopokea: {count}",
+         f"Ametuma: {by or '-'}", f"Muda: {when}", "", f"Kichwa: {b.subject.replace('{name}', '[jina]')}", "", "Ujumbe:",
+         body.replace("{name}", "[jina]")] + (["", "[jina] ni mahali jina la kila mwanachama lilipowekwa."] if personal else []) +
+        ["", f"Waliotumiwa ({n}):"] + [f"{r['n']}. {r['name']} <{r['email']}>, alijiunga {r['joined']}" for r in people_rows] +
+        ([f"... na wengine {n - 500}"] if n > 500 else []) + ["", f"Fungua Kituo cha Mawasiliano: {link}"])
+    msg = EmailMultiAlternatives(subject[:150], text, settings.DEFAULT_FROM_EMAIL, [to])
+    msg.attach_alternative(render_to_string("emails/broadcast_copy.html", ctx), "text/html")
+    _queue(msg, to)
 
 
 def signup(user, kind="member"):

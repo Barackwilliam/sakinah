@@ -73,12 +73,19 @@ class DashboardTests(TestCase):
     def test_broadcast_photo_and_language_filters(self):
         self.client.force_login(self.admin)
         Member.objects.filter(pk=self.asha.pk).update(photo="members/asha.jpg", ui_language="sw")
-        self.client.post(reverse("dash_comms"), {"channel": "email", "subject": "{name}, add a photo", "body": "Dear {name}", "photo": "no"})
+        with self.captureOnCommitCallbacks(execute=True):
+            self.client.post(reverse("dash_comms"), {"channel": "email", "subject": "{name}, add a photo", "body": "Dear {name}", "photo": "no"})
         self.assertEqual([m.to for m in mail.outbox], [[self.juma.user.email], ["info@sakinah.co.tz"]])
         self.assertEqual(mail.outbox[0].subject, "Juma, add a photo")
+        member_html = mail.outbox[0].alternatives[0][0]
+        self.assertIn("Dear Juma", member_html); self.assertIn("Message from the team", member_html); self.assertIn("Dear Juma", mail.outbox[0].body)
         report = mail.outbox[1]
-        self.assertIn("No profile photo", report.body); self.assertIn("Juma <juma@example.com>", report.body); self.assertIn("Dear {name}", report.body)
+        self.assertIn("Hawana picha ya profile", report.body); self.assertIn("Juma <juma@example.com>", report.body); self.assertIn("Dear [jina]", report.body)
         self.assertNotIn("Asha", report.body)
+        self.assertEqual(report.subject, "Nakala: Add a photo (imetumwa kwa 1 mwanachama)")
+        html = report.alternatives[0][0]
+        self.assertIn("Ujumbe umetumwa", html); self.assertIn("[jina]", html); self.assertNotIn("{name}", html)
+        self.assertIn("juma@example.com", html); self.assertIn(reverse("dash_comms"), html)
         self.assertEqual(self.client.get(reverse("dash_comms"), {"photo": "yes", "language": "sw"}).context["estimate"], 1)
         self.assertEqual(self.client.get(reverse("dash_comms"), {"photo": "yes", "language": "en"}).context["estimate"], 0)
 
