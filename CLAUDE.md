@@ -171,6 +171,7 @@ python manage.py makemessages -l sw -l ar -l fr -l en && msgfmt --check (compile
 - Info pages, all in four languages and linked from the footer: About (`/about/`), Terms (`/terms/`), Privacy Policy (`/privacy/`), Privacy Policy for Advertisers (`/advertise/privacy/`, also linked from the advertiser sign-up form) and Safety Center (`/safety/`). Their text lives in `core/legal.py`; Terms, both privacy policies and Safety share `templates/legal/page.html`, and their styles are in `static/css/legal.css`.
 
 - Verification: `/account/profile/verification/` has a clear form (`members/forms.py` VerificationForm: type of ID, photo or PDF up to 10 MB, optional note) that saves a verification ticket; unverified members see a "Get the Verified Member badge" card (`members/_verify_cta.html`) on the Dashboard and My Profile, and the profile tabs scroll the open tab into view on phones. Staff approve in Support Tickets ("Verify … when I save") or Members ("Approve & verify").
+- Communication Center can target members by profile photo and by language (`dashboard/views.py` `recipients`; quick button "No profile photo"), and `{name}` works in the subject too. Seeded templates "Photo Reminder (Kiswahili)" and "Photo Reminder (English)" remind members without a photo why it matters (no religious wording, for every member whatever their signup date).
 - Country and region for members anywhere: signup, Edit Profile, Settings and the dashboard ask the country, then the region under its local name; search, matches and the dashboard filter by country; CSV export/import carry the country.
 
 **In progress:**
@@ -185,4 +186,4 @@ python manage.py makemessages -l sw -l ar -l fr -l en && msgfmt --check (compile
 3. Refund Policy page for Pesapal approval (same template as Terms/Privacy).
 4. Social media links in the footer (Facebook, Instagram, YouTube, WhatsApp) still point to `#`.
 
-Last updated: 2026-12-23.
+Last updated: 2027-01-01.

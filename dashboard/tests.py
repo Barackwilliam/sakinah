@@ -69,6 +69,15 @@ class DashboardTests(TestCase):
         self.assertEqual(Broadcast.objects.count(), 4)
         self.assertEqual(self.client.get(url, {"city": "Dodoma"}).context["estimate"], 1)
 
+    def test_broadcast_photo_and_language_filters(self):
+        self.client.force_login(self.admin)
+        Member.objects.filter(pk=self.asha.pk).update(photo="members/asha.jpg", ui_language="sw")
+        self.client.post(reverse("dash_comms"), {"channel": "email", "subject": "{name}, add a photo", "body": "Dear {name}", "photo": "no"})
+        self.assertEqual([m.to for m in mail.outbox], [[self.juma.user.email]])
+        self.assertEqual(mail.outbox[0].subject, "Juma, add a photo")
+        self.assertEqual(self.client.get(reverse("dash_comms"), {"photo": "yes", "language": "sw"}).context["estimate"], 1)
+        self.assertEqual(self.client.get(reverse("dash_comms"), {"photo": "yes", "language": "en"}).context["estimate"], 0)
+
     def test_member_notification_page(self):
         Notification.objects.create(user=self.user, title="Welcome")
         self.client.force_login(self.user)

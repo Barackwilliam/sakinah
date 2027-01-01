@@ -18574,3 +18574,15 @@ msgstr ""
 #: templates/partials/footer.html:13
 msgid "Advertiser Privacy"
 msgstr ""
+
+msgid "No profile photo"
+msgstr "No profile photo"
+
+msgid "Has a profile photo"
+msgstr "Has a profile photo"
+
+msgid "All languages"
+msgstr "All languages"
+
+msgid "Profile Photo"
+msgstr "Profile Photo"

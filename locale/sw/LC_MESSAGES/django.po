@@ -19673,3 +19673,15 @@ msgstr "Faragha na imani yako ni muhimu kwetu."
 #: templates/partials/footer.html:13
 msgid "Advertiser Privacy"
 msgstr "Faragha ya Watangazaji"
+
+msgid "No profile photo"
+msgstr "Hawana picha ya profile"
+
+msgid "Has a profile photo"
+msgstr "Wana picha ya profile"
+
+msgid "All languages"
+msgstr "Lugha zote"
+
+msgid "Profile Photo"
+msgstr "Picha ya Profile"

@@ -566,10 +566,15 @@ def recipients(filters):
     if plan == "premium": qs = qs.filter(premium_until__gte=timezone.localdate())
     elif plan == "free": qs = qs.exclude(premium_until__gte=timezone.localdate())
     elif plan: qs = qs.filter(plan__name=plan, premium_until__gte=timezone.localdate())
+    if filters.get("photo") == "no": qs = qs.filter(Q(photo="") | Q(photo__isnull=True))
+    elif filters.get("photo") == "yes": qs = qs.exclude(photo="").exclude(photo__isnull=True)
+    lang = filters.get("language")
+    if lang == "en": qs = qs.filter(ui_language__in=("", "en"))   # blank = never chose, so they see English
+    elif lang: qs = qs.filter(ui_language=lang)
     return qs.select_related("user")
 
 def raw_filters(data):
-    out = {k: data.get(k, "") for k in ("gender", "verified", "city", "plan")}
+    out = {k: data.get(k, "") for k in ("gender", "verified", "city", "plan", "photo", "language")}
     for k in ("age_min", "age_max"):
         if data.get(k, "").isdigit(): out[k] = data[k]
     return {k: v for k, v in out.items() if v}
@@ -577,11 +582,11 @@ def raw_filters(data):
 def deliver(b, sender):
     people = list(recipients(b.filters))
     if b.channel == "notification":
-        Notification.objects.bulk_create([Notification(user=m.user, title=b.subject, body=b.body.replace("{name}", m.name)) for m in people])
+        Notification.objects.bulk_create([Notification(user=m.user, title=b.subject.replace("{name}", m.name), body=b.body.replace("{name}", m.name)) for m in people])
     elif b.channel == "inapp":
-        Message.objects.bulk_create([Message(sender=sender, to=m, body=f"{b.subject}\n\n{b.body.replace('{name}', m.name)}") for m in people])
+        Message.objects.bulk_create([Message(sender=sender, to=m, body=f"{b.subject.replace('{name}', m.name)}\n\n{b.body.replace('{name}', m.name)}") for m in people])
     else:
-        send_mass_mail([(b.subject, b.body.replace("{name}", m.name), None, [m.user.email]) for m in people if m.user.email], fail_silently=False)
+        send_mass_mail([(b.subject.replace("{name}", m.name), b.body.replace("{name}", m.name), None, [m.user.email]) for m in people if m.user.email], fail_silently=False)
     b.recipients, b.status, b.sent_at = len(people), "sent", timezone.now()
     b.save()
     return len(people)

@@ -19389,3 +19389,15 @@ msgstr "خصوصيتك وثقتك تهمنا."
 #: templates/partials/footer.html:13
 msgid "Advertiser Privacy"
 msgstr "خصوصية المعلنين"
+
+msgid "No profile photo"
+msgstr "بدون صورة للملف الشخصي"
+
+msgid "Has a profile photo"
+msgstr "لديهم صورة للملف الشخصي"
+
+msgid "All languages"
+msgstr "كل اللغات"
+
+msgid "Profile Photo"
+msgstr "صورة الملف الشخصي"
