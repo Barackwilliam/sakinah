@@ -20722,3 +20722,15 @@ msgstr "De nouvelles personnes chaque jour, choisies au hasard pour vous."
 
 msgid "Meet our members"
 msgstr "Découvrez nos membres"
+
+msgid "No profile photo"
+msgstr "Sans photo de profil"
+
+msgid "Has a profile photo"
+msgstr "Avec photo de profil"
+
+msgid "All languages"
+msgstr "Toutes les langues"
+
+msgid "Profile Photo"
+msgstr "Photo de profil"

@@ -20499,3 +20499,15 @@ msgstr "Watu wapya kila siku, wamechaguliwa kwa nasibu kwa ajili yako."
 
 msgid "Meet our members"
 msgstr "Kutana na wanachama wetu"
+
+msgid "No profile photo"
+msgstr "Hawana picha ya profile"
+
+msgid "Has a profile photo"
+msgstr "Wana picha ya profile"
+
+msgid "All languages"
+msgstr "Lugha zote"
+
+msgid "Profile Photo"
+msgstr "Picha ya Profile"

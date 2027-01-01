@@ -24,7 +24,8 @@
       <button type="button" data-pick='{"gender":"M","verified":"","plan":""}'>{% translate "Only Males" %}</button>
       <button type="button" data-pick='{"gender":"F","verified":"","plan":""}'>{% translate "Only Females" %}</button>
       <button type="button" data-pick='{"verified":"yes"}'>{% translate "Verified Members" %}</button>
-      <button type="button" data-pick='{"plan":"premium"}'>{% translate "Premium Members" %}</button></div>
+      <button type="button" data-pick='{"plan":"premium"}'>{% translate "Premium Members" %}</button>
+      <button type="button" data-pick='{"gender":"","verified":"","plan":"","photo":"no"}'>{% translate "No profile photo" %}</button></div>
     <label class="lbl" for="id_subject">{% translate "Subject" %} <span class="req">*</span></label>{{ form.subject }}{{ form.subject.errors }}
     <label class="lbl" for="id_body">{% translate "Message" %} <span class="req">*</span></label>{{ form.body }}{{ form.body.errors }}
     <div class="row2"><button class="btn ghost" name="draft" value="1"><svg><use href="#i-doc"/></svg>{% translate "Save as Draft" %}</button><button class="btn"><svg><use href="#i-send"/></svg>{% translate "Send Message" %}</button></div>
@@ -35,6 +36,7 @@
   <section class="panel"><div class="pn-h"><svg><use href="#i-filter"/></svg><h2>{% translate "Recipient Filters" %}</h2></div>
     <div class="filt"><label>{% translate "Gender" %}{{ form.gender }}</label><label>{% translate "Age Range" %}<span class="pair">{{ form.age_min }}<em>{% translate 'to' %}</em>{{ form.age_max }}</span></label>
       <label>{% translate "Location" %}{{ form.city }}</label><label>{% translate "Membership Plan" %}{{ form.plan }}</label><label>{% translate "Verification Status" %}{{ form.verified }}</label>
+      <label>{% translate "Profile Photo" %}{{ form.photo }}</label><label>{% translate "Language" %}{{ form.language }}</label>
       <button class="btn ghost block" name="preview" value="1" formnovalidate><svg><use href="#i-search"/></svg>{% translate "Preview Recipients" %}</button>
       <p class="est">{% translate "Estimated Recipients:" %} <b>{{ estimate }}</b></p></div></section>
 </form>

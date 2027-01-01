@@ -568,10 +568,15 @@ def recipients(filters):
     if plan == "premium": qs = qs.filter(premium_until__gte=timezone.localdate())
     elif plan == "free": qs = qs.exclude(premium_until__gte=timezone.localdate())
     elif plan: qs = qs.filter(plan__name=plan, premium_until__gte=timezone.localdate())
+    if filters.get("photo") == "no": qs = qs.filter(Q(photo="") | Q(photo__isnull=True))
+    elif filters.get("photo") == "yes": qs = qs.exclude(photo="").exclude(photo__isnull=True)
+    lang = filters.get("language")
+    if lang == "en": qs = qs.filter(ui_language__in=("", "en"))   # blank = never chose, so they see English
+    elif lang: qs = qs.filter(ui_language=lang)
     return qs.select_related("user")
 
 def raw_filters(data):
-    out = {k: data.get(k, "") for k in ("gender", "verified", "city", "plan")}
+    out = {k: data.get(k, "") for k in ("gender", "verified", "city", "plan", "photo", "language")}
     for k in ("age_min", "age_max"):
         if data.get(k, "").isdigit(): out[k] = data[k]
     return {k: v for k, v in out.items() if v}
@@ -579,14 +584,45 @@ def raw_filters(data):
 def deliver(b, sender):
     people = list(recipients(b.filters))
     if b.channel == "notification":
-        Notification.objects.bulk_create([Notification(user=m.user, title=b.subject, body=b.body.replace("{name}", m.name)) for m in people])
+        Notification.objects.bulk_create([Notification(user=m.user, title=b.subject.replace("{name}", m.name), body=b.body.replace("{name}", m.name)) for m in people])
     elif b.channel == "inapp":
-        Message.objects.bulk_create([Message(sender=sender, to=m, body=f"{b.subject}\n\n{b.body.replace('{name}', m.name)}") for m in people])
+        Message.objects.bulk_create([Message(sender=sender, to=m, body=f"{b.subject.replace('{name}', m.name)}\n\n{b.body.replace('{name}', m.name)}") for m in people])
     else:
-        send_mass_mail([(b.subject, b.body.replace("{name}", m.name), None, [m.user.email]) for m in people if m.user.email], fail_silently=False)
+        send_mass_mail([(b.subject.replace("{name}", m.name), b.body.replace("{name}", m.name), None, [m.user.email]) for m in people if m.user.email], fail_silently=False)
     b.recipients, b.status, b.sent_at = len(people), "sent", timezone.now()
     b.save()
+    send_report(b, people, sender)
     return len(people)
+
+def describe_filters(filters):
+    """The audience in words, e.g. "Profile Photo: No profile photo; Language: Kiswahili"."""
+    fields = BroadcastForm().fields
+    out = []
+    for k, v in filters.items():
+        f = fields.get(k)
+        label = dict(getattr(f, "choices", [])).get(v, v) if f is not None else v
+        out.append(f"{(f.label if f is not None and f.label else k.replace('_', ' ').title())}: {label}")
+    return "; ".join(out) or _("All members")
+
+def send_report(b, people, sender):
+    """One summary mail to the team inbox (TEAM_ALERT_EMAIL): who got the message and a short copy of it."""
+    to = getattr(settings, "TEAM_ALERT_EMAIL", "").strip()
+    if not to: return
+    from django.core.mail import send_mail
+    rows = "\n".join(f"{i}. {m.name} <{m.user.email or '-'}>, {_('joined')} {m.user.date_joined:%d %b %Y}" for i, m in enumerate(people[:500], 1))
+    if len(people) > 500: rows += "\n" + _("... and %(n)d more") % {"n": len(people) - 500}
+    body = "\n".join([
+        _("A message was sent from the Communication Center."), "",
+        f"{_('Channel')}: {b.get_channel_display()}",
+        f"{_('Audience')}: {describe_filters(b.filters)}",
+        f"{_('Recipients')}: {len(people)}",
+        f"{_('Sent by')}: {getattr(sender, 'email', '') or sender}",
+        f"{_('Date')}: {timezone.localtime(b.sent_at):%d %b %Y %H:%M}", "",
+        f"{_('Subject')}: {b.subject}",
+        _("Message (short copy)") + ":", "  " + (b.body if len(b.body) <= 400 else b.body[:400].rstrip() + " ...").replace("\n", "\n  "), "",
+        _("Sent to") + ":", rows or "-"])
+    try: send_mail(_("Copy: %(subject)s (sent to %(n)d members)") % {"subject": (lambda t: t[:1].upper() + t[1:])(b.subject.replace("{name}, ", "").replace("{name}", "").strip(" ,")), "n": len(people)}, body, None, [to])
+    except Exception: pass   # the members already got their message; a failed copy must not undo that
 
 @staff_required
 def communications(request):

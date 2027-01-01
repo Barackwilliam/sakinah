@@ -20255,3 +20255,15 @@ msgstr "أشخاص جدد كل يوم، يتم اختيارهم عشوائياً
 
 msgid "Meet our members"
 msgstr "تعرّف على أعضائنا"
+
+msgid "No profile photo"
+msgstr "بدون صورة للملف الشخصي"
+
+msgid "Has a profile photo"
+msgstr "لديهم صورة للملف الشخصي"
+
+msgid "All languages"
+msgstr "كل اللغات"
+
+msgid "Profile Photo"
+msgstr "صورة الملف الشخصي"
