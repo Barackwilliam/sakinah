@@ -20755,3 +20755,15 @@ msgstr "Notre équipe a répondu à votre ticket %(number)s."
 #: templates/emails/ticket_answer.html
 msgid "Our team has read your message and written back. The answer is below."
 msgstr "Notre équipe a lu votre message et vous a répondu. La réponse est ci-dessous."
+
+msgid "No profile photo"
+msgstr "Sans photo de profil"
+
+msgid "Has a profile photo"
+msgstr "Avec photo de profil"
+
+msgid "All languages"
+msgstr "Toutes les langues"
+
+msgid "Profile Photo"
+msgstr "Photo de profil"

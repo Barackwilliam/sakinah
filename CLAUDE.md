@@ -94,7 +94,7 @@ python manage.py makemessages -l sw -l ar -l fr -l en && msgfmt --check (compile
 - **Calls:** `CLOUDFLARE_TURN_KEY_ID`, `CLOUDFLARE_TURN_API_TOKEN` (or `TURN_URLS`, `TURN_USERNAME`, `TURN_CREDENTIAL`)
 - **Live updates and database pool:** `REDIS_URL` (optional; needed before running more than one server process), `DB_POOL_MAX` (default 8)
 - **Hosting:** `PRODUCTION=True` (any host but Render: DEBUG off, HTTPS on, SECRET_KEY required). On the Droplet all settings live in `/etc/sakinah/env` (names: `deploy/droplet/env.example`).
-- **Team alerts and limits:** `TEAM_ALERT_EMAIL` (default info@sakinah.co.tz, empty = off), `DAILY_PEOPLE` (default 5, 0 = no limit)
+- **Team alerts and limits:** `TEAM_ALERT_EMAIL` (default info@sakinah.co.tz, empty = off; new sign-ups, tickets and a summary of every Communication Center send), `DAILY_PEOPLE` (default 5, 0 = no limit)
 - **Other:** `SITE_LANGUAGE`, `SEED_ON_DEPLOY`, `WATERMARK_EXISTING`
 
 ## 🧭 Key decisions
@@ -191,6 +191,7 @@ python manage.py makemessages -l sw -l ar -l fr -l en && msgfmt --check (compile
 - Meta Pixel (PageView, public pages) and Conversions API (CompleteRegistration, Purchase); off until the env settings are filled in.
 - Sign-in alert emails (time, IP, device) for members, advertisers and staff, four languages.
 - New Year 2027 greeting on the home page (`static/js/newyear.js`, loaded through `partials/newyear.html` on home, login and signup only from 1 to 7 Jan 2027 EAT): fireworks + four-language message, once per browser session, closes by itself after 8 s; remove after Jan 7.
+- Communication Center can target members by profile photo and by language (`dashboard/views.py` `recipients`; quick button "No profile photo"), and `{name}` works in the subject too. Seeded templates "Photo Reminder (Kiswahili)" and "Photo Reminder (English)" remind members without a photo why it matters (no religious wording, for every member whatever their signup date). Every send also mails one summary to the team inbox (`TEAM_ALERT_EMAIL`): audience, count, who got it (name, email, signup date) and a short copy of the message.
 - Country and region for members anywhere: signup, Edit Profile, Settings and the dashboard ask the country, then the region under its local name; search, matches and the dashboard filter by country; CSV export/import carry the country.
 
 **In progress:**
@@ -205,4 +206,4 @@ python manage.py makemessages -l sw -l ar -l fr -l en && msgfmt --check (compile
 3. Refund Policy page for Pesapal approval (same template as Terms/Privacy).
 4. Social media links in the footer (Facebook, Instagram, YouTube, WhatsApp) still point to `#`.
 
-Last updated: 2026-12-31.
+Last updated: 2027-01-01.

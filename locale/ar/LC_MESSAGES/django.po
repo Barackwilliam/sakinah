@@ -20288,3 +20288,15 @@ msgstr "أجاب فريقنا على تذكرتك %(number)s."
 #: templates/emails/ticket_answer.html
 msgid "Our team has read your message and written back. The answer is below."
 msgstr "قرأ فريقنا رسالتك وردّ عليك. الرد أدناه."
+
+msgid "No profile photo"
+msgstr "بدون صورة للملف الشخصي"
+
+msgid "Has a profile photo"
+msgstr "لديهم صورة للملف الشخصي"
+
+msgid "All languages"
+msgstr "كل اللغات"
+
+msgid "Profile Photo"
+msgstr "صورة الملف الشخصي"

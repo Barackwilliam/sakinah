@@ -63,12 +63,24 @@ class DashboardTests(TestCase):
         self.client.post(url, {"channel": "inapp", "subject": "Seminar", "body": "Come {name}", "verified": "yes"})
         self.assertEqual(Message.objects.get().to, self.asha)
         self.client.post(url, {"channel": "email", "subject": "News", "body": "Dear {name}"})
-        self.assertEqual(len(mail.outbox), 2)
+        self.assertEqual(len([m for m in mail.outbox if m.to != ["info@sakinah.co.tz"]]), 2)
         self.client.post(url, {"channel": "email", "subject": "Later", "body": "x", "draft": "1"})
         self.assertEqual(Broadcast.objects.filter(status="draft").count(), 1)
         self.client.post(url, {"channel": "email", "subject": "", "body": "", "city": "Dodoma", "preview": "1"})
         self.assertEqual(Broadcast.objects.count(), 4)
         self.assertEqual(self.client.get(url, {"city": "Dodoma"}).context["estimate"], 1)
+
+    def test_broadcast_photo_and_language_filters(self):
+        self.client.force_login(self.admin)
+        Member.objects.filter(pk=self.asha.pk).update(photo="members/asha.jpg", ui_language="sw")
+        self.client.post(reverse("dash_comms"), {"channel": "email", "subject": "{name}, add a photo", "body": "Dear {name}", "photo": "no"})
+        self.assertEqual([m.to for m in mail.outbox], [[self.juma.user.email], ["info@sakinah.co.tz"]])
+        self.assertEqual(mail.outbox[0].subject, "Juma, add a photo")
+        report = mail.outbox[1]
+        self.assertIn("No profile photo", report.body); self.assertIn("Juma <juma@example.com>", report.body); self.assertIn("Dear {name}", report.body)
+        self.assertNotIn("Asha", report.body)
+        self.assertEqual(self.client.get(reverse("dash_comms"), {"photo": "yes", "language": "sw"}).context["estimate"], 1)
+        self.assertEqual(self.client.get(reverse("dash_comms"), {"photo": "yes", "language": "en"}).context["estimate"], 0)
 
     def test_member_notification_page(self):
         Notification.objects.create(user=self.user, title="Welcome")

@@ -20532,3 +20532,15 @@ msgstr "Timu yetu imejibu ticket yako %(number)s."
 #: templates/emails/ticket_answer.html
 msgid "Our team has read your message and written back. The answer is below."
 msgstr "Timu yetu imesoma ujumbe wako na imekujibu. Jibu liko hapa chini."
+
+msgid "No profile photo"
+msgstr "Hawana picha ya profile"
+
+msgid "Has a profile photo"
+msgstr "Wana picha ya profile"
+
+msgid "All languages"
+msgstr "Lugha zote"
+
+msgid "Profile Photo"
+msgstr "Picha ya Profile"
