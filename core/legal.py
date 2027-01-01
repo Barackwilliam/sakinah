@@ -11,7 +11,7 @@ TERMS = [
         (P, _("By registering, signing in, or using Sakinah, you confirm that you have read, understood and agreed to these Terms and Conditions, our Privacy Policy and Community Guidelines.")),
         (P, _("If you do not agree with these terms, you must not use the platform."))]),
     ("purpose", _("Purpose of Sakinah"), [
-        (P, _("Sakinah is an online matrimonial platform designed to help individuals find suitable marriage partners with sincere intentions, respect, dignity and Islamic values.")),
+        (P, _("Sakinah is an online matrimonial platform designed to help individuals find suitable marriage partners with sincere intentions, respect, dignity and religious values.")),
         (P, _("The platform is intended for people seeking meaningful introductions for marriage, not casual dating, entertainment or inappropriate relationships."))]),
     ("eligibility", _("Eligibility and Age Requirement"), [
         (P, _("To register on Sakinah, you must:")),
@@ -27,9 +27,9 @@ TERMS = [
         (UL, [_("Full name and age."), _("Marital status."), _("Education and occupation."), _("Location and background."), _("Marriage intentions."),
               _("Personal and family information.")]),
         (P, _("Providing false information or impersonating another person is prohibited."))]),
-    ("conduct", _("Respectful Communication and Islamic Values"), [
+    ("conduct", _("Respectful Communication and Values"), [
         (P, _("All members must:")),
-        (UL, [_("Communicate respectfully and responsibly."), _("Maintain appropriate Islamic manners."), _("Avoid sexual, abusive or inappropriate messages."),
+        (UL, [_("Communicate respectfully and responsibly."), _("Maintain respectful conduct aligned with your faith and values."), _("Avoid sexual, abusive or inappropriate messages."),
               _("Respect the decisions and boundaries of other members."), _("Avoid pressuring anyone into accepting a marriage proposal."),
               _("Consider involving a Wali or trusted family member in the marriage process.")]),
         (P, _("Harassment, intimidation, discrimination and inappropriate behaviour are prohibited."))]),
@@ -180,7 +180,7 @@ SAFETY = [
         (P, _("Sakinah is committed to:")),
         (UL, [_("Promoting genuine matrimonial intentions."), _("Protecting members from harassment and abuse."), _("Encouraging honesty and responsible communication."),
               _("Protecting personal and private information."), _("Taking action against fraudulent accounts."), _("Providing channels for reporting suspicious activities."),
-              _("Promoting respect, dignity and Islamic values.")])]),
+              _("Promoting respect, dignity and faith and religious values.")])]),
     ("personal-info", _("Protect Your Personal Information"), [
         (P, _("Your personal information should remain private and protected.")),
         (P, _("We recommend that you:")),
@@ -251,7 +251,7 @@ SAFETY = [
         (P, _("Marriage decisions should be made freely, without threats, manipulation or financial pressure."))]),
     ("principle", _("Our Safety Principle"), [
         (P, _("At Sakinah, we believe that finding a marriage partner should be a process built on:")),
-        (UL, [_("Trust."), _("Honesty."), _("Respect."), _("Privacy."), _("Responsibility."), _("Islamic values.")]),
+        (UL, [_("Trust."), _("Honesty."), _("Respect."), _("Privacy."), _("Responsibility."), _("Faith and religious values.")]),
         (P, _("Your dignity matters. Your safety matters. Your future matters."))]),
     ("contact", _("Contact the Safety Team"), [
         (P, _("For safety complaints, suspicious profiles, fraud reports or assistance, please contact the Sakinah Administration through the Help Centre: choose \"Complaint\" to report a concern."))]),

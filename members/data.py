@@ -11,10 +11,13 @@ def blocked_ids(user):
 def liked_me(member):
     """Users who liked this member, as Member rows (members without a login cannot like)."""
     if member is None: return Member.objects.none()
-    return Member.objects.filter(user__likes__member=member).distinct()
+    return Member.objects.filter(user__likes__member=member).exclude(status="deleting").exclude(gender=member.gender).distinct()
 
 def i_liked(user):
-    return Member.objects.filter(likes__user=user).distinct()
+    qs = Member.objects.filter(likes__user=user).exclude(status="deleting")   # accounts waiting to be deleted are hidden
+    mine = getattr(user, "member", None)
+    if mine is not None: qs = qs.exclude(gender=mine.gender)                 # members see only the other gender
+    return qs.distinct()
 
 def mutual(user, member):
     if member is None: return Member.objects.none()
@@ -30,13 +33,14 @@ def counts(user, member):
     return user._member_counts
 
 def _counts(user, member):
-    unread = Message.objects.filter(to__user=user, read=False).count()
+    unread = Message.objects.filter(to__user=user, read=False).exclude(sender__member__status="deleting").count()
     n_notes = user.notifications.filter(read=False).count()
     if member is None: return {"unread": unread, "new_likes": 0, "n_notes": n_notes, "n_matches": 0}
     since = member.likes_seen_at
     matched, new_likes = set(), 0
     # likes I gave and likes I received, in one query
-    for liker, liked, liker_member, created in Like.objects.filter(Q(user=user) | Q(member=member)).values_list("user_id", "member_id", "user__member", "created"):
+    likes = Like.objects.filter(Q(user=user) | Q(member=member)).exclude(member__status="deleting").exclude(user__member__status="deleting")
+    for liker, liked, liker_member, created in likes.values_list("user_id", "member_id", "user__member", "created"):
         if liker == user.id: matched.add(liked)
         if liked == member.pk and liker != user.id:
             if liker_member: matched.add(liker_member)
@@ -55,9 +59,10 @@ def period_counts(qs, field="created"):
     return qs.aggregate(n_all=Count("pk"), **{f"n_{k}": Count("pk", filter=Q(**{f"{field}__gte": v})) for k, v in since.items()})
 
 # (section, label, test, essential). The essentials are what a member needs before messaging, calling or searching;
-# together they make up ESSENTIAL_PCT of the profile meter, so a member with only the essentials reads 80%.
-ESSENTIAL_PCT = 80
-PACKAGES_PCT = 85   # packages and the payment buttons are shown only from here (client's request)
+# together they make up ESSENTIAL_PCT of the profile meter, so a member with only the essentials reads 90-91% (client's request, Dec 2026;
+# languages are filled in by default, which adds one point).
+ESSENTIAL_PCT = 90
+PACKAGES_PCT = 92   # packages and the payment buttons are shown only from here: the essentials plus education (client's request)
 COMPLETION = [
     (_l("Basic Information"), _l("name, age, city and occupation"), lambda m: all([m.name, m.age, m.city, m.occupation]), True),
     (_l("Basic Information"), _l("education"), lambda m: bool(m.education), False),
@@ -107,6 +112,14 @@ def check_complete(member):
     type(member).objects.filter(pk=member.pk).update(profile_completed_at=member.profile_completed_at)
     return True
 
+def by_preference(qs, member):
+    """Partner preferences first (client's request, 29 Dec 2026): people in the member's preferred place come first.
+    Returns (queryset, True) when it added the `pref_place` sort key, (queryset, False) when there is no preferred place."""
+    from django.db.models import Case, IntegerField, Value, When
+    loc = (getattr(member, "pref_location", "") or "").strip()
+    if not loc or loc.lower() in ("anywhere", "popote", "any", "yoyote", "mahali popote"): return qs, False
+    return qs.annotate(pref_place=Case(When(city__iexact=loc, then=Value(0)), default=Value(1), output_field=IntegerField())), True
+
 def suggestions(user, member, limit=8):
     qs = Member.objects.exclude(pk=getattr(member, "pk", None)).exclude(pk__in=blocked_ids(user)).exclude(profile_visibility="hidden")
     qs = qs.filter(show_in_search=True, status="active")
@@ -114,7 +127,8 @@ def suggestions(user, member, limit=8):
         qs = qs.filter(gender="M" if member.gender == "F" else "F", religion=member.religion).exclude(pk__in=i_liked(user).values("pk"))
         if member.pref_age_min: qs = qs.filter(age__gte=member.pref_age_min)
         if member.pref_age_max: qs = qs.filter(age__lte=member.pref_age_max)
-    return qs.order_by("-verified", "-compatibility", "-joined")[:limit]
+    qs, pref = by_preference(qs, member)
+    return qs.order_by(*(["pref_place"] if pref else []), "-verified", "-compatibility", "-joined")[:limit]
 
 def period_filter(qs, field, key):
     now = timezone.now()

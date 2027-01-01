@@ -15,6 +15,7 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.utils import timezone
 from django.views.decorators.http import require_POST
+from core.login_alert import LoginAlertMixin
 from core.models import (Advert, ProfileView, SupportTicket, Article, Broadcast, Event, EventRegistration, Inquiry, Like, Member, Message, MessageTemplate,
                          Notification, Payment, Plan, Report, SiteSetting, Booking)
 from .charts import bar_chart, donut, line_chart
@@ -170,6 +171,7 @@ def last_active(m):
 def member_state(m):
     if m.status == "suspended": return (_l("Suspended"), "bad")
     if m.status == "rejected": return (_l("Rejected"), "bad")
+    if m.status == "deleting": return (_l("Pending deletion"), "bad")
     return (_l("Verified"), "ok") if m.verified else (_l("Pending"), "warn")
 
 # ---------- overview ----------
@@ -554,7 +556,7 @@ def report_csv(request):
 
 # ---------- communications ----------
 def recipients(filters):
-    qs = Member.objects.filter(user__isnull=False, user__is_active=True)
+    qs = Member.objects.filter(user__isnull=False, user__is_active=True).exclude(status="deleting")   # leaving: no more mailings
     g = filters.get("gender")
     if g in ("M", "F"): qs = qs.filter(gender=g)
     if filters.get("verified") == "yes": qs = qs.filter(verified=True)
@@ -603,8 +605,8 @@ def describe_filters(filters):
     return "; ".join(out) or _("All members")
 
 def send_report(b, people, sender):
-    """One summary mail to the office (BROADCAST_REPORT_EMAIL): who got the message and a short copy of it."""
-    to = getattr(settings, "BROADCAST_REPORT_EMAIL", "").strip()
+    """One summary mail to the team inbox (TEAM_ALERT_EMAIL): who got the message and a short copy of it."""
+    to = getattr(settings, "TEAM_ALERT_EMAIL", "").strip()
     if not to: return
     from django.core.mail import send_mail
     rows = "\n".join(f"{i}. {m.name} <{m.user.email or '-'}>, {_('joined')} {m.user.date_joined:%d %b %Y}" for i, m in enumerate(people[:500], 1))
@@ -811,7 +813,7 @@ class AdminLoginForm(LoginForm):
             raise forms.ValidationError(_("This login is for Sakinah administrators only. Members sign in on the main site."), code="not_staff")
 
 
-class AdminLoginView(auth_views.LoginView):
+class AdminLoginView(LoginAlertMixin, auth_views.LoginView):
     """The admin dashboard's own sign-in page. Members and advertisers have theirs on the main site."""
     template_name = "dashboard/login.html"
     authentication_form = AdminLoginForm

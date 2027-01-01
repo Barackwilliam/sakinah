@@ -1,7 +1,7 @@
 """Legal and safety pages: Terms, Privacy, the advertisers' Privacy Policy and the Safety Center share one template (templates/legal/page.html)."""
 from django.shortcuts import render
 from django.utils.translation import gettext_lazy as _
-from . import legal
+from . import christian_marriage as cm, legal
 
 
 def terms(request):
@@ -38,6 +38,11 @@ def safety(request):
         "lead": _("Guidance on spotting suspicious behaviour, protecting your personal information, preventing fraud and reporting inappropriate conduct."),
         "note": _("Welcome to the Sakinah Safety Center. Your safety and well-being are important to us: we are committed to a respectful, secure and trustworthy place for adults seeking a spouse."),
         "closing": _("Building Trust. Protecting Dignity. Supporting Meaningful Marriages."), "closing2": ""})
+
+
+def christian_marriage(request):
+    """The client's Christian marriage guidelines, written in Kiswahili (templates/christian_marriage.html); the page around it follows the visitor's language."""
+    return render(request, "christian_marriage.html", {"cm": cm})
 
 
 def about(request):

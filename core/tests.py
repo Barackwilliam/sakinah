@@ -23,6 +23,23 @@ class FlowTests(TestCase):
         url = reverse("member", args=[self.amina.pk])
         self.assertRedirects(self.client.get(url), f"{reverse('login')}?next={url}")
 
+    def test_home_offers_the_verification_badge(self):
+        """The hero's Verified card is the way in: visitors log in first, unverified members go straight to the request page."""
+        from urllib.parse import quote
+        verify = reverse("m_verify")
+        r = self.client.get(reverse("home"))
+        self.assertContains(r, f'class="chip c1 chip-go" href="{reverse("login")}?next={quote(verify)}"')
+        self.assertNotContains(r, 'id="verify"')                       # the old band below Featured matches is gone
+        self.assertContains(r, 'class="chip-cta">Get verified')        # the card invites the tap
+        u = User.objects.create_user("omar", "omar@example.com", "pw"); self.omar.user = u; self.omar.save()
+        self.client.force_login(u)
+        self.assertContains(self.client.get(reverse("home")), f'class="chip c1 chip-go" href="{verify}"')
+        SupportTicket.objects.create(user=u, kind="verification", status="open", subject="ID", message="ID")
+        self.assertContains(self.client.get(reverse("home")), f'class="chip c1 chip-go" href="{verify}"')   # request open: still leads to it
+        self.omar.verified = True; self.omar.save()
+        r = self.client.get(reverse("home"))
+        self.assertNotContains(r, "chip-go"); self.assertContains(r, "vbdg vb-chip")   # already verified: the badge, no link
+
     def test_signup_creates_member_and_logs_in(self):
         r = self.signup()
         self.assertRedirects(r, reverse("m_setup"), fetch_redirect_response=False)   # next step: complete the profile (packages come after it)
@@ -234,12 +251,12 @@ class SiteSectionTests(TestCase):
     def test_plan_features(self):
         p = Plan.objects.create(name="Gold", price=50000, features="Priority support\n-Incognito mode", popular=True,
                                 daily_messages=-1, call_minutes=5)
-        self.assertEqual(p.feature_list, [(True, "Start as many chats as you like"), (True, "5 minutes of voice and video calls"),
+        self.assertEqual(p.feature_list, [(True, "Start as many chats as you like"), (True, "5 minutes of voice and video calls a week"),
                                           (True, "Priority support"), (False, "Incognito mode")])
         from core.testing import packages_ready; packages_ready(self.user.member)
         self.client.force_login(self.user)
-        r = self.client.get(reverse("premium"))
-        self.assertContains(r, "Most Popular"); self.assertContains(r, "Incognito mode")
+        r = self.client.get(reverse("m_membership"))
+        self.assertContains(r, "Most Popular"); self.assertContains(r, "Priority support")
 
     def test_packages_are_shown_only_to_people_who_signed_up(self):
         Plan.objects.create(name="Gold", price=50000)
@@ -250,7 +267,8 @@ class SiteSectionTests(TestCase):
         from core.testing import packages_ready; packages_ready(self.user.member)
         self.client.force_login(self.user)
         self.assertContains(self.client.get(reverse("home")), f'href="{reverse("premium")}"')
-        self.assertEqual(self.client.get(reverse("premium")).status_code, 200)
+        self.assertNotContains(self.client.get(reverse("home")), "/month")   # members meet prices inside, not on the public pages
+        self.assertRedirects(self.client.get(reverse("premium")), reverse("m_membership"), fetch_redirect_response=False)
         r = self.client.get(reverse("m_membership") + "?welcome=1")
         self.assertContains(r, "Start my free trial"); self.assertContains(r, reverse("m_find"))
         self.assertNotContains(self.client.get(reverse("m_membership")), "Start my free trial")
@@ -513,7 +531,7 @@ class PublicChatTests(TestCase):
         Call.objects.create(caller=self.me, callee=self.her_user, status="ended", billed_seconds=300)
         r = self.client.get(self.url(self.her))
         self.assertContains(r, 'class="ch-ib off"', count=2)
-        self.assertContains(r, "Umetumia muda wako wote wa simu leo")
+        self.assertContains(r, "Umetumia dakika za simu za wiki hii")
         # a plan with no call time at all points at the plans instead
         Plan.objects.filter(pk=self.plan.pk).update(call_minutes=0)
         self.assertContains(self.client.get(self.url(self.her)), "ch-ib up")
@@ -609,6 +627,7 @@ class PlanAllowanceTests(TestCase):
         return self.client.post(reverse("thread", args=[self.her.pk]), {"body": body})
 
     def test_a_member_without_a_plan_can_read_but_not_send(self):
+        Member.objects.filter(pk=self.mine.pk).update(free_messages_used=Member.FREE_MESSAGES)   # the free messages are used
         r = self.client.get(reverse("thread", args=[self.her.pk]))
         self.assertContains(r, "hakikuruhusu kuanzisha mazungumzo")
         self.send()
@@ -642,7 +661,7 @@ class PlanAllowanceTests(TestCase):
 
     def test_calls_need_call_time_on_the_plan(self):
         from members.calls import call_permission
-        self.assertEqual(call_permission(self.mine, self.her), (False, "premium"))   # no plan at all
+        self.assertFalse(call_permission(self.mine, self.her)[0])   # no plan: only the free minutes, and those need a conversation first
         self.on(10, 1)
         self.assertEqual(call_permission(self.mine, self.her), (True, ""))
         Call.objects.create(caller=self.me, callee=self.her_user, kind="voice", status="ended",
@@ -676,26 +695,46 @@ class PlanAllowanceTests(TestCase):
         self.mine.refresh_from_db()
         self.assertEqual(call_permission(self.mine, self.her), (False, "spent"))
         self.assertTrue(self.mine.can_send_messages)                       # messages and the rest keep working
-        self.assertEqual(Notification.objects.filter(user=self.me).exclude(link="").filter(link=reverse("m_membership")).count(), 1)
+        used = reverse("m_membership") + "?calls=used"
+        self.assertEqual(Notification.objects.filter(user=self.me, link=used).count(), 1)
         finish(Call.objects.create(caller=self.me, callee=self.her_user, status="accepted", answered_at=timezone.now()), "ended")
-        self.assertEqual(Notification.objects.filter(user=self.me, link=reverse("m_membership")).count(), 1)
+        self.assertEqual(Notification.objects.filter(user=self.me, link=used).count(), 1)    # once a week, not once a call
 
-    def test_paying_gives_the_plan_minutes_for_each_month_and_renewing_keeps_what_is_left(self):
-        plan = Plan.objects.create(name="Basic", price=50, daily_messages=10, call_minutes=5)
+    def test_the_plan_minutes_come_back_every_week(self):
+        plan = Plan.objects.create(name="Bronze", price=50, daily_messages=10, call_minutes=5)
         pay = Payment.objects.create(user=self.me, payer_name="Juma", amount=50, kind="premium", plan=plan, months=1, status="completed")
         pay.activate(); self.mine.refresh_from_db()
         self.assertEqual(self.mine.call_seconds_left, 300)
         Call.objects.create(caller=self.me, callee=self.her_user, status="ended", billed_seconds=120)
         again = Payment.objects.create(user=self.me, payer_name="Juma", amount=100, kind="premium", plan=plan, months=2, status="completed")
         again.activate(); self.mine.refresh_from_db()
-        self.assertEqual(self.mine.call_seconds_left, 180 + 600)
+        self.assertEqual(self.mine.call_seconds_left, 180)                  # renewing keeps the same week
+        self.assertEqual(self.mine.calls_back_at, self.mine.calls_from + timedelta(days=7))
+        Member.objects.filter(pk=self.mine.pk).update(calls_from=self.mine.calls_from - timedelta(days=7, minutes=1))
+        Call.objects.filter(caller=self.me).update(created=timezone.now() - timedelta(days=7))   # the call was last week
+        self.mine.refresh_from_db()
+        self.assertEqual(self.mine.call_seconds_left, 300)                  # a new week, the full minutes again
+
+    def test_after_the_trial_ten_free_messages_once(self):
+        """No plan, trial over: 10 messages that can start or keep a chat going, then only the free answers; they never come back."""
+        self.assertEqual(self.mine.free_messages_left, 10)
+        for i in range(10): self.send(f"Ujumbe {i}")
+        self.assertEqual(Message.objects.filter(sender=self.me).count(), 10)
+        self.mine.refresh_from_db(); self.assertEqual(self.mine.free_messages_left, 0)
+        self.send("wa kumi na moja")
+        self.assertEqual(Message.objects.filter(sender=self.me).count(), 10)
+        other = Member.objects.create(user=User.objects.create_user("zuhura3"), name="Zuhura Ali", age=26, gender="F", city="Arusha")
+        Message.objects.create(sender=other.user, to=self.mine, body="Salaam")
+        self.client.post(reverse("thread", args=[other.pk]), {"body": "Waalaikum salaam"})   # answering is still free
+        self.assertEqual(Message.objects.filter(sender=self.me).count(), 11)
+        self.mine.refresh_from_db(); self.assertEqual(self.mine.free_messages_used, 10)
 
     @override_settings(LANGUAGE_CODE="en")
     def test_the_plan_card_prints_the_allowance(self):
         plan = Plan.objects.create(name="Gold test", price=50000, daily_messages=100, call_minutes=5)
-        self.assertEqual(plan.allowance_lines, [(True, "Start 100 new chats a day"), (True, "5 minutes of voice and video calls")])
+        self.assertEqual(plan.allowance_lines, [(True, "Start 100 new chats a day"), (True, "5 minutes of voice and video calls a week")])
         free = Plan.objects.create(name="Free test", price=0)
-        self.assertEqual(free.allowance_lines, [(False, "Cannot start a chat"), (False, "No voice or video calls")])
+        self.assertEqual(free.allowance_lines, [(True, "Free trial: 10 messages"), (True, "Free trial: 10 minutes of voice and video calls")])
 
 
 @override_settings(LANGUAGE_CODE="sw")   # these check the Swahili wording, so they browse the site in Swahili
@@ -709,6 +748,8 @@ class ReplyRuleTests(TestCase):
         self.plan = Plan.objects.create(name="Gold", price=50000, daily_messages=2, call_minutes=5)
         self.client.force_login(self.me)                      # Hamisi has no plan
         from core.testing import ready_all; ready_all(self)
+        Member.objects.filter(pk=self.mine.pk).update(free_messages_used=Member.FREE_MESSAGES)   # and has used his 10 free messages
+        self.mine.refresh_from_db()
 
     def url(self, m): return reverse("thread", args=[m.pk])
     def paid(self, member):
@@ -809,7 +850,7 @@ class LanguageTests(TestCase):
 
     def test_swahili_written_in_the_templates_stays_swahili_and_english_gets_english(self):
         self.assertContains(self.home("sw"), "Imethibitishwa")     # written in Swahili; must not fall back to English
-        self.assertContains(self.home("en"), "Verified members")
+        self.assertContains(self.home("en"), "<b>Verified</b>")                 # its English, on the hero card
         self.assertNotContains(self.home("en"), "Imethibitishwa")
 
     def test_kiswahili_is_the_default_whatever_the_browser_asks_for(self):
@@ -947,6 +988,32 @@ class AdvertiseTests(TestCase):
         self.assertFalse(AdOrder.objects.get().photo2)
         self.submit(website="http://spam.example")
         self.assertEqual(AdOrder.objects.count(), 1)
+
+    def test_serengeti_takes_ten_photos_a_video_and_a_link_and_mikumi_keeps_none(self):
+        gold = AdPackage.objects.get(slug="serengeti")
+        extra = {f"photo{i}": self.photo(f"{i}.jpg") for i in range(3, 11)}
+        self.submit(package=gold, video_url="https://youtu.be/dQw4w9WgXcQ", link="https://baraka.co.tz", **extra)
+        o = AdOrder.objects.get(); o.publish()
+        ad = o.advert
+        self.assertEqual(ad.photos.count(), 9)          # the cover plus nine more = 10
+        self.assertEqual((ad.youtube_id, ad.link_target), ("dQw4w9WgXcQ", "https://baraka.co.tz"))
+        r = self.client.get(reverse("advert", args=[ad.slug]))
+        self.assertContains(r, "youtube-nocookie.com/embed/dQw4w9WgXcQ"); self.assertContains(r, "https://baraka.co.tz")
+        self.assertContains(r, "https://wa.me/255713222333"); self.assertContains(r, "Featured Serengeti")
+        mikumi = AdPackage.objects.get(slug="mikumi")
+        self.submit(package=mikumi, video_url="https://youtu.be/dQw4w9WgXcQ", link="https://baraka.co.tz")
+        o2 = AdOrder.objects.latest("pk")
+        self.assertEqual((o2.video_url, o2.link, bool(o2.photo2)), ("", "", False))
+
+    def test_an_order_on_a_package_no_longer_offered_picks_a_new_one_to_pay(self):
+        self.submit(); order = AdOrder.objects.get()
+        AdPackage.objects.filter(pk=self.spot.pk).update(active=False)
+        r = self.client.get(order.get_absolute_url())
+        self.assertContains(r, "no longer offered"); self.assertContains(r, "Ngorongoro")
+        manyara = AdPackage.objects.get(slug="manyara")
+        self.client.post(order.get_absolute_url(), {"package": manyara.pk, "gateway": "mpesa", "phone": "0713222333", "reference": "NEW1"})
+        order.refresh_from_db()
+        self.assertEqual((order.package, order.payment.amount), (manyara, 40000))
 
     def test_a_transaction_reference_cannot_be_used_twice(self):
         self.submit(); self.submit()
@@ -1274,6 +1341,87 @@ class BannerTests(TestCase):
         BannerOrder.objects.filter(pk=b.pk).update(expires=timezone.localdate() - timedelta(days=1))
         self.assertNotContains(self.client.get("/"), reverse("banner_click", args=[b.token]))
 
+    def test_the_home_page_has_top_middle_and_bottom_places_and_the_week_banner_shows_at_the_top(self):
+        week = BannerSlot.objects.get(place="home_week")
+        self.book(slot=week); b = self.pay_and_approve(BannerOrder.objects.get())
+        self.assertEqual(b.expires, timezone.localdate() + timedelta(days=week.run_days - 1))
+        self.client.logout()
+        r = self.client.get("/")
+        self.assertContains(r, reverse("banner_click", args=[b.token]))
+        html = r.content.decode()
+        top = html[html.index('class="adsl adsl-home"'):html.index('id="how"')]   # the top space, above How it works
+        self.assertIn(reverse("banner_click", args=[b.token]), top)
+
+    @mock.patch("core.templatetags.banners.HOUSE_ADS", [])
+    def test_empty_home_places_slide_through_advertise_here(self):
+        from django.test import Client
+        html = Client().get("/").content.decode()
+        for place in ("home", "home_middle", "home_bottom"):
+            part = html.split(f'class="adsl adsl-{place}"')[1].split("</section>")[0]
+            self.assertEqual(part.count('class="adsl-s adsl-i'), 3, place)
+            self.assertIn(reverse("advertise") + "#banners", part)
+        self.assertLess(html.index('class="adsl adsl-home"'), html.index('id="how"'))
+        BannerSlot.objects.filter(place="home_bottom").update(active=False)       # hidden in the dashboard: nothing shows
+        self.assertNotContains(Client().get("/"), 'adsl-home_bottom')
+
+    @mock.patch("core.templatetags.banners.HOUSE_ADS", [])
+    def test_a_place_with_room_keeps_one_advertise_here_slide(self):
+        from django.test import Client
+        BannerSlot.objects.filter(pk=self.home.pk).update(max_live=2)
+        self.book(); b = self.pay_and_approve(BannerOrder.objects.get())
+        part = Client().get("/").content.decode().split('class="adsl adsl-home"')[1].split("</section>")[0]
+        self.assertIn(reverse("banner_click", args=[b.token]), part); self.assertEqual(part.count("adsl-i "), 1)
+        BannerSlot.objects.filter(pk=self.home.pk).update(max_live=1)              # full now: only the banner
+        part = Client().get("/").content.decode().split('class="adsl adsl-home"')[1].split("</section>")[0]
+        self.assertEqual(part.count("adsl-i "), 0)
+
+    def test_our_own_tangaza_nasi_banners_stand_in_for_advertise_here(self):
+        from django.test import Client
+        from django.contrib.staticfiles import finders
+        from core.templatetags.banners import HOUSE_ADS, house_ads
+        for place, pic, alt, until in HOUSE_ADS: self.assertTrue(finders.find(f"img/house-ads/{pic}"), pic)
+        self.assertEqual([len(house_ads(p, date(2026, 12, 28))) for p in ("home", "home_middle", "home_bottom")], [2, 2, 2])
+        self.assertEqual([len(house_ads(p, date(2027, 1, 16))) for p in ("home", "home_middle", "home_bottom")], [1, 1, 1])   # Christmas ones end
+        html = Client().get("/").content.decode()
+        for place in ("home", "home_middle", "home_bottom"):
+            part = html.split(f'class="adsl adsl-{place}"')[1].split("</section>")[0]
+            self.assertEqual(part.count("adsl-i "), 0, place)
+            self.assertEqual(part.count("adsl-h"), len(house_ads(place)), place)
+            self.assertIn(f'href="{reverse("advertise")}#banners"', part)
+        BannerSlot.objects.filter(pk=self.home.pk).update(max_live=2)               # a paid banner comes first, then one of ours
+        self.book(); b = self.pay_and_approve(BannerOrder.objects.get())
+        part = Client().get("/").content.decode().split('class="adsl adsl-home"')[1].split("</section>")[0]
+        self.assertLess(part.index(reverse("banner_click", args=[b.token])), part.index("adsl-h"))
+        self.assertEqual(part.count("adsl-h"), 1)
+        BannerSlot.objects.filter(pk=self.home.pk).update(max_live=1)              # full: only the paid banner
+        part = Client().get("/").content.decode().split('class="adsl adsl-home"')[1].split("</section>")[0]
+        self.assertEqual(part.count("adsl-h"), 0)
+
+    def test_staff_can_put_up_a_banner_from_the_dashboard(self):
+        from PIL import Image
+        from django.test import Client
+        staff = Client(); staff.force_login(self.staff)
+        mid = BannerSlot.objects.get(place="home_middle")
+        r = staff.post(reverse("dash_manage_add", args=["banners"]), {"slot": mid.pk, "business_name": "Al-Noor Hall", "title": "Wedding hall",
+                                                                       "link": "https://alnoor.co.tz", "image": self.picture((1600, 400))})
+        self.assertEqual(r.status_code, 302)
+        b = BannerOrder.objects.get(business_name="Al-Noor Hall")
+        self.assertEqual((b.status, b.starts), ("live", timezone.localdate()))
+        self.assertEqual(b.expires, timezone.localdate() + timedelta(days=mid.run_days - 1))
+        self.assertEqual(Image.open(b.image.path).size, (1200, 300))
+        self.assertContains(Client().get("/"), reverse("banner_click", args=[b.token]))
+
+    def test_a_closed_place_takes_no_payment_but_a_paid_banner_runs_to_its_end(self):
+        side = BannerSlot.objects.get(place="sidebar")
+        b = BannerOrder.objects.create(user=self.user, slot=side, business_name="Old", title="Old", link="0712345678",
+                                       image="banners/x.jpg", status="live", starts=timezone.localdate(), expires=timezone.localdate() + timedelta(days=5))
+        self.assertContains(self.client.get(reverse("articles")), reverse("banner_click", args=[b.token]))
+        r = self.client.get(b.get_absolute_url())
+        self.assertContains(r, "no longer offered")
+        self.client.post(b.get_absolute_url(), {"gateway": "mpesa", "phone": "0712345678", "reference": "OLD1"})
+        self.assertEqual(b.payments.count(), 0)
+        self.assertNotContains(self.client.get(reverse("ad_banner_new")), f'value="{side.pk}"')
+
     def test_a_full_place_cannot_be_booked_and_a_paused_banner_is_hidden(self):
         self.book(); b = self.pay_and_approve(BannerOrder.objects.get())
         self.assertContains(self.book(), "fully booked")
@@ -1304,15 +1452,28 @@ class BannerTests(TestCase):
 
 
 class AdPackageDaysTests(TestCase):
+    def test_the_clients_packages_replace_the_old_ones(self):
+        live = [(p.name, p.price, p.days, p.max_photos) for p in AdPackage.objects.filter(active=True)]
+        self.assertEqual(live, [("Mikumi", 20000, 30, 1), ("Manyara", 40000, 30, 3), ("Ngorongoro", 100000, 30, 5), ("Serengeti", 200000, 30, 10)])
+        self.assertFalse(AdPackage.objects.filter(active=True, slug__in=["standard-featured", "platinum-featured", "premium-featured"]).exists())
+        gold = AdPackage.objects.get(slug="serengeti")
+        self.assertTrue(gold.featured and gold.video and gold.link and gold.gold_badge)
+        self.assertFalse(AdPackage.objects.get(slug="mikumi").link)
+
+    def test_the_clients_banner_prices_and_old_places_closed(self):
+        from core.models import BannerSlot
+        live = {s.place: (s.price, s.days) for s in BannerSlot.objects.filter(active=True)}
+        self.assertEqual(live, {"home": (250000, 30), "home_middle": (150000, 30), "home_bottom": (100000, 30), "home_week": (50000, 7)})
+        self.assertFalse(BannerSlot.objects.filter(place__in=["sidebar", "dashboard"], active=True).exists())
+
     def test_packages_run_for_days_squeezed_while_testing(self):
-        p = AdPackage.objects.get(slug="premium-featured")
-        self.assertEqual((p.name, p.days, p.price), ("Premium Featured", 30, 150))
-        SiteSetting.objects.update_or_create(pk=1, defaults={"days_per_month": 3})
         from django.core.cache import cache
-        cache.clear()
-        self.assertEqual([x.run_days for x in AdPackage.objects.order_by("days")], [1, 2, 3])
-        SiteSetting.objects.filter(pk=1).update(days_per_month=30); cache.clear()
-        self.assertEqual([x.run_days for x in AdPackage.objects.order_by("days")], [7, 15, 30])
+        SiteSetting.objects.update_or_create(pk=1, defaults={"days_per_month": 3}); cache.clear()
+        try:
+            self.assertEqual(AdPackage.objects.get(slug="serengeti").run_days, 3)
+        finally:
+            SiteSetting.objects.filter(pk=1).update(days_per_month=30); cache.clear()
+        self.assertEqual(AdPackage.objects.get(slug="serengeti").run_days, 30)
 
     def test_general_categories_exist(self):
         self.assertTrue(ServiceCategory.objects.filter(slug="business-shops").exists())
@@ -1496,6 +1657,28 @@ class InfoPagesTests(TestCase):
         self.client.cookies["django_language"] = "fr"
         self.assertContains(self.client.get(reverse("about")), "Notre mission")
 
+    def test_terms_item_6_asks_for_conduct_aligned_with_ones_faith(self):
+        self.client.cookies["django_language"] = "en"
+        r = self.client.get(reverse("terms"))
+        self.assertContains(r, "Maintain respectful conduct aligned with your faith and values.")
+        self.assertNotContains(r, "Islamic manners")
+        self.assertNotContains(r, "Islamic Values")
+        self.client.cookies["django_language"] = "sw"
+        self.assertContains(self.client.get(reverse("terms")), "Weka mwenendo wa heshima unaoendana na imani na maadili yako.")
+
+    def test_christian_marriage_guidelines_open_in_every_language_and_the_footer_links_them(self):
+        url = reverse("christian_marriage")
+        self.assertContains(self.client.get(reverse("home")), f'href="{url}"')
+        expected = {"sw": ("Miongozo ya Kikristo Kuhusu Ndoa", "Basi aliowaunganisha Mungu, mwanadamu asiwatenganishe.", "Mithali 31:10–31; Waefeso 5:22–24; 1 Petro 3:1–4."),
+                    "en": ("Christian Guidelines on Marriage", "What therefore God hath joined together", "Proverbs 31:10–31; Ephesians 5:22–24; 1 Peter 3:1–4."),
+                    "ar": ("إرشادات مسيحية حول الزواج", "فَالَّذِي جَمَعَهُ اللهُ لاَ يُفَرِّقُهُ إِنْسَانٌ", "إرشادات للزوجة"),
+                    "fr": ("Repères chrétiens sur le mariage", "Que l'homme donc ne sépare pas ce que Dieu a joint.", "Conseils pour l'épouse")}
+        for lang, texts in expected.items():
+            self.client.cookies["django_language"] = lang
+            r = self.client.get(url)
+            for text in texts: self.assertContains(r, text, html=False) if "'" not in text else self.assertContains(r, text.replace("'", "&#x27;"))
+            self.assertContains(r, "img/christian-marriage/wanandoa")
+
     def test_advertiser_privacy_policy_opens_in_every_language_and_is_linked_from_the_footer_and_advertiser_signup(self):
         url = reverse("ad_privacy")
         self.assertContains(self.client.get(reverse("home")), f'href="{url}"')
@@ -1514,6 +1697,7 @@ class InfoPagesTests(TestCase):
         self.assertContains(r, f'<a href="{reverse("privacy")}" target="_blank" rel="noopener">')
 
 
+@override_settings(DAILY_PEOPLE=0)   # the trial rules themselves; members/daily.py limits who can be reached
 class FreeTrialTests(TestCase):
     """A new account gets 7 days: unlimited messages with up to 5 people it writes to first, and an hour of calls a day."""
     def setUp(self):
@@ -1528,7 +1712,7 @@ class FreeTrialTests(TestCase):
         return self.client.post(reverse("thread", args=[other.pk]), {"body": body})
 
     def test_five_people_then_ask_for_a_package(self):
-        self.assertTrue(self.mine.on_trial); self.assertEqual(self.mine.trial_days_left, 7)
+        self.assertTrue(self.mine.on_trial); self.assertEqual(self.mine.trial_days_left, 3)   # 3 days (client, 29 Dec 2026)
         for o in self.others[:5]: self.write(o)
         for _ in range(10): self.write(self.others[0], "tena")           # messages in a started chat are unlimited
         self.assertEqual(Message.objects.filter(sender=self.me).count(), 15)
@@ -1552,9 +1736,10 @@ class FreeTrialTests(TestCase):
         self.write(self.others[0])
         Member.objects.filter(pk=self.mine.pk).update(profile_completed_at=timezone.now() - timedelta(days=8))   # the trial counts from here
         self.mine.refresh_from_db()
-        self.assertTrue(self.mine.trial_over); self.assertEqual(self.mine.call_allowance, 0)
-        self.write(self.others[0], "bado nipo")
-        self.assertEqual(Message.objects.filter(sender=self.me).count(), 1)
+        self.assertTrue(self.mine.trial_over); self.assertEqual(self.mine.call_allowance, 10 * 60)   # the one-time free call minutes
+        self.write(self.others[0], "bado nipo")                          # one of the 10 free messages
+        self.assertEqual(Message.objects.filter(sender=self.me).count(), 2)
+        self.mine.refresh_from_db(); self.assertEqual(self.mine.free_messages_left, 9)
         r = self.client.get(reverse("m_dashboard"))
         self.assertContains(r, reverse("m_membership")); self.assertContains(r, "trialbar over")
 
@@ -1675,15 +1860,16 @@ class MinimumAgeTests(TestCase):
 
 
 class PackagesAt85Tests(TestCase):
-    """Packages and payment buttons appear only once the profile meter is at 85% (essentials alone give about 82%)."""
-    def test_packages_wait_for_85_percent(self):
+    """Packages and payment buttons appear only once the profile meter is at 92% (essentials alone give 90-91%)."""
+    def test_packages_wait_for_the_essentials_and_education(self):
         from members import data
         u = User.objects.create_user("pk85")
         me = Member.objects.create(user=u, name="Rashid Musa", age=31, gender="M", city="Dodoma", occupation="Engineer",
             photo="members/x.jpg", prayer="Always", bio="A calm and honest man who loves his family and his faith.",
             pref_age_min=22, pref_age_max=32, profile_completed_at=timezone.now())
         self.client.force_login(u)
-        self.assertLess(data.completion(me)["pct"], 85)
+        self.assertEqual(data.completion(me)["pct"], 91)                    # the essentials (and languages, filled by default)
+        self.assertLess(data.completion(me)["pct"], data.PACKAGES_PCT)
         r = self.client.get(reverse("m_membership"))
         self.assertTemplateUsed(r, "members/membership_locked.html"); self.assertNotContains(r, "Tanzanite")
         self.assertRedirects(self.client.get(reverse("premium")), reverse("m_membership"))
@@ -1765,7 +1951,7 @@ class ProfileSetupWizardTests(TestCase):
             buf = io.BytesIO(); Image.new("RGB", (60, 60), "green").save(buf, "JPEG")
             return SimpleUploadedFile("me.jpg", buf.getvalue(), "image/jpeg")
         u = User.objects.create_user("wiz")
-        me = Member.objects.create(user=u, name="Rashid Musa", age=31, gender="M", city="Dodoma", occupation="Engineer", languages="")
+        me = Member.objects.create(user=u, name="Rashid Musa", age=31, gender="M", city="Dodoma", occupation="Engineer")   # languages by default
         self.client.force_login(u)
         step = lambda k: reverse("m_setup_step", args=[k])
         self.assertRedirects(self.client.get(reverse("m_setup")), step("photo"))
@@ -1780,7 +1966,7 @@ class ProfileSetupWizardTests(TestCase):
         self.assertEqual(self.client.post(step("about"), {"bio": "Too short"}).status_code, 200)
         self.client.post(step("about"), {"bio": "A calm and honest man who loves his family and his faith.", "goal": ""})
         self.assertEqual(self.client.post(step("partner"), {"pref_age_min": 22}).status_code, 200)
-        r = self.client.post(step("partner"), {"pref_age_min": 22, "pref_age_max": 32, "pref_location": "Dodoma"}, follow=True)
+        r = self.client.post(step("partner"), {"pref_age_min": 22, "pref_age_max": 32}, follow=True)
         self.assertRedirects(r, step("career"))
         self.assertContains(r, "Your free trial has started")
         me.refresh_from_db(); self.assertIsNotNone(me.profile_completed_at)
@@ -1867,6 +2053,7 @@ class CountryRegionTests(TestCase):
         self.assertEqual(list(f.fields).index("country") + 1, list(f.fields).index("city"))   # the country comes just before the region
         r = self.client.get(reverse("signup")); self.assertContains(r, 'name="country"'); self.assertContains(r, "data-region")
 
+    @override_settings(DAILY_PEOPLE=0)   # the search filters themselves; members/daily.py limits who shows
     def test_country_filter_in_search(self):
         from core.testing import ready_all
         u = User.objects.create_user("seeker", "s@example.com")
@@ -1891,3 +2078,300 @@ class CountryRegionTests(TestCase):
         pc.hold(m, "country", new_value="AE"); c2 = pc.hold(m, "city", new_value="Dubai")
         pc.reject(c2, boss, "Proof please")
         m.refresh_from_db(); self.assertEqual(m.place, "Muscat, Oman"); self.assertFalse(ProfileChange.objects.filter(status="pending").exists())
+
+
+@override_settings(EMAIL_BACKEND="django.core.mail.backends.locmem.EmailBackend")
+class LoginAlertTests(TestCase):
+    """Every sign-in emails the account's owner the time, IP and device, except a repeat from a browser seen in the last hours."""
+    def setUp(self):
+        import secrets
+        self.pw = secrets.token_urlsafe(16)
+        self.user = User.objects.create_user("amina", "amina@example.com", self.pw)
+        self.me = Member.objects.create(user=self.user, name="Amina Hassan", age=27, gender="F", city="Dodoma", occupation="Teacher")
+        self.ua = "Mozilla/5.0 (Linux; Android 14; SM-A145F) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Mobile Safari/537.36"
+
+    def sign_in(self, client=None, **extra):
+        return (client or self.client).post(reverse("login"), {"username": "amina", "password": self.pw},
+                                            HTTP_USER_AGENT=self.ua, HTTP_X_FORWARDED_FOR="10.0.0.9, 196.43.230.249", **extra)
+
+    def test_a_sign_in_emails_the_owner_with_time_ip_and_device(self):
+        from django.core import mail
+        self.sign_in()
+        self.assertEqual(len(mail.outbox), 1)
+        m = mail.outbox[0]
+        self.assertEqual(m.to, ["amina@example.com"])
+        self.assertIn("New sign-in", m.subject)
+        self.assertIn("Amina", m.body)
+        self.assertIn("196.43.230.249", m.body)          # the address nginx added, not the one the visitor sent
+        self.assertNotIn("10.0.0.9", m.body)
+        self.assertIn("Chrome on Android", m.body)
+        self.assertIn("EAT", m.body)
+        self.assertIn("/account/password-reset/", m.body)
+        self.assertIn("196.43.230.249", m.alternatives[0][0])
+
+    def test_the_same_browser_signing_in_again_soon_gets_no_second_email_but_a_new_one_does(self):
+        from django.core import mail
+        from django.test import Client
+        self.sign_in(); self.client.post(reverse("logout")); self.sign_in()   # the site's own sign-out keeps the cookie
+        self.assertEqual(len(mail.outbox), 1)
+        self.sign_in(Client())                              # another phone or computer
+        self.assertEqual(len(mail.outbox), 2)
+
+    def test_a_wrong_password_sends_nothing(self):
+        from django.core import mail
+        self.client.post(reverse("login"), {"username": "amina", "password": self.pw + "-wrong"})
+        self.assertEqual(len(mail.outbox), 0)
+
+    def test_it_is_written_in_the_members_language(self):
+        from django.core import mail
+        self.me.ui_language = "sw"; self.me.save(update_fields=["ui_language"])
+        self.sign_in()
+        self.assertIn("Saa: ", mail.outbox[0].body); self.assertIn("Chrome kwenye Android", mail.outbox[0].body)
+
+    def test_a_mail_error_never_stops_the_sign_in(self):
+        with mock.patch("django.core.mail.EmailMultiAlternatives.send", side_effect=OSError("mail down")):
+            r = self.sign_in()
+        self.assertEqual(r.status_code, 302)
+        self.assertEqual(int(self.client.session["_auth_user_id"]), self.user.pk)
+
+    def test_advertisers_and_staff_get_it_too(self):
+        from django.core import mail
+        from django.test import Client
+        User.objects.create_user("boss", "boss@example.com", self.pw, is_staff=True)
+        Client().post(reverse("dash_login"), {"username": "boss", "password": self.pw})
+        self.assertEqual(mail.outbox[-1].to, ["boss@example.com"])
+        ad = User.objects.create_user("duka", "duka@example.com", self.pw)
+        Advertiser.objects.create(user=ad, name="Duka la Harusi", phone="0712000000")
+        Client().post(reverse("ad_login"), {"username": "duka", "password": self.pw})
+        self.assertEqual(mail.outbox[-1].to, ["duka@example.com"])
+        self.assertIn("Duka", mail.outbox[-1].body)
+
+
+META = dict(META_PIXEL_ID="1234567890", META_CAPI_TOKEN="test-token", META_TEST_EVENT_CODE="", META_CAPI_EXTRA_FIELDS=False,
+            PESAPAL_CONSUMER_KEY="key", PESAPAL_CONSUMER_SECRET="secret")
+
+
+@override_settings(**META)
+class MetaConversionsTests(TestCase):
+    """Signups and confirmed payments go to Meta's Conversions API: hashed, after the commit, never in the way."""
+    UA = "Mozilla/5.0 (Linux; Android 14) Chrome/131.0 Mobile"
+
+    def setUp(self):
+        from django.core.cache import cache
+        cache.clear()
+        self.sent = []
+        self.patch = mock.patch("core.meta_capi._start", self.sent.append); self.patch.start()
+
+    def tearDown(self): self.patch.stop()
+
+    def sha(self, v):
+        import hashlib
+        return hashlib.sha256(v.encode()).hexdigest()
+
+    def member_signup(self):
+        import secrets
+        pw = secrets.token_urlsafe(12) + "aA1!"
+        data = dict(username="juma", name="Juma Ali", email="Juma@Example.com", gender="M", age=30, city="Arusha", religion="Islam",
+                    occupation="Teacher", password1=pw, password2=pw)
+        with self.captureOnCommitCallbacks(execute=True):
+            return self.client.post(reverse("signup") + "?fbclid=AbC123", data, HTTP_USER_AGENT=self.UA, REMOTE_ADDR="41.59.1.2")
+
+    def test_member_signup_sends_complete_registration(self):
+        r = self.member_signup()
+        self.assertEqual(r.status_code, 302)
+        user = User.objects.get(username="juma")
+        (payload,) = self.sent
+        (e,) = payload["data"]
+        self.assertEqual((e["event_name"], e["event_id"], e["action_source"]), ("CompleteRegistration", f"reg-{user.pk}", "website"))
+        self.assertTrue(e["event_source_url"].startswith("http://testserver/signup/"))
+        ud = e["user_data"]
+        self.assertEqual(ud["em"], self.sha("juma@example.com"))           # lowercased, then hashed
+        self.assertEqual(ud["fn"], self.sha("juma")); self.assertEqual(ud["ln"], self.sha("ali"))
+        self.assertEqual(ud["ct"], self.sha("arusha")); self.assertEqual(ud["country"], self.sha("tz"))
+        self.assertEqual(ud["external_id"], self.sha(str(user.pk)))
+        self.assertEqual((ud["client_ip_address"], ud["client_user_agent"]), ("41.59.1.2", self.UA))   # not hashed, Meta's rule
+        self.assertTrue(ud["fbc"].startswith("fb.1.") and ud["fbc"].endswith(".AbC123"))
+        self.assertNotIn("ge", ud); self.assertNotIn("db", ud)           # gender and birth date stay off unless switched on
+        self.assertNotIn("access_token", payload)                         # the token is added only when posting
+        self.assertNotIn("test_event_code", payload)
+
+    def test_advertiser_signup_sends_complete_registration(self):
+        import secrets
+        with self.captureOnCommitCallbacks(execute=True):
+            self.client.post(reverse("ad_register"), dict(name="Amina Hassan", phone="0712 345 678", email="amina@example.com",
+                                                          password=secrets.token_urlsafe(12) + "aA1!", agree="on"), HTTP_USER_AGENT=self.UA)
+        (e,) = self.sent[0]["data"]
+        self.assertEqual(e["custom_data"]["content_name"], "Advertiser account")
+        self.assertEqual(e["user_data"]["ph"], self.sha("255712345678"))   # 0712... becomes 255712...
+
+    def test_extra_fields_and_test_code_when_switched_on(self):
+        with override_settings(META_CAPI_EXTRA_FIELDS=True, META_TEST_EVENT_CODE="TEST123"):
+            self.member_signup()
+        payload = self.sent[0]
+        self.assertEqual(payload["test_event_code"], "TEST123")
+        self.assertEqual(payload["data"][0]["user_data"]["ge"], self.sha("m"))
+
+    def test_nothing_is_sent_without_the_pixel_id_and_token(self):
+        with override_settings(META_PIXEL_ID="", META_CAPI_TOKEN=""):
+            r = self.member_signup()
+        self.assertEqual(r.status_code, 302)
+        self.assertEqual(self.sent, [])
+        self.assertNotIn("_fbc", r.cookies)
+
+    def test_click_id_is_kept_in_a_cookie(self):
+        r = self.client.get(reverse("home") + "?fbclid=XyZ789")
+        self.assertTrue(r.cookies["_fbc"].value.endswith(".XyZ789"))
+
+    def test_a_meta_error_never_breaks_signup(self):
+        from core import meta_capi
+        with mock.patch("core.meta_capi.event", side_effect=RuntimeError("boom")):
+            r = self.member_signup()
+        self.assertEqual(r.status_code, 302)
+        self.assertTrue(User.objects.filter(username="juma").exists())
+        with mock.patch("urllib.request.urlopen", side_effect=OSError("network down")):
+            self.assertIsNone(meta_capi._post({"data": []}))               # only logged
+
+    def test_post_puts_the_token_in_the_body(self):
+        from core import meta_capi
+        resp = mock.MagicMock(); resp.__enter__.return_value.read.return_value = b'{"events_received": 1}'
+        with mock.patch("urllib.request.urlopen", return_value=resp) as urlopen:
+            self.assertEqual(meta_capi._post({"data": [{"event_name": "Purchase", "event_id": "pay-1"}]}), {"events_received": 1})
+        req = urlopen.call_args[0][0]
+        self.assertEqual(req.full_url, "https://graph.facebook.com/v24.0/1234567890/events")
+        self.assertNotIn("test-token", req.full_url)
+        import json
+        self.assertEqual(json.loads(req.data)["access_token"], "test-token")
+
+    def test_confirmed_payment_sends_purchase_once_with_the_payers_browser(self):
+        import secrets
+        user = User.objects.create_user("omar", "omar@example.com", secrets.token_urlsafe(16))
+        me = Member.objects.create(user=user, name="Omar Said", age=30, gender="M", city="Dar es Salaam", occupation="Engineer", phone="0712000111")
+        from core.testing import packages_ready; packages_ready(me)
+        gold = Plan.objects.create(name="Gold", price=150, order=3)
+        SiteSetting.objects.update_or_create(pk=1, defaults={"days_per_month": 3})
+        from django.core.cache import cache
+        cache.clear()
+        fake = FakePesapal()
+        self.client.force_login(user)
+        with mock.patch("core.pesapal._call", fake):
+            self.client.post(reverse("m_membership"), {"plan": gold.pk, "months": 3}, HTTP_USER_AGENT=self.UA, REMOTE_ADDR="41.59.9.9")
+            p = Payment.objects.get()
+            self.client.logout()          # Pesapal's IPN comes from Pesapal's servers, not from the payer
+            with self.captureOnCommitCallbacks(execute=True):
+                self.client.get(reverse("pesapal_ipn"), {"OrderTrackingId": p.tracking_id}, HTTP_USER_AGENT="Pesapal", REMOTE_ADDR="1.1.1.1")
+            with self.captureOnCommitCallbacks(execute=True):    # told again: no second event
+                self.client.get(reverse("pesapal_ipn"), {"OrderTrackingId": p.tracking_id})
+        purchases = [e for payload in self.sent for e in payload["data"] if e["event_name"] == "Purchase"]
+        self.assertEqual(len(purchases), 1)
+        e = purchases[0]
+        self.assertEqual(e["event_id"], f"pay-{p.invoice_no}")
+        self.assertEqual(e["custom_data"], {"value": 450, "currency": "TZS", "content_name": "Gold", "content_category": "premium",
+                                            "order_id": p.invoice_no})
+        ud = e["user_data"]
+        self.assertEqual((ud["client_ip_address"], ud["client_user_agent"]), ("41.59.9.9", self.UA))   # the payer, not Pesapal
+        self.assertEqual(ud["ph"], self.sha("255712000111"))
+        self.assertEqual(ud["em"], self.sha("omar@example.com"))
+        self.assertEqual(ud["ln"], self.sha("said"))
+
+
+class MetaPixelTests(TestCase):
+    """The client's Meta Pixel: PageView on public pages once META_PIXEL_ID is set, never on private member pages."""
+    def test_pixel_only_when_set_and_only_on_public_pages(self):
+        self.assertNotContains(self.client.get(reverse("home")), "fbevents.js")
+        with override_settings(META_PIXEL_ID="1125486087179567"):
+            r = self.client.get(reverse("home"))
+            self.assertContains(r, "fbq('init','1125486087179567')")
+            self.assertContains(r, "fbq('track','PageView')")
+            m = Member.objects.create(name="Amina", age=28, gender="F", city="Arusha", occupation="Accountant")
+            import secrets
+            u = User.objects.create_user("omar", "omar@example.com", secrets.token_urlsafe(16))
+            Member.objects.create(user=u, name="Omar", age=30, gender="M", city="Arusha", occupation="Engineer")
+            from core.testing import ready_all; ready_all(self)
+            self.client.force_login(u)
+            for name, args in (("member", [m.pk]), ("notifications", [])):
+                r = self.client.get(reverse(name, args=args))
+                self.assertNotContains(r, "fbevents.js", msg_prefix=name)
+        with override_settings(META_PIXEL_ID="12<script>"):
+            self.assertNotContains(self.client.get(reverse("home")), "fbevents.js")   # only a numeric id is used
+
+
+class ClientChangesDec29Tests(TestCase):
+    """The client's list of 29 Dec 2026: Kiswahili first, Bronze (Shaba), recently baptised, no prices on the public pages."""
+    def test_the_site_opens_in_kiswahili(self):
+        with override_settings(SITE_LANGUAGE="sw"):
+            self.assertEqual(self.client.get(reverse("home")).headers.get("Content-Language"), "sw")
+        import config.settings as cs                                       # the default when the server sets nothing
+        self.assertIn('os.getenv("SITE_LANGUAGE", "sw")', open(cs.__file__, encoding="utf-8").read())
+
+    def test_bronze_is_shaba_in_kiswahili(self):
+        from django.utils import translation
+        from core.templatetags.lang import tr
+        with translation.override("sw"): self.assertEqual(tr("Bronze"), "Shaba")
+        with translation.override("en"): self.assertEqual(tr("Bronze"), "Bronze")
+
+    def test_recently_baptised_is_offered_to_christians_only(self):
+        from members.forms import MemberProfileForm as ProfileForm
+        u, v = User.objects.create_user("yohana"), User.objects.create_user("ali")
+        christian = Member.objects.create(user=u, name="Yohana Paulo", age=30, gender="M", city="Arusha", religion="Christian")
+        muslim = Member.objects.create(user=v, name="Ali Juma", age=30, gender="M", city="Arusha", religion="Islam")
+        self.assertIn("baptised", dict(ProfileForm(instance=christian).fields["practice"].choices))
+        self.assertNotIn("baptised", dict(ProfileForm(instance=muslim).fields["practice"].choices))
+        christian.practice = "baptised"
+        with translation_override("en"): self.assertEqual(christian.practice_label, "Recently baptised Christian")
+
+    def test_members_meet_the_prices_inside(self):
+        u = User.objects.create_user("bei")
+        me = Member.objects.create(user=u, name="Bei Mtu", age=30, gender="M", city="Arusha")
+        Plan.objects.create(name="Bronze", price=30000)
+        from core.testing import packages_ready; packages_ready(me)
+        self.client.force_login(u)
+        home = self.client.get(reverse("home"))
+        self.assertNotContains(home, "30,000"); self.assertNotContains(home, "/month")
+        self.assertRedirects(self.client.get(reverse("premium")), reverse("m_membership"), fetch_redirect_response=False)
+
+
+def translation_override(code):
+    from django.utils import translation
+    return translation.override(code)
+
+
+
+class OtherGenderOnlyTests(TestCase):
+    """A man's account never sees a man's account, a woman's never a woman's (client's request, 29 Dec 2026)."""
+    def setUp(self):
+        from core.testing import ready_all
+        mk = lambda n, g: Member.objects.create(user=User.objects.create_user(n), name=n.title() + " Test", age=30, gender=g, city="Arusha",
+                                                 featured=True, verified=True, photo="members/x.jpg")
+        self.juma, self.ali, self.amina = mk("juma", "M"), mk("ali", "M"), mk("amina", "F")
+        ready_all(self)
+        self.client.force_login(self.juma.user)
+
+    def test_search_and_lists_show_only_women_to_a_man(self):
+        for url in (reverse("matches") + "?seek=M", reverse("m_find") + "?seek=M", reverse("home")):
+            r = self.client.get(url)
+            self.assertNotContains(r, "Ali Test"); self.assertContains(r, "Amina Test")
+
+    def test_a_man_cannot_open_like_or_write_to_a_man(self):
+        self.assertEqual(self.client.get(reverse("member", args=[self.ali.pk])).status_code, 404)
+        self.assertEqual(self.client.post(reverse("like", args=[self.ali.pk])).status_code, 404)
+        self.assertEqual(self.client.get(reverse("thread", args=[self.ali.pk])).status_code, 404)
+        self.client.post(reverse("m_messages_with", args=[self.ali.pk]), {"body": "Salaam"})
+        self.assertFalse(Message.objects.filter(to=self.ali).exists())
+        from members.calls import call_permission
+        self.assertFalse(call_permission(self.juma, self.ali)[0])
+        self.assertEqual(self.client.get(reverse("member", args=[self.amina.pk])).status_code, 200)
+
+    @override_settings(DAILY_PEOPLE=0)   # the search filters themselves; members/daily.py limits who shows
+    def test_partner_preferences_decide_who_comes_first(self):
+        """The preferred age range filters and the preferred place comes first (client's request, 29 Dec 2026)."""
+        mk = lambda n, age, city: Member.objects.create(user=User.objects.create_user(n), name=n.title() + " Pref", age=age, gender="F",
+                                                         city=city, profile_completed_at=timezone.now() - timedelta(days=30))
+        old, near, far = mk("mzee", 45, "Arusha"), mk("karibu", 27, "Mwanza"), mk("mbali", 28, "Arusha")
+        Member.objects.filter(pk=self.juma.pk).update(pref_age_min=22, pref_age_max=32, pref_location="Mwanza")
+        r = self.client.get(reverse("m_find"))
+        names = [m.name for m in r.context["members"]]
+        self.assertNotIn("Mzee Pref", names)
+        self.assertLess(names.index("Karibu Pref"), names.index("Mbali Pref"))
+        r = self.client.get(reverse("matches"))
+        names = [m.name for m in r.context["page"]]
+        self.assertNotIn("Mzee Pref", names); self.assertEqual(names[0], "Karibu Pref")

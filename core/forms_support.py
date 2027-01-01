@@ -21,7 +21,7 @@ class TicketForm(forms.ModelForm):
         model = SupportTicket
         fields = ["kind", "name", "email", "phone", "subject", "message", "attachment"]
         widgets = {"message": forms.Textarea(attrs={"rows": 6, "placeholder": _l("Tell us what happened, what you expected, and on which page.")}),
-                   "subject": forms.TextInput(attrs={"placeholder": _l("A short title, e.g. I can't pay for Gold")}),
+                   "subject": forms.TextInput(attrs={"placeholder": _l("A short title, e.g. I can't pay for Premium")}),
                    "name": forms.TextInput(attrs={"placeholder": _l("Your full name")}),
                    "email": forms.EmailInput(attrs={"placeholder": _l("you@example.com")}),
                    "phone": forms.TextInput(attrs={"placeholder": _l("e.g. 0712 345 678"), "inputmode": "tel"})}

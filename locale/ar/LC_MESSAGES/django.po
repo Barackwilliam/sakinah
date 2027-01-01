@@ -170,8 +170,8 @@ msgid "Priority support"
 msgstr "دعم ذو أولوية"
 
 #: core/content_strings.py:43
-msgid "Basic"
-msgstr "أساسي"
+msgid "Bronze"
+msgstr "برونزي"
 
 #: core/content_strings.py:44
 msgid "per month"
@@ -214,8 +214,8 @@ msgid "Connect more and get better matches."
 msgstr "تواصل أكثر واحصل على تطابقات أفضل."
 
 #: core/content_strings.py:54
-msgid "All Basic features"
-msgstr "جميع ميزات الأساسي"
+msgid "All Bronze features"
+msgstr "جميع ميزات البرونزي"
 
 #: core/content_strings.py:55 members/views.py:435
 msgid "Priority in search results"
@@ -4270,8 +4270,8 @@ msgid "Tell us what happened, what you expected, and on which page."
 msgstr "أخبرنا بما حدث، وما كنت تتوقعه، وفي أي صفحة."
 
 #: core/forms_support.py:24
-msgid "A short title, e.g. I can't pay for Gold"
-msgstr "عنوان قصير، مثل: لا أستطيع الدفع لباقة Gold"
+msgid "A short title, e.g. I can't pay for Premium"
+msgstr "عنوان قصير، مثل: لا أستطيع الدفع لباقة Premium"
 
 #: core/forms_support.py:28 templates/support/support.html:21
 msgid "What is it about?"
@@ -4518,10 +4518,10 @@ msgstr "غاية سكينة"
 msgid ""
 "Sakinah is an online matrimonial platform designed to help individuals find "
 "suitable marriage partners with sincere intentions, respect, dignity and "
-"Islamic values."
+"religious values."
 msgstr ""
 "سكينة منصة زواج إلكترونية صُممت لمساعدة الأفراد على إيجاد شركاء زواج مناسبين"
-" بنية صادقة واحترام وكرامة وقيم إسلامية."
+" بنية صادقة واحترام وكرامة وقيم دينية."
 
 #: core/legal.py:15
 msgid ""
@@ -4632,8 +4632,8 @@ msgid ""
 msgstr "يُحظر تقديم معلومات كاذبة أو انتحال شخصية شخص آخر."
 
 #: core/legal.py:30
-msgid "Respectful Communication and Islamic Values"
-msgstr "التواصل المحترم والقيم الإسلامية"
+msgid "Respectful Communication and Values"
+msgstr "التواصل المحترم والقيم"
 
 #: core/legal.py:31
 msgid "All members must:"
@@ -4644,8 +4644,8 @@ msgid "Communicate respectfully and responsibly."
 msgstr "التواصل باحترام ومسؤولية."
 
 #: core/legal.py:32
-msgid "Maintain appropriate Islamic manners."
-msgstr "الالتزام بالآداب الإسلامية المناسبة."
+msgid "Maintain respectful conduct aligned with your faith and values."
+msgstr "التحلّي بسلوك محترم يتوافق مع إيمانك وقيمك."
 
 #: core/legal.py:32
 msgid "Avoid sexual, abusive or inappropriate messages."
@@ -19389,6 +19389,872 @@ msgstr "خصوصيتك وثقتك تهمنا."
 #: templates/partials/footer.html:13
 msgid "Advertiser Privacy"
 msgstr "خصوصية المعلنين"
+
+msgid "One advert on Sakinah"
+msgstr "إعلان واحد على سكينة"
+
+msgid "One advert photo"
+msgstr "صورة واحدة للإعلان"
+
+msgid "A description of your service"
+msgstr "وصف لخدمتك"
+
+msgid "Shown on the adverts page"
+msgstr "الظهور في صفحة الإعلانات"
+
+msgid "Advertiser's contact details"
+msgstr "بيانات الاتصال بالمعلن"
+
+msgid "One advert"
+msgstr "إعلان واحد"
+
+msgid "A detailed description of your service"
+msgstr "وصف مفصل لخدمتك"
+
+msgid "Website or WhatsApp link"
+msgstr "رابط الموقع أو واتساب"
+
+msgid "Standard priority in the list"
+msgstr "أولوية عادية في القائمة"
+
+msgid "One Premium advert"
+msgstr "إعلان مميز (Premium) واحد"
+
+msgid "Up to 5 photos"
+msgstr "حتى 5 صور"
+
+msgid "Advert video"
+msgstr "فيديو إعلاني"
+
+msgid "Shown above standard adverts"
+msgstr "الظهور فوق الإعلانات العادية"
+
+msgid "Website and WhatsApp link"
+msgstr "رابط الموقع وواتساب"
+
+msgid "Promotion in a special section of Sakinah"
+msgstr "ترويج في قسم خاص من سكينة"
+
+msgid "VIP advert"
+msgstr "إعلان VIP"
+
+msgid "Up to 10 photos"
+msgstr "حتى 10 صور"
+
+msgid "Top priority in the list"
+msgstr "أعلى أولوية في القائمة"
+
+msgid "Featured Serengeti badge"
+msgstr "شارة Featured Serengeti"
+
+msgid "Promotion on the adverts page"
+msgstr "ترويج في صفحة الإعلانات"
+
+msgid "One social media promotion"
+msgstr "ترويج واحد على وسائل التواصل الاجتماعي"
+
+msgid "Advert visit statistics"
+msgstr "إحصاءات زيارات الإعلان"
+
+msgid "Top Homepage Banner"
+msgstr "لافتة أعلى الصفحة الرئيسية"
+
+msgid "Middle Homepage Banner"
+msgstr "لافتة وسط الصفحة الرئيسية"
+
+msgid "Bottom Homepage Banner"
+msgstr "لافتة أسفل الصفحة الرئيسية"
+
+msgid "Homepage Banner - 1 Week"
+msgstr "لافتة الصفحة الرئيسية - أسبوع واحد"
+
+msgid "A wide banner at the top of the home page, the first thing every visitor sees."
+msgstr "لافتة عريضة في أعلى الصفحة الرئيسية، أول ما يراه كل زائر."
+
+msgid "A wide banner in the middle of the home page."
+msgstr "لافتة عريضة في وسط الصفحة الرئيسية."
+
+msgid "A wide banner near the end of the home page."
+msgstr "لافتة عريضة قرب نهاية الصفحة الرئيسية."
+
+msgid "A wide banner at the top of the home page for one week."
+msgstr "لافتة عريضة في أعلى الصفحة الرئيسية لمدة أسبوع."
+
+msgid "Home page, top"
+msgstr "الصفحة الرئيسية، الأعلى"
+
+msgid "Home page, middle"
+msgstr "الصفحة الرئيسية، الوسط"
+
+msgid "Home page, bottom"
+msgstr "الصفحة الرئيسية، الأسفل"
+
+msgid "Home page, one week"
+msgstr "الصفحة الرئيسية، أسبوع واحد"
+
+msgid "Photos the vendor may upload (1 to 10)."
+msgstr "عدد الصور التي يمكن للمعلن رفعها (1 إلى 10)."
+
+msgid "Video"
+msgstr "فيديو"
+
+msgid "The vendor may add a video link (YouTube, TikTok, Instagram...)."
+msgstr "يمكن للمعلن إضافة رابط فيديو (YouTube وTikTok وInstagram...)."
+
+msgid "Website / WhatsApp link"
+msgstr "رابط الموقع / واتساب"
+
+msgid "The advert shows a button to the vendor's website or WhatsApp."
+msgstr "يعرض الإعلان زرًا لموقع المعلن أو واتساب."
+
+msgid "Serengeti badge"
+msgstr "شارة Serengeti"
+
+msgid "A Serengeti badge instead of the plain Featured badge."
+msgstr "شارة Serengeti بدلًا من شارة Featured العادية."
+
+msgid "Video link (optional)"
+msgstr "رابط الفيديو (اختياري)"
+
+msgid "A YouTube, TikTok, Instagram or Facebook video."
+msgstr "فيديو على YouTube أو TikTok أو Instagram أو Facebook."
+
+msgid "Website or WhatsApp (optional)"
+msgstr "الموقع أو واتساب (اختياري)"
+
+msgid "Your website address, or a WhatsApp number."
+msgstr "عنوان موقعك، أو رقم واتساب."
+
+msgid "Video link"
+msgstr "رابط الفيديو"
+
+msgid "Website or WhatsApp"
+msgstr "الموقع أو واتساب"
+
+msgid "A website address, or a WhatsApp number."
+msgstr "عنوان موقع، أو رقم واتساب."
+
+msgid "e.g. https://youtu.be/..."
+msgstr "مثال: https://youtu.be/..."
+
+msgid "Video and links"
+msgstr "الفيديو والروابط"
+
+msgid "Included in bigger packages."
+msgstr "متضمنة في الباقات الأكبر."
+
+msgid "Featured Serengeti"
+msgstr "Featured Serengeti"
+
+msgid "Visit website"
+msgstr "زيارة الموقع"
+
+msgid "Watch the video"
+msgstr "شاهد الفيديو"
+
+#, python-format
+msgid "The %(name)s package is no longer offered. Choose one of our new packages:"
+msgstr "باقة %(name)s لم تعد متاحة. اختر إحدى باقاتنا الجديدة:"
+
+msgid "Please choose one of the packages."
+msgstr "يرجى اختيار إحدى الباقات."
+
+msgid "This banner place is no longer offered, so it cannot be paid for or renewed. A banner already running stays up until its last day."
+msgstr "لم يعد مكان اللافتة هذا متاحًا، لذا لا يمكن الدفع له أو تجديده. تبقى اللافتة المعروضة حاليًا حتى آخر يوم لها."
+
+msgid "Book one of the new home page places"
+msgstr "احجز أحد أماكن الصفحة الرئيسية الجديدة"
+
+msgid "This package includes one photo. Choose a bigger package for up to 10."
+msgstr "تتضمن هذه الباقة صورة واحدة. اختر باقة أكبر للحصول على ما يصل إلى 10 صور."
+
+msgid "Choose Manyara or bigger for a website or WhatsApp link, and Ngorongoro or Serengeti for a video."
+msgstr "اختر Manyara أو أعلى لرابط الموقع أو واتساب، وNgorongoro أو Serengeti للفيديو."
+
+msgid "Book this place"
+msgstr "احجز هذا المكان"
+
+# Account deletion that waits 30 days (members/leaving.py)
+msgid "Pending deletion"
+msgstr "بانتظار الحذف"
+
+msgid "When an account waiting for deletion is removed for good."
+msgstr "موعد حذف الحساب المنتظر حذفه نهائيًا."
+
+msgid "Your %(brand)s account will be deleted on %(date)s"
+msgstr "سيتم حذف حسابك في %(brand)s بتاريخ %(date)s"
+
+msgid "Hello %(name)s,\n\nWe received your request to delete your %(brand)s account. Your profile is now hidden from all members, and your account will be deleted for good on %(date)s (in %(days)d days), together with your profile, photos, messages and likes.\n\nChanged your mind? Sign in before that day and choose \"Keep my account\":\n%(link)s\n\nIf you did not ask for this, sign in now, keep your account and change your password.\n\n%(brand)s"
+msgstr "مرحبًا %(name)s،\n\nتلقينا طلبك لحذف حسابك في %(brand)s. ملفك الآن مخفي عن جميع الأعضاء، وسيتم حذف حسابك نهائيًا بتاريخ %(date)s (بعد %(days)d يومًا)، مع ملفك وصورك ورسائلك وإعجاباتك.\n\nهل غيّرت رأيك؟ سجّل الدخول قبل ذلك اليوم واختر \"الاحتفاظ بحسابي\":\n%(link)s\n\nإذا لم تطلب ذلك، سجّل الدخول الآن واحتفظ بحسابك وغيّر كلمة المرور.\n\n%(brand)s"
+
+msgid "Your account will be deleted for good on %(date)s. Until then it is hidden from all members. Changed your mind? Sign in before that day and choose Keep my account."
+msgstr "سيتم حذف حسابك نهائيًا بتاريخ %(date)s. حتى ذلك الحين يبقى مخفيًا عن جميع الأعضاء. هل غيّرت رأيك؟ سجّل الدخول قبل ذلك اليوم واختر الاحتفاظ بحسابي."
+
+msgid "Welcome back! Your account will not be deleted."
+msgstr "مرحبًا بعودتك! لن يتم حذف حسابك."
+
+msgid "This account is waiting to be deleted."
+msgstr "هذا الحساب بانتظار الحذف."
+
+msgid "Your account is waiting to be deleted"
+msgstr "حسابك بانتظار الحذف"
+
+msgid "Your account will be deleted on %(date)s"
+msgstr "سيتم حذف حسابك بتاريخ %(date)s"
+
+msgid "%(days)s day left"
+msgid_plural "%(days)s days left"
+msgstr[0] "الأيام المتبقية: %(days)s"
+msgstr[1] "الأيام المتبقية: %(days)s"
+msgstr[2] "الأيام المتبقية: %(days)s"
+msgstr[3] "الأيام المتبقية: %(days)s"
+msgstr[4] "الأيام المتبقية: %(days)s"
+msgstr[5] "الأيام المتبقية: %(days)s"
+
+msgid "You asked to delete your account. Until that day your profile is hidden from all members: nobody can find you, see your profile or send you messages."
+msgstr "طلبت حذف حسابك. حتى ذلك اليوم يبقى ملفك مخفيًا عن جميع الأعضاء: لا يمكن لأحد العثور عليك أو رؤية ملفك أو مراسلتك."
+
+msgid "On that day your profile, photos, messages and likes are deleted for good. Changed your mind? Keep your account and everything comes back as it was."
+msgstr "في ذلك اليوم يتم حذف ملفك وصورك ورسائلك وإعجاباتك نهائيًا. هل غيّرت رأيك؟ احتفظ بحسابك وسيعود كل شيء كما كان."
+
+msgid "Keep my account"
+msgstr "الاحتفاظ بحسابي"
+
+msgid "Hidden at once, deleted for good after 30 days"
+msgstr "يُخفى فورًا ويُحذف نهائيًا بعد 30 يومًا"
+
+msgid "Your account will be hidden from all members now and deleted for good after 30 days, with your profile, messages and likes. Continue?"
+msgstr "سيتم إخفاء حسابك عن جميع الأعضاء الآن وحذفه نهائيًا بعد 30 يومًا، مع ملفك ورسائلك وإعجاباتك. هل تريد المتابعة؟"
+
+msgid "Your profile is hidden from all members at once. After 30 days your account, profile, messages and likes are deleted for good. Until then you can sign in and keep your account. Enter your password to confirm."
+msgstr "يُخفى ملفك عن جميع الأعضاء فورًا. بعد 30 يومًا يتم حذف حسابك وملفك ورسائلك وإعجاباتك نهائيًا. حتى ذلك الحين يمكنك تسجيل الدخول والاحتفاظ بحسابك. أدخل كلمة المرور للتأكيد."
+
+msgid "Verified Member badge"
+msgstr "شارة العضو الموثَّق"
+
+msgid "Get your verification badge"
+msgstr "احصل على شارة التوثيق الخاصة بك"
+
+msgid "Send a photo of your ID. Once our team has checked it, the badge shows on your photo and profile."
+msgstr "أرسل صورة من بطاقة هويتك. بعد أن يتحقق منها فريقنا، تظهر الشارة على صورتك وملفك الشخصي."
+
+msgid "More trust from other members"
+msgstr "ثقة أكبر من الأعضاء الآخرين"
+
+msgid "More replies to your messages"
+msgstr "ردود أكثر على رسائلك"
+
+msgid "Found in verified-only searches"
+msgstr "تظهر في عمليات البحث عن الموثَّقين فقط"
+
+
+msgid "You log in first, then send your ID."
+msgstr "ستسجّل الدخول أولًا، ثم ترسل هويتك."
+
+msgid "No account yet?"
+msgstr "ليس لديك حساب بعد؟"
+
+msgctxt "home page button"
+msgid "Get verified badge"
+msgstr "احصل على شارة التوثيق"
+
+#: templates/christian_marriage.html
+msgid "Christian Marriage Guidelines"
+msgstr "إرشادات الزواج المسيحي"
+
+#: templates/christian_marriage.html
+msgid "Christian Marriage"
+msgstr "الزواج المسيحي"
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Christian Guidelines on Marriage"
+msgstr "إرشادات مسيحية حول الزواج"
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "A guide to preparing for, entering into and growing a Christian marriage on Biblical foundations."
+msgstr "دليل للاستعداد للزواج المسيحي وعقده وتنميته على أسس الكتاب المقدس."
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Love"
+msgstr "المحبة"
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Faithfulness"
+msgstr "الأمانة"
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Respect"
+msgstr "الاحترام"
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Forgiveness"
+msgstr "المغفرة"
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Communication"
+msgstr "التواصل"
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Partnership"
+msgstr "الشراكة"
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Fear of God"
+msgstr "مخافة الله"
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Responsibility"
+msgstr "المسؤولية"
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Spouses should love each other sincerely (1 Corinthians 13:4–7)."
+msgstr "أن يحب الزوجان بعضهما بصدق (1 كورنثوس 13: 4–7)."
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Avoiding adultery and staying faithful (Hebrews 13:4)."
+msgstr "تجنّب الزنا والبقاء أمينين (العبرانيين 13: 4)."
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Husband and wife should respect each other (Ephesians 5:33)."
+msgstr "أن يحترم الزوج والزوجة أحدهما الآخر (أفسس 5: 33)."
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Forgiving and bearing with one another (Colossians 3:13)."
+msgstr "أن يسامح الزوجان بعضهما ويتحمّلا أحدهما الآخر (كولوسي 3: 13)."
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Solving challenges through wise conversation."
+msgstr "حلّ التحديات بالحوار الحكيم."
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Working together in raising children and growing the family."
+msgstr "التعاون في تربية الأبناء وتنمية الأسرة."
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Making God the foundation of the marriage."
+msgstr "جعل الله أساس الزواج."
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Fulfilling family duties with love."
+msgstr "القيام بالواجبات الأسرية بمحبة."
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "The foundation of Christian marriage:"
+msgstr "أساس الزواج المسيحي:"
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "“What therefore God hath joined together, let not man put asunder.”"
+msgstr "«فَالَّذِي جَمَعَهُ اللهُ لاَ يُفَرِّقُهُ إِنْسَانٌ»."
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "— Matthew 19:6."
+msgstr "— متى 19: 6."
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Motto:"
+msgstr "الشعار:"
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "God First, Love Always, Faithfulness Forever."
+msgstr "الله أولاً، المحبة دائماً، الأمانة إلى الأبد."
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Christian marriage is a holy covenant between a man and a woman before God, built on love, faithfulness, respect, patience and responsibility."
+msgstr "الزواج المسيحي عهد مقدس بين رجل وامرأة أمام الله، يُبنى على المحبة والأمانة والاحترام والصبر والمسؤولية."
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Foundations of Christian marriage"
+msgstr "أسس الزواج المسيحي"
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Spouses should love each other sincerely. (1 Corinthians 13:4–7)."
+msgstr "على الزوجين أن يحبّا بعضهما بصدق. (1 كورنثوس 13: 4–7)."
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Avoiding adultery and being faithful in marriage. (Hebrews 13:4)."
+msgstr "تجنّب الزنا والأمانة في الزواج. (العبرانيين 13: 4)."
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Husband and wife should respect each other. (Ephesians 5:33)."
+msgstr "أن يحترم الزوج والزوجة أحدهما الآخر. (أفسس 5: 33)."
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Learning to forgive and resolve differences. (Colossians 3:13)."
+msgstr "تعلّم المسامحة وحلّ الخلافات. (كولوسي 3: 13)."
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Making decisions together."
+msgstr "اتخاذ القرارات معاً."
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Making God the foundation of the family."
+msgstr "جعل الله أساس الأسرة."
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Guidance before marriage"
+msgstr "إرشادات قبل الزواج"
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Getting to know each other with the intention of marriage."
+msgstr "التعارف بنيّة الزواج."
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Discussing faith and spiritual foundations."
+msgstr "مناقشة الإيمان والأسس الروحية."
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Preparing for marriage with the counsel of church leaders."
+msgstr "الاستعداد للزواج بمشورة قادة الكنيسة."
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Discussing children and their upbringing."
+msgstr "مناقشة مسائل الأبناء وتربيتهم."
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Discussing finances and spending."
+msgstr "مناقشة الأمور المالية والإنفاق."
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Understanding each other's history and expectations."
+msgstr "معرفة تاريخ كل طرف وتوقعاته."
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Taking health tests voluntarily and openly."
+msgstr "إجراء الفحوص الطبية طوعاً وبشفافية."
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Getting counselling before marriage."
+msgstr "الحصول على الاستشارة قبل الزواج."
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Scripture:"
+msgstr "النص الكتابي:"
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Genesis 2:24."
+msgstr "التكوين 2: 24."
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Guidance for the wife"
+msgstr "إرشادات للزوجة"
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Respecting her husband."
+msgstr "أن تحترم زوجها."
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Being a faithful partner in the family."
+msgstr "أن تكون شريكة أمينة في الأسرة."
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Sharing in decisions."
+msgstr "المشاركة في اتخاذ القرارات."
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Building peace and love at home."
+msgstr "بناء السلام والمحبة في البيت."
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Taking part in raising the children and growing the family."
+msgstr "المشاركة في تربية الأبناء وتنمية الأسرة."
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Being wise in her conduct."
+msgstr "أن تتحلّى بالحكمة في سلوكها."
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "References:"
+msgstr "المراجع:"
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Proverbs 31:10–31; Ephesians 5:22–24; 1 Peter 3:1–4."
+msgstr "الأمثال 31: 10–31؛ أفسس 5: 22–24؛ 1 بطرس 3: 1–4."
+
+msgid "Ad space"
+msgstr "مساحة إعلانية"
+
+msgid "Advertise here"
+msgstr "أعلن هنا"
+
+msgid "Wedding halls, photographers, decor, bridal wear, catering: be the first name people see."
+msgstr "قاعات الأفراح، المصورون، الديكور، فساتين العرس، الضيافة: كن أول اسم يراه الناس."
+
+msgid "Put your business in front of thousands of people planning their marriage."
+msgstr "ضع عملك أمام آلاف الأشخاص الذين يخططون لزواجهم."
+
+msgid "Book this space"
+msgstr "احجز هذه المساحة"
+
+msgid "Leave empty to start today."
+msgstr "اتركه فارغًا ليبدأ اليوم."
+
+msgid "Leave empty to run for the place's number of days."
+msgstr "اتركه فارغًا ليُعرض لعدد أيام هذا المكان."
+
+msgid "Home page places: 1200 × 300 px. Another size is cropped to fit."
+msgstr "أماكن الصفحة الرئيسية: 1200 × 300 بكسل. تُقص الصورة ذات الحجم الآخر لتناسب."
+
+msgid "Banners booked by advertisers: check the picture, then approve it to publish; it runs for the place's days. Got a banner some other way (paid by phone or cash)? Press Add: it goes live as soon as you save it."
+msgstr "لافتات حجزها المعلنون: راجع الصورة ثم وافق عليها لنشرها، وتُعرض لعدد أيام مكانها. حصلت على لافتة بطريقة أخرى (دُفعت بالهاتف أو نقدًا)؟ اضغط إضافة: تظهر فور حفظها."
+
+msgid "Your banner on the home page for %(days)s day: %(currency)s %(price)s."
+msgid_plural "Your banner on the home page for %(days)s days: %(currency)s %(price)s."
+msgstr[0] "لافتتك على الصفحة الرئيسية لمدة %(days)s يومًا: %(currency)s %(price)s."
+msgstr[1] "لافتتك على الصفحة الرئيسية لمدة %(days)s يومًا: %(currency)s %(price)s."
+msgstr[2] "لافتتك على الصفحة الرئيسية لمدة %(days)s يومًا: %(currency)s %(price)s."
+msgstr[3] "لافتتك على الصفحة الرئيسية لمدة %(days)s يومًا: %(currency)s %(price)s."
+msgstr[4] "لافتتك على الصفحة الرئيسية لمدة %(days)s يومًا: %(currency)s %(price)s."
+msgstr[5] "لافتتك على الصفحة الرئيسية لمدة %(days)s يومًا: %(currency)s %(price)s."
+
+msgid "First day"
+msgstr "اليوم الأول"
+
+#: core/login_alert.py templates/registration/login_alert.html
+#, python-format
+msgid "%(browser)s on %(system)s"
+msgstr "%(browser)s على %(system)s"
+
+#: core/login_alert.py templates/registration/login_alert.html
+msgid "Unknown device"
+msgstr "جهاز غير معروف"
+
+#: core/login_alert.py templates/registration/login_alert.html
+#, python-format
+msgid "New sign-in to your %(brand)s account"
+msgstr "تسجيل دخول جديد إلى حسابك في %(brand)s"
+
+#: core/login_alert.py templates/registration/login_alert.html
+#, python-format
+msgid "Hello %(name)s,"
+msgstr "مرحبًا %(name)s،"
+
+#: core/login_alert.py templates/registration/login_alert.html
+#, python-format
+msgid "Hello <b>%(name)s</b>,"
+msgstr "مرحبًا <b>%(name)s</b>،"
+
+#: core/login_alert.py templates/registration/login_alert.html
+msgid "Someone just signed in to your account."
+msgstr "قام شخص ما بتسجيل الدخول إلى حسابك للتو."
+
+#: core/login_alert.py templates/registration/login_alert.html
+msgid "If this was you, there is nothing to do."
+msgstr "إذا كنت أنت، فلا داعي لفعل أي شيء."
+
+#: core/login_alert.py templates/registration/login_alert.html
+msgid "IP address"
+msgstr "عنوان IP"
+
+#: core/login_alert.py templates/registration/login_alert.html
+msgid "Device"
+msgstr "الجهاز"
+
+#: core/login_alert.py templates/registration/login_alert.html
+msgid "Not you? Change your password now:"
+msgstr "لست أنت؟ غيّر كلمة المرور الآن:"
+
+#: core/login_alert.py templates/registration/login_alert.html
+msgid "Then tell us in the Help Centre:"
+msgstr "ثم أخبرنا في مركز المساعدة:"
+
+#: core/login_alert.py templates/registration/login_alert.html
+msgid "New sign-in to your account"
+msgstr "تسجيل دخول جديد إلى حسابك"
+
+#: core/login_alert.py templates/registration/login_alert.html
+msgid "Change my password"
+msgstr "تغيير كلمة المرور الخاصة بي"
+
+#: templates/registration/login_alert.html
+msgctxt "sign-in"
+msgid "Time"
+msgstr "الوقت"
+
+msgctxt "home hero card"
+msgid "Get verified"
+msgstr "احصل على التوثيق"
+
+msgid "View your request"
+msgstr "اطلع على طلبك"
+
+#: core/models.py
+msgid "Recently baptised"
+msgstr "تعمّد حديثًا"
+
+#: core/models.py
+msgid "Recently baptised Christian"
+msgstr "مسيحي تعمّد حديثًا"
+
+msgid "Call minutes per week"
+msgstr "دقائق المكالمات في الأسبوع"
+
+msgid "Voice and video call minutes for each week of the plan. 0 = none, -1 = unlimited. When they are used up the member cannot call until the next week starts; everything else keeps working."
+msgstr "دقائق المكالمات الصوتية والمرئية لكل أسبوع من الباقة. 0 = لا شيء، -1 = بلا حدود. عند نفادها لا يمكن للعضو الاتصال حتى يبدأ الأسبوع التالي؛ وكل شيء آخر يبقى يعمل."
+
+msgid "Price for one week"
+msgstr "سعر أسبوع واحد"
+
+msgid "Members can also pay for a single week of this plan. 0 = monthly only."
+msgstr "يمكن للأعضاء أيضًا الدفع مقابل أسبوع واحد من هذه الباقة. 0 = شهريًا فقط."
+
+msgid "Set for a weekly plan payment (then months is 0)."
+msgstr "يُضبط لدفعة باقة أسبوعية (وتكون الأشهر 0)."
+
+#, python-format
+msgid "%(n)d minute of voice and video calls a week"
+msgid_plural "%(n)d minutes of voice and video calls a week"
+msgstr[0] "%(n)d دقيقة من المكالمات الصوتية والمرئية في الأسبوع"
+msgstr[1] "%(n)d دقيقة من المكالمات الصوتية والمرئية في الأسبوع"
+msgstr[2] "%(n)d دقيقة من المكالمات الصوتية والمرئية في الأسبوع"
+msgstr[3] "%(n)d دقيقة من المكالمات الصوتية والمرئية في الأسبوع"
+msgstr[4] "%(n)d دقيقة من المكالمات الصوتية والمرئية في الأسبوع"
+msgstr[5] "%(n)d دقيقة من المكالمات الصوتية والمرئية في الأسبوع"
+
+#, python-format
+msgid "Free trial: %(n)d minute of voice and video calls"
+msgid_plural "Free trial: %(n)d minutes of voice and video calls"
+msgstr[0] "تجربة مجانية: %(n)d دقيقة من المكالمات الصوتية والمرئية"
+msgstr[1] "تجربة مجانية: %(n)d دقيقة من المكالمات الصوتية والمرئية"
+msgstr[2] "تجربة مجانية: %(n)d دقيقة من المكالمات الصوتية والمرئية"
+msgstr[3] "تجربة مجانية: %(n)d دقيقة من المكالمات الصوتية والمرئية"
+msgstr[4] "تجربة مجانية: %(n)d دقيقة من المكالمات الصوتية والمرئية"
+msgstr[5] "تجربة مجانية: %(n)d دقيقة من المكالمات الصوتية والمرئية"
+
+#, python-format
+msgid "%(n)d week of membership"
+msgid_plural "%(n)d weeks of membership"
+msgstr[0] "%(n)d أسبوع من العضوية"
+msgstr[1] "%(n)d أسبوع من العضوية"
+msgstr[2] "%(n)d أسبوع من العضوية"
+msgstr[3] "%(n)d أسبوع من العضوية"
+msgstr[4] "%(n)d أسبوع من العضوية"
+msgstr[5] "%(n)d أسبوع من العضوية"
+
+msgid "Voice and video call minutes for each week of the plan. 0 = none, -1 = unlimited."
+msgstr "دقائق المكالمات الصوتية والمرئية لكل أسبوع من الباقة. 0 = لا شيء، -1 = بلا حدود."
+
+#, python-format
+msgid "%(name)s plan (1 week)"
+msgstr "باقة %(name)s (أسبوع واحد)"
+
+#, python-format
+msgid "&middot; %(name)s plan, 1 week"
+msgstr "&middot; باقة %(name)s، أسبوع واحد"
+
+msgid "You have used this week's call minutes"
+msgstr "لقد استخدمت دقائق مكالمات هذا الأسبوع"
+
+#, python-format
+msgid "This week's voice and video call minutes on your %(plan)s plan are used. They come back on %(when)s. Messages and everything else on your plan keep working."
+msgstr "انتهت دقائق المكالمات الصوتية والمرئية لهذا الأسبوع في باقة %(plan)s. ستعود في %(when)s. الرسائل وكل شيء آخر في باقتك يبقى يعمل."
+
+msgid "You have used your free call minutes. Choose a package to keep calling."
+msgstr "لقد استخدمت دقائق المكالمات المجانية. اختر باقة لمواصلة الاتصال."
+
+msgid "1 week"
+msgstr "أسبوع واحد"
+
+msgid "This plan can only be paid by the month."
+msgstr "لا يمكن دفع هذه الباقة إلا شهريًا."
+
+msgid "How long"
+msgstr "المدة"
+
+msgid "This step takes your profile to {pct}%, which opens the packages."
+msgstr "هذه الخطوة توصل ملفك إلى {pct}%، فتُفتح الباقات."
+
+#, python-format
+msgid "or TSh %(price)s for one week"
+msgstr "أو %(price)s شلن لأسبوع واحد"
+
+msgid "Pay for a week or several months"
+msgstr "ادفع لأسبوع أو لعدة أشهر"
+
+msgid "Choose your plan and how long: one week, or one or more months."
+msgstr "اختر باقتك والمدة: أسبوع واحد، أو شهر أو أكثر."
+
+#, python-format
+msgid "All used this week - they come back on %(when)s"
+msgstr "انتهت هذا الأسبوع - تعود في %(when)s"
+
+#, python-format
+msgid "%(n)s minute this week"
+msgid_plural "%(n)s minutes this week"
+msgstr[0] "%(n)s دقيقة هذا الأسبوع"
+msgstr[1] "%(n)s دقيقة هذا الأسبوع"
+msgstr[2] "%(n)s دقيقة هذا الأسبوع"
+msgstr[3] "%(n)s دقيقة هذا الأسبوع"
+msgstr[4] "%(n)s دقيقة هذا الأسبوع"
+msgstr[5] "%(n)s دقيقة هذا الأسبوع"
+
+msgid "&middot; 1 week"
+msgstr "&middot; أسبوع واحد"
+
+#, python-format
+msgid "You can now search, send messages and call. Packages open once your profile reaches %(need)s%%."
+msgstr "يمكنك الآن البحث وإرسال الرسائل والاتصال. تُفتح الباقات عندما يصل ملفك إلى %(need)s%%."
+
+#, python-format
+msgid "Packages open when your profile reaches %(need)s%%"
+msgstr "تُفتح الباقات عندما يصل ملفك إلى %(need)s%%"
+
+#, python-format
+msgid "You have used this week's call minutes. They come back on %(when)s, or upgrade for more."
+msgstr "لقد استخدمت دقائق مكالمات هذا الأسبوع. ستعود في %(when)s، أو قم بالترقية للمزيد."
+
+#, python-format
+msgid "Free trial: %(n)d message"
+msgid_plural "Free trial: %(n)d messages"
+msgstr[0] "تجربة مجانية: %(n)d رسالة"
+msgstr[1] "تجربة مجانية: %(n)d رسالة"
+msgstr[2] "تجربة مجانية: %(n)d رسالة"
+msgstr[3] "تجربة مجانية: %(n)d رسالة"
+msgstr[4] "تجربة مجانية: %(n)d رسالة"
+msgstr[5] "تجربة مجانية: %(n)d رسالة"
+
+msgid "Modest dress that reflects your religious values"
+msgstr "لباس محتشم يعكس قيمك الدينية"
+
+msgid "Umetumia dakika za simu za wiki hii. Zitarudi wiki ijayo, au ongeza kifurushi."
+msgstr "لقد استخدمت دقائق مكالمات هذا الأسبوع. ستعود الأسبوع القادم، أو قم بترقية باقتك."
+
+msgid "Umetumia dakika zako za bure za simu. Chagua kifurushi ili uendelee kupiga simu."
+msgstr "لقد استخدمت دقائق المكالمات المجانية. اختر باقة لمواصلة الاتصال."
+
+msgid "Promoting respect, dignity and faith and religious values."
+msgstr "تعزيز الاحترام والكرامة والقيم الإيمانية والدينية."
+
+msgid "Faith and religious values."
+msgstr "القيم الإيمانية والدينية."
+
+msgid "Moderated and based on faith and religious values"
+msgstr "خاضع للإشراف وقائم على القيم الإيمانية والدينية"
+
+msgid "Building sincere and respectful connections within faith and religious values."
+msgstr "بناء علاقات صادقة ومحترمة ضمن القيم الإيمانية والدينية."
+
+msgid "Our rules for a respectful community that keeps faith and religious values."
+msgstr "قواعدنا لمجتمع محترم يحافظ على القيم الإيمانية والدينية."
+
+msgid "Be seen next to services that share faith and family values, on a respectful platform."
+msgstr "اظهر بجانب خدمات تشاركك القيم الإيمانية والعائلية، على منصة محترمة."
+
+msgid "Your profile is complete - welcome to Sakinah! Choose a package now, or start with your 3-day free trial."
+msgstr "اكتمل ملفك - مرحبًا بك في سكينة! اختر باقة الآن، أو ابدأ بالتجربة المجانية لمدة 3 أيام."
+
+msgid "Your 3-day free trial has ended. Choose a package to keep calling."
+msgstr "انتهت فترتك التجريبية المجانية لمدة 3 أيام. اختر باقة لمواصلة الاتصال."
+
+msgid "Your 3-day free trial has ended"
+msgstr "انتهت فترتك التجريبية المجانية لمدة 3 أيام"
+
+msgid "Your 3-day free trial has ended. Choose a package to keep starting conversations - answering someone is always free."
+msgstr "انتهت فترتك التجريبية المجانية لمدة 3 أيام. اختر باقة لمواصلة بدء المحادثات - الرد على أي شخص مجاني دائمًا."
+
+msgid "Well done! Your 3-day free trial has started"
+msgstr "أحسنت! بدأت تجربتك المجانية لمدة 3 أيام"
+
+msgid "Pick a package now, or start with your 3-day free trial and upgrade any time."
+msgstr "اختر باقة الآن، أو ابدأ بالتجربة المجانية لمدة 3 أيام وقم بالترقية في أي وقت."
+
+msgid "There is nobody new to show you today. Come back tomorrow."
+msgstr "لا يوجد أحد جديد لنعرضه عليك اليوم. عد غداً."
+
+msgid "Your %(n)s person for today"
+msgid_plural "Your %(n)s people for today"
+msgstr[0] "أشخاصك الـ %(n)s لهذا اليوم"
+msgstr[1] "أشخاصك الـ %(n)s لهذا اليوم"
+msgstr[2] "أشخاصك الـ %(n)s لهذا اليوم"
+msgstr[3] "أشخاصك الـ %(n)s لهذا اليوم"
+msgstr[4] "أشخاصك الـ %(n)s لهذا اليوم"
+msgstr[5] "أشخاصك الـ %(n)s لهذا اليوم"
+
+msgid "Every day you get %(n)s new person, picked at random, and you never see the same person twice. New people come tomorrow."
+msgid_plural "Every day you get %(n)s new people, picked at random, and you never see the same person twice. New people come tomorrow."
+msgstr[0] "كل يوم تحصل على %(n)s أشخاص جدد يتم اختيارهم عشوائياً، ولن ترى الشخص نفسه مرتين. يأتي أشخاص جدد غداً."
+msgstr[1] "كل يوم تحصل على %(n)s أشخاص جدد يتم اختيارهم عشوائياً، ولن ترى الشخص نفسه مرتين. يأتي أشخاص جدد غداً."
+msgstr[2] "كل يوم تحصل على %(n)s أشخاص جدد يتم اختيارهم عشوائياً، ولن ترى الشخص نفسه مرتين. يأتي أشخاص جدد غداً."
+msgstr[3] "كل يوم تحصل على %(n)s أشخاص جدد يتم اختيارهم عشوائياً، ولن ترى الشخص نفسه مرتين. يأتي أشخاص جدد غداً."
+msgstr[4] "كل يوم تحصل على %(n)s أشخاص جدد يتم اختيارهم عشوائياً، ولن ترى الشخص نفسه مرتين. يأتي أشخاص جدد غداً."
+msgstr[5] "كل يوم تحصل على %(n)s أشخاص جدد يتم اختيارهم عشوائياً، ولن ترى الشخص نفسه مرتين. يأتي أشخاص جدد غداً."
+
+msgid "You can see %(n)s new person a day, picked at random, and never the same person twice. People you already like or talk with stay open."
+msgid_plural "You can see %(n)s new people a day, picked at random, and never the same person twice. People you already like or talk with stay open."
+msgstr[0] "يمكنك رؤية %(n)s أشخاص جدد في اليوم، يتم اختيارهم عشوائياً، ولن ترى الشخص نفسه مرتين. يبقى الأشخاص الذين تُعجب بهم أو تتحدث معهم متاحين."
+msgstr[1] "يمكنك رؤية %(n)s أشخاص جدد في اليوم، يتم اختيارهم عشوائياً، ولن ترى الشخص نفسه مرتين. يبقى الأشخاص الذين تُعجب بهم أو تتحدث معهم متاحين."
+msgstr[2] "يمكنك رؤية %(n)s أشخاص جدد في اليوم، يتم اختيارهم عشوائياً، ولن ترى الشخص نفسه مرتين. يبقى الأشخاص الذين تُعجب بهم أو تتحدث معهم متاحين."
+msgstr[3] "يمكنك رؤية %(n)s أشخاص جدد في اليوم، يتم اختيارهم عشوائياً، ولن ترى الشخص نفسه مرتين. يبقى الأشخاص الذين تُعجب بهم أو تتحدث معهم متاحين."
+msgstr[4] "يمكنك رؤية %(n)s أشخاص جدد في اليوم، يتم اختيارهم عشوائياً، ولن ترى الشخص نفسه مرتين. يبقى الأشخاص الذين تُعجب بهم أو تتحدث معهم متاحين."
+msgstr[5] "يمكنك رؤية %(n)s أشخاص جدد في اليوم، يتم اختيارهم عشوائياً، ولن ترى الشخص نفسه مرتين. يبقى الأشخاص الذين تُعجب بهم أو تتحدث معهم متاحين."
+
+msgid "Today's people"
+msgstr "أشخاص اليوم"
+
+msgid "This profile is not among your people for today"
+msgstr "هذا الملف ليس من أشخاصك لهذا اليوم"
+
+msgid "Your people for today"
+msgstr "أشخاصك لهذا اليوم"
+
+msgid "See today's people"
+msgstr "شاهد أشخاص اليوم"
+
+msgid "New people every day, picked at random for you."
+msgstr "أشخاص جدد كل يوم، يتم اختيارهم عشوائياً لك."
+
+msgid "Meet our members"
+msgstr "تعرّف على أعضائنا"
 
 msgid "No profile photo"
 msgstr "بدون صورة للملف الشخصي"

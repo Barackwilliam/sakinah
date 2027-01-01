@@ -67,6 +67,9 @@ UNIT
 systemctl daemon-reload
 systemctl enable sakinah >/dev/null
 
+say "Daily jobs (systemd timers)"
+bash "$APP/deploy/droplet/timers.sh"
+
 say "nginx"
 NAMES="${DOMAINS//,/ }"
 if grep -qs "managed by Certbot" /etc/nginx/sites-available/sakinah; then

@@ -47,7 +47,7 @@
   <h2>{% translate "Your adverts" %}</h2>
   <div class="av-mine-l">{% for o in mine %}<a href="{{ o.get_absolute_url }}" class="av-mine-i">
     <span class="av-mine-img">{% if o.image %}<img src="{{ o.image.url }}" alt="" loading="lazy">{% endif %}</span>
-    <span><b>{{ o.title|tr }}</b><small>{{ o.package.name|tr }}{% if o.expires %} &middot; {% blocktranslate with d=o.expires|date:"j M Y" %}until {{ d }}{% endblocktranslate %}{% endif %}</small></span>
+    <span><b>{{ o.title|tr }}</b><small>{{ o.package.name }}{% if o.expires %} &middot; {% blocktranslate with d=o.expires|date:"j M Y" %}until {{ d }}{% endblocktranslate %}{% endif %}</small></span>
     <span class="av-st st-{{ o.status }}{% if o.is_expired %} st-expired{% endif %}">{% if o.is_expired %}{% translate "Expired" %}{% else %}{{ o.get_status_display }}{% endif %}</span></a>{% endfor %}</div>
 </section>{% endif %}
 
@@ -60,7 +60,7 @@
     <div><span class="avi"><svg><use href="{{ icons }}#i-image"/></svg></span><h3>{% translate "A beautiful advert page" %}</h3><p>{% translate "Photos, price, location map, reviews and a WhatsApp button, all on one page that looks great on phones." %}</p></div>
     <div><span class="avi"><svg><use href="{{ icons }}#i-star"/></svg></span><h3>{% translate "Reviews build trust" %}</h3><p>{% translate "Happy customers leave star ratings and reviews, and new customers see them first." %}</p></div>
     <div><span class="avi"><svg><use href="{{ icons }}#i-chart"/></svg></span><h3>{% translate "See your results" %}</h3><p>{% translate "Your advert page shows how many people viewed it and how many sent inquiries." %}</p></div>
-    <div><span class="avi"><svg><use href="{{ icons }}#i-shield-c"/></svg></span><h3>{% translate "A trusted, halal platform" %}</h3><p>{% translate "Be seen next to services that share Islamic and family values, on a respectful platform." %}</p></div>
+    <div><span class="avi"><svg><use href="{{ icons }}#i-shield-c"/></svg></span><h3>{% translate "A trusted, halal platform" %}</h3><p>{% translate "Be seen next to services that share faith and family values, on a respectful platform." %}</p></div>
   </div>
 </section>
 
@@ -77,18 +77,18 @@
 </section>
 
 <section class="wrap av-sec" id="packages">
-  <div class="av-h"><span class="eyebrow">{% translate "Featured adverts" %}</span><h2>{% translate "Simple prices, no surprises" %}</h2>
+  <div class="av-h"><span class="eyebrow">{% translate "Featured adverts" %}</span>
     <p>{% translate "Your advert with photos, price and contacts, at the top of its category. Pay once for the whole period and renew any time." %}</p></div>
   {% if packages %}
   <div class="av-pk">
     {% for p in packages %}
     <article class="av-pk-c{% if p.popular %} top{% endif %}">
       {% if p.popular %}<span class="av-pk-badge"><svg><use href="{{ icons }}#i-crown"/></svg>{% translate "Most popular" %}</span>{% endif %}
-      <h3>{{ p.name|tr }}</h3><p class="av-pk-tag">{{ p.tagline|tr }}</p>
+      <h3>{{ p.name }}</h3><p class="av-pk-tag">{{ p.tagline|tr }}</p>
       <div class="av-pk-price"><small>{{ site.currency }}</small><b>{{ p.price|intcomma }}</b></div>
       <p class="av-pk-days">{% blocktranslate count days=p.days %}for {{ days }} day{% plural %}for {{ days }} days{% endblocktranslate %}</p>
       <ul>{% for ok, text in p.feature_list %}<li class="{% if not ok %}no{% endif %}"><svg><use href="{{ icons }}#i-{% if ok %}check-c{% else %}x-c{% endif %}"/></svg>{{ text }}</li>{% endfor %}</ul>
-      <a class="btn {% if p.popular %}btn-s{% else %}btn-o{% endif %} block" href="{% url 'ad_new' %}?package={{ p.slug }}">{% blocktranslate with name=p.name|tr %}Choose {{ name }}{% endblocktranslate %}</a>
+      <a class="btn {% if p.popular %}btn-s{% else %}btn-o{% endif %} block" href="{% url 'ad_new' %}?package={{ p.slug }}">{% blocktranslate with name=p.name %}Choose {{ name }}{% endblocktranslate %}</a>
     </article>
     {% endfor %}
   </div>
@@ -106,7 +106,7 @@
       <div class="av-pk-price"><small>{{ site.currency }}</small><b>{{ s.price|intcomma }}</b></div>
       <p class="av-pk-days">{% blocktranslate count days=s.days %}for {{ days }} day{% plural %}for {{ days }} days{% endblocktranslate %}</p>
       <p class="bn-free{% if not s.free %} full{% endif %}">{% if s.free %}{% blocktranslate count n=s.free %}{{ n }} place free{% plural %}{{ n }} places free{% endblocktranslate %}{% else %}{% translate "Fully booked" %}{% endif %}</p>
-      <a class="btn btn-o block" href="{% url 'ad_banner_new' %}?place={{ s.place }}">{% blocktranslate with name=s.name|tr %}Book {{ name }}{% endblocktranslate %}</a>
+      <a class="btn btn-o block" href="{% url 'ad_banner_new' %}?place={{ s.place }}">{% translate "Book this place" %}</a>
     </article>{% endfor %}</div>
 </section>{% endif %}
 

@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% load i18n lang %}{% block meta_pixel %}{% endblock %}{% block title %}{% translate "Today's people" %} - {{ site.brand }}{% endblock %}
+{% block content %}<div class="wrap page daily-limit">
+  <div class="box-lim">
+    <h1>{% translate "This profile is not among your people for today" %}</h1>
+    <p>{% blocktranslate count n=n %}You can see {{ n }} new person a day, picked at random, and never the same person twice. People you already like or talk with stay open.{% plural %}You can see {{ n }} new people a day, picked at random, and never the same person twice. People you already like or talk with stay open.{% endblocktranslate %}</p>
+    {% if today %}<h2>{% translate "Your people for today" %}</h2>
+    <div class="pgrid">{% for m in today %}{% include "partials/profile_card.html" %}{% endfor %}</div>
+    {% else %}<p class="empty">{% translate "There is nobody new to show you today. Come back tomorrow." %}</p>{% endif %}
+    <p><a class="btn" href="{% url 'm_find' %}">{% translate "See today's people" %}</a></p>
+  </div>
+</div>{% endblock %}

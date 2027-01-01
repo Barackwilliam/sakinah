@@ -5,7 +5,7 @@ from django.utils.text import slugify
 
 
 def forwards(apps, schema_editor):
-    from core.seed_data import AD_PACKAGES, GENERAL_CATEGORIES
+    from core.seed_data import LEGACY_AD_PACKAGES as AD_PACKAGES, GENERAL_CATEGORIES
     AdPackage, ServiceCategory = apps.get_model("core", "AdPackage"), apps.get_model("core", "ServiceCategory")
     for p in AdPackage.objects.all(): p.days = p.days * 30; p.save(update_fields=["days"])   # a month was 30 days
     old = {"starter": 0, "featured": 1, "spotlight": 2}            # the starter set: renamed in place, so orders keep their package

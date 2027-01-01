@@ -170,7 +170,7 @@ msgid "Priority support"
 msgstr ""
 
 #: core/content_strings.py:43
-msgid "Basic"
+msgid "Bronze"
 msgstr ""
 
 #: core/content_strings.py:44
@@ -214,7 +214,7 @@ msgid "Connect more and get better matches."
 msgstr ""
 
 #: core/content_strings.py:54
-msgid "All Basic features"
+msgid "All Bronze features"
 msgstr ""
 
 #: core/content_strings.py:55 members/views.py:435
@@ -4093,7 +4093,7 @@ msgid "Tell us what happened, what you expected, and on which page."
 msgstr ""
 
 #: core/forms_support.py:24
-msgid "A short title, e.g. I can't pay for Gold"
+msgid "A short title, e.g. I can't pay for Premium"
 msgstr ""
 
 #: core/forms_support.py:28 templates/support/support.html:21
@@ -4338,7 +4338,7 @@ msgstr ""
 msgid ""
 "Sakinah is an online matrimonial platform designed to help individuals find "
 "suitable marriage partners with sincere intentions, respect, dignity and "
-"Islamic values."
+"religious values."
 msgstr ""
 
 #: core/legal.py:15
@@ -4447,7 +4447,7 @@ msgid ""
 msgstr ""
 
 #: core/legal.py:30
-msgid "Respectful Communication and Islamic Values"
+msgid "Respectful Communication and Values"
 msgstr ""
 
 #: core/legal.py:31
@@ -4459,7 +4459,7 @@ msgid "Communicate respectfully and responsibly."
 msgstr ""
 
 #: core/legal.py:32
-msgid "Maintain appropriate Islamic manners."
+msgid "Maintain respectful conduct aligned with your faith and values."
 msgstr ""
 
 #: core/legal.py:32
@@ -18574,6 +18574,754 @@ msgstr ""
 #: templates/partials/footer.html:13
 msgid "Advertiser Privacy"
 msgstr ""
+
+msgid "One advert on Sakinah"
+msgstr ""
+
+msgid "One advert photo"
+msgstr ""
+
+msgid "A description of your service"
+msgstr ""
+
+msgid "Shown on the adverts page"
+msgstr ""
+
+msgid "Advertiser's contact details"
+msgstr ""
+
+msgid "One advert"
+msgstr ""
+
+msgid "A detailed description of your service"
+msgstr ""
+
+msgid "Website or WhatsApp link"
+msgstr ""
+
+msgid "Standard priority in the list"
+msgstr ""
+
+msgid "One Premium advert"
+msgstr ""
+
+msgid "Up to 5 photos"
+msgstr ""
+
+msgid "Advert video"
+msgstr ""
+
+msgid "Shown above standard adverts"
+msgstr ""
+
+msgid "Website and WhatsApp link"
+msgstr ""
+
+msgid "Promotion in a special section of Sakinah"
+msgstr ""
+
+msgid "VIP advert"
+msgstr ""
+
+msgid "Up to 10 photos"
+msgstr ""
+
+msgid "Top priority in the list"
+msgstr ""
+
+msgid "Featured Serengeti badge"
+msgstr ""
+
+msgid "Promotion on the adverts page"
+msgstr ""
+
+msgid "One social media promotion"
+msgstr ""
+
+msgid "Advert visit statistics"
+msgstr ""
+
+msgid "Top Homepage Banner"
+msgstr ""
+
+msgid "Middle Homepage Banner"
+msgstr ""
+
+msgid "Bottom Homepage Banner"
+msgstr ""
+
+msgid "Homepage Banner - 1 Week"
+msgstr ""
+
+msgid "A wide banner at the top of the home page, the first thing every visitor sees."
+msgstr ""
+
+msgid "A wide banner in the middle of the home page."
+msgstr ""
+
+msgid "A wide banner near the end of the home page."
+msgstr ""
+
+msgid "A wide banner at the top of the home page for one week."
+msgstr ""
+
+msgid "Home page, top"
+msgstr ""
+
+msgid "Home page, middle"
+msgstr ""
+
+msgid "Home page, bottom"
+msgstr ""
+
+msgid "Home page, one week"
+msgstr ""
+
+msgid "Photos the vendor may upload (1 to 10)."
+msgstr ""
+
+msgid "Video"
+msgstr ""
+
+msgid "The vendor may add a video link (YouTube, TikTok, Instagram...)."
+msgstr ""
+
+msgid "Website / WhatsApp link"
+msgstr ""
+
+msgid "The advert shows a button to the vendor's website or WhatsApp."
+msgstr ""
+
+msgid "Serengeti badge"
+msgstr ""
+
+msgid "A Serengeti badge instead of the plain Featured badge."
+msgstr ""
+
+msgid "Video link (optional)"
+msgstr ""
+
+msgid "A YouTube, TikTok, Instagram or Facebook video."
+msgstr ""
+
+msgid "Website or WhatsApp (optional)"
+msgstr ""
+
+msgid "Your website address, or a WhatsApp number."
+msgstr ""
+
+msgid "Video link"
+msgstr ""
+
+msgid "Website or WhatsApp"
+msgstr ""
+
+msgid "A website address, or a WhatsApp number."
+msgstr ""
+
+msgid "e.g. https://youtu.be/..."
+msgstr ""
+
+msgid "Video and links"
+msgstr ""
+
+msgid "Included in bigger packages."
+msgstr ""
+
+msgid "Featured Serengeti"
+msgstr ""
+
+msgid "Visit website"
+msgstr ""
+
+msgid "Watch the video"
+msgstr ""
+
+#, python-format
+msgid "The %(name)s package is no longer offered. Choose one of our new packages:"
+msgstr ""
+
+msgid "Please choose one of the packages."
+msgstr ""
+
+msgid "This banner place is no longer offered, so it cannot be paid for or renewed. A banner already running stays up until its last day."
+msgstr ""
+
+msgid "Book one of the new home page places"
+msgstr ""
+
+msgid "This package includes one photo. Choose a bigger package for up to 10."
+msgstr ""
+
+msgid "Choose Manyara or bigger for a website or WhatsApp link, and Ngorongoro or Serengeti for a video."
+msgstr ""
+
+msgid "Book this place"
+msgstr ""
+
+# Account deletion that waits 30 days (members/leaving.py)
+msgid "Pending deletion"
+msgstr ""
+
+msgid "When an account waiting for deletion is removed for good."
+msgstr ""
+
+msgid "Your %(brand)s account will be deleted on %(date)s"
+msgstr ""
+
+msgid "Hello %(name)s,\n\nWe received your request to delete your %(brand)s account. Your profile is now hidden from all members, and your account will be deleted for good on %(date)s (in %(days)d days), together with your profile, photos, messages and likes.\n\nChanged your mind? Sign in before that day and choose \"Keep my account\":\n%(link)s\n\nIf you did not ask for this, sign in now, keep your account and change your password.\n\n%(brand)s"
+msgstr ""
+
+msgid "Your account will be deleted for good on %(date)s. Until then it is hidden from all members. Changed your mind? Sign in before that day and choose Keep my account."
+msgstr ""
+
+msgid "Welcome back! Your account will not be deleted."
+msgstr ""
+
+msgid "This account is waiting to be deleted."
+msgstr ""
+
+msgid "Your account is waiting to be deleted"
+msgstr ""
+
+msgid "Your account will be deleted on %(date)s"
+msgstr ""
+
+msgid "%(days)s day left"
+msgid_plural "%(days)s days left"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "You asked to delete your account. Until that day your profile is hidden from all members: nobody can find you, see your profile or send you messages."
+msgstr ""
+
+msgid "On that day your profile, photos, messages and likes are deleted for good. Changed your mind? Keep your account and everything comes back as it was."
+msgstr ""
+
+msgid "Keep my account"
+msgstr ""
+
+msgid "Hidden at once, deleted for good after 30 days"
+msgstr ""
+
+msgid "Your account will be hidden from all members now and deleted for good after 30 days, with your profile, messages and likes. Continue?"
+msgstr ""
+
+msgid "Your profile is hidden from all members at once. After 30 days your account, profile, messages and likes are deleted for good. Until then you can sign in and keep your account. Enter your password to confirm."
+msgstr ""
+
+msgid "Verified Member badge"
+msgstr ""
+
+msgid "Get your verification badge"
+msgstr ""
+
+msgid "Send a photo of your ID. Once our team has checked it, the badge shows on your photo and profile."
+msgstr ""
+
+msgid "More trust from other members"
+msgstr ""
+
+msgid "More replies to your messages"
+msgstr ""
+
+msgid "Found in verified-only searches"
+msgstr ""
+
+
+msgid "You log in first, then send your ID."
+msgstr ""
+
+msgid "No account yet?"
+msgstr ""
+
+msgctxt "home page button"
+msgid "Get verified badge"
+msgstr ""
+
+#: templates/christian_marriage.html
+msgid "Christian Marriage Guidelines"
+msgstr ""
+
+#: templates/christian_marriage.html
+msgid "Christian Marriage"
+msgstr ""
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Christian Guidelines on Marriage"
+msgstr ""
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "A guide to preparing for, entering into and growing a Christian marriage on Biblical foundations."
+msgstr ""
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Love"
+msgstr ""
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Faithfulness"
+msgstr ""
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Respect"
+msgstr ""
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Forgiveness"
+msgstr ""
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Communication"
+msgstr ""
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Partnership"
+msgstr ""
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Fear of God"
+msgstr ""
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Responsibility"
+msgstr ""
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Spouses should love each other sincerely (1 Corinthians 13:4–7)."
+msgstr ""
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Avoiding adultery and staying faithful (Hebrews 13:4)."
+msgstr ""
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Husband and wife should respect each other (Ephesians 5:33)."
+msgstr ""
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Forgiving and bearing with one another (Colossians 3:13)."
+msgstr ""
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Solving challenges through wise conversation."
+msgstr ""
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Working together in raising children and growing the family."
+msgstr ""
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Making God the foundation of the marriage."
+msgstr ""
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Fulfilling family duties with love."
+msgstr ""
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "The foundation of Christian marriage:"
+msgstr ""
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "“What therefore God hath joined together, let not man put asunder.”"
+msgstr ""
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "— Matthew 19:6."
+msgstr ""
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Motto:"
+msgstr ""
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "God First, Love Always, Faithfulness Forever."
+msgstr ""
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Christian marriage is a holy covenant between a man and a woman before God, built on love, faithfulness, respect, patience and responsibility."
+msgstr ""
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Foundations of Christian marriage"
+msgstr ""
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Spouses should love each other sincerely. (1 Corinthians 13:4–7)."
+msgstr ""
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Avoiding adultery and being faithful in marriage. (Hebrews 13:4)."
+msgstr ""
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Husband and wife should respect each other. (Ephesians 5:33)."
+msgstr ""
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Learning to forgive and resolve differences. (Colossians 3:13)."
+msgstr ""
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Making decisions together."
+msgstr ""
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Making God the foundation of the family."
+msgstr ""
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Guidance before marriage"
+msgstr ""
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Getting to know each other with the intention of marriage."
+msgstr ""
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Discussing faith and spiritual foundations."
+msgstr ""
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Preparing for marriage with the counsel of church leaders."
+msgstr ""
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Discussing children and their upbringing."
+msgstr ""
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Discussing finances and spending."
+msgstr ""
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Understanding each other's history and expectations."
+msgstr ""
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Taking health tests voluntarily and openly."
+msgstr ""
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Getting counselling before marriage."
+msgstr ""
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Scripture:"
+msgstr ""
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Genesis 2:24."
+msgstr ""
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Guidance for the wife"
+msgstr ""
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Respecting her husband."
+msgstr ""
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Being a faithful partner in the family."
+msgstr ""
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Sharing in decisions."
+msgstr ""
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Building peace and love at home."
+msgstr ""
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Taking part in raising the children and growing the family."
+msgstr ""
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Being wise in her conduct."
+msgstr ""
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "References:"
+msgstr ""
+
+#: core/christian_marriage.py
+msgctxt "christian marriage"
+msgid "Proverbs 31:10–31; Ephesians 5:22–24; 1 Peter 3:1–4."
+msgstr ""
+
+#: core/login_alert.py templates/registration/login_alert.html
+#, python-format
+msgid "%(browser)s on %(system)s"
+msgstr ""
+
+#: core/login_alert.py templates/registration/login_alert.html
+msgid "Unknown device"
+msgstr ""
+
+#: core/login_alert.py templates/registration/login_alert.html
+#, python-format
+msgid "New sign-in to your %(brand)s account"
+msgstr ""
+
+#: core/login_alert.py templates/registration/login_alert.html
+#, python-format
+msgid "Hello %(name)s,"
+msgstr ""
+
+#: core/login_alert.py templates/registration/login_alert.html
+#, python-format
+msgid "Hello <b>%(name)s</b>,"
+msgstr ""
+
+#: core/login_alert.py templates/registration/login_alert.html
+msgid "Someone just signed in to your account."
+msgstr ""
+
+#: core/login_alert.py templates/registration/login_alert.html
+msgid "If this was you, there is nothing to do."
+msgstr ""
+
+#: core/login_alert.py templates/registration/login_alert.html
+msgid "IP address"
+msgstr ""
+
+#: core/login_alert.py templates/registration/login_alert.html
+msgid "Device"
+msgstr ""
+
+#: core/login_alert.py templates/registration/login_alert.html
+msgid "Not you? Change your password now:"
+msgstr ""
+
+#: core/login_alert.py templates/registration/login_alert.html
+msgid "Then tell us in the Help Centre:"
+msgstr ""
+
+#: core/login_alert.py templates/registration/login_alert.html
+msgid "New sign-in to your account"
+msgstr ""
+
+#: core/login_alert.py templates/registration/login_alert.html
+msgid "Change my password"
+msgstr ""
+
+#: templates/registration/login_alert.html
+msgctxt "sign-in"
+msgid "Time"
+msgstr ""
+
+#: core/models.py
+msgid "Recently baptised"
+msgstr ""
+
+#: core/models.py
+msgid "Recently baptised Christian"
+msgstr ""
+
+msgid "Call minutes per week"
+msgstr ""
+
+msgid "Voice and video call minutes for each week of the plan. 0 = none, -1 = unlimited. When they are used up the member cannot call until the next week starts; everything else keeps working."
+msgstr ""
+
+msgid "Price for one week"
+msgstr ""
+
+msgid "Members can also pay for a single week of this plan. 0 = monthly only."
+msgstr ""
+
+msgid "Set for a weekly plan payment (then months is 0)."
+msgstr ""
+
+#, python-format
+msgid "%(n)d minute of voice and video calls a week"
+msgid_plural "%(n)d minutes of voice and video calls a week"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
+msgid "Free trial: %(n)d minute of voice and video calls"
+msgid_plural "Free trial: %(n)d minutes of voice and video calls"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-format
+msgid "%(n)d week of membership"
+msgid_plural "%(n)d weeks of membership"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Voice and video call minutes for each week of the plan. 0 = none, -1 = unlimited."
+msgstr ""
+
+#, python-format
+msgid "%(name)s plan (1 week)"
+msgstr ""
+
+#, python-format
+msgid "&middot; %(name)s plan, 1 week"
+msgstr ""
+
+msgid "You have used this week's call minutes"
+msgstr ""
+
+#, python-format
+msgid "This week's voice and video call minutes on your %(plan)s plan are used. They come back on %(when)s. Messages and everything else on your plan keep working."
+msgstr ""
+
+msgid "You have used your free call minutes. Choose a package to keep calling."
+msgstr ""
+
+msgid "1 week"
+msgstr ""
+
+msgid "This plan can only be paid by the month."
+msgstr ""
+
+msgid "How long"
+msgstr ""
+
+msgid "This step takes your profile to {pct}%, which opens the packages."
+msgstr ""
+
+#, python-format
+msgid "or TSh %(price)s for one week"
+msgstr ""
+
+msgid "Pay for a week or several months"
+msgstr ""
+
+msgid "Choose your plan and how long: one week, or one or more months."
+msgstr ""
+
+#, python-format
+msgid "All used this week - they come back on %(when)s"
+msgstr ""
+
+#, python-format
+msgid "%(n)s minute this week"
+msgid_plural "%(n)s minutes this week"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "&middot; 1 week"
+msgstr ""
+
+#, python-format
+msgid "You can now search, send messages and call. Packages open once your profile reaches %(need)s%%."
+msgstr ""
+
+#, python-format
+msgid "Packages open when your profile reaches %(need)s%%"
+msgstr ""
+
+#, python-format
+msgid "You have used this week's call minutes. They come back on %(when)s, or upgrade for more."
+msgstr ""
+
+#, python-format
+msgid "Free trial: %(n)d message"
+msgid_plural "Free trial: %(n)d messages"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Modest dress that reflects your religious values"
+msgstr ""
+
+msgid "Umetumia dakika za simu za wiki hii. Zitarudi wiki ijayo, au ongeza kifurushi."
+msgstr "You have used this week's call minutes. They come back next week, or upgrade your plan."
+
+msgid "Umetumia dakika zako za bure za simu. Chagua kifurushi ili uendelee kupiga simu."
+msgstr "You have used your free call minutes. Choose a package to keep calling."
+
+msgid "Promoting respect, dignity and faith and religious values."
+msgstr ""
+
+msgid "Faith and religious values."
+msgstr ""
+
+msgid "Moderated and based on faith and religious values"
+msgstr ""
+
+msgid "Building sincere and respectful connections within faith and religious values."
+msgstr ""
+
+msgid "Our rules for a respectful community that keeps faith and religious values."
+msgstr ""
+
+msgid "Be seen next to services that share faith and family values, on a respectful platform."
+msgstr ""
+
+msgid "Your profile is complete - welcome to Sakinah! Choose a package now, or start with your 3-day free trial."
+msgstr ""
+
+msgid "Your 3-day free trial has ended. Choose a package to keep calling."
+msgstr ""
+
+msgid "Your 3-day free trial has ended"
+msgstr ""
+
+msgid "Your 3-day free trial has ended. Choose a package to keep starting conversations - answering someone is always free."
+msgstr ""
+
+msgid "Well done! Your 3-day free trial has started"
+msgstr ""
+
+msgid "Pick a package now, or start with your 3-day free trial and upgrade any time."
+msgstr "Pick a package to get more matches and features, or continue for free and upgrade any time."
 
 msgid "No profile photo"
 msgstr "No profile photo"

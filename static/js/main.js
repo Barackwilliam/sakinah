@@ -150,3 +150,21 @@ $$('[data-toggle-filters]').forEach(b=>b.addEventListener('click',()=>{const f=$
 (function(){const f=document.querySelector('.fld.bad');if(!f) return;
   const s=document.querySelector('.ferr-sum');(s||f).scrollIntoView({block:'center'});if(touch) return;
   const i=f.querySelector('input:not([type=hidden]),select,textarea');if(i) try{i.focus({preventScroll:true})}catch(_){}})();
+
+// home page ad spaces (partials/banner_slider.html): swipe, dots, and a new slide every 5 s while on screen
+$$('[data-slider]').forEach(sl=>{
+  const track=$('.adsl-track',sl),slides=$$('.adsl-s',sl),dots=$('.adsl-dots',sl);
+  if(slides.length<2){dots.remove();return}
+  const btns=slides.map((s,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('role','tab');
+    b.setAttribute('aria-label',(i+1)+' / '+slides.length);b.addEventListener('click',()=>{go(i);hold()});dots.append(b);return b});
+  const now=()=>{const x=track.getBoundingClientRect().left;let best=0,d=1e9;slides.forEach((s,i)=>{const k=Math.abs(s.getBoundingClientRect().left-x);if(k<d){d=k;best=i}});return best};
+  const mark=()=>{const c=now();btns.forEach((b,i)=>b.setAttribute('aria-selected',i===c))};
+  const go=i=>track.scrollBy({left:slides[i].getBoundingClientRect().left-track.getBoundingClientRect().left,behavior:'smooth'});
+  let seen=false,paused=false,t;const hold=()=>{paused=true;clearTimeout(t);t=setTimeout(()=>paused=false,9000)};
+  track.addEventListener('scroll',()=>requestAnimationFrame(mark),{passive:true});
+  ['pointerdown','touchstart','mouseenter','focusin'].forEach(e=>sl.addEventListener(e,hold,{passive:true}));
+  sl.addEventListener('mouseleave',()=>{clearTimeout(t);paused=false});
+  new IntersectionObserver(es=>es.forEach(e=>seen=e.isIntersecting),{threshold:.5}).observe(sl);
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{if(seen&&!paused&&!document.hidden)go((now()+1)%slides.length)},5000);
+  mark();
+});

@@ -38,17 +38,19 @@ MIDDLEWARE = [
     "core.lang.MemberLanguageMiddleware",
     "core.verify.EmailVerifiedMiddleware",
     "core.middleware.AccountTypeMiddleware",   # advertisers stay in their own dashboard, members in theirs     # new accounts confirm their email (code or link) before going further       # a member's saved language follows them to new devices
+    "core.middleware.LeavingAccountMiddleware",   # an account waiting to be deleted only sees the page that lets them keep it
     "core.middleware.ProfileGateMiddleware",   # no searching, messages or calls until the profile is complete
     "core.middleware.IdleLogoutMiddleware",    # 5 minutes without a tap or a key: asked, then signed out
     "core.middleware.LastSeenMiddleware",
     "core.middleware.HideDjangoAdminMiddleware",
     "core.middleware.AdminHostMiddleware",     # the dashboard lives on admin.sakinah.co.tz (when ADMIN_HOST is set)
+    "core.meta_capi.ClickIdMiddleware",       # keeps a Meta ad click id (?fbclid=) in the _fbc cookie, only when Meta is set up
 ]
 ROOT_URLCONF = "config.urls"
 # The admin dashboard on its own address, e.g. admin.sakinah.co.tz. Set ADMIN_HOST on the server only once that address
 # points at this site (DNS + Render custom domain); until then the dashboard stays at /dashboard/ on the main address.
 ADMIN_HOST = os.getenv("ADMIN_HOST", "").strip().lower()
-SITE_URL = os.getenv("SITE_URL", "https://www.sakinah.co.tz").strip().rstrip("/")   # where the admin address sends everything else
+SITE_URL = (os.getenv("SITE_URL", "").strip() or "https://www.sakinah.co.tz").rstrip("/")   # an empty SITE_URL= in the env file used to leave email links without the address
 if ADMIN_HOST:
     if ALLOWED_HOSTS and "*" not in ALLOWED_HOSTS: ALLOWED_HOSTS.append(ADMIN_HOST)
     CSRF_TRUSTED_ORIGINS.append(f"https://{ADMIN_HOST}")
@@ -96,6 +98,15 @@ PESAPAL_CONSUMER_KEY = os.getenv("PESAPAL_CONSUMER_KEY", "").strip()
 PESAPAL_CONSUMER_SECRET = os.getenv("PESAPAL_CONSUMER_SECRET", "").strip()
 PESAPAL_SANDBOX = os.getenv("PESAPAL_SANDBOX", "False") == "True"
 
+# Meta Conversions API (core/meta_capi.py): signups and confirmed payments go to Meta for ad measurement.
+# Nothing is sent until META_PIXEL_ID (Events Manager dataset id) and META_CAPI_TOKEN are set. META_TEST_EVENT_CODE
+# sends to Events Manager > Test events instead. META_CAPI_EXTRA_FIELDS=True also sends gender and date of birth (hashed).
+META_PIXEL_ID = os.getenv("META_PIXEL_ID", "").strip()
+META_CAPI_TOKEN = os.getenv("META_CAPI_TOKEN", "").strip()
+META_TEST_EVENT_CODE = os.getenv("META_TEST_EVENT_CODE", "").strip()
+META_CAPI_EXTRA_FIELDS = os.getenv("META_CAPI_EXTRA_FIELDS", "False") == "True"
+META_GRAPH_VERSION = os.getenv("META_GRAPH_VERSION", "v24.0").strip()
+
 # Text stamped on every uploaded picture (members, adverts, events, honeymoon, articles). Empty turns it off.
 WATERMARK_TEXT = os.getenv("WATERMARK_TEXT", "sakinah.co.tz")
 
@@ -132,8 +143,8 @@ LANGUAGE_CODE = "en"; TIME_ZONE = "Africa/Dar_es_Salaam"; USE_TZ = True
 USE_I18N = True
 LANGUAGES = [("en", "English"), ("sw", "Kiswahili"), ("ar", "العربية"), ("fr", "Français")]
 # What everyone sees until they pick a language themselves (the browser's language is not used). LANGUAGE_CODE stays
-# "en" because the texts in the code are written in English.
-SITE_LANGUAGE = os.getenv("SITE_LANGUAGE", "en")
+# "en" because the texts in the code are written in English. Kiswahili is the default (client's request, Dec 2026).
+SITE_LANGUAGE = os.getenv("SITE_LANGUAGE", "sw")
 LOCALE_PATHS = [BASE_DIR / "locale"]
 TEST_RUNNER = "config.test_runner.Runner"
 FORMAT_MODULE_PATH = ["core.formats"]   # number formats for Kiswahili and Arabic
@@ -164,7 +175,10 @@ else:
     EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
 EMAIL_LIVE = "console" not in EMAIL_BACKEND
 DEFAULT_FROM_EMAIL = os.getenv("DEFAULT_FROM_EMAIL", "Sakinah <no-reply@sakinah.co.tz>")
-BROADCAST_REPORT_EMAIL = os.getenv("BROADCAST_REPORT_EMAIL", "info@sakinah.co.tz")   # gets a summary of every Communication Center send; blank turns it off
+# the team inbox told at once about every new sign-up and support ticket (core/team_alert.py); empty = off
+TEAM_ALERT_EMAIL = os.getenv("TEAM_ALERT_EMAIL", "info@sakinah.co.tz")
+# new people a member may discover each day (members/daily.py); 0 = no limit
+DAILY_PEOPLE = int(os.getenv("DAILY_PEOPLE", "5") or 5)
 
 # --- production hardening (Render or DigitalOcean terminates HTTPS in front of the app) ---
 # HTTPS-only settings are on by default only when the site is served over HTTPS (Render). Running locally with

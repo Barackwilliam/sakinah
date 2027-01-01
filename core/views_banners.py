@@ -49,7 +49,7 @@ def banner_detail(request, token):
     if p and p.status == "pending" and p.tracking_id and pesapal.configured():   # catch up if Pesapal's notice was missed
         try: pesapal.refresh(p, request); b = BannerOrder.objects.select_related("slot").get(pk=b.pk)
         except pesapal.PesapalError as e: log.warning("Pesapal check failed for %s: %s", p.invoice_no, e)
-    can_pay = not b.payment_pending and (b.status in ("awaiting_payment", "rejected") or b.is_live)
+    can_pay = b.slot.active and not b.payment_pending and (b.status in ("awaiting_payment", "rejected") or b.is_live)   # a closed place takes no new payments
     online = pesapal.configured()
     form = None if online else AdPaymentForm(request.POST or None, initial={"phone": getattr(getattr(request.user, "advertiser", None), "phone", "")})
     if request.method == "POST" and can_pay:

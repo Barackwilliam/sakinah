@@ -11,8 +11,10 @@ from .models_ads import new_token
 
 
 class BannerSlot(models.Model):
-    PLACES = [("home", _("Home page, full width")), ("sidebar", _("Sidebar square")), ("dashboard", _("Member dashboard"))]
-    SIZES = {"home": (1200, 300), "sidebar": (600, 600), "dashboard": (1200, 250)}   # pictures are cropped to these
+    PLACES = [("home", _("Home page, top")), ("home_middle", _("Home page, middle")), ("home_bottom", _("Home page, bottom")),
+              ("home_week", _("Home page, one week")), ("sidebar", _("Sidebar square")), ("dashboard", _("Member dashboard"))]
+    SIZES = {"home": (1200, 300), "home_middle": (1200, 300), "home_bottom": (1200, 300), "home_week": (1200, 300),
+             "sidebar": (600, 600), "dashboard": (1200, 250)}   # pictures are cropped to these
     place = models.CharField(max_length=12, choices=PLACES, unique=True)
     name = models.CharField(max_length=60)
     description = models.CharField(max_length=200, blank=True)
@@ -80,12 +82,8 @@ class BannerOrder(models.Model):
     @property
     def target(self):
         """The link as a real address: a phone number becomes a WhatsApp chat."""
-        l = self.link.strip()
-        digits = "".join(c for c in l if c.isdigit())
-        if not l.lower().startswith(("http://", "https://")) and 9 <= len(digits) <= 15:
-            if digits.startswith("0"): digits = "255" + digits[1:]
-            return f"https://wa.me/{digits}"
-        return l if l.lower().startswith(("http://", "https://")) else "https://" + l
+        from .links import as_url
+        return as_url(self.link)
     @property
     def is_expired(self): return bool(self.expires and self.expires < timezone.localdate())
     @property

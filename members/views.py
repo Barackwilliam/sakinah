@@ -23,7 +23,7 @@ from core.places import COUNTRY_CODES, country_choices, country_name, filter_pla
 from core.models import (Block, ConversationState, Event, EventCategory, EventRegistration, EventSave, Like, Member, MemberPhoto,
                          Message, Notification, Payment, Plan, PremiumPerk, ProfileView, SearchLog, Shortlist, SiteSetting, SupportTicket)
 from core.views import safe_next
-from . import data
+from . import data, daily, leaving
 from .forms import (PlanCheckoutForm, AccountForm, MemberProfileForm, PaymentRequestForm, PhotoForm, PreferencesForm, PrivacyForm, ProfileSettingsForm, SettingsPrefsForm,
                     TicketForm, NotifyForm, AppearanceForm, VerificationForm)
 
@@ -48,7 +48,10 @@ def plan_ended(request, me):
 def page(request, template, ctx, nav, **opts):
     me = ctx.get("me") or me_or_create(request)
     plan_ended(request, me)
-    if me.status != "active" and nav not in ("help", "settings"):   # suspended / rejected accounts only reach support and settings
+    if me.is_leaving:                                                # waiting to be deleted: only the page that offers to keep it
+        template, ctx, nav = "members/deleting_account.html", {"me": me, "delete_on": leaving.when(me),
+                                                               "days_left": max((me.delete_after - timezone.now()).days, 0) if me.delete_after else 0}, "leaving"
+    elif me.status != "active" and nav not in ("help", "settings"):   # suspended / rejected accounts only reach support and settings
         template, ctx, nav = "members/blocked_account.html", {"me": me}, "blocked"
     base = {"site": SiteSetting.load(), "me": me, "nav": nav, "header_nav": opts.get("header", "main"), **data.counts(request.user, me),
             "msg_why": message_block_en(me), "call_why": call_block_en(me),       # what the member cards may offer today
@@ -70,6 +73,7 @@ def decorate(members, request, me):
 
 def visible(qs, request, me):
     qs = qs.filter(status="active").exclude(pk=me.pk).exclude(pk__in=data.blocked_ids(request.user)).exclude(profile_visibility="hidden")
+    qs = qs.exclude(gender=me.gender)                              # members see only the other gender (client's request)
     if me.user_id: qs = qs.exclude(user__blocks__member=me)        # people who blocked me
     if not me.verified: qs = qs.exclude(profile_visibility="verified")
     if not me.is_premium: qs = qs.exclude(profile_visibility="premium")
@@ -88,14 +92,14 @@ def dashboard(request):
     perks = list(PremiumPerk.objects.all()[:6])
     return page(request, "members/dashboard.html", {"me": me, "comp": comp, "acts": acts, "perks": perks,
         "verify_pending": None if me.verified else verify_pending(request.user),
-        "suggested": decorate(data.suggestions(request.user, me, 8), request, me),
+        "suggested": decorate(daily.today(request.user, me) if daily.limited(request.user) else data.suggestions(request.user, me, 8), request, me),
         "events": Event.objects.filter(date__gte=date.today()).order_by("date")[:3]}, "dashboard", header="notify", hide_events_nav=True)
 
 # ---------- find a match ----------
 @login_required
 def find(request):
     me, g = me_or_create(request), request.GET
-    seek = g.get("seek") or ("F" if me.gender == "M" else "M")
+    seek = "F" if me.gender == "M" else "M"                       # always the other gender
     qs = visible(Member.objects.filter(show_in_search=True), request, me).filter(gender=seek)
     a_min = int(g.get("age_min") or me.pref_age_min or 20); a_max = int(g.get("age_max") or me.pref_age_max or 40)
     qs = qs.filter(age__gte=a_min, age__lte=a_max if a_max < 60 else 120)
@@ -112,15 +116,21 @@ def find(request):
     if g.get("verified") == "1": qs = qs.filter(verified=True)
     if g.get("online") == "1": qs = qs.filter(show_online=True, last_seen__gte=timezone.now() - timedelta(minutes=5))
     sort = g.get("sort", "newest")
-    qs = qs.order_by({"newest": "-joined", "age": "age", "compat": "-compatibility", "active": "-last_seen"}.get(sort, "-joined"), "pk")
+    qs, pref = data.by_preference(qs, me) if not (g.get("city") or g.get("country")) else (qs, False)   # preferred place first
+    qs = qs.order_by(*(["pref_place"] if pref else []), {"newest": "-joined", "age": "age", "compat": "-compatibility", "active": "-last_seen"}.get(sort, "-joined"), "pk")
     if "page" not in g and any(g.get(k) for k in ("q", "country", "city", "marital", "education", "profession", "practice", "body", "age_min")):
         parts = ([f"\u201c{g['q']}\u201d"] if g.get("q") else []) + [f"{g.get('age_min')}-{g.get('age_max', '')} yrs"] * bool(g.get("age_min"))
         if g.get("country") in COUNTRY_CODES: parts.append(country_name(g["country"]))
         parts += [str(dict(Member.MARITAL + Member.PRACTICE).get(g[k], g[k])) for k in ("city", "marital", "education", "profession", "practice", "body") if g.get(k)]  # labels are lazy translations
         SearchLog.objects.create(user=request.user, results=qs.count(), summary=", ".join(parts)[:200])
+    limit = daily.limited(request.user)
+    if limit:   # only today's 5 people (members/daily.py), whatever the filters say
+        ids = daily.today_ids(request.user, me)
+        found = Member.objects.in_bulk(ids)
+        qs = [found[pk] for pk in ids if pk in found]
     pg = Paginator(qs, 20).get_page(g.get("page"))
     params = g.copy(); params.pop("page", None)
-    return page(request, "members/find.html", {"me": me, "page": pg, "members": decorate(pg.object_list, request, me), "f": g, "seek": seek,
+    return page(request, "members/find.html", {"daily": limit, "daily_n": daily.per_day(),"me": me, "page": pg, "members": decorate(pg.object_list, request, me), "f": g, "seek": seek,
         "a_min": a_min, "a_max": a_max, "locations": LOCATIONS, "countries": country_choices(), "marital": Member.MARITAL, "practice": Member.PRACTICE,
         "educations": ["Primary", "Secondary", "Certificate", "Diploma", "Bachelor", "Master", "PhD"],
         "professions": sorted(set(Member.objects.exclude(occupation="").values_list("occupation", flat=True)))[:40],
@@ -138,10 +148,10 @@ def matches(request):
     # three id lists answer every tab and its count (instead of a COUNT query per tab)
     mine, theirs = set(data.i_liked(request.user).values_list("pk", flat=True)), set(data.liked_me(me).values_list("pk", flat=True))
     sets = {"all": mine | theirs, "mutual": mine & theirs, "liked_you": theirs, "you_liked": mine,
-            "shortlisted": set(Member.objects.filter(shortlisted_by__user=request.user).values_list("pk", flat=True))}
+            "shortlisted": set(Member.objects.filter(shortlisted_by__user=request.user).exclude(status="deleting").values_list("pk", flat=True))}
     n = {k: len(v) for k, v in sets.items()}
     tab = g.get("tab") if g.get("tab") in sets else "all"
-    qs = Member.objects.filter(pk__in=sets[tab]).exclude(pk__in=data.blocked_ids(request.user))
+    qs = Member.objects.filter(pk__in=sets[tab]).exclude(pk__in=data.blocked_ids(request.user)).exclude(gender=me.gender)
     if g.get("show") == "online": qs = qs.filter(show_online=True, last_seen__gte=timezone.now() - timedelta(minutes=5))
     if g.get("show") == "verified": qs = qs.filter(verified=True)
     qs = filter_place(qs, g)
@@ -157,7 +167,8 @@ def conversations(user, me):
     q = Q(sender=user) | Q(to=me)
     for msg in Message.objects.filter(q).select_related("to", "sender__member").order_by("-created"):
         other = msg.to if msg.sender_id == user.id else getattr(msg.sender, "member", None)
-        if other is None or other == me: continue
+        if other is None or other == me or other.is_leaving: continue      # an account waiting to be deleted is hidden
+        if me.same_gender(other): continue                                  # only the other gender
         c = convos.setdefault(other.pk, {"member": other, "last": msg, "unread": 0})
         if msg.to_id == me.pk and not msg.read: c["unread"] += 1
     states = {s.member_id: s for s in ConversationState.objects.filter(user=user)}
@@ -173,14 +184,16 @@ def message_block_en(me, other=None):
     still answer whoever wrote to you, one answer for each message they send.
     """
     if me is None or not me.profile_complete: return _l("Complete your profile before sending messages.")
+    if me.same_gender(other): return _l("You can't message this member.")
     has_plan = me.allowance("daily_messages") != 0
+    if not has_plan and me.free_messages_left: return ""          # the one-time free messages after the trial
     sent, got = Message.thread_counts(me.user, other) if other is not None else (0, 0)
     if other is not None and (sent or got):                       # the conversation is already going
         if has_plan or sent < got: return ""
         return f"You have answered their message. Wait for {other.first_name} to write again, or upgrade to write whenever you like."
     if not has_plan:
         if me.trial_over:
-            return _l("Your 7-day free trial has ended. Choose a package to keep starting conversations - answering someone is always free.")
+            return _l("Your 3-day free trial has ended. Choose a package to keep starting conversations - answering someone is always free.")
         return _l("Your plan cannot start a conversation. Upgrade to write first - answering someone is always free.")
     if me.on_trial and me.messages_left == 0:
         return _l("Your free trial lets you start conversations with 5 people, and you have reached them. Choose a package to write to more.")
@@ -192,13 +205,23 @@ def call_block_en(me):
     """Why this member may not place a call right now, or "" when they may."""
     if me is None or not me.profile_complete: return _l("Complete your profile before calling.")
     if me.call_allowance == 0:
-        if me.trial_over: return _l("Your 7-day free trial has ended. Choose a package to keep calling.")
+        if me.trial_over: return _l("Your 3-day free trial has ended. Choose a package to keep calling.")
         return _l("Your plan does not include calls. Upgrade to call other members.")
     if me.on_trial and me.call_seconds_left == 0:
         return _l("You have used today's free hour of calls. It starts again at midnight, or choose a package.")
+    if me.free_calls and me.call_seconds_left == 0:
+        return _l("You have used your free call minutes. Choose a package to keep calling.")
     if me.call_seconds_left == 0:
-        return _l("You have used all the call minutes on your plan. Renew or upgrade to call again.")
+        return spent_text(me)
     return ""
+
+def spent_text(me):
+    """A paid plan's weekly call minutes are used up: say when they come back."""
+    back = me.calls_back_at
+    if back is None: return _("You have used all the call minutes on your plan. Renew or upgrade to call again.")
+    from django.utils.formats import date_format
+    return _("You have used this week's call minutes. They come back on %(when)s, or upgrade for more.") % {
+        "when": date_format(timezone.localtime(back), "j M, H:i")}
 
 def messages_page(request, pk=None):
     me, g = me_or_create(request), request.GET
@@ -213,9 +236,10 @@ def messages_page(request, pk=None):
     if g.get("q"):
         q = g["q"].lower(); shown = [c for c in shown if q in c["member"].name.lower() or q in c["last"].preview.lower()]
     other = Member.objects.filter(pk=pk).first() if pk else (shown[0]["member"] if shown else None)
-    if pk and other is None:   # e.g. an old notification about someone who has since deleted their account
+    if pk and (other is None or other.is_leaving or me.same_gender(other)):   # e.g. an old notification about someone who has since deleted their account
         messages.info(request, _("This member is no longer on Sakinah."))
         return redirect("m_messages")
+    if pk and not daily.may_see(request.user, me, other): return redirect("member", pk=other.pk)   # shows the daily-limit page
     form = ConversationForm(request.POST or None, request.FILES or None)
     if other and request.method == "POST":
         if other.pk in blocked or (other.user_id and Block.objects.filter(user=other.user, member=me).exists()):
@@ -226,9 +250,11 @@ def messages_page(request, pk=None):
             messages.error(request, message_block_en(me, other))
         elif form.is_valid():
             d = form.cleaned_data
+            free = me.needs_free_message(other)
             msg = Message.objects.create(sender=request.user, to=other, body=d["body"], image=d.get("image"), audio=d.get("voice"),
                                          duration=min(d.get("duration") or 0, 120) if d.get("voice") else 0,
                                          opens=Message.starts_conversation(request.user, other))
+            if free: me.spend_free_message()
             if other.user_id and other.notify_messages:
                 Notification.objects.create(user=other.user, title=f"New {'voice message' if d.get('voice') else 'message'} from {me.name}",
                                             link=reverse("m_messages_with", args=[me.pk]))
@@ -398,7 +424,7 @@ def views(request):
     tab = g.get("tab", "all")
     qs = data.period_filter(base, "created", {"recent": "7", "month": "month", "90": "90"}.get(tab, ""))
     rows = (qs.values("viewer").annotate(last=Max("created"), n=Count("id")).order_by("-last"))
-    viewers = {m.user_id: m for m in Member.objects.filter(user__in=[r["viewer"] for r in rows])}
+    viewers = {m.user_id: m for m in Member.objects.filter(user__in=[r["viewer"] for r in rows]).exclude(status="deleting").exclude(gender=me.gender)}
     if g.get("show") == "verified": viewers = {k: v for k, v in viewers.items() if v.verified}
     if g.get("show") == "premium": viewers = {k: v for k, v in viewers.items() if v.is_premium}
     if g.get("city"): viewers = {k: v for k, v in viewers.items() if v.city == g["city"]}
@@ -413,7 +439,7 @@ def views(request):
     counts = dict(base.values_list("viewer").annotate(n=Count("id")).order_by())   # one grouped query instead of two per viewer
     summary = [("eye", _l("Total Profile Views"), pc["n_all"]), ("cal", _l("This Week"), pc["n_7"]), ("cal", _l("This Month"), pc["n_month"]),
                ("cal", _l("Last 3 Months"), pc["n_90"]), ("people", _l("Unique Visitors"), len(counts))]
-    top = sorted(Member.objects.filter(user__in=counts.keys()), key=lambda m: -counts[m.user_id])[:5]
+    top = sorted(Member.objects.filter(user__in=counts.keys()).exclude(status="deleting").exclude(gender=me.gender), key=lambda m: -counts[m.user_id])[:5]
     for m in top: m.view_count = counts[m.user_id]
     return page(request, "members/views.html", {"me": me, "members": decorate(items, request, me), "tab": tab, "f": g, "summary": summary, "top": top,
         "tabs": [("all", _l("All Views"), pc["n_all"], "eye"), ("recent", _l("Recent (7 days)"), pc["n_7"], "cal"),
@@ -474,6 +500,7 @@ def activity_feed(user, me, kind="all", limit=40):
     if kind in ("all", "search"):
         for s in SearchLog.objects.filter(user=user)[:limit]:
             items.append({"t": s.created, "kind": "search", "icon": "search", "color": "#0f5a39", "m": None, "text": s.summary or _l("All members"), "n": s.results})
+    items = [i for i in items if not (i["m"] and i["m"].is_leaving)]   # accounts waiting to be deleted are hidden
     return sorted(items, key=lambda i: i["t"], reverse=True)[:limit]
 
 def nice_ticks(top):
@@ -513,7 +540,7 @@ def activity(request):
     found = Member.objects.in_bulk([pk for pk, _ in top])
     for pk, s in top:
         m = found.get(pk)
-        if not m: continue
+        if not m or m.is_leaving or me.same_gender(m): continue
         best = max(("views", "eye", "view"), ("likes", "heart", "like"), ("msgs", "chat", "message"), key=lambda k: s[k[0]])
         m.top_icon, m.top_text = best[1], f"{s[best[0]]} {best[2]}{'s' if s[best[0]] != 1 else ''}"
         tops.append(m)
@@ -570,19 +597,21 @@ def event_save(request, pk):
 
 # ---------- membership ----------
 PLAN_STYLE = ["basic", "silver", "gold", "platinum", "tanzanite"]
+PLAN_NAME_STYLE = {"bronze": "bronze"}   # renamed plans keep a colour of their own
 
 @login_required
 def membership(request):
     me, tab = me_or_create(request), request.GET.get("tab", "plans")
-    if not data.packages_open(me):   # no packages and no payment buttons until the profile is at 85%
+    if not data.packages_open(me):   # no packages and no payment buttons until the profile is at PACKAGES_PCT (92%)
         comp = data.completion(me)
         return page(request, "members/membership_locked.html", {"me": me, "comp": comp, "need": data.PACKAGES_PCT,
             "gap": max(data.PACKAGES_PCT - comp["pct"], 0), "welcome": "welcome" in request.GET}, "membership",
             search_hint=_l("Search members, events, topics..."))
     plans = list(Plan.objects.all())
     for i, p in enumerate(plans):   # style by name when it is one of the mockup tiers, otherwise by rank
-        p.style = "ps-" + (p.name.lower() if p.name.lower() in PLAN_STYLE else PLAN_STYLE[min(i, 4)])
-        p.icon_n = PLAN_STYLE.index(p.style[3:]) + 1
+        n = p.name.lower()
+        p.style = "ps-" + (PLAN_NAME_STYLE.get(n) or (n if n in PLAN_STYLE else PLAN_STYLE[min(i, 4)]))
+        p.icon_n = 1 if n in PLAN_NAME_STYLE else PLAN_STYLE.index(p.style[3:]) + 1
     from core import pesapal
     online = pesapal.configured()
     for p in Payment.objects.filter(user=request.user, status="pending", gateway="pesapal").exclude(tracking_id="")[:3]:
@@ -650,7 +679,7 @@ def safety(request):
         return redirect(reverse("m_safety") + (f"?tab={tab}" if tab != "overview" else ""))
     report = TicketForm(initial={"subject": request.GET.get("subject", "")})
     return page(request, "members/safety.html", {"me": me, "form": form, "tab": tab, "report": report,
-        "blocked": Block.objects.filter(user=request.user).select_related("member")}, "safety")
+        "blocked": Block.objects.filter(user=request.user).exclude(member__status="deleting").select_related("member")}, "safety")
 
 @login_required
 @require_POST
@@ -745,9 +774,29 @@ def delete_account(request):
         messages.error(request, _("Password is incorrect. Your account was not deleted.")); return redirect(reverse("m_settings") + "#actions")
     if request.user.is_staff:
         messages.error(request, _("Staff accounts can't be deleted here.")); return redirect("m_settings")
-    user = request.user; logout(request); user.delete()
-    messages.success(request, _("Your account and profile were deleted. Kwaheri."))
+    me = me_or_create(request)
+    me.schedule_deletion()                      # hidden from everyone now, removed for good after 30 days (members/leaving.py)
+    leaving.tell(me)
+    user = request.user; logout(request); leaving.end_sessions(user)
+    messages.success(request, _("Your account will be deleted for good on %(date)s. Until then it is hidden from all members. "
+                                "Changed your mind? Sign in before that day and choose Keep my account.") % {"date": leaving.when(me)})
     return redirect("home")
+
+@login_required
+def leaving_page(request):
+    """Where an account waiting for deletion lands after signing in: the day it goes, and a way to keep it."""
+    me = me_or_create(request)
+    if not me.is_leaving: return redirect("m_dashboard")
+    return page(request, "members/deleting_account.html", {"me": me}, "leaving")   # page() fills in the day
+
+@login_required
+@require_POST
+def keep_account(request):
+    me = me_or_create(request)
+    if me.is_leaving:
+        me.cancel_deletion()
+        messages.success(request, _("Welcome back! Your account will not be deleted."))
+    return redirect("m_dashboard")
 
 # ---------- help & support ----------
 FAQ = [("user", "#b4233f", _l("Getting Started"), _l("Learn how to create an account, complete your profile and start searching."), [
@@ -768,7 +817,7 @@ FAQ = [("user", "#b4233f", _l("Getting Started"), _l("Learn how to create an acc
        ("wrench", "#2563eb", _l("Technical Support"), _l("Help with login, password, errors and other technical issues."), [
           (_l("I forgot my password"), _l("Use 'Forgot password?' on the login page to get a reset link by email.")),
           (_l("The site is not working"), _l("Refresh the page or try another browser. If it continues, submit a ticket below."))]),
-       ("people", "#d61f45", _l("Community Guidelines"), _l("Our rules for a respectful and Islamic community."), [
+       ("people", "#d61f45", _l("Community Guidelines"), _l("Our rules for a respectful community that keeps faith and religious values."), [
           (_l("What is not allowed?"), _l("Fake profiles, inappropriate photos, harassment, asking for money and sharing contact details too early.")),
           (_l("What happens when I report someone?"), _l("Our team reviews every report privately and may warn or remove the member."))])]
 
@@ -833,7 +882,7 @@ def setup(request, key=None):
     return resp
 
 def _setup(request, key=None):
-    """One step at a time (members/setup.py). The four required steps (80%) come first, in order, and cannot be skipped;
+    """One step at a time (members/setup.py). The four required steps (90%) come first, in order, and cannot be skipped;
     the optional ones open after them and have a Skip button. Opening it without a step goes to the one to do now."""
     from . import setup as S
     me = me_or_create(request)
@@ -889,7 +938,7 @@ def _setup(request, key=None):
         "party": request.session.pop("setup_party", None)}, "profile")
 
 def setup_next(request, me, key, before):
-    """After a step: celebrate the 80% and 85% marks when they are passed, then go on to the next step to do."""
+    """After a step: celebrate the 90% and 92% marks when they are passed, then go on to the next step to do."""
     from . import setup as S
     me.refresh_from_db()
     if data.check_complete(me):

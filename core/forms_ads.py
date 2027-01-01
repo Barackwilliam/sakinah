@@ -3,6 +3,7 @@ from django import forms
 from django.utils.translation import gettext_lazy as _l
 from .forms import CITY
 from .models import AdOrder, AdPackage, Payment, ServiceCategory
+from .models_ads import EXTRA_PHOTOS
 
 PRICE_UNITS = [("Starting price", _l("Starting price")), ("Fixed price", _l("Fixed price")), ("Per Item", _l("Per item")),
                ("Per Month", _l("Per month")), ("Per Event / Day", _l("Per event / day")), ("Per Person", _l("Per person")),
@@ -20,7 +21,7 @@ class AdOrderForm(forms.ModelForm):
     class Meta:
         model = AdOrder
         fields = ["package", "business_name", "contact_name", "phone", "email", "category", "city", "title", "description",
-                  "price", "price_unit", "negotiable", "image", "photo2", "photo3", "photo4"]
+                  "price", "price_unit", "negotiable", "image", *EXTRA_PHOTOS, "video_url", "link"]
         labels = {"category": _l("Category"), "description": _l("Describe your advert"), "price": _l("Price (TSh)")}
         widgets = {
             "business_name": forms.TextInput(attrs={"placeholder": _l("e.g. Al-Noor Events"), "autocomplete": "organization"}),
@@ -31,8 +32,10 @@ class AdOrderForm(forms.ModelForm):
             "description": forms.Textarea(attrs={"rows": 6, "maxlength": 2000,
                                                  "placeholder": _l("What you offer, what is included, where you are and why customers choose you.")}),
             "price": forms.NumberInput(attrs={"placeholder": _l("e.g. 500000"), "min": 0, "inputmode": "numeric"}),
-            "image": forms.ClearableFileInput(attrs={"accept": "image/*"}), "photo2": forms.ClearableFileInput(attrs={"accept": "image/*"}),
-            "photo3": forms.ClearableFileInput(attrs={"accept": "image/*"}), "photo4": forms.ClearableFileInput(attrs={"accept": "image/*"}),
+            "image": forms.ClearableFileInput(attrs={"accept": "image/*"}),
+            **{f: forms.ClearableFileInput(attrs={"accept": "image/*"}) for f in EXTRA_PHOTOS},
+            "video_url": forms.URLInput(attrs={"placeholder": _l("e.g. https://youtu.be/..."), "inputmode": "url"}),
+            "link": forms.TextInput(attrs={"placeholder": _l("e.g. https://yourshop.co.tz or 0712 345 678")}),
         }
 
     def __init__(self, *a, **kw):
@@ -47,15 +50,23 @@ class AdOrderForm(forms.ModelForm):
 
     def clean(self):
         d = super().clean()
-        for f in ("image", "photo2", "photo3", "photo4"):
+        for f in ("image", *EXTRA_PHOTOS):
             p = d.get(f)
             if p and getattr(p, "size", 0) > MAX_PHOTO_MB * 1024 * 1024:
                 self.add_error(f, _l("Photos can be up to 8 MB each."))
         pkg = d.get("package")
-        if pkg:   # photos beyond what the package allows are simply not kept
-            for i, f in enumerate(("photo2", "photo3", "photo4"), start=2):
+        if pkg:   # photos, video and link beyond what the package includes are simply not kept
+            for i, f in enumerate(EXTRA_PHOTOS, start=2):
                 if i > pkg.max_photos: d[f] = None
+            if not pkg.video: d["video_url"] = ""
+            if not pkg.link: d["link"] = ""
         return d
+
+    def clean_link(self):
+        l = (self.cleaned_data.get("link") or "").strip()
+        digits = "".join(c for c in l if c.isdigit())
+        if not l or l.lower().startswith(("http://", "https://")) or "." in l or 9 <= len(digits) <= 15: return l
+        raise forms.ValidationError(_l("Enter a website address or a WhatsApp number."))
 
 
 class AdPaymentForm(forms.Form):

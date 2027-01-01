@@ -94,3 +94,34 @@ html{scroll-behavior:smooth}
 .ab-join small{display:block;margin-top:16px;color:#f3d27a;font:italic 600 15px var(--serif)}
 @media(max-width:960px){.ab-offer{grid-template-columns:repeat(2,minmax(0,1fr))}.ab-values{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.ab-wrap{padding:0 16px;margin-top:-30px}.ab-mv,.ab-values,.ab-offer{grid-template-columns:1fr}.ab-intro,.ab-commit{padding:24px 20px!important}}
+
+/* ===== Christian marriage guidelines (/christian-marriage/) ===== */
+.cm-hero-in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:36px;align-items:center;padding-bottom:84px}
+.cm-frame{margin:0;border-radius:22px;overflow:hidden;border:2px solid #d4a62a;box-shadow:0 0 0 5px rgba(255,255,255,.12),0 20px 50px rgba(0,0,0,.25);aspect-ratio:4/3}
+.cm-frame img{width:100%;height:100%;object-fit:cover;object-position:center 35%;display:block}
+.cm-wrap{margin-top:-44px}
+.cm-values{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.cm-values .lx-card{text-align:center;padding:22px 18px}
+.cm-values .ab-ic{margin:0 auto 12px}
+.cm-values b{display:block;font:700 19px var(--serif);color:var(--green)}.cm-values p{color:#4a4f5c;font-size:14.5px;line-height:1.55;margin-top:4px}
+.cm-values .lx-card:nth-child(even) .ab-ic{background:linear-gradient(135deg,#e8177c,#cb126c)}
+.cm-quote{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);overflow:hidden;padding:0!important}
+.cm-quote img{width:100%;height:100%;min-height:300px;object-fit:cover;object-position:center 30%;display:block}
+.cm-quote>div{padding:34px 36px;display:flex;flex-direction:column;justify-content:center;text-align:center;background:linear-gradient(160deg,#fff,#eefdf2)}
+.cm-label{font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mag)}
+.cm-quote .ab-quote{margin:12px auto 4px}
+.cm-quote blockquote{font:600 clamp(20px,2.4vw,27px)/1.45 var(--serif);color:var(--green);margin:0}
+.cm-quote cite{display:block;font:700 15px var(--sans);font-style:normal;color:#8a6410;margin-top:10px}
+.cm-motto{margin-top:22px;padding:12px 16px;border-radius:14px;background:var(--mag);color:#fff;font:600 16px/1.45 var(--serif);box-shadow:0 0 0 2px #fff,0 0 0 3.5px #d4a62a}
+.cm-motto b{color:#f3d27a}
+.cm-body{display:grid;grid-template-columns:330px minmax(0,1fr);gap:24px;align-items:start}
+.cm-side{position:sticky;top:96px;border-radius:22px;overflow:hidden;border:1.5px solid rgba(212,166,42,.7);box-shadow:0 0 0 4px #fff,0 0 0 5px rgba(212,166,42,.3),0 18px 48px rgba(0,51,12,.10)}
+.cm-side img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:52% center;display:block}
+.lg-list li b{color:var(--green)}
+.cm-ref{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px!important;padding:10px 14px;border-radius:12px;background:#fffbf2;border:1px dashed rgba(212,166,42,.8);font-size:15px!important}
+.cm-ref svg{width:18px;height:18px;color:#b8861b;flex:none}.cm-ref b{color:#8a6410}
+@media(max-width:960px){.cm-hero-in{grid-template-columns:1fr;gap:24px}.cm-frame{max-width:560px}.cm-values{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cm-body{grid-template-columns:1fr}.cm-side{position:static}.cm-side img{aspect-ratio:16/10;object-position:center 30%}}
+@media(max-width:680px){.cm-quote{grid-template-columns:1fr}.cm-quote img{min-height:0;aspect-ratio:16/10}}
+@media(max-width:560px){.cm-hero-in{padding-bottom:64px}.cm-values{gap:12px}.cm-values .lx-card{padding:16px 12px}.cm-values b{font-size:17px}.cm-values p{font-size:13.5px}
+  .cm-quote>div{padding:24px 18px}}

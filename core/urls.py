@@ -19,6 +19,7 @@ urlpatterns = [
     path("terms/", views_legal.terms, name="terms"),
     path("privacy/", views_legal.privacy, name="privacy"),
     path("safety/", views_legal.safety, name="safety"),
+    path("christian-marriage/", views_legal.christian_marriage, name="christian_marriage"),
     path("support/", views_support.support_page, name="support"),
     path("support/t/<str:token>/", views_support.ticket, name="ticket"),
     path("account/verify-email/", views_verify.verify_email, name="verify_email"),

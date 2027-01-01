@@ -1,7 +1,8 @@
 {% extends "base.html" %}{% load i18n %}{% block title %}{% blocktranslate with brand=site.brand %}Find a Match - {{ brand }}{% endblocktranslate %}{% endblock %}
 {% block content %}<div class="wrap page">
-  <div class="sec-h"><div><h2>{% translate "Find a Match" %}</h2><p>{% blocktranslate count v_count=page.paginator.count %}{{ v_count }} member found{% plural %}{{ v_count }} members found{% endblocktranslate %}</p></div>
+  <div class="sec-h"><div><h2>{% translate "Find a Match" %}</h2>{% if not daily %}<p>{% blocktranslate count v_count=page.paginator.count %}{{ v_count }} member found{% plural %}{{ v_count }} members found{% endblocktranslate %}</p>{% endif %}</div>
     {% if user.is_authenticated %}<a class="more" href="{% url 'my_likes' %}">{% translate "My Likes" %} <svg><use href="{{ icons }}#i-arrow"/></svg></a>{% endif %}</div>
+  {% if not daily %}
   <button type="button" class="flt-tog" aria-expanded="false" aria-controls="flt"><svg><use href="{{ icons }}#i-filter"/></svg>{% translate "Filters" %}{% if n_filters %}<b>{{ n_filters }}</b>{% endif %}<svg class="flt-chev"><use href="{{ icons }}#i-chev-d"/></svg></button>
   <form class="search filters" method="get" id="flt">
     <label>{% translate "Looking for a" %}<div class="sel"><svg><use href="{{ icons }}#i-user"/></svg><select name="seek"><option value="">{% translate "Anyone" %}</option><option value="M" {% if seek == 'M' %}selected{% endif %}>{% translate "Man" %}</option><option value="F" {% if seek == 'F' %}selected{% endif %}>{% translate "Woman" %}</option></select></div></label>
@@ -11,12 +12,13 @@
     <label>{% translate "Religion" %}<div class="sel"><svg><use href="{{ icons }}#i-moon"/></svg><select name="religion"><option value="">{% translate "Any" %}</option>{% for v, l in religions %}<option value="{{ v }}" {% if f.religion == v %}selected{% endif %}>{{ l }}</option>{% endfor %}</select></div></label>
     <label class="chk"><input type="checkbox" name="verified" value="1" {% if f.verified %}checked{% endif %}> {% translate "Verified only" %}</label>
     <button class="btn btn-s"><svg><use href="{{ icons }}#i-search"/></svg>{% translate "Search" %}</button>
-  </form>
+  </form>{% endif %}
   {% if page %}<div class="pgrid">{% for m in page %}{% include "partials/profile_card.html" %}{% endfor %}</div>
   {% if page.has_other_pages %}<nav class="pager">
     {% if page.has_previous %}<a class="btn btn-o xs" href="?{{ qs }}&page={{ page.previous_page_number }}">{% translate "&lsaquo; Previous" %}</a>{% endif %}
     <span>{% blocktranslate with number=page.number num_pages=page.paginator.num_pages %}Page {{ number }} of {{ num_pages }}{% endblocktranslate %}</span>
     {% if page.has_next %}<a class="btn btn-o xs" href="?{{ qs }}&page={{ page.next_page_number }}">{% translate "Next &rsaquo;" %}</a>{% endif %}</nav>{% endif %}
+  {% elif daily %}<p class="empty">{% translate "There is nobody new to show you today. Come back tomorrow." %}</p>
   {% else %}<p class="empty">{% translate "No members match these filters yet. Try widening your search." %}</p>{% endif %}
 </div>{% endblock %}
 {% block scripts %}<script>

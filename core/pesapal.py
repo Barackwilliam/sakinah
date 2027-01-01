@@ -104,6 +104,8 @@ def checkout(payment, request, email="", phone="", name=""):
         raise PesapalError("Pesapal did not return a checkout page.")
     payment.tracking_id, payment.checkout_url = body["order_tracking_id"], body["redirect_url"][:500]
     payment.save(update_fields=["tracking_id", "checkout_url"])
+    from . import meta_capi
+    meta_capi.remember_payer(payment, request)   # the payer's browser, for the Meta Purchase event
     return body["redirect_url"]
 
 
@@ -145,5 +147,7 @@ def complete(payment, request=None, reference="", method=""):
             m = payment.user.member
             Notification.objects.create(user=payment.user, title=f"{payment.plan.name} plan activated", link=reverse("m_membership"),
                                         body=f"Thank you! Your {payment.plan.name} plan is active until {m.premium_until:%d %b %Y}.")
+        from . import meta_capi
+        meta_capi.purchase(payment, request)   # sent to Meta after the commit, on a background thread
     log.info("Pesapal payment %s completed at %s", payment.invoice_no, timezone.now())
     return True

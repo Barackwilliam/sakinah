@@ -184,11 +184,11 @@ class Plans(Resource):
                       widgets={"features": AREA(8)},
                       help={"features": _l("One feature per line. Start a line with - for a feature the plan does NOT include. Write 'All Silver features' to include the previous plan."),
                             "daily_messages": _l("Messages this plan may send in 24 hours. 0 = none, -1 = unlimited."),
-                            "call_minutes": _l("Voice and video call minutes for each month of the plan. 0 = none, -1 = unlimited.")})
+                            "call_minutes": _l("Voice and video call minutes for each week of the plan. 0 = none, -1 = unlimited.")})
     search, ordering = ["name"], ["order", "pk"]
     columns = [("", thumb("icon")), (_l("Plan"), bold("name", lambda o: o.tagline)), (_l("Price"), lambda o: f"TSh {o.price:,} {o.period}"),
                (_l("Allowance"), lambda o: f"{_l('Unlimited') if o.daily_messages < 0 else o.daily_messages} messages a day · "
-                                     f"{_l('Unlimited') if o.call_minutes < 0 else str(o.call_minutes) + ' min'} calls"),
+                                     f"{_l('Unlimited') if o.call_minutes < 0 else str(o.call_minutes) + ' min'} calls a week"),
                (_l("Active members"), lambda o: o.members.filter(premium_until__gte=date.today()).count() if o.price else "—"),
                (_l("Most popular"), yesno("popular", _l("Yes"), "—"))]
 
@@ -320,7 +320,7 @@ class Inquiries(Resource):
 class Adverts(Resource):
     title, icon, nav, model = _l("Adverts"), "i-mega", "marketing", Advert
     form = model_form(Advert, ["title", "slug", "category", "vendor", "city", "price", "price_unit", "negotiable", "image", "description", "highlights",
-                               "includes", "extras", "availability", "details", "map_query", "featured", "active", "expires", "package"],
+                               "includes", "extras", "availability", "details", "map_query", "video_url", "link", "featured", "active", "expires", "package"],
                       widgets={"expires": DATE, "description": AREA(5), "highlights": AREA(3), "includes": AREA(3), "extras": AREA(3), "details": AREA(3)}, slug_from="title")
     search = ["title", "city", "vendor__name"]
     filters = [("category", _l("All categories"), lambda: [(str(c.pk), c.name) for c in ServiceCategory.objects.all()], lambda qs, v: qs.filter(category_id=v)),
@@ -361,7 +361,8 @@ AD_TONES = {"awaiting_payment": "warn", "paid": "info", "live": "ok", "rejected"
 class AdOrders(Resource):
     title, icon, nav, model = _l("Advert Requests"), "i-mega", "marketing", AdOrder
     form = model_form(AdOrder, ["package", "business_name", "contact_name", "phone", "email", "category", "city", "title", "description",
-                                "price", "price_unit", "negotiable", "image", "photo2", "photo3", "photo4", "admin_note"],
+                                "price", "price_unit", "negotiable", "image", "photo2", "photo3", "photo4", "photo5", "photo6", "photo7",
+                                "photo8", "photo9", "photo10", "video_url", "link", "admin_note"],
                       widgets={"description": AREA(5), "admin_note": AREA(3)})
     can_add = False
     note = _l("Vendors who used Advertise with us. Confirm the payment to publish the advert; it then runs for the package's days.")
@@ -380,7 +381,8 @@ class AdOrders(Resource):
 @register("ad-packages")
 class AdPackages(Resource):
     title, icon, nav, model = _l("Advert Packages"), "i-tag", "marketing", AdPackage
-    form = model_form(AdPackage, ["name", "slug", "tagline", "price", "days", "max_photos", "features", "featured", "home_page", "popular", "active", "order"],
+    form = model_form(AdPackage, ["name", "slug", "tagline", "price", "days", "max_photos", "features", "featured", "home_page", "popular",
+                                    "video", "link", "gold_badge", "active", "order"],
                       widgets={"features": AREA(6)})
     note = _l("The packages vendors choose on the Advertise with us page.")
     search, ordering = ["name"], ["order", "price"]
@@ -415,15 +417,42 @@ def pause_banner(o, r):
     if o.status != "live": return "is not live"
     o.status = "paused"; o.save(update_fields=["status"]); return "is paused"
 
+class BannerStaffForm(forms.ModelForm):
+    """A banner our team puts up itself, e.g. one a business paid for by phone or in cash: it goes live as soon as it is
+    saved, for the place's days unless dates are given. The picture is cropped to the place's size, like advertisers' own."""
+    class Meta:
+        model = BannerOrder
+        fields = ["slot", "business_name", "title", "link", "image", "starts", "expires", "admin_note"]
+        widgets = {"starts": DATE, "expires": DATE, "admin_note": AREA(3)}
+        labels = {"starts": _l("First day")}
+        help_texts = {"starts": _l("Leave empty to start today."),
+                      "expires": _l("Leave empty to run for the place's number of days."),
+                      "image": _l("Home page places: 1200 × 300 px. Another size is cropped to fit.")}
+    def clean_link(self):
+        from core.forms_ads import BannerOrderForm
+        return BannerOrderForm.clean_link(self)
+    def save(self, commit=True):
+        from datetime import timedelta
+        from core.forms_ads import fit_banner
+        o = super().save(commit=False)
+        if "image" in self.changed_data and self.cleaned_data.get("image"):
+            o.image = fit_banner(self.cleaned_data["image"], o.slot.size)
+        if o.pk is None:                                          # new: live at once
+            o.starts = o.starts or timezone.localdate()
+            o.expires = o.expires or o.starts + timedelta(days=o.slot.run_days - 1)
+            o.status, o.published = "live", timezone.now()
+        if commit: o.save()
+        return o
+pretty_files(BannerStaffForm)
+
 BANNER_TONES = {"awaiting_payment": "warn", "review": "info", "live": "ok", "paused": "mut", "rejected": "bad"}
 
 @register("banners")
 class Banners(Resource):
     title, icon, nav, model = _l("Banners"), "i-image", "marketing", BannerOrder
-    form = model_form(BannerOrder, ["slot", "business_name", "title", "link", "image", "starts", "expires", "admin_note"],
-                      widgets={"starts": DATE, "expires": DATE, "admin_note": AREA(3)})
-    can_add = False
-    note = _l("Banners booked by advertisers. Check the picture, then approve it to publish; it runs for the place's days.")
+    form = BannerStaffForm
+    note = _l("Banners booked by advertisers: check the picture, then approve it to publish; it runs for the place's days. "
+              "Got a banner some other way (paid by phone or cash)? Press Add: it goes live as soon as you save it.")
     search = ["business_name", "title", "link"]
     filters = [("status", _l("All statuses"), lambda: BannerOrder.STATUS, lambda qs, v: qs.filter(status=v)),
                ("slot", _l("All places"), lambda: [(str(s.pk), s.name) for s in BannerSlot.objects.all()], lambda qs, v: qs.filter(slot_id=v))]
